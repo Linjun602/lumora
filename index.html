@@ -373,7 +373,7 @@ body.v-diy .brandmark{display:none}
     </div>
     <p class="note" style="margin:0 0 16px" data-i="commNote">Natural stones vary – every copy looks a little different.</p>
     <div class="gal" id="inspoGal"></div>
-    <p class="note" style="margin-top:18px" data-i="commProto">Prototype: designs are stored in this browser only.</p>
+    <p class="note" style="margin-top:18px" id="commNote2" data-i="commProto">Prototype: designs are stored in this browser only.</p>
   </div>
 </section>
 
@@ -424,6 +424,7 @@ body.v-diy .brandmark{display:none}
         <h3 class="sub" style="margin-top:26px" data-i="savedT">My saved designs</h3><div class="list" id="savedList"></div>
       </div>
       <div class="list">
+        <div class="box glass" id="acct" hidden></div>
         <div class="box glass"><h3 data-i="walletT">Crystal coins</h3><div id="wallet"></div></div>
         <div class="box glass"><h3 data-i="myWrist">My wrist size</h3><p id="meWrist" style="margin:0 0 12px"></p><button class="ghost" id="meWristBtn" data-i="changeWrist">Change</button></div>
         <div class="box glass"><h3 data-i="ordersT">My orders</h3><div id="orderList"></div></div>
@@ -451,6 +452,7 @@ body.v-diy .brandmark{display:none}
 <div id="ghost" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
+<script src="config.js"></script>
 <script>
 {
 /* ---- i18n ---- */
@@ -569,6 +571,24 @@ orderMine:'下单这款',upPhoto:'上传实拍图',certOk:'已认证，开始获
 repH:'举报这款设计',repR:['抄袭或只微改他人设计','图片与实物不符','不当内容','其他'],repNote:'补充说明（选填）',repGo:'提交举报',repOk:'已提交，我们会人工审核',
 coinsBal:'可用 {n} 晶币',coinsPend:'待入账 {n}',coinRule:'你的认证设计被别人购买，对方确认收货且退款期结束后，晶币入账（1 晶币 = ¥1，分成比例待公布）。可直接抵扣下单，满 ¥100 并实名认证后可提现。本人账号、同设备、同地址或同支付账户的订单不计分成。',
 checkoutGo:'模拟下单',orderOk:'下单成功（原型：未真实扣款）',ordN:'订单 {n}',ordPaid:'待收货',ordRecv:'已签收',ordConfirm:'确认收货（模拟）',noOrders:'还没有订单。',photoBig:'图片读取失败'});
+Object.assign(I18N.en,{loginH:'Sign in',loginP:'Enter your email. We send you a link and a 6-digit code – no password needed.',email:'Email',loginCode:'Code from the email',loginSend:'Send link',loginVerify:'Sign in with code',loginSent:'Check your inbox',loginOk:'Signed in',loginFail:'Could not send the email – please try again',codeBad:'That code didn’t work',emailBad:'Please enter a valid email address',tooMany:'Too many attempts – please wait a minute',cloudWait:'Connecting… try again in a moment',
+loginPriv:'We store your email to run your account. See our <a href="datenschutz.html">privacy policy</a>.',loginWhyPub:'Sign in to publish your design to the community.',loginWhyLike:'Sign in to like designs.',loginWhyRep:'Sign in to report a design.',
+acctT:'Your account',acctP:'Sign in to publish designs, keep them on every device and earn coins later.',dispName:'Display name',dispNameP:'Shown next to your designs',saveName:'Save',logout:'Sign out',loggedOut:'Signed out',delAcct:'Delete my account',delAcctQ:'Delete your account, your published designs and photos for good?',acctGone:'Your account has been deleted',
+saved:'Saved',saveFail:'Something went wrong – please try again',migrated:'{n} designs from this browser moved into your account',anonUser:'Community member',needName:'Choose a display name',
+pubDupAny:'Exactly this design already exists in the community. Swap a few beads to make it yours.',pubLogin:'Sign in to see and publish your designs.',photoPending:'Photo under review',photoRejected:'Your photo wasn’t approved – please upload another one.',photoSent:'Photo sent – we’ll review it shortly',hiddenNote:'Hidden by our team',
+commLive:'Designs and likes are shared with everyone. Orders and coins are still a preview.'});
+Object.assign(I18N.de,{loginH:'Anmelden',loginP:'Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link und einen 6-stelligen Code – ganz ohne Passwort.',email:'E-Mail',loginCode:'Code aus der E-Mail',loginSend:'Link senden',loginVerify:'Mit Code anmelden',loginSent:'Schau in dein Postfach',loginOk:'Angemeldet',loginFail:'E-Mail konnte nicht gesendet werden – bitte erneut versuchen',codeBad:'Der Code hat nicht funktioniert',emailBad:'Bitte gib eine gültige E-Mail-Adresse ein',tooMany:'Zu viele Versuche – bitte warte eine Minute',cloudWait:'Verbinde… bitte gleich noch einmal versuchen',
+loginPriv:'Wir speichern deine E-Mail-Adresse, um dein Konto zu führen. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.',loginWhyPub:'Melde dich an, um dein Design in der Community zu veröffentlichen.',loginWhyLike:'Melde dich an, um Designs zu liken.',loginWhyRep:'Melde dich an, um ein Design zu melden.',
+acctT:'Dein Konto',acctP:'Melde dich an, um Designs zu veröffentlichen, sie auf allen Geräten zu haben und später Münzen zu verdienen.',dispName:'Anzeigename',dispNameP:'Wird neben deinen Designs gezeigt',saveName:'Speichern',logout:'Abmelden',loggedOut:'Abgemeldet',delAcct:'Mein Konto löschen',delAcctQ:'Dein Konto, deine veröffentlichten Designs und Fotos endgültig löschen?',acctGone:'Dein Konto wurde gelöscht',
+saved:'Gespeichert',saveFail:'Etwas ist schiefgelaufen – bitte erneut versuchen',migrated:'{n} Designs aus diesem Browser in dein Konto übernommen',anonUser:'Community-Mitglied',needName:'Wähle einen Anzeigenamen',
+pubDupAny:'Genau dieses Design gibt es schon in der Community. Tausche ein paar Perlen, um es zu deinem zu machen.',pubLogin:'Melde dich an, um deine Designs zu sehen und zu veröffentlichen.',photoPending:'Foto wird geprüft',photoRejected:'Dein Foto wurde nicht freigegeben – bitte lade ein anderes hoch.',photoSent:'Foto gesendet – wir prüfen es in Kürze',hiddenNote:'Von unserem Team ausgeblendet',
+commLive:'Designs und Likes sind für alle sichtbar. Bestellungen und Münzen sind noch eine Vorschau.'});
+Object.assign(I18N.zh,{loginH:'登录',loginP:'输入邮箱，我们会发送登录链接和 6 位验证码，无需密码。',email:'邮箱',loginCode:'邮件中的验证码',loginSend:'发送链接',loginVerify:'用验证码登录',loginSent:'请查收邮件',loginOk:'已登录',loginFail:'邮件发送失败，请重试',codeBad:'验证码不正确',emailBad:'请输入有效的邮箱地址',tooMany:'尝试次数过多，请稍等一分钟',cloudWait:'正在连接，请稍后再试',
+loginPriv:'我们会保存你的邮箱用于管理账号，详见<a href="datenschutz.html">隐私政策</a>。',loginWhyPub:'登录后即可发布到社区。',loginWhyLike:'登录后即可点赞。',loginWhyRep:'登录后即可举报。',
+acctT:'我的账号',acctP:'登录后可以发布设计、在所有设备上同步，之后还能获得晶币。',dispName:'昵称',dispNameP:'显示在你的作品旁',saveName:'保存',logout:'退出登录',loggedOut:'已退出登录',delAcct:'注销账号',delAcctQ:'确定永久删除你的账号、发布的作品和照片吗？',acctGone:'账号已注销',
+saved:'已保存',saveFail:'出错了，请重试',migrated:'已把本浏览器里的 {n} 个设计移到你的账号',anonUser:'社区用户',needName:'请先起个昵称',
+pubDupAny:'社区里已经有完全相同的设计。换几颗珠子，做出你自己的版本吧。',pubLogin:'登录后可以查看和发布你的设计。',photoPending:'实拍图审核中',photoRejected:'实拍图未通过审核，请重新上传。',photoSent:'实拍图已提交，我们会尽快审核',hiddenNote:'已被管理员隐藏',
+commLive:'设计和点赞对所有人可见。订单和晶币仍为预览。'});
 const SUBN={'白水晶':['Clear quartz','Bergkristall'],'粉水晶':['Rose quartz','Rosenquarz'],'紫水晶':['Amethyst','Amethyst'],'黄水晶':['Citrine','Citrin'],'茶水晶':['Smoky quartz','Rauchquarz'],'发晶':['Rutilated','Rutilquarz'],'幽灵':['Phantom','Phantom'],'月光石':['Moonstone','Mondstein'],'黑色系':['Black stones','Schwarze Steine'],'蓝色系':['Blue stones','Blaue Steine'],'红色系':['Red stones','Rote Steine'],'棕色系':['Brown stones','Braune Steine'],'绿色系':['Green stones','Grüne Steine'],'碧玺':['Tourmaline','Turmalin'],'白色系':['White stones','Weiße Steine'],'隔珠':['Spacers','Zwischenperlen'],'吊坠挂件':['Charms','Anhänger'],'珍珠':['Pearls','Perlen'],'随型':['Raw','Rohform'],'雕刻':['Carved','Geschnitzt'],'切面':['Faceted','Facettiert'],'木珠':['Wood beads','Holzperlen'],'菩提':['Bodhi','Bodhi'],'海蓝宝':['Aquamarine','Aquamarin'],'胶花':['Garden quartz','Gartenquarz'],'超七':['Super seven','Super Seven'],'其他':['More','Weitere'],'黄色系':['Yellow stones','Gelbe Steine'],'紫色系':['Purple stones','Violette Steine'],'隔环':['Spacer rings','Zwischenringe'],'隔片':['Spacer discs','Scheiben']};
 const TONEN={'白':['White','Weiß'],'粉':['Pink','Rosa'],'紫':['Purple','Lila'],'黄':['Yellow','Gelb'],'绿':['Green','Grün'],'蓝':['Blue','Blau'],'红':['Red','Rot'],'棕':['Brown','Braun'],'黑':['Black','Schwarz']};
 const DN={'薰衣草晨雾':['Lavender Mist','Lavendelnebel'],'粉晶月光':['Rose Moonlight','Rosen-Mondlicht'],'黑曜守护':['Midnight Obsidian','Mitternachts-Obsidian'],'金发晶招财':['Golden Hour','Goldene Stunde'],'海盐蓝调':['Sea Salt Blues','Meersalz-Blau'],'檀香禅意':['Sandalwood Calm','Sandelholz-Ruhe'],'草莓甜心':['Strawberry Sweetheart','Erdbeer-Herz'],'随型冰川':['Raw Glacier','Roher Gletscher']};
@@ -1007,10 +1027,10 @@ function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="200" cy="210" 
 const svgOf=(s,o)=>`<svg viewBox="0 0 400 400" aria-hidden="true">${plate(s,o)}</svg>`;
 
 /* state */
-const KEY='bead-site-v1';let st={strand:[],wrist:null,cart:[],saved:[],closed:false,mine:[],likes:[],reports:[],orders:[],coins:{bal:0,pend:0},from:null,ref:null};
+const KEY='bead-site-v1';let st={strand:[],wrist:null,cart:[],saved:[],closed:false,mine:[],likes:[],reports:[],orders:[],recv:[],coins:{bal:0,pend:0},from:null,ref:null};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)st=Object.assign(st,v)}catch(e){}
 st.strand=(st.strand||[]).filter(id=>B[id]);
-for(const k of ['mine','likes','reports','orders'])if(!Array.isArray(st[k]))st[k]=[];
+for(const k of ['mine','likes','reports','orders','recv'])if(!Array.isArray(st[k]))st[k]=[];
 if(!st.coins)st.coins={bal:0,pend:0};
 st.mine=st.mine.filter(d=>d&&Array.isArray(d.s)&&d.s.every(id=>B[id]));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -1243,21 +1263,79 @@ function unitOf(s){const n=s.length;for(let p=1;p<=n/2;p++){if(n%p)continue;let 
 function canon(s){const u=unitOf(s),n=u.length,r=u.slice().reverse();let best=null;
   for(const a of [u,r])for(let i=0;i<n;i++){const k=a.slice(i).concat(a.slice(0,i)).join(',');if(best===null||k<best)best=k}return best}
 const OFF=DESIGNS.map((d,i)=>({id:'o'+i,n:d.n,s:d.s,st:'off',by:'studio',at:0,likes:[40,36,29,33,22,18,25,15][i]||10}));
+window.LUMORA_OFFICIAL=OFF.map(d=>({id:d.id,s:d.s}));   /* public data, used to seed the backend's copy check */
+/* Shared backend (Supabase) when config.js names a project; otherwise everything stays in this browser. */
+const CFG=window.LUMORA_CFG||{};
+const CLOUD={on:!!(CFG.url&&CFG.key),ready:false,sb:null,user:null,name:'',rows:[],counts:{},liked:new Set(),reported:new Set(),at:0};
+const photoURL=p=>p?`${CFG.url}/storage/v1/object/public/photos/${p}`:null;
+const fromRow=r=>({id:r.id,n:r.name,story:r.story,s:(r.beads||[]).filter(id=>B[id]),from:r.from_id,st:r.status,at:Date.parse(r.created_at),likes:0,
+  by:CLOUD.user&&r.author===CLOUD.user.id?'me':'user',an:r.author_p?.name||'',photo:r.photo_status==='ok'?photoURL(r.photo_path):null,pst:r.photo_status});
 const COMM={
-  list(){return OFF.concat(st.mine.map(d=>({...d,by:'me'})))},
-  byId(id){return this.list().find(d=>d.id===id)},
+  all(){return OFF.concat(CLOUD.on?CLOUD.rows.map(fromRow).filter(d=>d.s.length>=8):st.mine.map(d=>({...d,by:'me'})))},
+  list(){return this.all().filter(d=>d.st!=='hidden')},
+  mine(){return this.all().filter(d=>d.by==='me')},
+  byId(id){return this.all().find(d=>d.id===id)},
   dupOf(s){const k=canon(s);return this.list().find(d=>canon(d.s)===k)},
   publish(o){st.mine.unshift(o);save()},
   remove(id){st.mine=st.mine.filter(d=>d.id!==id);save()}};
 const dName=d=>d.st==='off'?dN(d.n):d.n;
-const likeN=d=>(d.likes||0)+(st.likes.includes(d.id)?1:0);
+const liked=id=>CLOUD.on?CLOUD.liked.has(id):st.likes.includes(id);
+const likeN=d=>(d.likes||0)+(CLOUD.on?(CLOUD.counts[d.id]||0):(st.likes.includes(d.id)?1:0));
+async function cloudLoad(){const sb=CLOUD.sb;if(!sb)return;CLOUD.at=Date.now();
+  const [d,c]=await Promise.all([sb.from('designs').select('id,author,name,story,beads,from_id,status,photo_path,photo_status,created_at,author_p:profiles(name)').order('created_at',{ascending:false}).limit(500),sb.rpc('like_counts')]);
+  if(d.error){console.warn(d.error);return}
+  CLOUD.rows=d.data;CLOUD.counts={};for(const r of c.data||[])CLOUD.counts[r.design_id]=Number(r.n);
+  CLOUD.liked=new Set();CLOUD.reported=new Set();
+  if(CLOUD.user){const [l,rp]=await Promise.all([sb.from('likes').select('design_id'),sb.from('reports').select('design_id')]);
+    for(const r of l.data||[])CLOUD.liked.add(r.design_id);for(const r of rp.data||[])CLOUD.reported.add(r.design_id)}
+  renderInspo();if(document.body.className==='v-me')renderMe()}
+/* designs and likes made in this browser before signing in move into the account */
+async function migrateLocal(){let n=0;const sb=CLOUD.sb;
+  for(const d of st.mine.slice()){const r=await sb.from('designs').insert({name:String(d.n).slice(0,20),story:(d.story||'').slice(0,120),beads:d.s,from_id:d.from||null});
+    if(!r.error||r.error.code==='23505'){if(!r.error)n++;st.mine=st.mine.filter(x=>x!==d)}}
+  for(const id of st.likes)await sb.from('likes').insert({design_id:id});
+  st.likes=[];save();if(n)toast(t('migrated',{n}))}
+async function setUser(u){if((u&&u.id)===(CLOUD.user&&CLOUD.user.id))return;CLOUD.user=u;CLOUD.name='';
+  if(u){const p=await CLOUD.sb.from('profiles').select('id,name').eq('id',u.id).maybeSingle();CLOUD.name=p.data?.name||'';await migrateLocal()}
+  if(CLOUD.ready)await cloudLoad();renderMe();renderInspo()}
+async function cloudInit(){if(!CLOUD.on)return;const back=new URLSearchParams(location.search).has('code');
+  try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    CLOUD.sb=createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+    const {data}=await CLOUD.sb.auth.getSession();await setUser(data.session?.user||null);
+    CLOUD.sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>setUser(s?.user||null))});
+    if(back){history.replaceState(null,'',location.pathname+'#me');route()}
+    CLOUD.ready=true;await cloudLoad();renderMe()}
+  catch(e){console.warn('backend unavailable – staying in browser-only mode',e);CLOUD.on=false;renderInspo();renderMe()}}
+function loginDlg(why){dlg.close();let sent=false;
+  $('dlgBody').innerHTML=`<h3>${t('loginH')}</h3>${why?`<p class="note" style="margin:0 0 8px">${why}</p>`:''}<p style="margin:0 0 10px">${t('loginP')}</p><label class="fld"><span>${t('email')}</span><input id="le" type="email" autocomplete="email" inputmode="email" maxlength="200"></label><div id="lcode" hidden><label class="fld"><span>${t('loginCode')}</span><input id="lc" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label></div><p class="note" style="font-size:13px">${t('loginPriv')}</p><div class="dlgacts"><button class="pill" data-go>${t('loginSend')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  $('dlgBody').onclick=async e=>{if(e.target.closest('[data-x]'))return dlg.close();const b=e.target.closest('[data-go]');if(!b)return;
+    const em=$('le').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$('le').focus();return toast(t('emailBad'))}
+    b.disabled=true;
+    if(!sent){const r=await CLOUD.sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});b.disabled=false;
+      if(r.error)return toast(r.error.status===429?t('tooMany'):t('loginFail'));
+      sent=true;$('le').readOnly=true;$('lcode').hidden=false;b.textContent=t('loginVerify');toast(t('loginSent'));$('lc').focus()}
+    else{const r=await CLOUD.sb.auth.verifyOtp({email:em,token:$('lc').value.trim(),type:'email'});b.disabled=false;
+      if(r.error)return toast(t('codeBad'));dlg.close();toast(t('loginOk'))}};
+  dlg.showModal();setTimeout(()=>$('le').focus(),50)}
+/* true when the action has to wait for a sign-in (and the sign-in dialog was opened) */
+const needLogin=why=>{if(!CLOUD.on||CLOUD.user)return false;if(!CLOUD.sb){toast(t('cloudWait'));return true}loginDlg(why);return true};
+function renderAcct(){const A=$('acct');A.hidden=!CLOUD.on;if(!CLOUD.on)return;
+  if(!CLOUD.user){A.innerHTML=`<h3>${t('acctT')}</h3><p class="note" style="margin:0 0 12px">${t('acctP')}</p><button class="pill" data-login>${t('loginH')}</button>`;return}
+  A.innerHTML=`<h3>${t('acctT')}</h3><p class="note" style="margin:0 0 10px">${esc(CLOUD.user.email)}</p><label class="fld"><span>${t('dispName')}</span><input id="an" maxlength="30" value="${esc(CLOUD.name)}" placeholder="${esc(t('dispNameP'))}"></label><div class="dlgacts" style="margin-top:8px"><button class="ghost" data-saven>${t('saveName')}</button><button class="ghost" data-logout>${t('logout')}</button></div><button class="more" data-delacct style="margin-top:10px">${t('delAcct')}</button>`}
+$('acct').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset,sb=CLOUD.sb;
+  if('login'in ds)loginDlg();
+  if('saven'in ds){const n=$('an').value.trim().slice(0,30);const r=await sb.from('profiles').update({name:n}).eq('id',CLOUD.user.id);if(r.error)return toast(t('saveFail'));CLOUD.name=n;toast(t('saved'));cloudLoad()}
+  if('logout'in ds){await sb.auth.signOut();toast(t('loggedOut'))}
+  if('delacct'in ds){if(!confirm(t('delAcctQ')))return;const uid=CLOUD.user.id;
+    const ls=await sb.storage.from('photos').list(uid,{limit:1000});if(ls.data&&ls.data.length)await sb.storage.from('photos').remove(ls.data.map(f=>uid+'/'+f.name));
+    const r=await sb.rpc('delete_me');if(r.error)return toast(t('saveFail'));await sb.auth.signOut();toast(t('acctGone'))}};
 const badge=d=>d.st==='off'?`<span class="badge off">${t('bOff')}</span>`:d.st==='cert'?`<span class="badge cert">${t('bCert')}</span>`:`<span class="badge draft">${t('bDraft')}</span>`;
-function card(d){const from=d.from&&COMM.byId(d.from);const rep=st.reports.some(r=>r.id===d.id);
+function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.reported.has(d.id):st.reports.some(r=>r.id===d.id);
   return `<div class="work glass"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
-  <div class="by"><span>${d.by==='studio'?esc(t('brand'))+' · '+t('byStudio'):t('byMe')}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${f(netCm(d.s))} cm</span></div>
+  <div class="by"><span>${d.by==='studio'?esc(t('brand'))+' · '+t('byStudio'):d.by==='me'?t('byMe'):esc(d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${f(netCm(d.s))} cm</span></div>
   ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note" style="margin:0">${esc(d.story)}</p>`:''}
-  <div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="heart${st.likes.includes(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${st.likes.includes(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div>
+  <div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div>
   ${d.by==='me'||d.st==='off'?'':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}</div>`}
 let itag='',isort='hot';
 function renderInspo(){let L=COMM.list();
@@ -1274,22 +1352,36 @@ function copyDesign(d){const u=unitOf(d.s),periodic=u.length<d.s.length;let s=d.
   push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=true;sel=null;st.from=d.id;st.ref={id:d.id,k:canon(d.s)};save();location.hash='diy';
   toast(!periodic?t('copiedIrr',{n:dName(d)}):st.wrist?t('copied',{n:dName(d),w:cmS(st.wrist),c:s.length}):t('copiedNo',{n:dName(d)}))}
 function reportDlg(d){$('dlgBody').innerHTML=`<h3>${t('repH')}</h3><p class="note" style="margin:0">${esc(dName(d))}</p>${tl('repR').map((r,i)=>`<label class="fld" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="radio" name="rr" value="${i}" ${i?'':'checked'} style="width:auto">${r}</label>`).join('')}<label class="fld"><span>${t('repNote')}</span><textarea id="rn" maxlength="200"></textarea></label><div class="dlgacts"><button class="pill" data-go>${t('repGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
-  $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(e.target.closest('[data-go]')){const r=+($('dlgBody').querySelector('input[name=rr]:checked')?.value||0);st.reports.push({id:d.id,r,note:$('rn').value.slice(0,200),at:Date.now()});save();dlg.close();renderInspo();toast(t('repOk'))}};dlg.showModal()}
+  $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(e.target.closest('[data-go]')){const r=+($('dlgBody').querySelector('input[name=rr]:checked')?.value||0),note=$('rn').value.slice(0,200);
+    if(CLOUD.on){CLOUD.sb.from('reports').insert({design_id:d.id,reason:r,note}).then(x=>{if(x.error&&x.error.code!=='23505')return toast(t('saveFail'));CLOUD.reported.add(d.id);dlg.close();renderInspo();toast(t('repOk'))});return}
+    st.reports.push({id:d.id,r,note,at:Date.now()});save();dlg.close();renderInspo();toast(t('repOk'))}};dlg.showModal()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-copy],[data-like],[data-rep],[data-try]');if(!el)return;const ds=el.dataset;
   if(ds.copy){const d=COMM.byId(ds.copy);if(d)copyDesign(d)}
   else if(ds.try){const d=COMM.byId(ds.try);if(d)tryDlg(d.s,dName(d))}
-  else if(ds.like){const i=st.likes.indexOf(ds.like);i<0?st.likes.push(ds.like):st.likes.splice(i,1);save();renderInspo()}
-  else if(ds.rep){const d=COMM.byId(ds.rep);if(d)reportDlg(d)}});
+  else if(ds.like){const id=ds.like;
+    if(CLOUD.on){if(needLogin(t('loginWhyLike')))return;const on=CLOUD.liked.has(id);on?CLOUD.liked.delete(id):CLOUD.liked.add(id);CLOUD.counts[id]=Math.max(0,(CLOUD.counts[id]||0)+(on?-1:1));renderInspo();
+      (on?CLOUD.sb.from('likes').delete().eq('design_id',id).eq('user_id',CLOUD.user.id):CLOUD.sb.from('likes').insert({design_id:id})).then(r=>{if(r.error&&r.error.code!=='23505'){toast(t('saveFail'));cloudLoad()}});return}
+    const i=st.likes.indexOf(id);i<0?st.likes.push(id):st.likes.splice(i,1);save();renderInspo()}
+  else if(ds.rep){if(needLogin(t('loginWhyRep')))return;const d=COMM.byId(ds.rep);if(d)reportDlg(d)}});
 /* publish from the design page */
 $('pubBtn').onclick=()=>{if(!st.closed||st.strand.length<8)return toast(t('pubNeed'));
+  if(needLogin(t('loginWhyPub')))return;
   const dup=COMM.dupOf(st.strand);if(dup)return okDlg(t('pubH'),`<p>${esc(t('pubDup',{n:dName(dup)}))}</p>`);
   const from=st.from&&COMM.byId(st.from);
-  $('dlgBody').innerHTML=`<h3>${t('pubH')}</h3>${svgOf(st.strand)}<label class="fld"><span>${t('pubName')}</span><input id="pn" maxlength="20"></label><label class="fld"><span>${t('pubStory')}</span><textarea id="ps" maxlength="120"></textarea></label><label class="fld"><span>${t('pubFrom')}</span><select id="pf"><option value="">${t('pubNone')}</option>${from?`<option value="${from.id}" selected>${esc(dName(from))}</option>`:''}</select></label><div class="dlgacts"><button class="pill" data-go>${t('pubGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  $('dlgBody').innerHTML=`<h3>${t('pubH')}</h3>${svgOf(st.strand)}<label class="fld"><span>${t('pubName')}</span><input id="pn" maxlength="20"></label><label class="fld"><span>${t('pubStory')}</span><textarea id="ps" maxlength="120"></textarea></label><label class="fld"><span>${t('pubFrom')}</span><select id="pf"><option value="">${t('pubNone')}</option>${from?`<option value="${from.id}" selected>${esc(dName(from))}</option>`:''}</select></label>${CLOUD.on&&!CLOUD.name?`<label class="fld"><span>${t('dispName')}</span><input id="pdn" maxlength="30" placeholder="${esc(t('dispNameP'))}"></label>`:''}<div class="dlgacts"><button class="pill" data-go>${t('pubGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
   $('dlgBody').querySelector('svg').style.cssText='width:150px;display:block;margin:8px auto';
   $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(!e.target.closest('[data-go]'))return;const n=$('pn').value.trim();if(!n){$('pn').focus();return toast(t('pubNameNeed'))}
+    const done=()=>okDlg(t('pubOk'),`<p><b>${t('certH')}</b></p><p class="note">${t('certP')}</p><ol class="steps3">${tl('certL').map(x=>`<li>${x}</li>`).join('')}</ol>`);
+    if(CLOUD.on){const go=e.target.closest('[data-go]'),dn=$('pdn');if(dn&&!dn.value.trim()){dn.focus();return toast(t('needName'))}go.disabled=true;
+      (async()=>{const sb=CLOUD.sb;
+        if(dn){const nn=dn.value.trim().slice(0,30);const u=await sb.from('profiles').update({name:nn}).eq('id',CLOUD.user.id);if(!u.error)CLOUD.name=nn}
+        const r=await sb.from('designs').insert({name:n.slice(0,20),story:$('ps').value.trim().slice(0,120),beads:st.strand.slice(),from_id:$('pf').value||null});
+        go.disabled=false;
+        if(r.error){if(r.error.code==='23505'){dlg.close();return okDlg(t('pubH'),`<p>${esc(t('pubDupAny'))}</p>`)}return toast(t('saveFail'))}
+        dlg.close();await cloudLoad();renderMe();done()})();return}
     const o={id:'m'+Date.now().toString(36),n:n.slice(0,20),story:$('ps').value.trim().slice(0,120),s:st.strand.slice(),from:$('pf').value||null,st:'draft',at:Date.now(),likes:0};
     COMM.publish(o);dlg.close();renderInspo();renderMe();
-    okDlg(t('pubOk'),`<p><b>${t('certH')}</b></p><p class="note">${t('certP')}</p><ol class="steps3">${tl('certL').map(x=>`<li>${x}</li>`).join('')}</ol>`)};
+    done()};
   dlg.showModal();setTimeout(()=>$('pn').focus(),50)};
 
 /* ================= AR try-on =================
@@ -1339,27 +1431,39 @@ function renderCart(){const L=$('cartList');
     dlg.showModal()}}
 /* receipt: own draft designs in the order become eligible for the photo step. Someone else's verified
    design would credit its author pending coins here – that needs the shared backend (and excludes self-purchases). */
-function confirmOrder(o){o.status='recv';o.recvAt=Date.now();for(const it of o.items){const d=it.ref&&st.mine.find(x=>x.id===it.ref);if(d&&d.st==='draft')d.recv=true}save();renderMe()}
+function confirmOrder(o){o.status='recv';o.recvAt=Date.now();for(const it of o.items){if(!it.ref)continue;if(CLOUD.on){if(!st.recv.includes(it.ref))st.recv.push(it.ref)}else{const d=st.mine.find(x=>x.id===it.ref);if(d&&d.st==='draft')d.recv=true}}save();renderMe()}
 const shrink=file=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const m=640,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78))};im.src=fr.result};fr.readAsDataURL(file)});
 $('cartList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.q){const c=st.cart[+d.q];c.q=Math.max(1,c.q+ +d.d)}
   if(d.rm)st.cart.splice(+d.rm,1);
   if(d.edit){push();setStrand(st.cart[+d.edit].s);st.closed=true;location.hash='diy'}
   save();cartBadge();renderCart()};
-function renderMe(){renderPub();
+function renderMe(){renderAcct();renderPub();
   $('wallet').innerHTML=`<div class="coin">${st.coins.bal}</div><p style="margin:4px 0 10px">${t('coinsBal',{n:st.coins.bal})} · ${t('coinsPend',{n:st.coins.pend})}</p><p class="note" style="margin:0">${t('coinRule')}</p>`;
   $('orderList').innerHTML=st.orders.length?st.orders.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:o.id})}</b> · <span class="note">${new Date(o.at).toLocaleDateString()} · ${o.status==='recv'?t('ordRecv'):t('ordPaid')}</span><div class="note">${o.items.map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.status==='paid'?`<button class="ghost" style="margin-top:8px" data-recv="${i}">${t('ordConfirm')}</button>`:''}</div>`).join(''):`<p class="note" style="margin:0">${t('noOrders')}</p>`;
   $('meWrist').textContent=st.wrist?cmS(st.wrist):t('notSet');const L=$('savedList');
   L.innerHTML=st.saved.length?st.saved.map((d,i)=>`<div class="line glass">${svgOf(d.s)}<div><h3>${d.n}</h3><div class="note">${d.t} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))}</div></div><div class="acts"><button class="ghost" data-load="${i}">${t('load')}</button><button class="ghost" data-del="${i}">${t('remove')}</button></div></div>`).join(''):`<div class="box glass note">${t('noSaved')}</div>`}
-function renderPub(){const L=$('pubList');
-  L.innerHTML=st.mine.length?st.mine.map(d=>{const ordered=st.orders.some(o=>o.items.some(it=>it.ref===d.id)),done=[ordered,!!d.recv,d.st==='cert'];
-    const act=d.st==='cert'?`<span class="badge cert">${t('certOk')}</span>`:d.recv?`<label class="pill" style="cursor:pointer">${t('upPhoto')}<input type="file" accept="image/*" data-photo="${d.id}" hidden></label>`:ordered?'':`<button class="ghost" data-ordme="${d.id}">${t('orderMine')}</button>`;
+function renderPub(){const L=$('pubList'),M=COMM.mine();
+  if(CLOUD.on&&!CLOUD.user){L.innerHTML=`<div class="box glass note">${t('pubLogin')}</div>`;return}
+  L.innerHTML=M.length?M.map(d=>{const ordered=st.orders.some(o=>o.items.some(it=>it.ref===d.id)),recv=CLOUD.on?st.recv.includes(d.id):!!d.recv,done=[ordered,recv,d.st==='cert'];
+    const act=d.st==='hidden'?`<span class="note">${t('hiddenNote')}</span>`:d.st==='cert'?`<span class="badge cert">${t('certOk')}</span>`:d.pst==='pending'?`<span class="badge draft">${t('photoPending')}</span>`:recv?(d.pst==='rejected'?`<span class="note" style="flex-basis:100%">${t('photoRejected')}</span>`:'')+`<label class="pill" style="cursor:pointer">${t('upPhoto')}<input type="file" accept="image/*" data-photo="${d.id}" hidden></label>`:ordered?'':`<button class="ghost" data-ordme="${d.id}">${t('orderMine')}</button>`;
     return `<div class="line glass">${svgOf(d.s)}<div><h3>${esc(d.n)}</h3><div class="note">${badge(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))} · ♥ ${likeN(d)}</div>${d.st==='cert'?'':`<ol class="steps3" style="margin:8px 0 0;font-size:13px">${tl('certL').map((x,i)=>`<li class="${done[i]?'ok':''}">${done[i]?'✓ ':''}${x}</li>`).join('')}</ol>`}</div><div class="acts">${act}<button class="ghost" data-delpub="${d.id}">${t('delPub')}</button></div></div>`}).join(''):`<div class="box glass note">${t('noPub')}</div>`}
-$('pubList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
-  if(ds.ordme){const d=st.mine.find(x=>x.id===ds.ordme);if(!d)return;st.cart.push({n:d.n,s:d.s.slice(),q:1,ref:d.id});save();cartBadge();location.hash='cart'}
-  if(ds.delpub){const d=st.mine.find(x=>x.id===ds.delpub);if(d&&confirm(t('delQ',{n:d.n}))){COMM.remove(d.id);renderMe();renderInspo()}}};
-$('pubList').onchange=async e=>{const inp=e.target.closest('[data-photo]');if(!inp||!inp.files[0])return;const d=st.mine.find(x=>x.id===inp.dataset.photo);if(!d)return;
-  try{d.photo=await shrink(inp.files[0]);d.st='cert';d.certAt=Date.now();save();renderMe();renderInspo();toast(t('certOk'))}catch(x){toast(t('photoBig'))}};
+$('pubList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+  if(ds.ordme){const d=COMM.mine().find(x=>x.id===ds.ordme);if(!d)return;st.cart.push({n:d.n,s:d.s.slice(),q:1,ref:d.id});save();cartBadge();location.hash='cart'}
+  if(ds.delpub){const d=COMM.mine().find(x=>x.id===ds.delpub);if(!d||!confirm(t('delQ',{n:d.n})))return;
+    if(CLOUD.on){const sb=CLOUD.sb,uid=CLOUD.user.id;const ls=await sb.storage.from('photos').list(uid,{limit:1000,search:d.id});
+      if(ls.data&&ls.data.length)await sb.storage.from('photos').remove(ls.data.map(f=>uid+'/'+f.name));
+      const r=await sb.from('designs').delete().eq('id',d.id);if(r.error)return toast(t('saveFail'));await cloudLoad()}else COMM.remove(d.id);
+    renderMe();renderInspo()}};
+$('pubList').onchange=async e=>{const inp=e.target.closest('[data-photo]');if(!inp||!inp.files[0])return;const id=inp.dataset.photo;
+  let url;try{url=await shrink(inp.files[0])}catch(x){return toast(t('photoBig'))}
+  if(CLOUD.on){const sb=CLOUD.sb,uid=CLOUD.user.id,path=`${uid}/${id}-${Date.now()}.jpg`,blob=await (await fetch(url)).blob();
+    const up=await sb.storage.from('photos').upload(path,blob,{contentType:'image/jpeg'});if(up.error)return toast(t('saveFail'));
+    const old=CLOUD.rows.find(r=>r.id===id)?.photo_path;
+    const r=await sb.from('designs').update({photo_path:path}).eq('id',id);if(r.error)return toast(t('saveFail'));
+    if(old)sb.storage.from('photos').remove([old]);
+    await cloudLoad();renderMe();return toast(t('photoSent'))}
+  const d=st.mine.find(x=>x.id===id);if(!d)return;d.photo=url;d.st='cert';d.certAt=Date.now();save();renderMe();renderInspo();toast(t('certOk'))};
 $('orderList').onclick=e=>{const b=e.target.closest('[data-recv]');if(b){confirmOrder(st.orders[+b.dataset.recv])}};
 $('savedList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.load){push();setStrand(st.saved[+b.dataset.load].s);st.closed=true;location.hash='diy'}
@@ -1423,13 +1527,15 @@ const VIEWS=['home','inspo','diy','cart','me'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.body.className='v-'+v;document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   if(v==='diy'){setSheet(false);stats();animTo();renderGrid()}if(v==='cart')renderCart();if(v==='me')renderMe();if(v==='inspo')renderInspo();
+  if(CLOUD.ready&&['inspo','me','home'].includes(v)&&Date.now()-CLOUD.at>30000)cloudLoad();
   scrollTo({top:0,behavior:'instant'});curBg='';morph();watchReveal()}
 addEventListener('hashchange',route);
 let fresh=true;try{fresh=!localStorage.getItem(KEY)}catch(e){}
 if(!st.strand.length&&fresh){st.strand=DESIGNS[1].s.slice(0,9);st.closed=false}
 /* opened from a try-on QR code / link: load that design and offer the try-on straight away */
 let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(decodeURIComponent(m[1]));try{history.replaceState(null,'','#diy')}catch(e){location.hash='diy'}if(tryIn){st.strand=tryIn.slice();st.closed=true}}}
-keys=st.strand.map(newKey);applyI18n();route();
+if(CLOUD.on)$('commNote2').dataset.i='commLive';
+keys=st.strand.map(newKey);applyI18n();route();cloudInit();
 if(tryIn)setTimeout(()=>tryDlg(tryIn,null),400);
 /* real 3D renders (Three.js) for every material that has no photo yet; vector shapes stay as SVG */
 {const need=MLIST.map(m=>B[m.cur]).filter(b=>!b.img&&!VEC(b)&&!['flower','rondelle'].includes(b.fx));

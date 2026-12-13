@@ -42,8 +42,35 @@
 <p>我们不愿意也没有义务参加消费者调解机构的争议解决程序。</p>
 </article>
 
+<section id="contact" hidden>
+<h2 data-k="h"></h2>
+<form id="cf" class="box">
+<p><label><span data-k="name"></span><br><input name="name" maxlength="80" autocomplete="name"></label></p>
+<p><label><span data-k="email"></span><br><input name="email" type="email" required maxlength="200" autocomplete="email"></label></p>
+<p><label><span data-k="body"></span><br><textarea name="body" required maxlength="4000" rows="5"></textarea></label></p>
+<p class="stand" data-k="priv"></p>
+<p><button class="send" type="submit" data-k="send"></button> <span id="cfmsg" class="stand"></span></p>
+</form>
+</section>
+<style>#cf input,#cf textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #d8cde6;border-radius:10px;background:#fff}#cf .send{border:0;background:var(--deep);color:#fff;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}</style>
+
 <nav class="legal"><a href="versand.html"></a><a href="datenschutz.html"></a><a href="impressum.html"></a></nav>
 </div>
+<script src="config.js"></script>
+<script>
+(function(){const C=window.LUMORA_CFG||{};if(!C.url||!C.key)return;const S=document.getElementById('contact');S.hidden=false;
+  const T={de:{h:'Kontaktformular',name:'Name (optional)',email:'Deine E-Mail-Adresse',body:'Nachricht',priv:'Wir verwenden deine Angaben nur, um dir zu antworten. Mehr in der Datenschutzerklärung.',send:'Senden',ok:'Danke! Wir melden uns per E-Mail.',err:'Senden fehlgeschlagen – bitte schreib uns direkt per E-Mail.'},
+    en:{h:'Contact form',name:'Name (optional)',email:'Your email address',body:'Message',priv:'We only use your details to reply to you. See our privacy policy.',send:'Send',ok:'Thank you! We will reply by email.',err:'Sending failed – please email us directly.'},
+    zh:{h:'在线留言',name:'称呼（选填）',email:'你的邮箱',body:'留言内容',priv:'你的信息只用于回复你，详见隐私政策。',send:'发送',ok:'谢谢！我们会通过邮件回复你。',err:'发送失败，请直接给我们发邮件。'}};
+  const L=()=>{const l=(document.documentElement.lang||'de').slice(0,2);return T[l]||T.de};
+  const fill=()=>S.querySelectorAll('[data-k]').forEach(e=>e.textContent=L()[e.dataset.k]);addEventListener('DOMContentLoaded',fill);
+  document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setTimeout(fill)));
+  const f=document.getElementById('cf'),m=document.getElementById('cfmsg');
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;m.textContent='';
+    const E=f.elements,body={name:E.name.value.trim(),email:E.email.value.trim(),body:E.body.value.trim(),lang:(document.documentElement.lang||'').slice(0,5)};
+    try{const r=await fetch(C.url+'/rest/v1/messages',{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
+      if(!r.ok)throw 0;f.reset();m.textContent=L().ok}catch(x){m.textContent=L().err;b.disabled=false;return}b.disabled=false}})();
+</script>
 <script src="legal.js"></script>
 </body>
 </html>

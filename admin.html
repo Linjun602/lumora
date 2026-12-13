@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>管理后台 · Lumora</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="legal.css">
+<style>
+.wrap{max-width:1100px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.tabs button,.btn{border:1px solid #d8cde6;background:#fff;border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.btn.go{background:var(--deep);color:#fff;border-color:var(--deep)}
+.btn.bad{color:#b3261e;border-color:#e8b4b0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eee}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mute{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;font-size:14px;vertical-align:top}
+input{font:inherit;padding:8px 10px;border:1px solid #d8cde6;border-radius:10px;width:100%;max-width:320px}
+.pill2{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#eee}
+#login{max-width:380px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="./#home">← Lumora · 光语晶坊</a><span id="who" class="mute"></span></header>
+<h1>管理后台</h1>
+<div id="msg" class="mute"></div>
+
+<div id="login" hidden>
+  <p>用管理员邮箱登录。我们会发送 6 位验证码。</p>
+  <p><input id="em" type="email" placeholder="邮箱" autocomplete="email"></p>
+  <p id="cw" hidden><input id="code" inputmode="numeric" placeholder="验证码" autocomplete="one-time-code"></p>
+  <p><button class="btn go" id="lg">发送验证码</button></p>
+</div>
+
+<div id="app" hidden>
+  <div class="tabs" id="tabs">
+    <button data-t="photos" class="on">实拍图审核</button>
+    <button data-t="reports">举报</button>
+    <button data-t="designs">全部设计</button>
+    <button data-t="messages">留言</button>
+    <button data-t="users">用户</button>
+    <button id="out" style="margin-left:auto">退出</button>
+  </div>
+  <div id="view"></div>
+</div>
+</div>
+
+<script src="config.js"></script>
+<script type="module">
+const CFG = window.LUMORA_CFG || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const when = d => new Date(d).toLocaleString('zh-CN');
+const photo = p => p ? `${CFG.url}/storage/v1/object/public/photos/${p}` : '';
+const REASONS = ['抄袭或微改他人设计', '图片与实物不符', '不当内容', '其他'];
+if (!CFG.url || !CFG.key) { $('msg').textContent = 'config.js 里还没有填 Supabase 项目地址和 key。'; throw 0; }
+
+const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+const sb = createClient(CFG.url, CFG.key, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true } });
+let tab = 'photos', sent = false;
+
+async function start() {
+  const { data } = await sb.auth.getSession();
+  const u = data.session?.user;
+  $('login').hidden = !!u; $('app').hidden = true; $('who').textContent = u ? u.email : '';
+  if (!u) return;
+  const a = await sb.rpc('is_admin');
+  if (!a.data) { $('msg').textContent = '这个账号不是管理员。'; return; }
+  $('msg').textContent = ''; $('app').hidden = false; show();
+}
+$('lg').onclick = async () => {
+  const em = $('em').value.trim(); if (!em) return;
+  $('lg').disabled = true;
+  if (!sent) {
+    const r = await sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false, emailRedirectTo: location.href.split('?')[0] } });
+    $('lg').disabled = false;
+    if (r.error) { $('msg').textContent = '发送失败：' + r.error.message; return; }
+    sent = true; $('cw').hidden = false; $('lg').textContent = '登录'; $('msg').textContent = '验证码已发送。';
+  } else {
+    const r = await sb.auth.verifyOtp({ email: em, token: $('code').value.trim(), type: 'email' });
+    $('lg').disabled = false;
+    if (r.error) { $('msg').textContent = '验证码不正确。'; return; }
+    start();
+  }
+};
+$('out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+$('tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t;
+  [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b)); show(); };
+
+const DESIGN_COLS = 'id,author,name,story,beads,status,photo_path,photo_status,created_at,author_p:profiles(name)';
+async function show() {
+  const V = $('view'); V.innerHTML = '<p class="mute">加载中…</p>';
+  if (tab === 'photos') {
+    const r = await sb.from('designs').select(DESIGN_COLS).eq('photo_status', 'pending').order('created_at');
+    V.innerHTML = r.data?.length ? `<div class="grid">${r.data.map(d => `<div class="card"><img src="${esc(photo(d.photo_path))}" alt="">
+      <b>${esc(d.name)}</b><span class="mute">${esc(d.author_p?.name || '（无昵称）')} · ${d.beads.length} 颗 · ${when(d.created_at)}</span>
+      <span class="mute">珠子：${esc(d.beads.join(' '))}</span>
+      <div class="row"><button class="btn go" data-ok="${d.id}">通过，升级认证</button><button class="btn bad" data-no="${d.id}">不通过</button></div></div>`).join('')}</div>`
+      : '<p class="mute">没有待审核的实拍图。</p>';
+  }
+  if (tab === 'reports') {
+    const r = await sb.from('reports').select('id,design_id,reason,note,status,created_at,designs(name,status,author)').eq('status', 'open').order('created_at');
+    V.innerHTML = r.data?.length ? `<table><tr><th>设计</th><th>理由</th><th>说明</th><th>时间</th><th></th></tr>${r.data.map(x => `<tr>
+      <td>${esc(x.designs?.name)} <span class="pill2">${esc(x.designs?.status)}</span></td><td>${REASONS[x.reason] || x.reason}</td><td>${esc(x.note)}</td><td class="mute">${when(x.created_at)}</td>
+      <td><div class="row"><button class="btn bad" data-hide="${x.design_id}" data-rep="${x.id}">下架设计</button><button class="btn" data-dismiss="${x.id}">驳回</button><button class="btn bad" data-ban="${x.designs?.author}" data-rep="${x.id}">封禁作者</button></div></td></tr>`).join('')}</table>`
+      : '<p class="mute">没有待处理的举报。</p>';
+  }
+  if (tab === 'designs') {
+    const r = await sb.from('designs').select(DESIGN_COLS).order('created_at', { ascending: false }).limit(300);
+    V.innerHTML = `<table><tr><th>名字</th><th>作者</th><th>状态</th><th>实拍图</th><th>时间</th><th></th></tr>${(r.data || []).map(d => `<tr>
+      <td>${esc(d.name)}</td><td>${esc(d.author_p?.name || '—')}</td><td><span class="pill2">${d.status}</span></td>
+      <td>${d.photo_path ? `<a href="${esc(photo(d.photo_path))}" target="_blank" rel="noopener">${d.photo_status}</a>` : '—'}</td><td class="mute">${when(d.created_at)}</td>
+      <td>${d.status === 'hidden' ? `<button class="btn" data-show="${d.id}" data-was="${d.photo_status === 'ok' ? 'cert' : 'draft'}">恢复</button>` : `<button class="btn bad" data-hide="${d.id}">下架</button>`}</td></tr>`).join('')}</table>`;
+  }
+  if (tab === 'messages') {
+    const r = await sb.from('messages').select('*').order('created_at', { ascending: false }).limit(200);
+    V.innerHTML = r.data?.length ? `<table><tr><th>来自</th><th>内容</th><th>时间</th><th></th></tr>${r.data.map(m => `<tr style="${m.done ? 'opacity:.5' : ''}">
+      <td>${esc(m.name)}<br><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></td><td style="white-space:pre-wrap">${esc(m.body)}</td><td class="mute">${when(m.created_at)}</td>
+      <td><button class="btn" data-msg="${m.id}" data-done="${!m.done}">${m.done ? '标为未处理' : '已处理'}</button></td></tr>`).join('')}</table>`
+      : '<p class="mute">还没有留言。</p>';
+  }
+  if (tab === 'users') {
+    const r = await sb.rpc('admin_users');
+    V.innerHTML = `<table><tr><th>昵称</th><th>角色</th><th>注册时间</th><th></th></tr>${(r.data || []).map(u => `<tr>
+      <td>${esc(u.name || '（无昵称）')}</td><td>${u.role}${u.banned ? ' <span class="pill2">已封禁</span>' : ''}</td><td class="mute">${when(u.created_at)}</td>
+      <td>${u.role === 'admin' ? '' : `<button class="btn ${u.banned ? '' : 'bad'}" data-ban="${u.id}" data-to="${!u.banned}">${u.banned ? '解封' : '封禁'}</button>`}</td></tr>`).join('')}</table>`;
+  }
+}
+
+$('view').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let r;
+  b.disabled = true;
+  if (d.ok) r = await sb.rpc('admin_photo', { p_id: d.ok, p_ok: true });
+  if (d.no) r = await sb.rpc('admin_photo', { p_id: d.no, p_ok: false });
+  if (d.hide) { r = await sb.rpc('admin_design', { p_id: d.hide, p_status: 'hidden' }); if (!r.error && d.rep) r = await sb.rpc('admin_report', { p_id: +d.rep, p_status: 'actioned' }); }
+  if (d.show) r = await sb.rpc('admin_design', { p_id: d.show, p_status: d.was || 'draft' });
+  if (d.dismiss) r = await sb.rpc('admin_report', { p_id: +d.dismiss, p_status: 'dismissed' });
+  if (d.ban) { if (!confirm(d.to === 'false' ? '解除封禁？' : '封禁这个用户？他的所有设计都会下架。')) { b.disabled = false; return; }
+    r = await sb.rpc('admin_ban', { p_user: d.ban, p_banned: d.to !== 'false' }); if (!r.error && d.rep) r = await sb.rpc('admin_report', { p_id: +d.rep, p_status: 'actioned' }); }
+  if (d.msg) r = await sb.rpc('admin_message', { p_id: +d.msg, p_done: d.done === 'true' });
+  if (r?.error) { alert('操作失败：' + r.error.message); b.disabled = false; return; }
+  show();
+};
+start();
+</script>
+</body>
+</html>
