@@ -1,0 +1,6 @@
+# local / private – never pushed
+.claude/
+社区分成方案.md
+*.zip
+Thumbs.db
+desktop.ini

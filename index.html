@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora – design your bracelet</title>
+<meta name="claude:search" content="A crystal bead bracelet shop prototype in English, German and Chinese. Visitors toss and roll real-looking crystal, stone and charm beads on a ceramic plate with physics, string them into a bracelet sized to their wrist, save designs and add them to a cart. Bold condensed headlines, colour that shifts while scrolling, glass cards and category tiles. A bead designer, bracelet configurator or jewellery customiser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+/* VOICE bold, sunny studio talking straight to you, big words, few of them
+   IDEA the page is a run of coloured fields (amethyst, rose quartz, citrine, sea glass) that the whole screen shifts through as you scroll
+   PICTURE the ceramic bead plate, huge and tilted in the hero; real bead photos drifting in bands and filling the category tiles
+   COLOUR deep amethyst #24113f, rose quartz #f2b8c6, citrine #f4d35e, sea glass #a8ddd3; white glass cards; dark amethyst marker chips
+   TYPE Barlow Condensed 800 uppercase for headlines, Inter for text, Noto Sans SC for Chinese
+   LAYOUT floating menu button + glass slide-out menu, vertical side tab, language pill, back-to-top; full-bleed bands, 2x2 tiles; phone: design view is an app screen with a pull-up material drawer */
+:root{color-scheme:light;--bg:#24113f;--ink:#fbf6ff;--ac:#8a5cd6;--deep:#24113f;--price:#b0185a;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Barlow Condensed","Noto Sans SC",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip;transition:background-color .8s ease,color .5s ease}
+h1,h2,h3{font-family:var(--cond);margin:0;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+section[hidden]{display:none!important}
+mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.5);border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 50px -32px rgba(20,8,40,.5)}
+.mega,.giant,.title span{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.mega{font-size:clamp(72px,16vw,240px);line-height:.82}
+.giant{font-size:clamp(64px,13vw,200px);line-height:.85}
+.title{margin-bottom:34px}
+.title span{display:block;font-size:clamp(50px,8vw,112px);line-height:.88}
+.title em{display:block;font:700 clamp(24px,3.4vw,46px)/1 var(--cond);font-style:normal;text-transform:uppercase;color:#fff;margin:-.3em 0 0 min(28vw,360px);text-shadow:0 2px 20px rgba(0,0,0,.14)}
+.pill{border:0;border-radius:14px;background:var(--deep);color:#fff;padding:12px 22px;min-height:46px;font:700 18px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ghost{border:1px solid rgba(255,255,255,.6);border-radius:14px;background:var(--soft);backdrop-filter:blur(10px);padding:10px 16px;min-height:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
+.price{color:var(--price);font-weight:700;white-space:nowrap}
+.note{font-size:13px;color:var(--mute)}
+.pill,.ghost,.ic,.chip,.fab{transition:transform .12s,background-color .7s}
+.pill:active,.ghost:active,.ic:active,.chip:active,.fab:active{transform:scale(.94)}
+/* floating chrome */
+.brandmark{position:fixed;left:20px;top:18px;z-index:40;font:800 26px/1 var(--cond);text-transform:uppercase;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;transition:color .5s}
+.brandmark i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d7c2f5 50%,#7b4fc4);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.fab{position:fixed;z-index:45;width:54px;height:54px;border-radius:15px;border:1px solid rgba(255,255,255,.4);background:var(--ac);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -12px rgba(0,0,0,.5);text-decoration:none;padding:0}
+.fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menuBtn{top:16px;right:16px}
+#cartBtn{top:16px;right:80px;background:color-mix(in srgb,var(--ac) 60%,rgba(255,255,255,.3));backdrop-filter:blur(10px)}
+#cartBtn .badge{position:absolute;top:-6px;right:-6px}
+#topBtn{bottom:18px;right:18px;width:48px;height:48px;opacity:0;pointer-events:none;transition:opacity .3s,background-color .7s}
+#topBtn.on{opacity:1;pointer-events:auto}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#fff;color:#24113f;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+.badge:empty{display:none}
+.sidetab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:35;writing-mode:vertical-rl;text-orientation:upright;font:800 16px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:18px 12px;border-radius:0 16px 16px 0;background:var(--glass);border:1px solid rgba(255,255,255,.5);border-left:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-decoration:none;color:var(--ink)}
+.langpill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;gap:4px;padding:5px;border-radius:14px;background:var(--glass);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.langpill button,.langs button{border:0;background:none;min-width:44px;min-height:38px;border-radius:10px;font:700 16px/1 var(--cond)}
+.langpill button.on{background:var(--ac);color:#fff}
+#scrim{position:fixed;inset:0;z-index:48;background:rgba(15,6,30,.2);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .35s}
+#scrim.on{opacity:1;pointer-events:auto}
+#menu{position:fixed;top:10px;right:10px;bottom:10px;width:min(390px,calc(100vw - 20px));z-index:50;border-radius:24px;background:rgba(30,12,52,.74);color:#fbf6ff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.18);padding:18px 22px 22px;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
+#menu.on{transform:none;visibility:visible}
+.mtop{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px;font:800 22px/1 var(--cond);text-transform:uppercase}
+.mtop i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d7c2f5 50%,#7b4fc4)}
+.mtop button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);font-size:20px}
+#menu nav a{display:flex;justify-content:space-between;align-items:center;font:700 clamp(30px,4vh,38px)/1.2 var(--cond);text-transform:uppercase;text-decoration:none;padding:5px 0}
+#menu nav a.on{color:#f4d35e}
+#menu nav a::after{content:"→";font-size:22px;opacity:.45}
+#menu .mlab{margin:auto 0 8px;font-size:13px;opacity:.7}
+.langs{display:flex;gap:6px}.langs button{background:rgba(255,255,255,.1);flex:1;color:#fbf6ff}
+.langs button.on{background:#fbf6ff;color:#24113f}
+/* reveal */
+.rv{opacity:0;transform:translateX(-70px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.r{transform:translateX(70px)}.rv.u{transform:translateY(50px)}
+.rv.in{opacity:1;transform:none}
+/* home */
+.sec{position:relative;padding-block:clamp(80px,11vw,150px)}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:96px max(4vw,16px) 48px;color:#fbf6ff}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 30%,rgba(138,92,214,.6),transparent 55%),radial-gradient(circle at 10% 90%,rgba(242,184,198,.35),transparent 50%)}
+.strips{position:absolute;inset:-30% -60%;background:repeating-linear-gradient(118deg,transparent 0 7%,rgba(215,194,245,.16) 7% 8.4%,transparent 8.4% 15%,rgba(244,211,94,.18) 15% 15.8%,transparent 15.8% 24%);animation:drift 40s linear infinite}
+@keyframes drift{to{transform:translateX(16%)}}
+.hero-fig{position:absolute;left:-8vw;bottom:-26vh;width:min(100vh,68vw);transform:rotate(-10deg);filter:drop-shadow(0 50px 60px rgba(0,0,0,.5))}
+.hero-fig svg{width:100%;display:block}
+.hero .mega{position:relative;text-align:right}
+.hero-sub{position:relative;align-self:flex-end;max-width:520px;padding:clamp(22px,3vw,34px);background:rgba(36,17,63,.55);border-color:rgba(255,255,255,.25)}
+.hero-sub h2{font:700 clamp(30px,3.6vw,48px)/1 var(--cond);text-transform:uppercase;margin-bottom:12px}
+.hero-sub p{margin:0 0 20px;color:#eadff7}
+.hero-sub .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .pill{background:#f4d35e;color:#24113f}.hero .ghost{color:#fff;background:rgba(255,255,255,.12)}
+.about .giant{color:var(--deep)}
+.aboutgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;margin-top:-.25em}
+.about .card{position:relative;z-index:1;margin-right:-70px;padding:clamp(24px,3.6vw,46px)}
+.about .card h2{font:800 clamp(38px,4.6vw,62px)/1 var(--cond);color:var(--deep);margin-bottom:18px}
+.about .card p{font-size:17px;line-height:1.8;margin:0 0 14px;color:#2a1838}
+.photo{border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,#3d2270,#1d0d35);display:grid;place-items:center}
+.photo svg{width:120%;transform:rotate(14deg)}
+.stringw{overflow:hidden;padding-block:clamp(60px,8vw,110px)}
+.marq{display:flex;gap:clamp(18px,3vw,40px);width:max-content;animation:marq 46s linear infinite;align-items:center}
+.marq.rev{animation-direction:reverse;animation-duration:56s}
+.marq img{width:clamp(80px,11vw,160px);height:auto;filter:drop-shadow(0 18px 20px rgba(90,60,0,.35))}
+@keyframes marq{to{transform:translateX(-50%)}}
+.words{text-align:center;padding:clamp(24px,4vw,50px) 16px}
+.words .giant{color:var(--deep)}
+.rotw{font:800 clamp(52px,9vw,130px)/1.05 var(--cond);text-transform:uppercase;color:#fff;text-shadow:0 4px 30px rgba(140,90,0,.35);height:1.05em;overflow:hidden}
+.rotw span{display:block}
+.rotw span.in{animation:up .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%);opacity:0}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{position:relative;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center;text-decoration:none;color:#fff;background:var(--tc)}
+.tile .tb{position:absolute;inset:0}
+.tile .tb img{position:absolute;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tile::after{content:"";position:absolute;inset:0;background:var(--tc);opacity:.6;transition:opacity .45s}
+.tile span{position:relative;z-index:1;font:800 clamp(40px,7.5vw,116px)/1 var(--cond);text-transform:uppercase;letter-spacing:-.01em;transition:transform .45s}
+.tile:hover::after,.tile:focus-visible::after{opacity:.3}.tile:hover span{transform:scale(1.07)}.tile:hover img{transform:scale(1.14) rotate(10deg)}
+.stepgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{padding:24px 20px;text-align:center;color:#13302b}
+.step svg{width:76px;height:76px}
+.step .note{color:#2c5a52}
+.step b{display:block;font:800 26px/1.05 var(--cond);text-transform:uppercase;margin:12px 0 6px}
+.steps .title span{color:#13302b}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.work{padding:14px;display:flex;flex-direction:column;gap:8px}
+.work svg{width:100%;aspect-ratio:1;display:block}
+.work .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.work h3{font-size:26px;font-weight:800;text-transform:uppercase}
+.work .tag{font-size:13px;color:var(--mute)}
+.seg{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.seg button{border:1px solid rgba(255,255,255,.6);background:var(--glass);border-radius:12px;padding:8px 18px;min-height:44px;font:700 18px/1 var(--cond);text-transform:uppercase}
+.seg button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+/* community */
+.cbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cbar .seg{margin:0}
+.badge{display:inline-flex;align-items:center;gap:4px;font:700 12px/1 var(--body,inherit);padding:5px 8px;border-radius:999px;background:#24113f;color:#fff;white-space:nowrap}
+.badge.cert{background:#2f8f80}.badge.draft{background:#fff;color:#24113f;border:1px dashed #24113f}.badge.off{background:#b8456c}
+.work .fig{position:relative}
+.work .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
+.work .fig .badge{position:absolute;left:8px;top:8px}
+.work .by{font-size:13px;color:#5d3a52;display:flex;gap:6px;flex-wrap:wrap}
+.work .acts2{display:flex;gap:8px;align-items:center}
+.work .acts2 .ghost{flex:1}
+.heart{border:0;background:none;font-size:15px;min-height:40px;padding:0 6px;color:#24113f;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.heart.on{color:#c8423f}
+.more{border:0;background:none;color:var(--mute);font-size:12px;text-decoration:underline;cursor:pointer;min-height:32px}
+.fld{display:block;margin:12px 0}.fld span{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.fld input,.fld textarea,.fld select{width:100%;font:inherit;padding:10px 12px;border:1px solid #cdbfdd;border-radius:10px;background:#fff;color:#24113f}
+.fld textarea{min-height:70px;resize:vertical}
+.steps3{margin:10px 0 16px;padding-left:20px}.steps3 li{margin-bottom:6px}.steps3 li.ok{color:#2f8f80}
+.coin{font:800 40px/1 var(--cond)}
+.dlgacts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.dlgacts>*{flex:1}
+.vband{padding:118px 0 90px;min-height:100svh}
+/* footer */
+footer{padding-block:clamp(80px,10vw,130px) 110px;color:#fbf6ff}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.flinks{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.flinks a{background:rgba(255,255,255,.12);color:#fbf6ff;font:700 clamp(26px,3.2vw,40px)/1 var(--cond);padding:8px 16px;border-radius:6px;text-decoration:none}
+.flinks a:hover{background:#f4d35e;color:#24113f}
+.fcon .giant{font-size:clamp(64px,10vw,140px);margin-bottom:18px}
+.fline{display:flex;gap:16px;align-items:center;font-size:18px;margin-top:14px}
+.fline svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.fnote{margin-top:46px;font-size:13px;opacity:.65;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* design tool */
+.diy{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding-block:92px 50px;color:#24113f}
+.trayside{position:sticky;top:84px;align-self:start;z-index:3}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:15px}
+.stat .price{font:800 30px/1 var(--cond)}
+.stat .note,.diy .note{color:#5a4a6c}
+.fitmsg{font-size:14px;color:var(--price);min-height:1.4em}
+.fitmsg.ok{color:#22775a}
+#tray{width:100%;aspect-ratio:1;display:block;margin:6px 0;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
+.traybox{position:relative}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ic{width:44px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.7);background:var(--card);display:grid;place-items:center;padding:0;color:#24113f}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools .pill{margin-left:auto}
+.chip{border:1px solid rgba(255,255,255,.7);background:var(--card);border-radius:13px;padding:8px 14px;min-height:44px;font-size:13px;white-space:nowrap;color:#24113f}
+.corner{position:absolute;bottom:4%}
+.corner.l{left:1%}.corner.r{right:1%}
+.selbar{display:flex;gap:8px;align-items:center;margin-top:10px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--card);font-size:14px;flex-wrap:wrap}
+.selbar[hidden]{display:none}
+.selbar span{margin-right:auto}
+.selbar button{border:0;background:#efe7f8;border-radius:10px;padding:6px 12px;min-height:36px}
+.net{color:var(--price);font-size:14px}
+.link{border:0;background:none;color:#5a4a6c;font-size:14px;min-height:36px;padding:0}
+.qm{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;font-size:11px;font-weight:700}
+.panel{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);border-radius:26px;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#24113f}
+.search{display:flex;gap:8px;padding:14px}
+.search input{flex:1;font:inherit;font-size:16px;border:1px solid #ddd2ea;border-radius:13px;padding:10px 16px;background:#fff;color:#24113f}
+.cats{display:flex;gap:4px;padding:0 10px;border-bottom:1px solid #e3d9ee;overflow-x:auto}
+.cats button{border:0;background:none;padding:10px 12px;min-height:44px;color:#6a5a7c;border-bottom:3px solid transparent;white-space:nowrap;font:700 18px/1 var(--cond);text-transform:uppercase}
+.cats button.on{color:#24113f;border-color:var(--ac)}
+.tones{display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #e3d9ee}
+.tones button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d8cde6;padding:0}
+.tones button.on{box-shadow:0 0 0 2px #24113f}
+.tones .note{margin-right:4px}
+.cat-body{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:420px}
+.subs{background:rgba(255,255,255,.35);display:flex;flex-direction:column}
+.subs button{border:0;background:none;text-align:left;padding:10px 10px 10px 12px;font-size:13px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto;color:#6a5a7c;border-left:3px solid transparent;min-height:44px}
+.subs button.on{background:#fff;color:#24113f;font-weight:600;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;align-content:start}
+.item{border:1px solid #ebe3f3;border-radius:16px;padding:12px 6px 0;text-align:center;display:flex;flex-direction:column;background:#fff;transition:transform .18s,border-color .2s}
+.item:active{transform:scale(.96)}
+.item.used{border-color:color-mix(in srgb,var(--price) 45%,#ebe3f3)}
+.item.pop .pic svg{animation:pop .35s ease-out}
+@keyframes pop{40%{transform:scale(.82)}100%{transform:scale(1)}}
+.item .pic{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+.pic:hover svg{transform:translateY(-2px);transition:transform .15s}
+.item svg{width:72px;height:72px;display:block;margin:0 auto 6px}
+.item b{font-size:14px;font-weight:600;line-height:1.25;hyphens:auto;overflow-wrap:anywhere}
+.item small{display:block;color:#6a5a7c;font-size:13px;white-space:nowrap}
+.item .use{color:var(--price);font-size:13px;min-height:18px}
+.item .sz{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:4px 0 2px}
+.item .sz button{min-height:0;height:22px;min-width:26px;padding:0 5px;border:1px solid #e1d6ec;border-radius:11px;background:#fff;box-shadow:none;font-size:11px;color:#6a5a7c;cursor:pointer}
+.item .sz button.on{background:var(--deep,#24113f);border-color:transparent;color:#fff}
+.item .pm{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ebe3f3;margin-top:6px}
+.item .pm button{border:0;background:none;min-height:40px;font-size:18px}
+.item .pm button+button{border-left:1px solid #ebe3f3}
+.empty{padding:30px 12px;color:#6a5a7c;grid-column:1/-1;text-align:center}
+#ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
+.handle{display:none;justify-content:center;align-items:center;gap:8px;width:100%;border:0;background:none;padding:8px 0 4px;min-height:30px;color:#6a5a7c;font-size:12px;touch-action:none}
+.handle i{width:40px;height:5px;border-radius:9px;background:#d8cde6}
+/* cart, account */
+.list{display:flex;flex-direction:column;gap:12px}
+.line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;color:#24113f}
+.line svg{width:96px;height:96px}
+.line h3{font-size:24px;font-weight:800;text-transform:uppercase}
+.line .note{color:#5a4a6c}
+.line .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.qty{display:flex;align-items:center;border:1px solid rgba(36,17,63,.2);border-radius:12px}
+.qty button{border:0;background:none;width:40px;height:40px;font-size:18px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:20px;color:#24113f}
+.sum .price{font:800 34px/1 var(--cond)}
+.sum .note{color:#5a4a6c}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.box{padding:20px;color:#24113f}
+.box .note{color:#4a5a58}
+.box h3{font-size:26px;font-weight:800;text-transform:uppercase;margin-bottom:8px}
+.vband h3.sub{font:800 30px/1 var(--cond);text-transform:uppercase;margin-bottom:12px}
+dialog{border:0;border-radius:24px;padding:26px;max-width:min(440px,calc(100vw - 32px));background:#fbf6ff;color:#24113f}
+dialog::backdrop{background:rgba(20,8,40,.45);backdrop-filter:blur(4px)}
+dialog h3{font-size:32px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+dialog .note{color:#5a4a6c}
+dialog .ghost{border-color:#d8cde6;background:#fff}
+.wr{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0}
+.wr output{font:800 56px/1 var(--cond);min-width:2.6em;text-align:center}
+input[type=range]{width:100%;accent-color:#24113f;height:32px}
+.toast{position:fixed;left:50%;top:86px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:11px 20px;border-radius:14px;font-size:14px;z-index:55;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1}
+body.v-diy .sidetab,body.v-diy .langpill,body.v-diy #topBtn,body.v-diy footer{display:none}
+@media(max-width:900px){
+.diy{grid-template-columns:minmax(0,1fr)}.trayside{position:static}.stepgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}
+.aboutgrid{grid-template-columns:minmax(0,1fr);margin-top:-.15em}.about .card{margin-right:0}.photo{aspect-ratio:16/10;margin-top:16px}
+.foot{grid-template-columns:minmax(0,1fr)}.flinks{align-items:flex-start;order:2}
+.line{grid-template-columns:72px minmax(0,1fr)}.line svg{width:72px;height:72px}.line .acts{grid-column:1/-1;justify-content:space-between}
+.cat-body{grid-template-columns:96px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.item svg{width:60px;height:60px}
+.fab{width:46px;height:46px;border-radius:13px}#menuBtn{top:12px;right:12px}#cartBtn{top:12px;right:66px}
+.brandmark{font-size:21px;left:14px;top:22px}.brandmark i{width:22px;height:22px}
+.hero-fig{left:-18vw;bottom:auto;top:26vh;width:min(100vw,62vh)}
+.hero{padding-top:84px}
+.tile{aspect-ratio:1}
+body.v-diy .brandmark{display:none}
+#v-diy{position:fixed;inset:0;z-index:5;background:var(--bg);--sheet:34dvh}
+#v-diy .diy{display:block;position:static;padding:0;max-width:none}
+#v-diy .trayside{position:absolute;left:0;right:0;top:0;bottom:var(--sheet);align-self:auto;display:flex;flex-direction:column;padding:12px 12px 8px;gap:4px}
+#v-diy .stat{flex-wrap:nowrap;font-size:13px;gap:8px;white-space:nowrap;align-items:center;padding-right:112px;min-height:46px}
+#v-diy .stat .net{display:none}
+#v-diy .stat .price{font-size:26px}
+#v-diy .fitmsg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#v-diy .traybox{flex:1;min-height:0;container-type:size;display:grid;place-items:center;margin:0 -8px}
+#v-diy #tray{width:min(100cqw,100cqh);height:min(100cqw,100cqh);margin:0}
+#v-diy .corner{width:40px;height:40px;bottom:2px}
+#v-diy .corner.l{left:0}#v-diy .corner.r{right:0}
+#v-diy .tools{flex-wrap:nowrap;gap:6px}
+#v-diy .tools .ic{width:42px;height:42px;flex:none}
+#v-diy .tools .chip{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;padding:8px 10px}
+#v-diy .tools .pill{flex:none;padding:10px 14px;font-size:16px}
+#v-diy .subs button{font-size:12px;padding:9px 6px 9px 9px}
+#v-diy .selbar{position:absolute;left:12px;right:12px;bottom:64px;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+#v-diy .panel{position:absolute;left:0;right:0;bottom:0;height:var(--sheet);display:flex;flex-direction:column;border-radius:24px 24px 0 0;border-bottom:0;background:rgba(255,255,255,.82);box-shadow:0 -10px 30px rgba(40,20,60,.12);transition:height .32s cubic-bezier(.2,.8,.2,1);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+#v-diy .panel.open{height:74%}
+#v-diy .handle{display:flex}
+#v-diy .search{padding:4px 10px 8px}
+#v-diy .search input{padding:8px 14px}
+#v-diy .search .pill{min-height:40px;padding:8px 14px;font-size:16px}
+#v-diy .cats button{padding:6px 10px;min-height:38px;font-size:17px}
+#v-diy .tones{display:none;padding:6px 10px;flex-wrap:nowrap;overflow-x:auto}
+#v-diy .panel.open .tones{display:flex}
+#v-diy .tones button{flex:none;width:26px;height:26px}
+#v-diy .cat-body{flex:1;min-height:0}
+#v-diy .subs,#v-diy .grid{overflow-y:auto;overscroll-behavior:contain}
+#v-diy .grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+#v-diy .item svg{width:56px;height:56px}}
+@media(max-width:700px){.sidetab{display:none}.title em{margin-left:18vw}.langpill{left:12px;bottom:12px}}
+@media(min-width:600px) and (max-width:900px){#v-diy .trayside{max-width:640px;margin:0 auto}}
+@media(max-width:420px){.stepgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="brandmark" href="#home"><i></i><span data-i="brand">Lumora</span></a>
+<a class="fab" id="cartBtn" href="#cart" data-ia="nav_cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><span class="badge" data-cartn></span></a>
+<button class="fab" id="menuBtn" data-ia="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
+<a class="sidetab" href="#diy" data-i="side">Design</a>
+<div class="langpill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="zh">中</button></div>
+<button class="fab" id="topBtn" data-ia="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div id="scrim"></div>
+<aside id="menu" aria-label="Menu">
+  <div class="mtop"><i></i><span data-i="brand">Lumora</span><button id="menuX" data-ia="close" aria-label="Close">×</button></div>
+  <nav>
+    <a href="#home" data-v="home" data-i="nav_home">Home</a>
+    <a href="#inspo" data-v="inspo" data-i="nav_inspo">Inspiration</a>
+    <a href="#diy" data-v="diy" data-i="nav_diy">Design yours</a>
+    <a href="#cart" data-v="cart" data-i="nav_cart">Cart</a>
+    <a href="#me" data-v="me" data-i="nav_me">Account</a>
+  </nav>
+  <div class="mlab" data-i="langLab">Language</div>
+  <div class="langs"><button data-lang="en">English</button><button data-lang="de">Deutsch</button><button data-lang="zh">中文</button></div>
+</aside>
+
+<main>
+<section id="v-home" data-bg="#24113f" data-ink="#fbf6ff" data-ac="#8a5cd6">
+  <div class="hero" data-bg="#24113f" data-ink="#fbf6ff" data-ac="#8a5cd6">
+    <div class="strips"></div>
+    <div class="hero-fig" id="heroFig"></div>
+    <h1 class="mega rv r" data-i="brandMega">Lumora</h1>
+    <div class="hero-sub glass rv u">
+      <h2 data-i="heroH">String your own light.</h2>
+      <p data-i="heroP">Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.</p>
+      <div class="acts"><a class="pill" href="#diy" data-i="ctaDiy">Start designing</a><a class="ghost" href="#inspo" data-i="ctaInspo">See inspiration</a></div>
+    </div>
+  </div>
+  <div class="sec about" data-bg="#f2b8c6" data-ink="#24113f" data-ac="#b8456c">
+    <div class="wrap">
+      <div class="giant rv" data-i="aboutW">We are</div>
+      <div class="aboutgrid">
+        <div class="card glass rv u">
+          <h2 data-i="aboutH">made by hand.</h2>
+          <p data-ih="aboutP1"></p><p data-ih="aboutP2"></p><p data-ih="aboutP3"></p>
+          <p class="note" style="color:#6a3a50" data-i="sampleShop">Sample shop copy.</p>
+        </div>
+        <div class="photo rv r" id="aboutFig"></div>
+      </div>
+    </div>
+  </div>
+  <div class="stringw" data-bg="#f4d35e" data-ink="#24113f" data-ac="#b8860b">
+    <div class="marq" id="marq1"></div>
+    <div class="words"><div class="giant rv" data-i="weString">We string.</div><div class="rotw" id="rotw"><span>Crystals</span></div></div>
+    <div class="marq rev" id="marq2"></div>
+  </div>
+  <div class="tiles" data-bg="#f4d35e" data-ink="#24113f" data-ac="#b8860b">
+    <a class="tile" href="#diy" data-cat="crystal" style="--tc:#6b3fa8"><div class="tb"></div><span data-i="cat_crystal">Crystal</span></a>
+    <a class="tile" href="#diy" data-cat="stone" style="--tc:#1f6f78"><div class="tb"></div><span data-i="cat_stone">Stone</span></a>
+    <a class="tile" href="#diy" data-cat="acc" style="--tc:#c08f1e"><div class="tb"></div><span data-i="cat_acc">Charms</span></a>
+    <a class="tile" href="#diy" data-cat="wood" style="--tc:#7a4a2e"><div class="tb"></div><span data-i="cat_wood">Wood</span></a>
+  </div>
+  <div class="sec steps" data-bg="#a8ddd3" data-ink="#13302b" data-ac="#2f8f80">
+    <div class="wrap">
+      <h2 class="title rv"><span data-i="howT">How it works</span><em data-i="howS">in four steps</em></h2>
+      <div class="stepgrid" id="steps"></div>
+    </div>
+  </div>
+  <div class="sec" data-bg="#f6efe6" data-ink="#24113f" data-ac="#24113f">
+    <div class="wrap">
+      <h2 class="title rv"><span data-i="galT">This week</span><em style="color:#8a5cd6" data-i="galS">hand-picked designs</em></h2>
+      <div class="gal" id="homeGal"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-inspo" class="vband" data-bg="#f2b8c6" data-ink="#24113f" data-ac="#b8456c" hidden>
+  <div class="wrap">
+    <h2 class="title"><span data-i="inspoT">Inspiration</span><em data-i="inspoS">string it, wear it</em></h2>
+    <div class="cbar">
+      <div class="seg" id="inspoSeg"><button class="on" data-t="" data-i="all">All</button><button data-t="off" data-i="fOff">Official</button><button data-t="cert" data-i="fCert">Verified</button><button data-t="draft" data-i="fDraft">Drafts</button><button data-t="mine" data-i="fMine">Mine</button></div>
+      <div class="seg" id="sortSeg"><button class="on" data-s="hot" data-i="sHot">Popular</button><button data-s="new" data-i="sNew">Newest</button></div>
+    </div>
+    <p class="note" style="margin:0 0 16px" data-i="commNote">Natural stones vary – every copy looks a little different.</p>
+    <div class="gal" id="inspoGal"></div>
+    <p class="note" style="margin-top:18px" data-i="commProto">Prototype: designs are stored in this browser only.</p>
+  </div>
+</section>
+
+<section id="v-diy" data-bg="#ece4f6" data-ink="#24113f" data-ac="#7b4fc4" hidden>
+  <div class="wrap diy">
+    <div class="trayside">
+      <div class="stat"><div><span class="price" id="sPrice">$0</span><span class="note" id="sCount" style="border-left:1px solid #cdbfdd;margin-left:8px;padding-left:8px">0</span></div><div class="net" id="sNet"></div><button class="link" id="guideBtn"><span data-i="guide">Guide</span> <span class="qm">?</span></button></div>
+      <div class="fitmsg" id="fitMsg"></div>
+      <div class="traybox">
+        <canvas id="tray" role="img" data-ia="trayAria" aria-label="Bead plate"></canvas>
+        <button class="ic corner l" id="boxBtn" data-ia="blind" aria-label="Surprise mix"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM3 6h18v3H3zM12 6v14"/><path d="M12 6c-2-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3-2-5 1"/></svg></button>
+        <button class="ic corner r" id="undoBtn" data-ia="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+      </div>
+      <div class="tools">
+        <button class="chip" id="wristBtn"></button>
+        <button class="ic" id="clearBtn" data-ia="clear" aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+        <button class="ic" id="saveBtn" data-ia="saveD" aria-label="Save design"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></button>
+        <button class="ic" id="tryBtn" data-ia="tryD" aria-label="Try it on"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <button class="ic" id="pubBtn" data-ia="pubD" aria-label="Publish to community"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 14v6h14v-6"/></svg></button>
+        <button class="pill" id="closeBtn"></button>
+      </div>
+      <div class="selbar" id="selBar" hidden><span id="selName"></span><button data-m="-1" data-i="mvL">← Earlier</button><button data-m="1" data-i="mvR">Later →</button><button data-m="del" data-i="remove">Remove</button><button data-m="x" data-i="cancel">Cancel</button></div>
+    </div>
+    <div class="panel" id="sheet">
+      <button class="handle" id="handle" data-ia="sheetAria" aria-label="Open or close materials"><i></i><span id="handleTxt"></span></button>
+      <div class="search"><input id="q" type="search" data-ip="searchPh" placeholder="Moonstone / Rose quartz…" autocomplete="off"><button class="pill" id="addCart" data-i="addCart">Add to cart</button></div>
+      <div class="cats" id="cats"></div>
+      <div class="tones" id="tones"></div>
+      <div class="cat-body"><div class="subs" id="subs"></div><div class="grid" id="grid"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-cart" class="vband" data-bg="#f4d35e" data-ink="#24113f" data-ac="#b8860b" hidden>
+  <div class="wrap">
+    <h2 class="title"><span data-i="cartT">Cart</span><em data-i="cartS">almost yours</em></h2>
+    <div class="list" id="cartList"></div>
+    <div class="sum glass" id="cartSum"></div>
+  </div>
+</section>
+
+<section id="v-me" class="vband" data-bg="#a8ddd3" data-ink="#13302b" data-ac="#2f8f80" hidden>
+  <div class="wrap">
+    <h2 class="title"><span data-i="meT">Account</span><em data-i="meS">your designs</em></h2>
+    <div class="cols">
+      <div>
+        <h3 class="sub" data-i="pubT">My published designs</h3><div class="list" id="pubList"></div>
+        <h3 class="sub" style="margin-top:26px" data-i="savedT">My saved designs</h3><div class="list" id="savedList"></div>
+      </div>
+      <div class="list">
+        <div class="box glass"><h3 data-i="walletT">Crystal coins</h3><div id="wallet"></div></div>
+        <div class="box glass"><h3 data-i="myWrist">My wrist size</h3><p id="meWrist" style="margin:0 0 12px"></p><button class="ghost" id="meWristBtn" data-i="changeWrist">Change</button></div>
+        <div class="box glass"><h3 data-i="ordersT">My orders</h3><div id="orderList"></div></div>
+        <div class="box glass"><h3 data-i="helpT">Need help?</h3><p class="note" style="margin:0" data-i="helpP">Send us a screenshot of your design.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer data-bg="#24113f" data-ink="#fbf6ff" data-ac="#8a5cd6"><div class="wrap">
+  <div class="foot">
+    <div class="flinks rv"><a href="#home" data-i="shipping">Shipping</a><a href="#home" data-i="returns">Returns</a><a href="#home" data-i="privacy">Privacy</a><a href="#home" data-i="imprint">Imprint</a></div>
+    <div class="fcon rv r">
+      <div class="giant" data-i="contactT">Contact</div>
+      <div class="fline"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg><span>hello@lumora.example</span></div>
+      <div class="fline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="ships">Ships worldwide from our studio</span></div>
+      <p class="note" style="color:#cbbde0" data-i="sampleContact">Sample contact details.</p>
+    </div>
+  </div>
+  <div class="fnote"><span data-i="footNote">Natural stones vary – each piece is unique.</span><span>© Lumora</span></div>
+</div></footer>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<div id="ghost" hidden></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<script>
+{
+/* ---- i18n ---- */
+const I18N={
+en:{docTitle:'Lumora – design your bracelet',brand:'Lumora',brandMega:'Lumora',side:'Design',menu:'Menu',close:'Close',top:'Back to top',langLab:'Language',
+nav_home:'Home',nav_inspo:'Inspiration',nav_diy:'Design yours',nav_cart:'Cart',nav_me:'Account',
+heroH:'String your own light.',heroP:'Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
+aboutW:'We are',aboutH:'made by hand.',aboutP1:'Every bracelet is strung by hand from <mark>34 stones, pearls and charms</mark>, each one measured <mark>to the millimetre</mark>.',aboutP2:'Set your wrist size once and the plate tells you <mark>how many beads you still need</mark> – tight, loose or just right.',aboutP3:'Natural stones are never identical. <mark>Your bracelet is one of a kind.</mark>',sampleShop:'Sample shop copy.',
+weString:'We string.',rot:['Crystals','Pearls','Charms','Wood'],
+cat_crystal:'Crystal',cat_stone:'Stone',cat_acc:'Charms',cat_free:'Raw',cat_wood:'Wood',
+howT:'How it works',howS:'in four steps',stepN:'Step {n}',steps:[['Pick a main stone','Crystals and natural stones lead'],['Add accents','Spacers, charms, a bow'],['Set the size','Enter your wrist – we count the beads'],['String & order','Close the strand, add to cart']],
+galT:'This week',galS:'hand-picked designs',inspoT:'Inspiration',inspoS:'string it, wear it',tagD:'Designer picks',tagC:'From customers',all:'All',sampleNote:'Designs and prices are sample data.',useDesign:'Start from this design',beadsN:'{n} beads',
+netPending:'Suggested inner size: –',net:'Suggested inner size: {v}',guide:'Guide',wristUnset:'Set wrist size',wrist:'Wrist {v}',
+fitNeed:'Set your wrist size and we’ll tell you how many beads you need',fitTight:'A bit tight – add about {n} more',fitLoose:'A bit loose – remove about {n}',fitOk:'Perfect fit – one finger of ease',
+selected:'Selected: {n}',mvL:'← Earlier',mvR:'Later →',remove:'Remove',cancel:'Cancel',strIt:'String it',scatter:'Scatter',blind:'Surprise mix',undo:'Undo',clear:'Clear',saveD:'Save design',
+sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone / Rose quartz / Agate…',addCart:'Add to cart',tones:'Colour',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
+emptyUse:'No beads on the plate yet',emptyFind:'Nothing found',trayEmpty:'Add your first bead',trayAria:'Bead plate – drag, throw and string beads',
+removed:'Bead removed',noUndo:'Nothing to undo',cleared:'Cleared – tap undo to restore',need8:'Add a few more – at least 8 beads to string',emptyTray:'The plate is empty',saved:'Saved to your account',myDesign:'My design {n}',blindGot:'Surprise mix: {t} tones',order8:'At least 8 beads to order',addedCart:'Added to cart',custom:'Custom bracelet',loaded:'Loaded “{n}” – keep editing',
+wristT:'Wrist size',wristP:'Wrap a soft tape just below the wrist bone. The reading is your wrist size – no need to add ease.',ok:'Confirm',clrSet:'Clear',
+guideT:'How to design',guideL:['Set your wrist size – the plate tells you how many beads are missing.','Tap + to toss a bead onto the plate, or drag it there. Grab beads to throw them around; drag one off the plate to remove it.','With 8 or more beads, tap “String it” to close the bracelet and get the suggested inner size.','Save the design or add it to your cart.'],gotIt:'Got it',
+cartT:'Cart',cartS:'almost yours',cartEmpty:'Your cart is empty',goDesign:'Design one',innerApprox:'inner ≈ {v}',edit:'Edit',sub:'Items {a} · Shipping {s}',freeShip:'free',freeOver:'(free over {x})',total:'Total {x}',checkout:'Checkout',checkoutP:'This is a prototype – checkout and payment are not connected yet. At launch this can run on Shopify or Stripe.',okay:'OK',
+meT:'Account',meS:'your designs',savedT:'My saved designs',myWrist:'My wrist size',changeWrist:'Change',notSet:'Not set yet',ordersT:'My orders',ordersP:'No orders yet. Tracking appears here once payment is connected.',helpT:'Need help?',helpP:'Unsure about the size? Send us a screenshot of your design and we’ll check it.',load:'Load',noSaved:'No saved designs yet. Tap the save icon on the design page.',
+contactT:'Contact',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',ships:'Ships worldwide from our studio',sampleContact:'Sample contact details.',footNote:'Natural stones vary – each piece is unique.'},
+de:{docTitle:'Lumora – gestalte dein Armband',brand:'Lumora',brandMega:'Lumora',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',langLab:'Sprache',
+nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
+heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle, Natursteine und Anhänger auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
+aboutW:'Wir sind',aboutH:'handgemacht.',aboutP1:'Jedes Armband wird von Hand aus <mark>34 Steinen, Perlen und Anhängern</mark> gefädelt – jede Perle <mark>millimetergenau</mark> vermessen.',aboutP2:'Gib einmal deinen Handgelenkumfang ein, und der Teller sagt dir, <mark>wie viele Perlen noch fehlen</mark> – eng, locker oder genau richtig.',aboutP3:'Natursteine gleichen sich nie. <mark>Dein Armband ist ein Unikat.</mark>',sampleShop:'Beispieltext für den Shop.',
+weString:'Wir fädeln',rot:['Kristalle','Perlen','Anhänger','Holz'],
+cat_crystal:'Kristall',cat_stone:'Naturstein',cat_acc:'Anhänger',cat_free:'Rohform',cat_wood:'Holz',
+howT:'So geht’s',howS:'in vier Schritten',stepN:'Schritt {n}',steps:[['Hauptstein wählen','Kristalle und Natursteine spielen die Hauptrolle'],['Akzente setzen','Zwischenperlen, Anhänger, eine Schleife'],['Größe festlegen','Handgelenk eingeben – wir zählen die Perlen'],['Fädeln & bestellen','Strang schließen, in den Warenkorb']],
+galT:'Diese Woche',galS:'ausgewählte Designs',inspoT:'Inspiration',inspoS:'fädeln und tragen',tagD:'Designer-Auswahl',tagC:'Von Kund:innen',all:'Alle',sampleNote:'Designs und Preise sind Beispieldaten.',useDesign:'Mit diesem Design starten',beadsN:'{n} Perlen',
+netPending:'Empfohlene Innenweite: –',net:'Empfohlene Innenweite: {v}',guide:'Anleitung',wristUnset:'Handgelenk festlegen',wrist:'Handgelenk {v}',
+fitNeed:'Lege dein Handgelenk fest – wir sagen dir, wie viele Perlen fehlen',fitTight:'Etwas eng – noch etwa {n} hinzufügen',fitLoose:'Etwas locker – etwa {n} entfernen',fitOk:'Passt perfekt – ein Finger Spielraum',
+selected:'Ausgewählt: {n}',mvL:'← Nach vorn',mvR:'Nach hinten →',remove:'Entfernen',cancel:'Abbrechen',strIt:'Auffädeln',scatter:'Verstreuen',blind:'Überraschungsmix',undo:'Rückgängig',clear:'Leeren',saveD:'Design speichern',
+sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Mondstein / Rosenquarz / Achat…',addCart:'In den Warenkorb',tones:'Farbe',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
+emptyUse:'Noch keine Perlen auf dem Teller',emptyFind:'Nichts gefunden',trayEmpty:'Füge deine erste Perle hinzu',trayAria:'Perlenteller – Perlen ziehen, werfen und auffädeln',
+removed:'Perle entfernt',noUndo:'Nichts zum Rückgängigmachen',cleared:'Geleert – mit Rückgängig wiederherstellen',need8:'Noch ein paar mehr – mindestens 8 Perlen zum Auffädeln',emptyTray:'Der Teller ist leer',saved:'In deinem Konto gespeichert',myDesign:'Mein Design {n}',blindGot:'Überraschungsmix: {t}',order8:'Mindestens 8 Perlen zum Bestellen',addedCart:'In den Warenkorb gelegt',custom:'Individuelles Armband',loaded:'„{n}“ geladen – weiter bearbeiten',
+wristT:'Handgelenkumfang',wristP:'Lege ein weiches Maßband direkt unter dem Handgelenkknochen an. Der Wert ist dein Umfang – ohne Zugabe.',ok:'Bestätigen',clrSet:'Zurücksetzen',
+guideT:'So gestaltest du',guideL:['Lege deinen Handgelenkumfang fest – der Teller zeigt, wie viele Perlen fehlen.','Tippe auf +, um eine Perle auf den Teller zu werfen, oder ziehe sie hin. Greif Perlen und wirf sie herum; zieh eine vom Teller, um sie zu entfernen.','Ab 8 Perlen tippst du auf „Auffädeln“ – so schließt sich das Armband und du siehst die empfohlene Innenweite.','Speichere das Design oder lege es in den Warenkorb.'],gotIt:'Verstanden',
+cartT:'Warenkorb',cartS:'fast deins',cartEmpty:'Dein Warenkorb ist leer',goDesign:'Jetzt eins gestalten',innerApprox:'Innenweite ≈ {v}',edit:'Bearbeiten',sub:'Artikel {a} · Versand {s}',freeShip:'kostenlos',freeOver:'(kostenlos ab {x})',total:'Gesamt {x}',checkout:'Zur Kasse',checkoutP:'Dies ist ein Prototyp – Kasse und Zahlung sind noch nicht angebunden. Zum Start z. B. über Shopify oder Stripe.',okay:'OK',
+meT:'Mein Konto',meS:'deine Designs',savedT:'Meine gespeicherten Designs',myWrist:'Mein Handgelenk',changeWrist:'Ändern',notSet:'Noch nicht festgelegt',ordersT:'Meine Bestellungen',ordersP:'Noch keine Bestellungen. Die Sendungsverfolgung erscheint hier, sobald die Zahlung angebunden ist.',helpT:'Hilfe?',helpP:'Unsicher mit der Größe? Schick uns einen Screenshot deines Designs – wir prüfen es.',load:'Laden',noSaved:'Noch keine Designs gespeichert. Tippe auf der Gestalten-Seite auf Speichern.',
+contactT:'Kontakt',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',ships:'Weltweiter Versand aus unserem Studio',sampleContact:'Beispiel-Kontaktdaten.',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
+zh:{docTitle:'光语晶坊 · 水晶手串定制',brand:'光语晶坊',brandMega:'光语晶坊',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',langLab:'语言',
+nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
+heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶、天然石和配饰，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
+aboutW:'我们是',aboutH:'纯手工。',aboutP1:'每一条手串都由 <mark>34 种石头、珍珠和配饰</mark> 手工串成，每颗珠子都 <mark>精确到毫米</mark>。',aboutP2:'设好一次手围，托盘就会告诉你 <mark>还差几颗</mark>——偏紧、偏松还是刚好。',aboutP3:'天然石没有两颗一样。<mark>你的手串独一无二。</mark>',sampleShop:'以上为示例文案。',
+weString:'我们串起',rot:['水晶','珍珠','配饰','木珠'],
+cat_crystal:'水晶',cat_stone:'天然石',cat_acc:'配饰',cat_free:'随型',cat_wood:'文玩',
+howT:'怎么定制',howS:'四步完成',stepN:'第 {n} 步',steps:[['挑选主石','从水晶、天然石里选定主角'],['选择配饰','隔珠、吊坠、蝴蝶结点缀'],['调整尺寸','设好手围，自动算还差几颗'],['保存下单','收拢成串，加入购物车']],
+galT:'本周灵感',galS:'精选设计',inspoT:'灵感广场',inspoS:'串起来，戴上它',tagD:'设计师款',tagC:'客订灵感',all:'全部',sampleNote:'以上方案、价格均为示例数据。',useDesign:'用这款开始定制',beadsN:'{n} 颗',
+netPending:'建议净手围：待生成',net:'建议净手围：{v}',guide:'指南',wristUnset:'未设置手围',wrist:'腕 {v}',
+fitNeed:'先设置手围，系统会告诉你还差几颗',fitTight:'比你的手围偏紧，约再加 {n} 颗',fitLoose:'偏松，约减 {n} 颗更合适',fitOk:'尺寸合适，戴上刚好留一指松量',
+selected:'已选：{n}',mvL:'← 前移',mvR:'后移 →',remove:'删除',cancel:'取消',strIt:'收拢成串',scatter:'散开',blind:'盲盒灵感',undo:'撤销',clear:'清空',saveD:'保存设计',
+sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红玛瑙 / 草莓晶…',addCart:'加入购物车',tones:'色卡',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
+emptyUse:'托盘上还没有珠子',emptyFind:'没有找到符合的材料',trayEmpty:'从材料栏添加第一颗珠子',trayAria:'串珠托盘：可拖动、抛掷珠子',
+removed:'已移除一颗',noUndo:'没有可撤销的操作',cleared:'已清空，可点撤销恢复',need8:'再添点珠子吧，至少 8 颗才能成串',emptyTray:'托盘还是空的',saved:'已保存到「我的」',myDesign:'我的设计 {n}',blindGot:'盲盒抽到：{t}色系',order8:'至少 8 颗珠子才能下单',addedCart:'已加入购物车',custom:'自定义手串',loaded:'已载入「{n}」，可继续修改',
+wristT:'设置手围',wristP:'用软尺贴着手腕骨下方绕一圈，读数就是手围，不用额外加松量。',ok:'确认',clrSet:'清除设置',
+guideT:'定制指南',guideL:['先设置手围，系统会提示还差几颗。','点 + 把珠子抛进托盘，或直接拖进去；抓住珠子可以甩来甩去，拖出盘外即删除。','至少 8 颗后点「收拢成串」，生成建议净手围。','满意就保存或加入购物车。'],gotIt:'知道了',
+cartT:'购物车',cartS:'差一步就是你的',cartEmpty:'购物车是空的',goDesign:'去定制一条',innerApprox:'净手围约 {v}',edit:'再编辑',sub:'商品 {a} · 运费 {s}',freeShip:'包邮',freeOver:'（满 {x} 包邮）',total:'合计 {x}',checkout:'去结算',checkoutP:'这是独立站雏形，下单和支付流程还没有接入。正式上线时可以接 Shopify 或 Stripe。',okay:'好的',
+meT:'我的',meS:'你的设计',savedT:'我保存的设计',myWrist:'我的手围',changeWrist:'修改手围',notSet:'还没有设置',ordersT:'我的订单',ordersP:'还没有订单。接入支付后在这里查看物流。',helpT:'联系客服',helpP:'尺寸不确定？先把设计截图发给客服确认。',load:'载入编辑',noSaved:'还没有保存的设计。在 DIY 页点保存按钮即可存到这里。',
+contactT:'联系我们',shipping:'配送',returns:'退换',privacy:'隐私',imprint:'公司信息',ships:'工作室发货，全球配送',sampleContact:'以上为示例联系方式。',footNote:'天然石材每颗纹理不同，每一串都独一无二。'}};
+let lang='en';try{const s=localStorage.getItem('bead-lang'),n=(navigator.language||'').toLowerCase();lang=s||(n.startsWith('de')?'de':n.startsWith('zh')?'zh':'en')}catch(e){}
+if(!I18N[lang])lang='en';
+function t(k,o){let s=I18N[lang][k]??I18N.en[k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s}
+function tl(k){return I18N[lang][k]||I18N.en[k]}
+/* try-on strings */
+Object.assign(I18N.en,{tryD:'Try on',tryH:'Try it on your wrist',tryNeed8:'String at least 8 beads first, then try it on',tryScan:'Scan with your phone',tryScanP:'Opens this exact bracelet on your phone, ready to try on with the camera.',
+tryPriv:'We use the camera only to find your wrist. Everything is processed on your device – no image is uploaded or stored.',tryCam:'Open camera',tryDesk:'Use this computer’s camera',tryPhoto:'Use a wrist photo',tryCopy:'Copy link',tryCopied:'Link copied',tryQrFail:'QR code unavailable – copy the link instead',tryLoadFail:'Try-on could not load. Check your connection.',
+tryTx:{title:'Virtual try-on',close:'Close',starting:'Starting camera…',loadingAi:'Loading wrist detection…',aiFail:'Wrist detection could not load. Try a photo instead.',showWrist:'Show your wrist to the camera, palm side or back',camFail:'The camera isn’t available here. Use a wrist photo instead.',camDenied:'Camera access was declined. You can allow it in your browser settings, or use a photo.',
+usePhoto:'Use a photo',snap:'Take picture',flip:'Switch camera',share:'Share',save:'Save',back:'Back',placing:'Drag to move · pinch or scroll to resize',placedAuto:'Placed on your wrist – fine-tune if needed',size:'Size',angle:'Angle',tilt:'Tilt',photoFail:'Could not open that photo'}});
+Object.assign(I18N.de,{tryD:'Anprobieren',tryH:'Am Handgelenk anprobieren',tryNeed8:'Fädle zuerst mindestens 8 Perlen auf, dann anprobieren',tryScan:'Mit dem Handy scannen',tryScanP:'Öffnet genau dieses Armband auf deinem Handy – zum Anprobieren mit der Kamera.',
+tryPriv:'Die Kamera wird nur genutzt, um dein Handgelenk zu finden. Alles wird auf deinem Gerät verarbeitet – kein Bild wird hochgeladen oder gespeichert.',tryCam:'Kamera öffnen',tryDesk:'Kamera dieses Computers nutzen',tryPhoto:'Foto vom Handgelenk nutzen',tryCopy:'Link kopieren',tryCopied:'Link kopiert',tryQrFail:'QR-Code nicht verfügbar – kopiere stattdessen den Link',tryLoadFail:'Anprobe konnte nicht geladen werden. Prüfe deine Verbindung.',
+tryTx:{title:'Virtuelle Anprobe',close:'Schließen',starting:'Kamera startet…',loadingAi:'Handgelenk-Erkennung lädt…',aiFail:'Die Erkennung konnte nicht laden. Nimm stattdessen ein Foto.',showWrist:'Halte dein Handgelenk in die Kamera',camFail:'Die Kamera ist hier nicht verfügbar. Nimm stattdessen ein Foto.',camDenied:'Kamerazugriff abgelehnt. Du kannst ihn in den Browser-Einstellungen erlauben oder ein Foto nehmen.',
+usePhoto:'Foto nutzen',snap:'Foto aufnehmen',flip:'Kamera wechseln',share:'Teilen',save:'Speichern',back:'Zurück',placing:'Ziehen zum Verschieben · Zoomen zum Skalieren',placedAuto:'Am Handgelenk platziert – bei Bedarf anpassen',size:'Größe',angle:'Winkel',tilt:'Neigung',photoFail:'Foto konnte nicht geöffnet werden'}});
+Object.assign(I18N.zh,{tryD:'试戴',tryH:'戴在手上看看',tryNeed8:'先串好至少 8 颗珠子再试戴',tryScan:'用手机扫码试戴',tryScanP:'手机上会直接打开这一串，用相机就能试戴。',
+tryPriv:'相机只用来识别你的手腕，画面全部在你的设备上处理，不会上传，也不会保存。',tryCam:'打开相机试戴',tryDesk:'用电脑摄像头试戴',tryPhoto:'用手腕照片试戴',tryCopy:'复制链接',tryCopied:'链接已复制',tryQrFail:'二维码加载失败，可以复制链接发到手机',tryLoadFail:'试戴功能加载失败，请检查网络',
+tryTx:{title:'虚拟试戴',close:'关闭',starting:'正在打开相机…',loadingAi:'正在加载手腕识别…',aiFail:'手腕识别加载失败，可以改用照片试戴',showWrist:'把手腕放进画面里，手心手背都可以',camFail:'这里用不了相机，可以改用手腕照片试戴',camDenied:'没有获得相机权限。可以在浏览器设置里允许，或者改用照片。',
+usePhoto:'用照片',snap:'拍照',flip:'切换镜头',share:'分享',save:'保存',back:'返回',placing:'拖动调整位置，双指或滚轮缩放',placedAuto:'已自动戴到手腕上，可以再微调',size:'大小',angle:'角度',tilt:'倾斜',photoFail:'照片打开失败'}});
+/* community strings */
+Object.assign(I18N.en,{nav_inspo:'Community',inspoT:'Community',inspoS:'designed by wearers',ctaInspo:'See the community',galS:'from the community',
+fOff:'Official',fCert:'Verified',fDraft:'Drafts',fMine:'Mine',sHot:'Popular',sNew:'Newest',
+commNote:'Natural stones vary – every copy has its own markings, so yours will look a little different from the photo.',commProto:'Prototype: community posts, orders and coins are stored in this browser only. A shared backend comes at launch.',
+bOff:'Official',bCert:'✓ Real photo',bDraft:'Draft',byStudio:'Studio',byMe:'You',fromX:'Inspired by “{n}”',
+copyIt:'Copy this design',copied:'Loaded “{n}” sized to your {w} wrist – {c} beads',copiedNo:'Loaded “{n}”. Set your wrist size and the bead count adapts.',copiedIrr:'Loaded “{n}” at its original length (no repeating pattern to resize)',
+report:'Report',reported:'Reported',pubD:'Publish to community',pubT:'My published designs',noPub:'Nothing published yet. String a design and tap the upload icon on the design page.',
+pubH:'Publish to the community',pubName:'Name',pubStory:'Story (optional)',pubFrom:'Inspired by',pubNone:'None – my own idea',pubGo:'Publish',pubNeed:'String it first (at least 8 beads), then publish',pubNameNeed:'Give your design a name',
+pubDup:'This is exactly the same as “{n}”, so it can’t be published again. Swap a few beads to make it yours – or simply copy that design.',pubOk:'Published as a draft',
+certH:'Get the real-photo badge',certP:'Verified designs earn crystal coins when other people buy them.',certL:['Order this design','Receive it','Upload a photo of it on your wrist'],
+orderMine:'Order this design',upPhoto:'Upload real photo',certOk:'Verified – it now earns coins',delPub:'Delete',delQ:'Delete “{n}” from the community?',
+repH:'Report this design',repR:['Copies someone else’s design with tiny changes','Photo doesn’t match the beads','Inappropriate content','Other'],repNote:'Details (optional)',repGo:'Send report',repOk:'Thanks – our team will review it',
+coinsBal:'{n} coins available',coinsPend:'{n} pending',coinRule:'When someone buys your verified design and the return window has passed, you receive coins (1 coin = ¥1, rate to be announced). Use them at checkout, or cash out from ¥100 after ID verification. Orders from your own account, device, address or payment method don’t count.',
+checkoutGo:'Place order (demo)',orderOk:'Order placed – prototype, no payment taken',ordN:'Order {n}',ordPaid:'On its way',ordRecv:'Received',ordConfirm:'Confirm receipt (demo)',noOrders:'No orders yet.',photoBig:'Could not read that image'});
+Object.assign(I18N.de,{nav_inspo:'Community',inspoT:'Community',inspoS:'von Träger:innen gestaltet',ctaInspo:'Zur Community',galS:'aus der Community',
+fOff:'Offiziell',fCert:'Verifiziert',fDraft:'Entwürfe',fMine:'Meine',sHot:'Beliebt',sNew:'Neueste',
+commNote:'Natursteine variieren – jede Kopie hat ihre eigene Zeichnung und sieht etwas anders aus als auf dem Foto.',commProto:'Prototyp: Beiträge, Bestellungen und Münzen werden nur in diesem Browser gespeichert. Zum Start kommt ein gemeinsames Backend.',
+bOff:'Offiziell',bCert:'✓ Echtes Foto',bDraft:'Entwurf',byStudio:'Studio',byMe:'Du',fromX:'Inspiriert von „{n}“',
+copyIt:'Design übernehmen',copied:'„{n}“ für dein Handgelenk ({w}) geladen – {c} Perlen',copiedNo:'„{n}“ geladen. Lege dein Handgelenk fest, dann passt sich die Perlenzahl an.',copiedIrr:'„{n}“ in Originallänge geladen (kein Muster zum Anpassen)',
+report:'Melden',reported:'Gemeldet',pubD:'In der Community veröffentlichen',pubT:'Meine Veröffentlichungen',noPub:'Noch nichts veröffentlicht. Fädle ein Design auf und tippe auf der Gestalten-Seite auf das Upload-Symbol.',
+pubH:'In der Community veröffentlichen',pubName:'Name',pubStory:'Geschichte (optional)',pubFrom:'Inspiriert von',pubNone:'Keins – meine eigene Idee',pubGo:'Veröffentlichen',pubNeed:'Erst auffädeln (mind. 8 Perlen), dann veröffentlichen',pubNameNeed:'Gib deinem Design einen Namen',
+pubDup:'Das ist genau dasselbe wie „{n}“ und kann nicht erneut veröffentlicht werden. Tausche ein paar Perlen – oder übernimm einfach dieses Design.',pubOk:'Als Entwurf veröffentlicht',
+certH:'Echtes-Foto-Abzeichen holen',certP:'Verifizierte Designs bringen dir Kristallmünzen, wenn andere sie kaufen.',certL:['Dieses Design bestellen','Erhalten','Ein Foto am Handgelenk hochladen'],
+orderMine:'Dieses Design bestellen',upPhoto:'Echtes Foto hochladen',certOk:'Verifiziert – bringt jetzt Münzen',delPub:'Löschen',delQ:'„{n}“ aus der Community löschen?',
+repH:'Design melden',repR:['Kopiert ein fremdes Design mit minimalen Änderungen','Foto passt nicht zu den Perlen','Unangemessener Inhalt','Sonstiges'],repNote:'Details (optional)',repGo:'Meldung senden',repOk:'Danke – unser Team prüft das',
+coinsBal:'{n} Münzen verfügbar',coinsPend:'{n} ausstehend',coinRule:'Kauft jemand dein verifiziertes Design und ist die Rückgabefrist vorbei, erhältst du Münzen (1 Münze = 1 ¥, Satz folgt). Einlösbar an der Kasse oder ab 100 ¥ nach Identitätsprüfung auszahlbar. Bestellungen von deinem Konto, Gerät, deiner Adresse oder Zahlungsart zählen nicht.',
+checkoutGo:'Bestellen (Demo)',orderOk:'Bestellt – Prototyp, keine Zahlung',ordN:'Bestellung {n}',ordPaid:'Unterwegs',ordRecv:'Erhalten',ordConfirm:'Erhalt bestätigen (Demo)',noOrders:'Noch keine Bestellungen.',photoBig:'Bild konnte nicht gelesen werden'});
+Object.assign(I18N.zh,{nav_inspo:'社区',inspoT:'灵感社区',inspoS:'由戴它的人设计',ctaInspo:'逛逛社区',galS:'来自社区',
+fOff:'官方',fCert:'实拍认证',fDraft:'设计稿',fMine:'我的',sHot:'最受欢迎',sNew:'最新',
+commNote:'天然石纹理各异，同款不同样：你收到的每颗珠子都会和照片略有不同。',commProto:'原型阶段：社区作品、订单和晶币只保存在当前浏览器，正式上线时接入后台后所有人共享。',
+bOff:'官方',bCert:'✓ 实拍认证',bDraft:'设计稿',byStudio:'官方',byMe:'我',fromX:'灵感来自「{n}」',
+copyIt:'一键同款',copied:'已按你的手围（{w}）载入「{n}」，共 {c} 颗',copiedNo:'已载入「{n}」。设置手围后，颗数会自动按手围调整。',copiedIrr:'已按原长度载入「{n}」（没有重复规律，无法按手围调整）',
+report:'举报',reported:'已举报',pubD:'发布到社区',pubT:'我的发布',noPub:'还没有发布作品。在 DIY 页收拢成串后，点上传图标即可发布。',
+pubH:'发布到社区',pubName:'作品名',pubStory:'设计故事（选填）',pubFrom:'灵感来源',pubNone:'无，原创',pubGo:'发布',pubNeed:'先收拢成串（至少 8 颗）再发布',pubNameNeed:'给作品起个名字吧',
+pubDup:'和「{n}」完全一样，不能重复发布。换几颗珠子做出你的版本，或者直接一键同款。',pubOk:'已发布为设计稿',
+certH:'升级为实拍认证设计',certP:'认证后，别人购买这款时你可以获得晶币。',certL:['下单这款','确认收货','上传上手实拍图'],
+orderMine:'下单这款',upPhoto:'上传实拍图',certOk:'已认证，开始获得分成',delPub:'删除',delQ:'确定从社区删除「{n}」？',
+repH:'举报这款设计',repR:['抄袭或只微改他人设计','图片与实物不符','不当内容','其他'],repNote:'补充说明（选填）',repGo:'提交举报',repOk:'已提交，我们会人工审核',
+coinsBal:'可用 {n} 晶币',coinsPend:'待入账 {n}',coinRule:'你的认证设计被别人购买，对方确认收货且退款期结束后，晶币入账（1 晶币 = ¥1，分成比例待公布）。可直接抵扣下单，满 ¥100 并实名认证后可提现。本人账号、同设备、同地址或同支付账户的订单不计分成。',
+checkoutGo:'模拟下单',orderOk:'下单成功（原型：未真实扣款）',ordN:'订单 {n}',ordPaid:'待收货',ordRecv:'已签收',ordConfirm:'确认收货（模拟）',noOrders:'还没有订单。',photoBig:'图片读取失败'});
+const SUBN={'白水晶':['Clear quartz','Bergkristall'],'粉水晶':['Rose quartz','Rosenquarz'],'紫水晶':['Amethyst','Amethyst'],'黄水晶':['Citrine','Citrin'],'茶水晶':['Smoky quartz','Rauchquarz'],'发晶':['Rutilated','Rutilquarz'],'幽灵':['Phantom','Phantom'],'月光石':['Moonstone','Mondstein'],'黑色系':['Black stones','Schwarze Steine'],'蓝色系':['Blue stones','Blaue Steine'],'红色系':['Red stones','Rote Steine'],'棕色系':['Brown stones','Braune Steine'],'绿色系':['Green stones','Grüne Steine'],'碧玺':['Tourmaline','Turmalin'],'白色系':['White stones','Weiße Steine'],'隔珠':['Spacers','Zwischenperlen'],'吊坠挂件':['Charms','Anhänger'],'珍珠':['Pearls','Perlen'],'随型':['Raw','Rohform'],'雕刻':['Carved','Geschnitzt'],'切面':['Faceted','Facettiert'],'木珠':['Wood beads','Holzperlen'],'菩提':['Bodhi','Bodhi'],'海蓝宝':['Aquamarine','Aquamarin'],'胶花':['Garden quartz','Gartenquarz'],'超七':['Super seven','Super Seven'],'其他':['More','Weitere'],'黄色系':['Yellow stones','Gelbe Steine'],'紫色系':['Purple stones','Violette Steine'],'隔环':['Spacer rings','Zwischenringe'],'隔片':['Spacer discs','Scheiben']};
+const TONEN={'白':['White','Weiß'],'粉':['Pink','Rosa'],'紫':['Purple','Lila'],'黄':['Yellow','Gelb'],'绿':['Green','Grün'],'蓝':['Blue','Blau'],'红':['Red','Rot'],'棕':['Brown','Braun'],'黑':['Black','Schwarz']};
+const DN={'薰衣草晨雾':['Lavender Mist','Lavendelnebel'],'粉晶月光':['Rose Moonlight','Rosen-Mondlicht'],'黑曜守护':['Midnight Obsidian','Mitternachts-Obsidian'],'金发晶招财':['Golden Hour','Goldene Stunde'],'海盐蓝调':['Sea Salt Blues','Meersalz-Blau'],'檀香禅意':['Sandalwood Calm','Sandelholz-Ruhe'],'草莓甜心':['Strawberry Sweetheart','Erdbeer-Herz'],'随型冰川':['Raw Glacier','Roher Gletscher']};
+const L3=(m,zh)=>lang==='zh'||!m?zh:m[lang==='en'?0:1];
+const nm=b=>lang==='zh'?b.n:lang==='en'?b.en:b.de,subN=s=>L3(SUBN[s],s),toneN=s=>L3(TONEN[s],s),dN=s=>L3(DN[s],s);
+const tagN=s=>s==='设计师款'?t('tagD'):t('tagC');
+const CUR={en:{r:.14,free:49,fee:6.9},de:{r:.13,free:45,fee:5.9},zh:{r:1,free:99,fee:8}};
+function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='de'?v.toFixed(2).replace('.',',')+' €':'¥'+(Math.round(v*10)/10)}
+function fmt(base){return fmtL(base*CUR[lang].r)}
+function cmS(v){return v.toFixed(1)+' cm'+(lang==='en'?' ('+(v/2.54).toFixed(1)+' in)':'')}
+const brandFont=px=>lang==='zh'?`600 ${px}px "Noto Serif SC",serif`:`800 ${px*1.15}px "Barlow Condensed",sans-serif`;
+/* catalogue: generated from catalog.csv by tools/build_catalog.ps1 — do not edit by hand */
+/*MATS*/const MATS=[
+['wq','水晶','白水晶','白水晶','Clear quartz','Bergkristall','6/8/10/12','3/4/7/10','白','#ffffff #e4eaee #aab6bd','clear','','wq10'],
+['wqp','水晶','白水晶','高品净体白水晶','Premium clear quartz','Bergkristall Premium','8/10/12','8/11/16','白','#ffffff #eef3f6 #b9c4cb','clear','','wqp'],
+['wa','水晶','白水晶','白阿塞','Azeztulite','Azeztulith','10/12/14','8/11/15','白','#ffffff #efefeb #c9c8c0','cloud','','wa14'],
+['wqc','水晶','白水晶','冰裂白水晶','Crackle quartz','Crackle-Quarz','8/10','3/5','白','#ffffff #e4eaee #aab6bd','needle','#ffffff',''],
+['wph','水晶','白水晶','白幽灵','White phantom quartz','Weißer Phantomquarz','8/10','12/18','白','#ffffff #e9edf0 #b5bec5','cloud','','wph'],
+['pq','水晶','粉水晶','粉晶','Rose quartz','Rosenquarz','6/8/10/12','3/5/8/12','粉','#ffe8ee #f4b6c6 #d0849b','cloud','','pq10'],
+['pqm','水晶','粉水晶','莫桑比克粉晶','Mozambique rose quartz','Mosambik-Rosenquarz','8/10','12/17','粉','#ffe0ea #f39ab5 #c4607f','clear','',''],
+['pqs','水晶','粉水晶','星光粉晶','Star rose quartz','Sternrosenquarz','8/10','15/22','粉','#ffe8ee #f4b6c6 #d0849b','sheen','#ffffff',''],
+['sb','水晶','粉水晶','草莓晶','Strawberry quartz','Erdbeerquarz','6/8/10','6/9/14','粉','#ffe6e6 #f2aaa8 #c56c6c','dots','#b42f3c','sb8'],
+['am','水晶','紫水晶','紫水晶','Amethyst','Amethyst','6/8/10/12','5/7/10/14','紫','#eadbff #a57ad6 #5b3790','clear','','am10'],
+['lv','水晶','紫水晶','薰衣草紫晶','Lavender amethyst','Lavendel-Amethyst','8/10','8/12','紫','#f3ecff #cbb6ea #9579c0','cloud','','lv8'],
+['amu','水晶','紫水晶','乌拉圭紫晶','Uruguay amethyst','Uruguay-Amethyst','8/10','14/20','紫','#d9c2ff #7a3fc4 #3a1470','clear','','amu'],
+['ame','水晶','紫水晶','紫黄晶','Ametrine','Ametrin','8/10','12/18','紫','#f1d9ff #b98ad8 #c79a3a','clear','',''],
+['kun','水晶','紫水晶','紫锂辉','Kunzite','Kunzit','8/10','18/26','紫','#fbeaf6 #e2bde0 #a986b4','stripe','#ffffff','kun'],
+['ct','水晶','黄水晶','黄水晶','Citrine','Citrin','6/8/10','5/7/10','黄','#fff5d2 #f0cc66 #c48f22','clear','','ct8'],
+['lq','水晶','黄水晶','柠檬黄晶','Lemon quartz','Zitronenquarz','8/10','8/12','黄','#fbffd8 #e8ea78 #a8ad2a','clear','','lq'],
+['gr','水晶','发晶','金发晶','Golden rutilated quartz','Goldrutilquarz','8/10','19/28','黄','#fffdf3 #efe8d2 #c5b68a','needle','#c79a2e','gr8'],
+['ti','水晶','发晶','钛晶','Titanium rutilated quartz','Titan-Rutilquarz','8/10','35/50','黄','#fffdf3 #ece4c8 #bba878','needle','#e0a82a',''],
+['bkr','水晶','发晶','黑发晶','Black rutilated quartz','Schwarzer Rutilquarz','8/10','10/15','黑','#ffffff #e4eaee #aab6bd','needle','#1d1e23',''],
+['gru','水晶','发晶','绿发晶','Green rutilated quartz','Grüner Rutilquarz','8/10','15/22','绿','#ffffff #e4eaee #aab6bd','needle','#3f8a46',''],
+['sm','水晶','茶水晶','茶晶','Smoky quartz','Rauchquarz','8/10','4/6','棕','#ead9c7 #9a785b #553f2e','clear','','sm8'],
+['sml','水晶','茶水晶','浅茶晶','Light smoky quartz','Heller Rauchquarz','8/10','5/7','棕','#f4ebe0 #c8ad92 #8a6d52','clear','','sml'],
+['gp','水晶','幽灵','绿幽灵','Green phantom quartz','Grüner Phantomquarz','8/10','16/24','绿','#f4fbf1 #cde2c3 #8baf7c','needle','#4f8a46','gp8'],
+['fsp','水晶','幽灵','四季幽灵','Four-season phantom quartz','Vierjahreszeiten-Phantom','8/10','18/26','绿','#f7fbf3 #dce9d2 #9fb68f','dots','#c0503c',''],
+['gdq','水晶','幽灵','胶花','Garden quartz','Gartenquarz','8/10','12/18','绿','#f6f8ee #d6dfbf #8d9a6a','dots','#5d7a3a',''],
+['ms','天然石','月光石','月光石','Moonstone','Mondstein','6/8/10','8/11/16','白','#ffffff #eef1f5 #c5cdd9','sheen','#8fb7ff','ms8'],
+['rms','天然石','月光石','彩虹月光石','Rainbow moonstone','Regenbogenmondstein','8/10','15/22','白','#ffffff #f1f3f7 #c8d0db','sheen','#4d8dff',''],
+['gms','天然石','月光石','灰月光','Grey moonstone','Grauer Mondstein','8/10','7/10','黑','#e3e4e6 #9fa3aa #5d6168','sheen','#e6ecff','gms'],
+['pms','天然石','月光石','橙月光','Peach moonstone','Pfirsich-Mondstein','8/10','7/10','粉','#fff0e6 #f2c3a6 #c78b6a','sheen','#fff4e8',''],
+['lb','天然石','月光石','拉长石','Labradorite','Labradorit','8/10','10/14','黑','#a2abb4 #5d6671 #2c323a','sheen','#5fd0ff','lb8'],
+['ob','天然石','黑色系','黑曜石','Obsidian','Obsidian','8/10/12','4/6/8','黑','#5b5e68 #1d1e23 #060608','sheen','#c9a8ff','ob10'],
+['rob','天然石','黑色系','彩虹黑曜石','Rainbow obsidian','Regenbogenobsidian','8/10','8/12','黑','#5b5e68 #1d1e23 #060608','stripe','#9d7bff',''],
+['gob','天然石','黑色系','金曜石','Gold sheen obsidian','Goldobsidian','8/10','6/9','黑','#5b5e68 #1d1e23 #060608','sheen','#e8c26a','gob'],
+['ony','天然石','黑色系','黑玛瑙','Black onyx','Schwarzer Onyx','6/8/10','2/3/4','黑','#4a4c52 #141518 #000000','opaque','',''],
+['hem','天然石','黑色系','赤铁矿','Hematite','Hämatit','6/8','2/3','黑','#d8dce0 #6c7178 #2a2d31','metal','',''],
+['aq','天然石','蓝色系','海蓝宝','Aquamarine','Aquamarin','6/8/10','9/13/19','蓝','#effaff #b4dfef #78b2cb','cloud','','aq8'],
+['lp','天然石','蓝色系','青金石','Lapis lazuli','Lapislazuli','6/8/10','6/9/13','蓝','#5875d4 #23398f #101b4d','dots','#e0bb55','lp8'],
+['kya','天然石','蓝色系','蓝晶石','Kyanite','Kyanit','8','14','蓝','#9fc0ef #4c7ccc #24438a','stripe','#c9dcf7','kya'],
+['sod','天然石','蓝色系','方钠石','Sodalite','Sodalith','8/10','4/6','蓝','#5b72b8 #2a3f86 #142250','stripe','#e8eef8',''],
+['apa','天然石','蓝色系','磷灰石','Blue apatite','Blauer Apatit','8','12','蓝','#9fe0e6 #36a7b8 #17616d','cloud','',''],
+['lar','天然石','蓝色系','海纹石','Larimar','Larimar','8/10','38/55','蓝','#d8f2fb #8fcfe6 #4f9ab8','stripe','#ffffff',''],
+['tqs','天然石','蓝色系','绿松石','Turquoise','Türkis','6/8','15/22','蓝','#b6eee6 #4fc2b8 #22857c','stripe','#7a5a3a',''],
+['ny','天然石','红色系','南红玛瑙','Southern red agate','Südroter Achat','8/10','22/32','红','#f6a07c #cf4a2b #862212','opaque','','ny8'],
+['ga','天然石','红色系','石榴石','Garnet','Granat','4/6/8','4/6/9','红','#d64a5e #7a1324 #3a060f','clear','','ga6'],
+['car','天然石','红色系','红玛瑙','Carnelian','Karneol','8/10','3/4','红','#ffb27c #e0612a #9a3110','cloud','',''],
+['rho','天然石','红色系','红纹石','Rhodochrosite','Rhodochrosit','8/10','40/60','粉','#ffd3dc #e8899c #a8475e','stripe','#ffeef2',''],
+['rhq','天然石','红色系','红兔毛','Red hair quartz','Roter Haarquarz','8/10','14/20','红','#fff3f0 #f1cfc8 #c99a92','needle','#c2262c',''],
+['sun','天然石','红色系','太阳石','Sunstone','Sonnenstein','8/10','16/24','红','#ffcf9e #e98a45 #a5501b','dots','#ffdf9a','sun'],
+['te','天然石','棕色系','虎眼石','Tiger\'s eye','Tigerauge','6/8/10','4/5/7','棕','#f2c97c #a96d22 #57340f','stripe','#f7d68a','te8'],
+['smt','天然石','棕色系','咖啡碧玺','Brown tourmaline','Brauner Turmalin','6/8','18/26','棕','#f4c99a #b06a32 #6a3812','clear','',''],
+['tq','天然石','绿色系','天河石','Amazonite','Amazonit','6/8/10','4/6/8','绿','#dcf5ee #86c8b8 #4b9282','opaque','','tq8'],
+['pr','天然石','绿色系','葡萄石','Prehnite','Prehnit','8/10','12/17','绿','#f3fbe2 #cfe6a5 #95b566','cloud','','pr8'],
+['nep','天然石','绿色系','碧玉','Nephrite jade','Nephrit-Jade','8/10','18/26','绿','#5c8f5a #2e5e33 #13321a','opaque','',''],
+['mal','天然石','绿色系','孔雀石','Malachite','Malachit','8/10','12/18','绿','#6fd09a #1f8a52 #0b4a2a','stripe','#0b4a2a',''],
+['ave','天然石','绿色系','东陵玉','Green aventurine','Grüner Aventurin','6/8/10','2/3/4','绿','#cfeed6 #6bbd82 #2f7a47','dots','#e9fff0',''],
+['flu','天然石','绿色系','萤石','Fluorite','Fluorit','8/10','5/7','绿','#e8dbff #a9d8c6 #5e8f9a','stripe','#b48fe0',''],
+['gtm','天然石','碧玺','绿碧玺','Green tourmaline','Grüner Turmalin','6/8','25/38','绿','#d6f5c8 #6fbf5a #2f7a28','clear','',''],
+['rtm','天然石','碧玺','彩虹碧玺','Rainbow tourmaline','Regenbogen-Turmalin','6/8','28/42','粉','#ffd1e0 #b4e09a #e8c95a','clear','',''],
+['how','天然石','白色系','白松石','Howlite','Howlith','8/10','2/3','白','#ffffff #eeeeec #c3c3bd','stripe','#9a9a95',''],
+['wch','天然石','白色系','白玉髓','White chalcedony','Weißer Chalcedon','8/10','4/6','白','#ffffff #f2f4f6 #ccd3d9','cloud','',''],
+['sp4s','配饰','隔珠','银色隔珠','Silver spacer','Silberne Zwischenperle','3/4','1/2','白','#ffffff #c9ced3 #7d858c','metal','','sp4s'],
+['sp4g','配饰','隔珠','金色隔珠','Gold spacer','Goldene Zwischenperle','3/4','2/3','黄','#fff4c8 #e0b553 #9a6d17','metal','','sp4g'],
+['s925','配饰','隔珠','925银隔片','Sterling silver disc','Sterlingsilber-Scheibe','4','6','白','#ffffff #c9ced3 #7d858c','metal','',''],
+['sgf','配饰','隔珠','14K包金珠','14k gold-filled bead','14K-Gold-filled-Perle','3/4','8/10','黄','#fff4c8 #e0b553 #9a6d17','metal','',''],
+['srh','配饰','隔珠','镶钻隔珠','Rhinestone rondelle','Strass-Rondelle','6/8','3/4','白','#ffffff #c9ced3 #7d858c','rondelle','#ffffff',''],
+['cap','配饰','隔珠','花托','Bead cap','Perlkappe','6','2','黄','#fff4c8 #e0b553 #9a6d17','flower','#9a6d17',''],
+['pd1','配饰','吊坠挂件','珍珠流苏吊坠','Pearl tassel charm','Perlenquasten-Anhänger','4','15','白','#fff4c8 #e0b553 #9a6d17','tassel','',''],
+['pd2','配饰','吊坠挂件','爱心银吊坠','Silver heart charm','Silberner Herzanhänger','4','12','白','#ffffff #c9ced3 #7d858c','heart','',''],
+['bw6','配饰','吊坠挂件','蝴蝶结银扣','Silver bow','Silberne Schleife','6','8','白','#ffffff #c9ced3 #7d858c','bow','',''],
+['pmo','配饰','吊坠挂件','月亮吊坠','Moon charm','Mondanhänger','4','10','黄','#fff4c8 #e0b553 #9a6d17','charm','moon',''],
+['pst','配饰','吊坠挂件','星星吊坠','Star charm','Sternanhänger','4','10','黄','#fff4c8 #e0b553 #9a6d17','charm','star',''],
+['pcl','配饰','吊坠挂件','四叶草吊坠','Clover charm','Kleeblatt-Anhänger','4','12','白','#ffffff #c9ced3 #7d858c','charm','clover',''],
+['pbf','配饰','吊坠挂件','蝴蝶吊坠','Butterfly charm','Schmetterling-Anhänger','4','12','白','#ffffff #c9ced3 #7d858c','charm','butterfly',''],
+['pin','配饰','吊坠挂件','字母吊坠','Initial charm','Buchstabenanhänger','4','9','黄','#fff4c8 #e0b553 #9a6d17','charm','letter',''],
+['pl','配饰','珍珠','淡水珍珠','Freshwater pearl','Süßwasserperle','6/8','6/9','白','#ffffff #f5efe8 #d5c9bc','pearl','#ffd9e3','pl8'],
+['plb','配饰','珍珠','巴洛克珍珠','Baroque pearl','Barockperle','10','14','白','#ffffff #f2ece4 #cfc2b2','nugget','',''],
+['pls','配饰','珍珠','米珠','Seed pearl','Saatperle','3','1','白','#ffffff #f5efe8 #d5c9bc','pearl','#ffd9e3',''],
+['shp','配饰','珍珠','贝珠','Shell pearl','Muschelkernperle','8/10','3/4','白','#ffffff #f7f5f2 #d9d3cb','pearl','#fff3e0',''],
+['mop','配饰','珍珠','贝母','Mother-of-pearl','Perlmutt','8','4','白','#ffffff #e9eef2 #c3ccd6','sheen','#ffc9e6',''],
+['nu1','随型','随型','随型白水晶','Raw clear quartz','Bergkristall roh','12','14','白','#ffffff #e4eaee #aab6bd','nugget','','nu1'],
+['nu2','随型','随型','随型紫水晶','Raw amethyst','Amethyst roh','12','18','紫','#eadbff #a57ad6 #5b3790','nugget','','nu2'],
+['nu3','随型','随型','随型粉晶','Raw rose quartz','Rosenquarz roh','12','16','粉','#ffe8ee #f4b6c6 #d0849b','nugget','','nu3'],
+['nu4','随型','随型','随型黄水晶','Raw citrine','Citrin roh','12','16','黄','#fff5d2 #f0cc66 #c48f22','nugget','','nu4'],
+['nu5','随型','随型','随型绿幽灵','Raw green phantom','Grüner Phantom roh','12','20','绿','#f4fbf1 #cde2c3 #8baf7c','nugget','',''],
+['nu6','随型','随型','随型海蓝宝','Raw aquamarine','Aquamarin roh','12','22','蓝','#effaff #b4dfef #78b2cb','nugget','',''],
+['nu7','随型','随型','随型月光石','Raw moonstone','Mondstein roh','12','18','白','#ffffff #eef1f5 #c5cdd9','nugget','',''],
+['nu8','随型','随型','随型拉长石','Raw labradorite','Labradorit roh','12','16','黑','#a2abb4 #5d6671 #2c323a','nugget','',''],
+['nu9','随型','随型','随型草莓晶','Raw strawberry quartz','Erdbeerquarz roh','12','18','粉','#ffe6e6 #f2aaa8 #c56c6c','nugget','',''],
+['cfl','随型','雕刻','粉晶花朵','Carved rose quartz flower','Rosenquarz-Blüte','14','20','粉','#ffe8ee #f4b6c6 #d0849b','flower','#d0849b',''],
+['fam','随型','切面','切面紫水晶','Faceted amethyst','Facettierter Amethyst','8','10','紫','#eadbff #a57ad6 #5b3790','facet','',''],
+['fwq','随型','切面','切面白水晶','Faceted clear quartz','Facettierter Bergkristall','8','7','白','#ffffff #e4eaee #aab6bd','facet','',''],
+['fpq','随型','切面','切面粉晶','Faceted rose quartz','Facettierter Rosenquarz','8','8','粉','#ffe8ee #f4b6c6 #d0849b','facet','',''],
+['sd','文玩','木珠','小叶紫檀','Red sandalwood','Rotes Sandelholz','8/10','6/9','棕','#9b4b3b #5a1f17 #2a0b07','wood','#2a0904','sd8'],
+['ag','文玩','木珠','沉香','Agarwood','Adlerholz','8/10','18/26','棕','#8b7555 #4f3f29 #251b0f','wood','#21170c','ag8'],
+['nan','文玩','木珠','金丝楠','Golden nanmu','Goldnanmu','8/10','8/12','棕','#e8c77a #b68a3a #6e4e18','wood','#fff0b8',''],
+['vgs','文玩','木珠','绿檀','Verawood','Grünes Sandelholz','8/10','4/6','绿','#9aa86a #5d6a34 #2c3416','wood','#1f2610',''],
+['san','文玩','木珠','檀香木','Sandalwood','Sandelholz','8','10','棕','#ecd2a6 #c49a62 #85602f','wood','#8a6533',''],
+['bd','文玩','菩提','星月菩提','Star-moon bodhi','Sternmond-Bodhi','10','3','白','#fff7e4 #e9d7b0 #b59a66','dots','#7a6040','bd10'],
+['rud','文玩','菩提','金刚菩提','Rudraksha','Rudraksha','8/10','3/4','棕','#c27a4a #7f4220 #3d1d0b','wood','#2c1406',''],
+['fen','文玩','菩提','凤眼菩提','Phoenix-eye bodhi','Phönixaugen-Bodhi','10','3','棕','#f0d7a8 #c79d5e #86602c','dots','#5a3c18',''],
+['wjb','文玩','菩提','白玉菩提','White jade bodhi','Weißer Jade-Bodhi','8/10','2/3','白','#fffdf6 #f1e9d6 #c9bc9c','opaque','',''],
+['lx01','水晶','粉水晶','莫粉','Morganite-pink quartz','Morganit-Rosenquarz','10','17','粉','#ffe8ee #f4b6c6 #d0849b','clear','','lx01'],
+['lx02','水晶','粉水晶','紫马粉','Purple-horse rose quartz','Violetter Rosenquarz','10','17','粉','#ffe8ee #f4b6c6 #d0849b','cloud','','lx02'],
+['lx03','水晶','粉水晶','浅色草莓晶','Light strawberry quartz','Heller Erdbeerquarz','10','7','粉','#ffe8ee #f4b6c6 #d0849b','dots','','lx03'],
+['lx04','水晶','紫水晶','巴西紫水晶','Brazilian amethyst','Brasilianischer Amethyst','10','25','紫','#eadbff #a57ad6 #5b3790','clear','','lx04'],
+['lx05','水晶','紫水晶','高品玻利维亚紫晶','Premium Bolivian amethyst','Bolivianischer Amethyst Premium','10','45','紫','#eadbff #a57ad6 #5b3790','clear','','lx05'],
+['lx06','水晶','紫水晶','玻利维亚紫水晶','Bolivian amethyst','Bolivianischer Amethyst','10','20','紫','#eadbff #a57ad6 #5b3790','clear','','lx06'],
+['lx07','水晶','海蓝宝','魔鬼蓝海蓝宝','Deep blue aquamarine','Tiefblauer Aquamarin','10','81','蓝','#e6f4fb #8cc4e0 #3f7fa6','clear','','lx07'],
+['lx08','水晶','海蓝宝','冰川蓝海蓝宝','Glacier aquamarine','Gletscher-Aquamarin','10','30','蓝','#e6f4fb #8cc4e0 #3f7fa6','cloud','','lx08'],
+['lx09','水晶','海蓝宝','蓝天白云海蓝宝','Sky-and-cloud aquamarine','Himmel-und-Wolken-Aquamarin','10','16','蓝','#e6f4fb #8cc4e0 #3f7fa6','cloud','','lx09'],
+['lx10','水晶','黄水晶','高透黄水晶','Clear citrine','Klarer Citrin','10','25','黄','#fff5d2 #f0cc66 #c48f22','clear','','lx10'],
+['lx11','水晶','黄水晶','黄塔晶','Golden tower quartz','Goldener Turmquarz','10','12','黄','#fff5d2 #f0cc66 #c48f22','needle','','lx11'],
+['lx12','水晶','其他','绿水晶','Green quartz','Grüner Quarz','9','8','绿','#e8f3e2 #9cc48e #4f7f45','clear','','lx12'],
+['lx13','水晶','胶花','浅色透体黄胶花','Light clear yellow garden quartz','Heller gelber Gartenquarz','10','25','黄','#fff5d2 #f0cc66 #c48f22','dots','','lx13'],
+['lx14','水晶','胶花','浅色透体红胶花','Light clear red garden quartz','Heller roter Gartenquarz','12','25','红','#f6a07c #c8442b #7a1d10','dots','','lx14'],
+['lx15','水晶','胶花','牛血红胶花','Oxblood garden quartz','Ochsenblut-Gartenquarz','10','19','红','#f6a07c #c8442b #7a1d10','dots','','lx15'],
+['lx16','水晶','胶花','浅色红胶花','Light red garden quartz','Hellroter Gartenquarz','12','25','红','#f6a07c #c8442b #7a1d10','dots','','lx16'],
+['lx17','水晶','胶花','黄胶花','Yellow garden quartz','Gelber Gartenquarz','10','14','黄','#fff5d2 #f0cc66 #c48f22','dots','','lx17'],
+['lx18','水晶','胶花','芬达色胶花','Orange garden quartz','Oranger Gartenquarz','10','15','红','#f6a07c #c8442b #7a1d10','dots','','lx18'],
+['lx19','水晶','幽灵','满天星绿幽灵','Starry green phantom','Sternen-Grünphantom','10','17','绿','#e8f3e2 #9cc48e #4f7f45','dots','','lx19'],
+['lx20','水晶','幽灵','千层彩幽灵','Layered rainbow phantom','Schicht-Regenbogenphantom','12','31','棕','#ead9c7 #9a785b #553f2e','stripe','','lx20'],
+['lx21','水晶','幽灵','奶油体雪花幽灵','Creamy snowflake phantom','Cremiges Schneeflockenphantom','10','11','白','#ffffff #e4eaee #aab6bd','cloud','','lx21'],
+['lx22','水晶','幽灵','半盆绿幽灵','Half-bowl green phantom','Halbschalen-Grünphantom','10','55','绿','#e8f3e2 #9cc48e #4f7f45','needle','','lx22'],
+['lx23','水晶','幽灵','透体雪花幽灵','Clear snowflake phantom','Klares Schneeflockenphantom','10','31','白','#ffffff #e4eaee #aab6bd','cloud','','lx23'],
+['lx24','水晶','幽灵','千层绿幽灵','Layered green phantom','Schicht-Grünphantom','10','32','绿','#e8f3e2 #9cc48e #4f7f45','stripe','','lx24'],
+['lx25','水晶','超七','透体黑金超','Clear black-gold super seven','Klarer Schwarzgold-Super-Seven','10','27','棕','#ead9c7 #9a785b #553f2e','needle','','lx25'],
+['lx26','水晶','超七','黑金超七色浓','Rich black-gold super seven','Satter Schwarzgold-Super-Seven','10','20','棕','#ead9c7 #9a785b #553f2e','needle','','lx26'],
+['lx27','水晶','超七','满发黑金超七','Dense black-gold super seven','Dichter Schwarzgold-Super-Seven','10','13','棕','#ead9c7 #9a785b #553f2e','needle','','lx27'],
+['lx28','水晶','发晶','高品金发晶','Premium golden rutile','Goldrutil Premium','8','35','黄','#fff5d2 #f0cc66 #c48f22','needle','','lx28'],
+['lx29','水晶','发晶','黑发晶浅色','Light black rutile','Heller Schwarzrutil','10','23','黑','#5b5e68 #1d1e23 #060608','needle','','lx29'],
+['lx30','水晶','发晶','透体黑发晶','Clear black rutile','Klarer Schwarzrutil','10','75','黑','#5b5e68 #1d1e23 #060608','needle','','lx30'],
+['lx31','水晶','发晶','满发绿发晶','Dense green rutile','Dichter Grünrutil','10','12','绿','#e8f3e2 #9cc48e #4f7f45','needle','','lx31'],
+['lx32','水晶','发晶','黑发晶深色','Dark black rutile','Dunkler Schwarzrutil','10','23','黑','#5b5e68 #1d1e23 #060608','needle','','lx32'],
+['lx33','水晶','发晶','浅色绿发晶','Light green rutile','Heller Grünrutil','10','24','绿','#e8f3e2 #9cc48e #4f7f45','needle','','lx33'],
+['lx34','水晶','其他','闪灵','Shimmer quartz','Schimmerquarz','12','30','黑','#5b5e68 #1d1e23 #060608','dots','','lx34'],
+['ln01','天然石','绿色系','岫玉','Xiuyan jade','Xiuyan-Jade','10','9','绿','#e8f3e2 #9cc48e #4f7f45','opaque','','ln01'],
+['ln02','天然石','绿色系','青提奶盖','Green-grape jade','Grüntrauben-Jade','10','10','绿','#e8f3e2 #9cc48e #4f7f45','cloud','','ln02'],
+['ln03','天然石','蓝色系','蓝虎眼','Blue tiger\'s eye','Blaues Tigerauge','10','14','蓝','#e6f4fb #8cc4e0 #3f7fa6','stripe','','ln03'],
+['ln04','天然石','黄色系','黄萤石','Yellow fluorite','Gelber Fluorit','10','12','黄','#fff5d2 #f0cc66 #c48f22','cloud','','ln04'],
+['ln05','天然石','红色系','金太阳','Golden sunstone','Goldener Sonnenstein','8','27','红','#f6a07c #c8442b #7a1d10','dots','','ln05'],
+['ln06','天然石','月光石','透体灰月光','Clear grey moonstone','Klarer grauer Mondstein','10','30','黑','#5b5e68 #1d1e23 #060608','sheen','','ln06'],
+['ln07','天然石','黑色系','双眼银曜石','Silver sheen obsidian','Silberobsidian','10','6','黑','#5b5e68 #1d1e23 #060608','sheen','','ln07'],
+['ln08','天然石','黑色系','高透冰曜石','Ice obsidian','Eis-Obsidian','8','4','黑','#5b5e68 #1d1e23 #060608','clear','','ln08'],
+['ln09','天然石','绿色系','绿龙晶','Seraphinite','Seraphinit','10','16','绿','#e8f3e2 #9cc48e #4f7f45','stripe','','ln09'],
+['ln10','天然石','紫色系','紫云母','Lepidolite','Lepidolith','10','20','紫','#eadbff #a57ad6 #5b3790','dots','','ln10'],
+['ln11','天然石','绿色系','绿英石','Green quartzite','Grüner Quarzit','10','4','绿','#e8f3e2 #9cc48e #4f7f45','opaque','','ln11'],
+['ln12','天然石','红色系','朱砂','Cinnabar','Zinnober','10','8','红','#f6a07c #c8442b #7a1d10','opaque','','ln12'],
+['la01','配饰','吊坠挂件','千伞流苏吊坠','Tassel charm','Quastenanhänger','8','15','白','#ffffff #c9ced3 #7d858c','metal','','la01'],
+['la02','配饰','吊坠挂件','锆石蝴蝶吊坠银','Zircon butterfly charm, silver','Zirkon-Schmetterling, silber','10','6','白','#ffffff #c9ced3 #7d858c','metal','','la02'],
+['la03','配饰','吊坠挂件','半蝴蝶银','Half-bow charm, silver','Halbe Schleife, silber','6','7','白','#ffffff #c9ced3 #7d858c','metal','','la03'],
+['la04','配饰','吊坠挂件','镂空叶子吊坠','Openwork leaf charm','Durchbrochenes Blatt','8','3','白','#ffffff #c9ced3 #7d858c','metal','','la04'],
+['la05','配饰','吊坠挂件','岁岁平安','Good-luck charm cluster','Glücksanhänger','6','5','白','#ffffff #c9ced3 #7d858c','metal','','la05'],
+['la06','配饰','吊坠挂件','小金条吊坠','Gold bar charm','Goldbarren-Anhänger','8','6','黄','#fff4c8 #e0b553 #9a6d17','metal','','la06'],
+['la07','配饰','吊坠挂件','金色随型吊坠','Gold freeform charm','Goldener Freiform-Anhänger','9','5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la07'],
+['la08','配饰','吊坠挂件','银色锥形吊坠','Silver cone charm','Silberner Kegelanhänger','8','4','白','#ffffff #c9ced3 #7d858c','metal','','la08'],
+['la09','配饰','吊坠挂件','金色锥形吊坠','Gold cone charm','Goldener Kegelanhänger','8','4','黄','#fff4c8 #e0b553 #9a6d17','metal','','la09'],
+['la10','配饰','吊坠挂件','银色随型吊坠','Silver freeform charm','Silberner Freiform-Anhänger','9','5','白','#ffffff #c9ced3 #7d858c','metal','','la10'],
+['la11','配饰','吊坠挂件','花型吊坠','Flower charm','Blumenanhänger','8','6','黄','#fff4c8 #e0b553 #9a6d17','metal','','la11'],
+['la12','配饰','吊坠挂件','多叶吊坠','Leaf cluster charm','Blätteranhänger','6','3.5','白','#ffffff #c9ced3 #7d858c','metal','','la12'],
+['la13','配饰','吊坠挂件','繁花吊坠','Blossom charm','Blütenanhänger','8','6','白','#ffffff #c9ced3 #7d858c','metal','','la13'],
+['la14','配饰','吊坠挂件','古荷吊坠','Antique lotus charm','Antiker Lotusanhänger','8','7','白','#ffffff #c9ced3 #7d858c','metal','','la14'],
+['la15','配饰','吊坠挂件','半蝴蝶金','Half-bow charm, gold','Halbe Schleife, gold','6','7','黄','#fff4c8 #e0b553 #9a6d17','metal','','la15'],
+['la16','配饰','吊坠挂件','锆石蝴蝶吊坠金','Zircon butterfly charm, gold','Zirkon-Schmetterling, gold','10','6','黄','#fff4c8 #e0b553 #9a6d17','metal','','la16'],
+['la17','配饰','吊坠挂件','蝴蝶珍珠','Bow pearl charm','Schleife mit Perle','8','5','白','#ffffff #c9ced3 #7d858c','metal','','la17'],
+['la18','配饰','隔珠','金色小方块','Gold cube','Goldwürfel','6','2.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la18'],
+['la19','配饰','隔珠','银色小方块','Silver cube','Silberwürfel','6','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la19'],
+['la20','配饰','隔环','棱形锆石隔环银','Rhombus zircon ring, silver','Rauten-Zirkonring, silber','7','3.5','白','#ffffff #c9ced3 #7d858c','metal','','la20'],
+['la21','配饰','隔珠','四方隔珠金','Square spacer, gold','Quadratische Zwischenperle, gold','10','3','黄','#fff4c8 #e0b553 #9a6d17','metal','','la21'],
+['la22','配饰','隔片','沉香隔片','Agarwood disc','Adlerholz-Scheibe','4','3','棕','#ead9c7 #9a785b #553f2e','wood','','la22'],
+['la23','配饰','隔珠','藏银多面隔珠','Tibetan silver faceted spacer','Tibetsilber-Facettenperle','10','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la23'],
+['la24','配饰','隔片','银色随型隔片','Silver freeform disc','Silberne Freiform-Scheibe','10','2','白','#ffffff #c9ced3 #7d858c','metal','','la24'],
+['la25','配饰','隔珠','藏银双花','Tibetan silver double flower','Tibetsilber-Doppelblüte','9','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la25'],
+['la26','配饰','隔片','银色弧形隔片','Silver curved disc','Silberne gewölbte Scheibe','6','1','白','#ffffff #c9ced3 #7d858c','metal','','la26'],
+['la27','配饰','其他','沉香方珠','Agarwood cube','Adlerholz-Würfel','7','12','棕','#ead9c7 #9a785b #553f2e','wood','','la27'],
+['la28','配饰','其他','金色猫猫','Gold cat bead','Goldene Katzenperle','12','6','黄','#fff4c8 #e0b553 #9a6d17','metal','','la28'],
+['la29','配饰','隔片','金色随型隔片','Gold freeform disc','Goldene Freiform-Scheibe','10','2','黄','#fff4c8 #e0b553 #9a6d17','metal','','la29'],
+['la30','配饰','其他','金色花饰','Gold flower ornament','Goldene Blüte','12','6','黄','#fff4c8 #e0b553 #9a6d17','metal','','la30'],
+['la31','配饰','隔珠','镂空金丝球','Gold filigree ball','Goldene Filigrankugel','8','1.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la31'],
+['la32','配饰','隔环','锆石隔环银','Zircon ring, silver','Zirkonring, silber','5','2','白','#ffffff #c9ced3 #7d858c','metal','','la32'],
+['la33','配饰','隔片','淡紫锆石小隔片','Lilac zircon disc','Fliederfarbene Zirkonscheibe','5','2','紫','#ffffff #c9ced3 #7d858c','metal','','la33'],
+['la34','配饰','隔珠','镂空银丝球','Silver filigree ball','Silberne Filigrankugel','8','1.5','白','#ffffff #c9ced3 #7d858c','metal','','la34'],
+['la35','配饰','隔珠','小隔珠银','Small spacer, silver','Kleine Zwischenperle, silber','6','1','白','#ffffff #c9ced3 #7d858c','metal','','la35'],
+['la36','配饰','隔珠','隔珠银','Zircon spacer, silver','Zirkon-Zwischenperle, silber','9','6','白','#ffffff #c9ced3 #7d858c','metal','','la36'],
+['la37','配饰','隔环','锆石长隔环银','Long zircon ring, silver','Langer Zirkonring, silber','9','6','白','#ffffff #c9ced3 #7d858c','metal','','la37'],
+['la38','配饰','隔珠','四方隔珠银','Square spacer, silver','Quadratische Zwischenperle, silber','10','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la38'],
+['la39','配饰','隔片','黑曜小隔片','Black zircon disc','Schwarze Zirkonscheibe','5','2.5','黑','#ffffff #c9ced3 #7d858c','metal','','la39'],
+['la40','配饰','隔环','爱心隔环金','Heart ring, gold','Herzring, gold','7','3','黄','#fff4c8 #e0b553 #9a6d17','metal','','la40'],
+['la41','配饰','隔环','爱心隔环银','Heart ring, silver','Herzring, silber','7','3','白','#ffffff #c9ced3 #7d858c','metal','','la41'],
+['la42','配饰','隔环','长锆石隔环银','Zircon tube ring, silver','Zirkon-Röhrenring, silber','7','3.5','白','#ffffff #c9ced3 #7d858c','metal','','la42'],
+['la43','配饰','隔环','花朵长隔环银','Flower tube ring, silver','Blüten-Röhrenring, silber','9','6','白','#ffffff #c9ced3 #7d858c','metal','','la43'],
+['la44','配饰','隔环','古戒','Antique ring spacer','Antiker Ring','6','5','白','#ffffff #c9ced3 #7d858c','metal','','la44'],
+['la45','配饰','隔珠','隔珠金','Zircon spacer, gold','Zirkon-Zwischenperle, gold','9','6.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la45'],
+['la46','配饰','隔环','四环绕戒隔环银','Four-wrap ring, silver','Vierfach-Wickelring, silber','8','3.5','白','#ffffff #c9ced3 #7d858c','metal','','la46'],
+['la47','配饰','隔环','四环绕隔环银','Four-wrap spacer, silver','Vierfach-Wickelperle, silber','8','8','白','#ffffff #c9ced3 #7d858c','metal','','la47'],
+['la48','配饰','隔环','单排珍珠隔环金','Pearl row ring, gold','Perlenreihenring, gold','6','3.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la48'],
+['la49','配饰','隔环','花嵌隔环银','Flower-set ring, silver','Blütenring, silber','10','3','白','#ffffff #c9ced3 #7d858c','metal','','la49'],
+['la50','配饰','隔环','花嵌隔环金','Flower-set ring, gold','Blütenring, gold','10','3','黄','#fff4c8 #e0b553 #9a6d17','metal','','la50'],
+['la51','配饰','隔环','五叶绕戒','Five-leaf wrap ring','Fünfblatt-Wickelring','12','5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la51'],
+['la52','配饰','隔环','单排珍珠隔环银','Pearl row ring, silver','Perlenreihenring, silber','6','3.5','白','#ffffff #c9ced3 #7d858c','metal','','la52'],
+['la53','配饰','隔环','花朵长隔环金','Flower tube ring, gold','Blüten-Röhrenring, gold','9','6','黄','#fff4c8 #e0b553 #9a6d17','metal','','la53'],
+['la54','配饰','隔环','荆棘隔环金','Thorn ring, gold','Dornenring, gold','8','5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la54'],
+['la55','配饰','隔片','金色弧形隔片','Gold curved disc','Goldene gewölbte Scheibe','6','1','黄','#fff4c8 #e0b553 #9a6d17','metal','','la55'],
+['la56','配饰','隔环','荆棘隔环银','Thorn ring, silver','Dornenring, silber','8','5','白','#ffffff #c9ced3 #7d858c','metal','','la56'],
+['la57','配饰','隔环','金棱隔环','Gold ridge ring','Goldener Rippenring','7','5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la57'],
+['la58','配饰','隔环','镂空隔环戒银','Openwork ring, silver','Durchbrochener Ring, silber','5','3','白','#ffffff #c9ced3 #7d858c','metal','','la58'],
+['la59','配饰','隔环','多叶环绕戒金','Leaf wrap ring, gold','Blätter-Wickelring, gold','12','8','黄','#fff4c8 #e0b553 #9a6d17','metal','','la59'],
+['la60','配饰','隔环','细镂空隔环银','Fine openwork ring, silver','Feiner durchbrochener Ring, silber','5','3','白','#ffffff #c9ced3 #7d858c','metal','','la60'],
+['la61','配饰','隔环','细镂空隔环金','Fine openwork ring, gold','Feiner durchbrochener Ring, gold','5','3','黄','#fff4c8 #e0b553 #9a6d17','metal','','la61'],
+['la62','配饰','隔环','双排珍珠隔环','Double pearl ring','Doppelter Perlenring','5','2','白','#ffffff #c9ced3 #7d858c','metal','','la62'],
+['la63','配饰','隔环','锆石长隔环金','Long zircon ring, gold','Langer Zirkonring, gold','9','5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la63'],
+['la64','配饰','隔环','四环绕隔环金','Four-wrap spacer, gold','Vierfach-Wickelperle, gold','8','8','黄','#fff4c8 #e0b553 #9a6d17','metal','','la64'],
+['la65','配饰','隔环','镂空隔环金','Openwork ring, gold','Durchbrochener Ring, gold','5','2.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la65'],
+['la66','配饰','隔环','四环绕戒隔环','Four-wrap ring, gold','Vierfach-Wickelring, gold','8','3.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la66'],
+['la67','配饰','隔珠','绣球花银','Hydrangea ball, silver','Hortensienkugel, silber','12','3.5','白','#ffffff #c9ced3 #7d858c','metal','','la67'],
+['la68','配饰','隔环','镂空隔环银','Openwork spacer, silver','Durchbrochene Zwischenperle, silber','8','3','白','#ffffff #c9ced3 #7d858c','metal','','la68'],
+['la69','配饰','隔环','锆石隔环','Zircon ring, gold','Zirkonring, gold','5','4.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la69'],
+['la70','配饰','隔珠','水棱隔珠','Rippled square spacer','Gewellte Würfelperle','9','3','白','#ffffff #c9ced3 #7d858c','metal','','la70'],
+['la71','配饰','隔环','多叶环绕戒银','Leaf wrap ring, silver','Blätter-Wickelring, silber','12','5','白','#ffffff #c9ced3 #7d858c','metal','','la71'],
+['la72','配饰','隔珠','小隔珠金','Small spacer, gold','Kleine Zwischenperle, gold','6','1','黄','#fff4c8 #e0b553 #9a6d17','metal','','la72'],
+['la73','配饰','其他','古银花托','Antique silver bead cap','Antike Silber-Perlkappe','8','1.5','白','#ffffff #c9ced3 #7d858c','metal','','la73'],
+['la74','配饰','隔珠','镂空隔珠金','Openwork bead, gold','Durchbrochene Perle, gold','9','3','黄','#fff4c8 #e0b553 #9a6d17','metal','','la74'],
+['la75','配饰','隔珠','藏银隔珠','Tibetan silver spacer','Tibetsilber-Zwischenperle','9','2','白','#ffffff #c9ced3 #7d858c','metal','','la75'],
+['la76','配饰','隔珠','镂空隔珠银','Openwork bead, silver','Durchbrochene Perle, silber','9','3','白','#ffffff #c9ced3 #7d858c','metal','','la76'],
+['la77','配饰','其他','锆石蝴蝶银','Zircon butterfly, silver','Zirkon-Schmetterling silber','11','4.5','白','#ffffff #c9ced3 #7d858c','metal','','la77'],
+['la78','配饰','其他','蝴蝶配饰金','Butterfly ornament, gold','Schmetterlingszier, gold','12','4.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la78'],
+['la79','配饰','隔珠','月蝶锆石隔珠','Moon-butterfly zircon spacer','Mond-Schmetterling-Zirkonperle','9','3','黄','#fff4c8 #e0b553 #9a6d17','metal','','la79'],
+['la80','配饰','隔环','锆石隔环金','Zircon tube ring, gold','Zirkon-Röhrenring, gold','5','3.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la80'],
+['la81','配饰','隔片','古银隔片','Antique silver plate','Antike Silberplatte','4','2','白','#ffffff #c9ced3 #7d858c','metal','','la81'],
+['la82','配饰','隔环','双花隔环金','Double flower ring, gold','Doppelblütenring, gold','6','3','黄','#fff4c8 #e0b553 #9a6d17','metal','','la82'],
+['la83','配饰','其他','锆石蝴蝶金','Zircon butterfly, gold','Zirkon-Schmetterling gold','11','4.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la83'],
+['la84','配饰','隔片','银色隔片','Silver disc','Silberscheibe','5','1','白','#ffffff #c9ced3 #7d858c','metal','','la84'],
+['la85','配饰','隔珠','通用小隔珠银','Round spacer, silver','Runde Zwischenperle, silber','4','1','白','#ffffff #c9ced3 #7d858c','metal','','la85'],
+['la86','配饰','隔环','古银方隔环','Antique silver square ring','Antiker Silber-Vierkantring','4','1.5','白','#ffffff #c9ced3 #7d858c','metal','','la86'],
+['la87','配饰','隔环','藏银隔环戒','Tibetan silver ring','Tibetsilber-Ring','4','4','白','#ffffff #c9ced3 #7d858c','metal','','la87'],
+['la88','配饰','隔环','棱形锆石隔环金','Rhombus zircon ring, gold','Rauten-Zirkonring, gold','7','4.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la88'],
+['la89','配饰','隔珠','藏银叶子隔珠','Tibetan silver leaf bead','Tibetsilber-Blattperle','10','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la89'],
+['la90','配饰','隔珠','藏银多环隔珠','Tibetan silver ribbed bead','Tibetsilber-Rippenperle','7','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la90'],
+['la91','配饰','隔珠','藏银弧形隔珠','Tibetan silver lattice bead','Tibetsilber-Gitterperle','10','3','白','#ffffff #c9ced3 #7d858c','metal','','la91'],
+['la92','配饰','隔片','金色隔片','Gold disc','Goldscheibe','5','1','黄','#fff4c8 #e0b553 #9a6d17','metal','','la92'],
+['la93','配饰','隔珠','藏银花隔珠','Tibetan silver flower bead','Tibetsilber-Blütenperle','6','2','白','#ffffff #c9ced3 #7d858c','metal','','la93'],
+['la94','配饰','隔环','藏银隔环','Tibetan silver spacer ring','Tibetsilber-Zwischenring','6','1.5','白','#ffffff #c9ced3 #7d858c','metal','','la94'],
+['la95','配饰','隔环','藏银花隔环','Tibetan silver flower ring','Tibetsilber-Blütenring','5','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la95'],
+['la96','配饰','隔珠','通用小隔珠金','Round spacer, gold','Runde Zwischenperle, gold','4','1','黄','#fff4c8 #e0b553 #9a6d17','metal','','la96'],
+['la97','配饰','隔珠','藏银祥云隔珠','Tibetan silver cloud bead','Tibetsilber-Wolkenperle','11','3','白','#ffffff #c9ced3 #7d858c','metal','','la97'],
+['la98','配饰','隔珠','藏银棱形隔珠','Tibetan silver diamond bead','Tibetsilber-Rautenperle','9','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la98'],
+['la99','配饰','隔片','金色厚隔片','Thick gold disc','Dicke Goldscheibe','5','1.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la99']];
+const PHOTOS=new Set(['ag8','am10','am8','amu','aq8','bd10','ct8','ga6','gms','gob','gp8','gr8','kun','kya','la01','la02','la03','la04','la05','la06','la07','la08','la09','la10','la11','la12','la13','la14','la15','la16','la17','la18','la19','la20','la21','la22','la23','la24','la25','la26','la27','la28','la29','la30','la31','la32','la33','la34','la35','la36','la37','la38','la39','la40','la41','la42','la43','la44','la45','la46','la47','la48','la49','la50','la51','la52','la53','la54','la55','la56','la57','la58','la59','la60','la61','la62','la63','la64','la65','la66','la67','la68','la69','la70','la71','la72','la73','la74','la75','la76','la77','la78','la79','la80','la81','la82','la83','la84','la85','la86','la87','la88','la89','la90','la91','la92','la93','la94','la95','la96','la97','la98','la99','lb8','ln01','ln02','ln03','ln04','ln05','ln06','ln07','ln08','ln09','ln10','ln11','ln12','lp8','lq','lv8','lx01','lx02','lx03','lx04','lx05','lx06','lx07','lx08','lx09','lx10','lx11','lx12','lx13','lx14','lx15','lx16','lx17','lx18','lx19','lx20','lx21','lx22','lx23','lx24','lx25','lx26','lx27','lx28','lx29','lx30','lx31','lx32','lx33','lx34','ms8','nu1','nu2','nu3','nu4','ny8','ob10','ob8','pl8','pq10','pq8','pr8','sb8','sd8','sm8','sml','sp4g','sp4s','sun','te8','tq8','wa14','wph','wq10','wq8','wqp']);/*END MATS*/
+const CK={'水晶':'crystal','天然石':'stone','配饰':'acc','随型':'free','文玩':'wood'};
+const CATS=[];const B={},LIST=[],MAT={},MLIST=[];
+MATS.forEach(r=>{const [id,cz,sb,zh,en,de,sz,pr,tone,col,fx,k,ph]=r,cat=CK[cz],sizes=sz.split('/').map(Number),prices=pr.split('/').map(Number);
+  let c=CATS.find(x=>x[0]===cat);if(!c)CATS.push(c=[cat,cz,[]]);if(!c[2].includes(sb))c[2].push(sb);
+  let di=0;sizes.forEach((s,i)=>{if(Math.abs(s-8)<Math.abs(sizes[di]-8))di=i});
+  const m={id,n:zh,en,de,cat,sub:sb,tone,vs:[]};
+  sizes.forEach((s,i)=>{const vid=/\d/.test(id)?(i===di?id:id+'_'+s):id+s,img=PHOTOS.has(vid)?vid:ph;
+    const o={id:vid,m:id,n:zh,en,de,cat,sub:sb,d:s,p:prices[i]??prices[prices.length-1],c:col.split(' '),fx,k,tone,def:i===di};
+    if(img)o.img='beads/'+img+'.png';B[vid]=o;LIST.push(o);m.vs.push(vid)});
+  m.cur=m.vs[di];MAT[id]=m;MLIST.push(m)});
+const TONES=[['白','#eef0f2'],['粉','#f4b6c6'],['紫','#a57ad6'],['黄','#f0cc66'],['绿','#86c8b8'],['蓝','#4f74c8'],['红','#cf4a2b'],['棕','#8a5a3a'],['黑','#1d1e23']];
+const DESIGNS=[
+{n:'薰衣草晨雾',t:'设计师款',p:['lv8','wq8','lv8','sp4s','am8','sp4s']},
+{n:'粉晶月光',t:'设计师款',p:['pq8','ms8','pq8','sp4g','pl8','sp4g']},
+{n:'黑曜守护',t:'设计师款',p:['ob10','ob10','sp4g','lb8','sp4g']},
+{n:'金发晶招财',t:'设计师款',p:['gr8','ct8','sp4g','sm8','sp4g','ct8']},
+{n:'海盐蓝调',t:'客订灵感',p:['aq8','wq8','aq8','sp4s','lp8','sp4s']},
+{n:'檀香禅意',t:'客订灵感',p:['sd8','sd8','ag8','sp4g']},
+{n:'草莓甜心',t:'客订灵感',p:['sb8','pq8','sp4s'],x:'pd2'},
+{n:'随型冰川',t:'客订灵感',p:['nu1','wq8','sp4s','wq8','nu2','wq8','sp4s','wq8']}];
+const sumD=s=>s.reduce((a,id)=>a+B[id].d,0), sumP=s=>s.reduce((a,id)=>a+B[id].p,0);
+const fit=(p,x,t=162)=>{const o=[];let i=0;while(sumD(o)<t-2&&o.length<90){o.push(p[i%p.length]);i++}if(x)o.splice(o.length>>1,0,x);return o};
+DESIGNS.forEach(d=>d.s=fit(d.p,d.x));
+
+/* gradients */
+document.getElementById('defs').innerHTML=LIST.map(b=>`<radialGradient id="g_${b.id}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${b.c[0]}"/><stop offset=".55" stop-color="${b.c[1]}"/><stop offset="1" stop-color="${b.c[2]}"/></radialGradient>`).join('')+`<radialGradient id="plateG" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="var(--plate1)"/><stop offset=".85" stop-color="var(--plate1)"/><stop offset="1" stop-color="var(--plate2)"/></radialGradient><linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--plate1)"/><stop offset="1" stop-color="var(--plate2)"/></linearGradient><clipPath id="cc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>`;
+/* real photos: drop beads/<id>.png or .jpg next to index.html */
+
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+const f=n=>n.toFixed(1);
+const VEC=b=>['tassel','heart','bow','charm'].includes(b.fx);
+const CHARM={moon:'<path d="M3,-8 A8,8 0 1 0 3,8 A6.2,6.2 0 1 1 3,-8Z"/>',star:'<path d="M0,-8 L2.4,-2.5 8,-2.5 3.6,1 5.2,7 0,3.6 -5.2,7 -3.6,1 -8,-2.5 -2.4,-2.5Z"/>',
+  clover:'<circle cx="0" cy="-3.6" r="3.6"/><circle cx="3.6" cy="0" r="3.6"/><circle cx="0" cy="3.6" r="3.6"/><circle cx="-3.6" cy="0" r="3.6"/><circle r="1.6" fill="#ffffff"/>',
+  butterfly:'<path d="M0,-4 C-3,-11 -10,-9 -8,-2 C-10,3 -5,8 0,3 C5,8 10,3 8,-2 C10,-9 3,-11 0,-4Z"/>',
+  letter:'<circle r="7"/><text y="3.4" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Georgia,serif" fill="#7a5a12">A</text>'};
+function bead(b,r,seed,th){
+  const R=rnd(seed*97+13),g=`url(#g_${b.id})`;let s='',body;
+  if(b.fx==='nugget'){const pts=[];for(let i=0;i<9;i++){const a=i/9*6.283,q=r*(.78+R()*.27);pts.push(f(Math.cos(a)*q)+','+f(Math.sin(a)*q*.92))}body=`<path d="M${pts.join('L')}Z" fill="${g}" stroke-linejoin="round" stroke="${b.c[2]}" stroke-opacity=".25"/>`}
+  else if(b.fx==='flower'){let d='';for(let i=0;i<5;i++){const a=i/5*6.283-1.571,x=Math.cos(a)*r*.52,y=Math.sin(a)*r*.52;d+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r*.5)}" fill="${g}"/>`}body=d+`<circle r="${f(r*.32)}" fill="${b.k||b.c[2]}" opacity=".45"/>`}
+  else body=`<circle r="${f(r)}" fill="${g}"/>`;
+  const sh=`<ellipse cx="${f(r*.18)}" cy="${f(r*.3)}" rx="${f(r)}" ry="${f(r*.85)}" fill="#000" opacity=".16"/>`;
+  if(b.img&&!VEC(b))return `<ellipse cx="${f(r*.08)}" cy="${f(r*.2)}" rx="${f(r*.9)}" ry="${f(r*.82)}" fill="#000" opacity=".1"/><image href="${b.img}" x="${f(-r)}" y="${f(-r)}" width="${f(2*r)}" height="${f(2*r)}" preserveAspectRatio="xMidYMid meet"/>`;
+  s+=sh+body;
+  const fx=b.fx;
+  if(fx==='clear'||fx==='nugget')s+=`<ellipse cx="${f(r*.22)}" cy="${f(r*.36)}" rx="${f(r*.46)}" ry="${f(r*.28)}" fill="${b.c[0]}" opacity=".6"/>`;
+  if(fx==='cloud'||fx==='pearl')for(let i=0;i<2;i++)s+=`<ellipse cx="${f((R()-.5)*r)}" cy="${f((R()-.3)*r*.8)}" rx="${f(r*.4)}" ry="${f(r*.22)}" fill="${fx==='pearl'?b.k:'#fff'}" opacity=".4"/>`;
+  if(fx==='dots')for(let i=0;i<6;i++){const a=R()*6.283,q=R()*r*.62;s+=`<circle cx="${f(Math.cos(a)*q)}" cy="${f(Math.sin(a)*q)}" r="${f(r*(.06+R()*.06))}" fill="${b.k}" opacity=".8"/>`}
+  if(fx==='needle')for(let i=0;i<6;i++){const a=R()*3.14,q=r*.65,x=(R()-.5)*r*.5,y=(R()-.5)*r*.5;s+=`<line x1="${f(x-Math.cos(a)*q*.6)}" y1="${f(y-Math.sin(a)*q*.6)}" x2="${f(x+Math.cos(a)*q*.6)}" y2="${f(y+Math.sin(a)*q*.6)}" stroke="${b.k}" stroke-width="${f(r*.06)}" opacity=".85"/>`}
+  if(fx==='stripe')for(let i=-1;i<=1;i++)s+=`<path d="M${f(-r*.7)},${f(i*r*.35)} Q0,${f(i*r*.35+r*.25)} ${f(r*.7)},${f(i*r*.35)}" stroke="${b.k}" stroke-width="${f(r*.11)}" fill="none" opacity=".55"/>`;
+  if(fx==='sheen')s+=`<path d="M${f(-r*.62)},${f(r*.2)} A${f(r*.7)},${f(r*.7)} 0 0 0 ${f(r*.55)},${f(r*.38)}" stroke="${b.k}" stroke-width="${f(r*.16)}" fill="none" opacity=".5" stroke-linecap="round"/>`;
+  if(fx==='facet'){for(let i=0;i<8;i++){const a=i/8*6.283+.2,a2=a+.785;s+=`<path d="M${f(Math.cos(a)*r*.48)},${f(Math.sin(a)*r*.48)} L${f(Math.cos(a)*r*.97)},${f(Math.sin(a)*r*.97)} M${f(Math.cos(a)*r*.48)},${f(Math.sin(a)*r*.48)} L${f(Math.cos(a2)*r*.48)},${f(Math.sin(a2)*r*.48)}" stroke="#fff" stroke-width="${f(r*.05)}" opacity="${i%2?.35:.6}"/>`}}
+  if(fx==='rondelle')for(let i=0;i<10;i++){const a=i/10*6.283;s+=`<circle cx="${f(Math.cos(a)*r*.68)}" cy="${f(Math.sin(a)*r*.68)}" r="${f(r*.17)}" fill="${b.k}" stroke="#9aa3ab" stroke-width="${f(r*.03)}"/>`}
+  if(fx==='wood')for(let i=0;i<3;i++)s+=`<ellipse cx="0" cy="${f((i-1)*r*.3)}" rx="${f(r*.75)}" ry="${f(r*.12)}" stroke="${b.k}" fill="none" stroke-width="${f(r*.05)}" opacity=".5"/>`;
+  if(fx==='tassel'||fx==='heart'||fx==='charm'){const deg=(th*180/Math.PI-90).toFixed(1);let c='';
+    if(fx==='charm'){const sh=CHARM[b.k]||CHARM.star,sk=`stroke="${b.c[2]}" stroke-width=".6" stroke-linejoin="round"`;c=`<line y1="${f(r*.8)}" y2="${f(r*1.7)}" stroke="${b.c[2]}" stroke-width="${f(r*.12)}"/><g transform="translate(0,${f(r*2.6)}) scale(${f(r/6)})" fill="${g}">${sh.replace(/<(path|circle)/g,`<$1 ${sk}`)}</g>`}
+    if(fx==='tassel'){for(let i=0;i<6;i++)c+=`<circle cy="${f(r*(2.4+i*1.15))}" cx="${f(Math.sin(i)*r*.15)}" r="${f(r*.62)}" fill="url(#g_pl8)"/>`;c=`<rect x="${f(-r*.5)}" y="${f(r*.9)}" width="${f(r)}" height="${f(r*1.2)}" rx="${f(r*.3)}" fill="url(#g_sp4g)"/>`+c}
+    else if(fx==='heart')c=`<path transform="translate(0,${f(r*2.6)}) scale(${f(r/6)})" d="M0,6 C-9,0 -8,-8 -3,-8 C-1,-8 0,-6 0,-5 C0,-6 1,-8 3,-8 C8,-8 9,0 0,6Z" fill="url(#g_sp4s)" stroke="#7d858c" stroke-width=".6"/>`;
+    s=`<g class="rot" transform="rotate(${deg})">${c}</g>`+s}
+  if(fx==='bow')s+=`<path d="M0,0 L${f(-r*1.5)},${f(-r*.9)} L${f(-r*1.4)},${f(r*.9)}Z M0,0 L${f(r*1.5)},${f(-r*.9)} L${f(r*1.4)},${f(r*.9)}Z" fill="url(#g_sp4s)" stroke="#7d858c" stroke-width=".8" stroke-linejoin="round"/><circle r="${f(r*.45)}" fill="url(#g_sp4s)"/>`;
+  const hi=fx==='metal'?.95:fx==='wood'?.22:fx==='opaque'||fx==='pearl'?.5:.8;
+  s+=`<ellipse cx="${f(-r*.34)}" cy="${f(-r*.38)}" rx="${f(r*.3)}" ry="${f(r*.17)}" transform="rotate(-32 ${f(-r*.34)} ${f(-r*.38)})" fill="#fff" opacity="${hi}"/>`;
+  return s}
+function layout(s,R,km=6.4,rm=150){const L=sumD(s);let k=Math.min(km,2*Math.PI*rm/Math.max(L,1));const S=L*k;R=R??S/(2*Math.PI);let c=0;
+  return {k,R,pos:s.map(id=>{const d=B[id].d*k,th=-Math.PI/2+(c+d/2)/R;c+=d;return{x:200+Math.cos(th)*R,y:200+Math.sin(th)*R,r:d/2,th}})}}
+function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="200" cy="210" r="193" fill="#000" opacity=".08"/><circle cx="200" cy="200" r="191" fill="url(#rimG)"/><circle cx="200" cy="200" r="172" fill="url(#plateG)"/><circle cx="200" cy="200" r="172" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="2"/><circle cx="200" cy="201" r="171" fill="none" stroke="#fff" stroke-opacity=".5"/>`;
+  if(o.mark!==false){const ff=lang==='zh'?'font-size="20" font-family="Noto Serif SC,serif"':'font-size="24" font-weight="800" font-family="Barlow Condensed,sans-serif" letter-spacing="1"',bt=t('brand').toUpperCase();h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
+  if(!s.length)h+=`<text x="200" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${o.empty||''}</text>`;
+  else if(o.closed!==false)h+=`<circle cx="200" cy="200" r="${f(lay.R)}" fill="none" stroke="#bfb8aa" stroke-width="1"/>`;
+  lay.pos.forEach((p,i)=>{h+=`<g data-i="${i}" transform="translate(${f(p.x)},${f(p.y)})">${bead(B[s[i]],p.r,i+1,p.th)}${o.sel===i?`<circle r="${f(p.r+4)}" fill="none" stroke="var(--price)" stroke-width="2.5"/>`:''}</g>`});
+  return h}
+const svgOf=(s,o)=>`<svg viewBox="0 0 400 400" aria-hidden="true">${plate(s,o)}</svg>`;
+
+/* state */
+const KEY='bead-site-v1';let st={strand:[],wrist:null,cart:[],saved:[],closed:false,mine:[],likes:[],reports:[],orders:[],coins:{bal:0,pend:0},from:null,ref:null};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)st=Object.assign(st,v)}catch(e){}
+st.strand=(st.strand||[]).filter(id=>B[id]);
+for(const k of ['mine','likes','reports','orders'])if(!Array.isArray(st[k]))st[k]=[];
+if(!st.coins)st.coins={bal:0,pend:0};
+st.mine=st.mine.filter(d=>d&&Array.isArray(d.s)&&d.s.every(id=>B[id]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const hist=[];let sel=null,cat='crystal',sub='',tone='',q='';
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)};
+const push=()=>{hist.push(JSON.stringify(st.strand));if(hist.length>60)hist.shift()};
+const avgD=s=>s.length?sumD(s)/s.length:0;
+const netCm=s=>(sumD(s)-Math.PI*avgD(s))/10;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* tray scale is FIXED: 1 mm is always KMAX plate units, so a 12 mm bead looks the same with 1 bead or 30.
+   Plate holds a ring up to 2π·RMAX/KMAX ≈ 22.5 cm (≈ a 20 cm wrist); only longer than that does it shrink to fit. */
+const KMAX=4.4,RMAX=158,PR=184;
+const tlay=(s,R)=>layout(s,R,KMAX,RMAX);
+function targetR(){const lay=tlay(st.strand);return st.closed?lay.R:Math.max(150,lay.R)}
+/* ---- tray: canvas renderer + 2D rigid-body physics ---- */
+consttray=$('tray'),ctx=tray.getContext('2d');
+let keys=[],kc=0,kCur=KMAX,kT=KMAX,thrR=150,thrT=150,thrO=0,raf=0,lastT=0,drag=null,dropHi=false,PLATE=null;
+const bodies=new Map(),spawn=new Map(),SPR={};
+const newKey=()=>'k'+(++kc);
+const isDrag=b=>!!(drag&&drag.on&&drag.b===b);
+const mkC=(w,fn)=>{const c=document.createElement('canvas');c.width=c.height=w;fn(c.getContext('2d'),w);return c};
+const circ=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2)};
+const SHADOW=mkC(64,(g,w)=>{const r=g.createRadialGradient(32,32,6,32,32,32);r.addColorStop(0,'rgba(70,52,34,.42)');r.addColorStop(1,'rgba(70,52,34,0)');g.fillStyle=r;g.fillRect(0,0,w,w)});
+const SHADE=mkC(128,g=>{let r=g.createRadialGradient(64,64,42,64,64,64);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(20,10,0,.17)');g.fillStyle=r;circ(g,64,64,64);g.fill();
+  r=g.createRadialGradient(44,38,0,44,38,30);r.addColorStop(0,'rgba(255,255,255,.42)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;circ(g,64,64,64);g.fill()});
+function buildPlate(px){PLATE=mkC(px,g=>{g.scale(px/400,px/400);
+  /* light comes from the top-left. Layers: cast shadow → outer lip (bevel) → sloped inner wall → floor with rim shadow */
+  const OR=197,WR=PR+9;
+  /* cast shadow on the table, offset down-right, plus a tight contact shadow */
+  let r=g.createRadialGradient(209,214,170,209,214,203);r.addColorStop(0,'rgba(40,26,14,.42)');r.addColorStop(1,'rgba(40,26,14,0)');g.fillStyle=r;g.fillRect(0,0,400,400);
+  g.save();g.shadowColor='rgba(40,26,14,.35)';g.shadowBlur=6;g.shadowOffsetX=2;g.shadowOffsetY=4;g.fillStyle='#e9e3d8';circ(g,200,200,OR);g.fill();g.restore();
+  /* outer lip: bright top-left, darker bottom-right */
+  r=g.createLinearGradient(60,50,340,360);r.addColorStop(0,'#fffefb');r.addColorStop(.45,'#f0ebe3');r.addColorStop(1,'#c9c0b1');g.fillStyle=r;circ(g,200,200,OR);g.fill();
+  /* inner wall sloping down to the floor: in shadow at top-left, lit at bottom-right (we look into a bowl) */
+  r=g.createLinearGradient(70,60,330,340);r.addColorStop(0,'#bdb3a3');r.addColorStop(.5,'#ddd6ca');r.addColorStop(1,'#fbf8f3');g.fillStyle=r;circ(g,200,200,WR);g.fill();
+  /* floor */
+  r=g.createRadialGradient(188,184,10,200,200,PR);r.addColorStop(0,'#f8f5f0');r.addColorStop(.7,'#efe9e0');r.addColorStop(1,'#ddd5c8');g.fillStyle=r;circ(g,200,200,PR);g.fill();
+  /* rim casts a soft shadow onto the top-left of the floor */
+  g.save();circ(g,200,200,PR);g.clip();g.shadowColor='rgba(55,38,22,.42)';g.shadowBlur=26;g.shadowOffsetX=9;g.shadowOffsetY=13;g.strokeStyle='#000';g.lineWidth=44;circ(g,200,200,PR+22);g.stroke();g.restore();
+  /* ceramic speckle */
+  const R=rnd(77);for(let i=0;i<760;i++){const a=R()*6.283,q=Math.sqrt(R())*OR;g.fillStyle=`rgba(${110+R()*40|0},${90+R()*30|0},${70+R()*20|0},${.08+R()*.22})`;circ(g,200+Math.cos(a)*q,200+Math.sin(a)*q,.25+R()*.7);g.fill()}
+  /* glaze gloss on the lip */
+  g.save();circ(g,200,200,OR);circ(g,200,200,WR);g.clip('evenodd');r=g.createRadialGradient(100,85,0,100,85,180);r.addColorStop(0,'rgba(255,255,255,.85)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,400,400);g.restore();
+  /* bevel lines: lip edge highlight top-left, shade bottom-right; crisp edge where wall meets floor */
+  const arc=(rad,a0,a1,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.arc(200,200,rad,a0,a1);g.stroke()};
+  arc(OR-1,Math.PI*.75,Math.PI*1.75,'rgba(255,255,255,.95)',1.6);arc(OR-.5,-Math.PI*.25,Math.PI*.75,'rgba(110,92,70,.35)',1.2);
+  arc(WR+.6,-Math.PI*.25,Math.PI*.75,'rgba(255,255,255,.9)',1.4);arc(WR+.6,Math.PI*.75,Math.PI*1.75,'rgba(120,100,78,.35)',1.2);
+  arc(PR,0,Math.PI*2,'rgba(120,102,80,.22)',1);
+  const bt=t('brand').toUpperCase();g.font=brandFont(24);g.textAlign='center';g.fillStyle='rgba(255,255,255,.8)';g.fillText(bt,200.8,238.8);g.fillStyle='rgba(165,150,130,.32)';g.fillText(bt,200,238)})}
+function sprite(id){const b=B[id],key=b.img||'svg';let s=SPR[id];if(s&&s.key===key)return s;const im=new Image();
+  if(b.img&&!VEC(b)){im.src=b.img;s={key,im,h:1,photo:b.fx!=='nugget'&&!b.r3}}
+  else{const H=['tassel','heart','charm'].includes(b.fx)?10:b.fx==='bow'?1.7:1.15,R=20,px=Math.round(H*R*8);
+    const defs=[...new Set([id,'pl8','sp4g','sp4s'])].map(i=>{const c=B[i].c;return `<radialGradient id="g_${i}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`}).join('');
+    const body=bead(b,R,3,Math.PI/2).replace(/<ellipse[^>]*fill="#000"[^>]*\/>/,'');
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${-H*R} ${-H*R} ${2*H*R} ${2*H*R}"><defs>${defs}</defs>${body}</svg>`);s={key,im,h:H,photo:false}}
+  im.onload=()=>kick();SPR[id]=s;return s}
+let AC=null,lastClk=0;const audioInit=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}};
+function clink(v){if(!AC||reduce)return;const t=AC.currentTime;if(t-lastClk<.04)return;lastClk=t;try{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=2400+Math.random()*1800;g.gain.setValueAtTime(Math.min(.09,v/5000),t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.1)}catch(e){}}
+function setStrand(arr){const pool=new Map();keys.forEach((k,i)=>{const id=st.strand[i];if(!pool.has(id))pool.set(id,[]);pool.get(id).push(k)});
+  st.strand=arr.slice();keys=arr.map(id=>pool.get(id)?.shift()||newKey())}
+function toSvg(cx,cy){const r=tray.getBoundingClientRect();if(!r.width)return{x:200,y:200};return{x:(cx-r.left)/r.width*400,y:(cy-r.top)/r.height*400}}
+const PEND=id=>['tassel','heart','charm'].includes(B[id].fx);
+function sync(){const lay=tlay(st.strand,targetR()),live=new Set(keys);kT=lay.k;thrT=lay.R;
+  keys.forEach((k,i)=>{let b=bodies.get(k);const p=lay.pos[i];
+    if(!b){const sp=spawn.get(k);spawn.delete(k);b={k,id:st.strand[i],x:200,y:200,vx:0,vy:0,a:Math.random()*6.283,s:0,ts:1,r:0,dead:false};
+      if(sp&&st.closed){const d=Math.hypot(sp.x-200,sp.y-200);const m=d>196?196/d:1;b.x=200+(sp.x-200)*m;b.y=200+(sp.y-200)*m;b.s=.6}
+      else if(sp){const d=Math.hypot(sp.x-200,sp.y-200)||1,ux=(sp.x-200)/d,uy=(sp.y-200)/d;
+        if(!sp.toss&&d<PR-8){b.x=sp.x;b.y=sp.y;b.s=.7}
+        else{b.x=200+ux*(PR-14);b.y=200+uy*(PR-14);const v=360+Math.random()*240,w=(Math.random()-.5)*300;b.vx=-ux*v-uy*w;b.vy=-uy*v+ux*w;b.s=.55}}
+      else if(st.closed){b.x=p.x;b.y=p.y}
+      else{const a=Math.random()*6.283,q=Math.sqrt(Math.random())*(PR-30);b.x=200+Math.cos(a)*q;b.y=200+Math.sin(a)*q}
+      bodies.set(k,b)}
+    b.id=st.strand[i];b.tx=p.x;b.ty=p.y;b.th=p.th;b.dead=false;b.ts=1});
+  bodies.forEach((b,k)=>{if(!live.has(k)){b.dead=true;b.ts=0}});kick()}
+function scatter(){bodies.forEach(b=>{const a=Math.random()*6.283,s=140+Math.random()*280;b.vx=Math.cos(a)*s+(b.x-200)*1.2;b.vy=Math.sin(a)*s+(b.y-200)*1.2});kick()}
+function roll(b,dx,dy){b.a+=(dx-dy)*.72/Math.max(b.r,2)}
+function step(list,h){let moving=false;
+  for(const b of list){if(isDrag(b))continue;b.x+=b.vx*h;b.y+=b.vy*h;roll(b,b.vx*h,b.vy*h);
+    const sp=Math.hypot(b.vx,b.vy);if(sp>0){const ns=Math.max(0,sp-(sp*1.9+16)*h);b.vx*=ns/sp;b.vy*=ns/sp}if(sp>2)moving=true}
+  for(let i=0;i<list.length;i++){const A=list[i];for(let j=i+1;j<list.length;j++){const C=list[j];let dx=C.x-A.x,dy=C.y-A.y,d=Math.hypot(dx,dy);const m=A.r+C.r;if(d>=m||m<=0)continue;
+    if(d<1e-3){dx=Math.random()-.5;dy=Math.random()-.5;d=Math.hypot(dx,dy)}const nx=dx/d,ny=dy/d,ov=m-d,ia=isDrag(A)?0:1/(A.r*A.r+1),ib=isDrag(C)?0:1/(C.r*C.r+1),it=ia+ib;if(!it)continue;
+    A.x-=nx*ov*ia/it;A.y-=ny*ov*ia/it;C.x+=nx*ov*ib/it;C.y+=ny*ov*ib/it;
+    const rv=(C.vx-A.vx)*nx+(C.vy-A.vy)*ny;if(rv<0){const jj=-1.62*rv/it;A.vx-=jj*ia*nx;A.vy-=jj*ia*ny;C.vx+=jj*ib*nx;C.vy+=jj*ib*ny;if(-rv>45)clink(-rv)}}}
+  for(const b of list){if(isDrag(b))continue;const dx=b.x-200,dy=b.y-200,d=Math.hypot(dx,dy),lim=PR-b.r;
+    if(d>lim&&d>0){const nx=dx/d,ny=dy/d;b.x=200+nx*lim;b.y=200+ny*lim;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.5*vn*nx;b.vy-=1.5*vn*ny;b.vx*=.96;b.vy*=.96;if(vn>70)clink(vn*.6)}}}
+  return moving}
+function kick(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(frame)}}
+function frame(t){const dt=Math.min(.05,Math.max(.001,(t-lastT)/1000));lastT=t;const ea=reduce?1:1-Math.pow(.82,dt*60);let busy=false;
+  kCur+=(kT-kCur)*ea;thrR+=(thrT-thrR)*ea;const to=st.closed&&keys.length?1:0;thrO+=(to-thrO)*ea;
+  if(Math.abs(kT-kCur)>.003||Math.abs(thrT-thrR)>.1||Math.abs(to-thrO)>.01)busy=true;
+  const list=[...bodies.values()];
+  if(drag&&drag.on){const b=drag.b,ax=drag.px-b.x,ay=drag.py-b.y;b.vx=b.vx*.5+ax/dt*.5;b.vy=b.vy*.5+ay/dt*.5;roll(b,ax,ay);b.x=drag.px;b.y=drag.py;busy=true}
+  for(const b of list){const ds=b.ts-b.s;if(Math.abs(ds)>.005){b.s+=ds*Math.min(1,ea*1.3);busy=true}else b.s=b.ts;b.r=B[b.id].d/2*kCur*b.s}
+  const live=list.filter(b=>!b.dead);
+  if(st.closed){for(const b of live){if(isDrag(b))continue;const dx=(b.tx-b.x)*ea,dy=(b.ty-b.y)*ea;b.x+=dx;b.y+=dy;b.vx=b.vy=0;
+      if(PEND(b.id)){let d=(b.th-Math.PI/2)-b.a;d=Math.atan2(Math.sin(d),Math.cos(d));b.a+=d*ea}
+      else{/* strung: the drill hole (horizontal in every bead image) follows the cord, i.e. the tangent; a hole has no front, so turn by at most 90° */
+        let d=(b.th+Math.PI/2)-b.a;d=Math.atan2(Math.sin(d),Math.cos(d));if(d>Math.PI/2)d-=Math.PI;else if(d<-Math.PI/2)d+=Math.PI;b.a+=d*ea;if(Math.abs(d)>.01)busy=true}if(Math.abs(dx)+Math.abs(dy)>.02)busy=true}}
+  else{const N=4;for(let s=0;s<N;s++)if(step(live,dt/N))busy=true}
+  for(const b of list)if(b.dead&&b.s<.03)bodies.delete(b.k);
+  draw();raf=busy?requestAnimationFrame(frame):0}
+function draw(){const W=tray.width;if(!W)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,W);if(!PLATE||PLATE.width!==W)buildPlate(W);ctx.drawImage(PLATE,0,0);const s=W/400;ctx.setTransform(s,0,0,s,0,0);
+  if(dropHi){ctx.strokeStyle='rgba(200,66,63,.45)';ctx.lineWidth=3;circ(ctx,200,200,PR+1);ctx.stroke()}
+  if(drag&&drag.out){ctx.strokeStyle='rgba(200,66,63,.55)';ctx.setLineDash([6,6]);ctx.lineWidth=2;circ(ctx,200,200,189);ctx.stroke();ctx.setLineDash([])}
+  if(!keys.length){ctx.fillStyle='#55574f';ctx.font='600 16px Inter,"Noto Sans SC",sans-serif';ctx.textAlign='center';ctx.fillText(t('trayEmpty'),200,176)}
+  if(thrO>.02){ctx.strokeStyle=`rgba(140,125,105,${.6*thrO})`;ctx.lineWidth=1.3;circ(ctx,200,200,thrR);ctx.stroke()}
+  const list=[...bodies.values()].sort((a,b)=>isDrag(a)-isDrag(b));
+  for(const b of list){const r=b.r;if(r<.3)continue;const L=isDrag(b)?1:0;ctx.globalAlpha=Math.min(1,b.s)*(L&&drag.out?.5:1);ctx.drawImage(SHADOW,b.x+r*(.18+L*.45)-r*1.3,b.y+r*(.3+L*.7)-r*1.3,r*2.6,r*2.6)}
+  for(const b of list){const r=b.r*(isDrag(b)?1.12:1);if(r<.3)continue;const sp=sprite(b.id);ctx.globalAlpha=b.dead?Math.max(0,b.s):(isDrag(b)&&drag.out?.5:1);
+    if(sp.im.complete&&sp.im.naturalWidth){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);const h=sp.h*r;ctx.drawImage(sp.im,-h,-h,2*h,2*h);ctx.restore();if(sp.photo)ctx.drawImage(SHADE,b.x-r,b.y-r,2*r,2*r)}
+    else{ctx.fillStyle=B[b.id].c[1];circ(ctx,b.x,b.y,r);ctx.fill()}}
+  ctx.globalAlpha=1;const sb=sel!=null&&bodies.get(keys[sel]);if(sb){ctx.strokeStyle='#c8423f';ctx.lineWidth=2.5;circ(ctx,sb.x,sb.y,sb.r+4);ctx.stroke()}}
+function drawTray(){for(const k in SPR)delete SPR[k];kick()}
+const roT=new ResizeObserver(()=>{const w=Math.round(tray.clientWidth*(window.devicePixelRatio||1));if(w&&tray.width!==w){tray.width=tray.height=w;draw()}});roT.observe(tray);
+const animTo=sync;
+let shownP=0,pRaf=0;
+function tweenPrice(to){const from=shownP,t0=performance.now();cancelAnimationFrame(pRaf);const step=t=>{const u=reduce?1:Math.min(1,(t-t0)/380);shownP=from+(to-from)*(1-(1-u)**3);$('sPrice').textContent=fmt(shownP);if(u<1)pRaf=requestAnimationFrame(step)};pRaf=requestAnimationFrame(step)}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}};
+function stats(){const s=st.strand;tweenPrice(sumP(s));$('sCount').textContent=t('beadsN',{n:s.length})+' · '+sumD(s)+' mm';
+  $('sNet').textContent=st.closed&&s.length?t('net',{v:f(netCm(s))+' cm'}):t('netPending');
+  $('wristBtn').textContent=st.wrist?t('wrist',{v:f(st.wrist)+' cm'}):t('wristUnset');
+  const m=$('fitMsg');m.className='fitmsg';
+  if(!st.wrist||!s.length){m.textContent=st.wrist?'':t('fitNeed');}
+  else{const diff=netCm(s)-st.wrist,d=avgD(s)/10;
+    if(diff<.3){m.textContent=t('fitTight',{n:Math.max(1,Math.ceil((.6-diff)/d))});}
+    else if(diff>1.6){m.textContent=t('fitLoose',{n:Math.max(1,Math.floor((diff-.8)/d))});}
+    else{m.textContent=t('fitOk');m.className='fitmsg ok'}}
+  const sb=$('selBar');if(sel!=null&&s[sel]){sb.hidden=false;$('selName').textContent=t('selected',{n:nm(B[s[sel]])+' '+B[s[sel]].d+' mm'})}else{sb.hidden=true;sel=null}
+  $('closeBtn').textContent=st.closed?t('scatter'):t('strIt')}
+function refresh(){stats();sync();updCounts();save()}
+function ins(i,id,from){const k=newKey();st.strand.splice(i,0,id);keys.splice(i,0,k);if(from)spawn.set(k,from)}
+function rm(i){st.strand.splice(i,1);keys.splice(i,1);if(st.strand.length<8)st.closed=false}
+function add(id,fromEl,at){push();const i=at??(sel!=null?sel+1:st.strand.length);let from=null;
+  if(fromEl){const r=fromEl.getBoundingClientRect();from=toSvg(r.left+r.width/2,r.top+r.height/2);from.toss=true}
+  audioInit();ins(i,id,from);if(sel!=null&&at==null)sel=i;buzz();refresh()}
+function minus(id){const i=st.strand.lastIndexOf(id);if(i<0)return;push();rm(i);sel=null;refresh()}
+function updCounts(){if(sub==='__use')return renderGrid();document.querySelectorAll('#grid .item').forEach(el=>{const n=st.strand.filter(x=>x===el.dataset.id).length,u=el.querySelector('.use');u.textContent=n?t('used',{n}):'';el.classList.toggle('used',n>0)})}
+function slotAt(x,y,skip){const a=(Math.atan2(y-200,x-200)+Math.PI/2+Math.PI*4)%(Math.PI*2);let j=0;
+  keys.forEach((k,i)=>{if(i===skip)return;const n=bodies.get(k);if(!n||n.th==null)return;const b=(n.th+Math.PI/2+Math.PI*4)%(Math.PI*2);if(b<a)j++});return j}
+
+/* catalogue */
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat&&!q?'on':''}">${t('cat_'+c[0])}</button>`).join('');
+  $('tones').innerHTML=`<span class="note">${t('tones')}</span>`+TONES.map(x=>`<button data-t="${x[0]}" title="${toneN(x[0])}" aria-label="${toneN(x[0])}" class="${x[0]===tone?'on':''}" style="background:${x[1]}"></button>`).join('')+(tone?`<button data-t="" class="ghost" style="width:auto;height:30px;min-height:0;padding:0 10px;box-shadow:none;font-size:13px">${t('clearF')}</button>`:'');
+  const c=CATS.find(x=>x[0]===cat);$('subs').innerHTML=[['__use',t('inUse')],['',t('all')],...c[2].map(x=>[x,subN(x)])].map(x=>`<button data-s="${x[0]}" class="${x[0]===sub?'on':''}">${x[1]}</button>`).join('')}
+function renderGrid(){let items;
+  if(q){const k=q.toLowerCase();items=MLIST.filter(m=>[m.n,m.en,m.de,m.sub,subN(m.sub)].some(s=>s.toLowerCase().includes(k))).map(m=>B[m.cur])}
+  else if(sub==='__use')items=LIST.filter(b=>st.strand.includes(b.id));
+  else items=MLIST.filter(m=>m.cat===cat&&(!sub||m.sub===sub)).map(m=>B[m.cur]);
+  if(tone)items=items.filter(b=>b.tone===tone);
+  $('grid').innerHTML=items.length?items.map(b=>{const n=st.strand.filter(x=>x===b.id).length,vs=MAT[b.m].vs;
+    const N=nm(b);return `<div class="item${n?' used':''}" data-id="${b.id}"><button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small>${b.d} mm · ${fmt(b.p)}</small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`}
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;sub='';q='';$('q').value='';renderCats();renderGrid()};
+$('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;renderCats();renderGrid()};
+$('tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t===tone?'':b.dataset.t;renderCats();renderGrid()};
+$('q').oninput=e=>{q=e.target.value.trim();renderCats();renderGrid()};
+let noClick=false;
+$('grid').onclick=e=>{if(noClick){noClick=false;return}const z=e.target.closest('[data-sz]');if(z){MAT[B[z.dataset.sz].m].cur=z.dataset.sz;renderGrid();return}const a=e.target.closest('[data-add]'),m=e.target.closest('[data-minus]');
+  if(a){const it=a.closest('.item');add(a.dataset.add,it.querySelector('.pic svg'));it.classList.remove('pop');void it.offsetWidth;it.classList.add('pop')}if(m)minus(m.dataset.minus)};
+/* drag from catalogue onto the tray (mouse / pen) */
+let cd=null;const ghost=$('ghost');
+$('grid').addEventListener('pointerdown',e=>{const p=e.target.closest('.pic');if(!p||e.pointerType==='touch'||e.button)return;cd={id:p.dataset.add,x0:e.clientX,y0:e.clientY,on:false}});
+addEventListener('pointermove',e=>{if(!cd)return;if(!cd.on&&Math.hypot(e.clientX-cd.x0,e.clientY-cd.y0)>6){cd.on=true;const b=B[cd.id],r=b.d/2*kCur*tray.getBoundingClientRect().width/400;
+    ghost.innerHTML=`<svg viewBox="${-r*1.6} ${-r*1.6} ${r*3.2} ${r*3.2}" width="${r*3.2}" height="${r*3.2}">${bead(b,r,7,Math.PI/2)}</svg>`;ghost.hidden=false;document.body.classList.add('dragging')}
+  if(cd.on){ghost.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;const p=toSvg(e.clientX,e.clientY),on=Math.hypot(p.x-200,p.y-200)<PR;if(on!==dropHi){dropHi=on;draw()}}});
+addEventListener('pointerup',e=>{if(!cd)return;const c=cd;cd=null;if(!c.on)return;noClick=true;setTimeout(()=>noClick=false,50);ghost.hidden=true;document.body.classList.remove('dragging');dropHi=false;draw();
+  const p=toSvg(e.clientX,e.clientY);if(Math.hypot(p.x-200,p.y-200)<PR){sel=null;push();audioInit();ins(st.closed?slotAt(p.x,p.y):st.strand.length,c.id,p);buzz();refresh()}});
+
+/* tray: tap to select, grab & throw (loose) or reorder (strung), drag off the plate to remove, tap empty plate to nudge */
+function hit(p){let best=null;bodies.forEach(b=>{if(!b.dead&&Math.hypot(p.x-b.x,p.y-b.y)<=b.r+3)best=b});return best}
+tray.addEventListener('pointerdown',e=>{audioInit();const p=toSvg(e.clientX,e.clientY),b=hit(p);
+  if(!b){if(!st.closed&&Math.hypot(p.x-200,p.y-200)<PR){bodies.forEach(o=>{const dx=o.x-p.x,dy=o.y-p.y,d=Math.hypot(dx,dy)+6,f=Math.max(0,1-d/130)*560;o.vx+=dx/d*f;o.vy+=dy/d*f});kick()}
+    if(sel!=null){sel=null;stats();kick()}return}
+  drag={b,k:b.k,x0:e.clientX,y0:e.clientY,on:false,out:false,ox:b.x-p.x,oy:b.y-p.y,px:b.x,py:b.y};tray.setPointerCapture(e.pointerId);e.preventDefault()});
+tray.addEventListener('pointermove',e=>{const p=toSvg(e.clientX,e.clientY);
+  if(!drag){tray.style.cursor=hit(p)?'grab':'default';return}
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<5)return;drag.on=true;push();sel=null;stats();tray.style.cursor='grabbing'}
+  drag.px=p.x+drag.ox;drag.py=p.y+drag.oy;drag.out=Math.hypot(p.x-200,p.y-200)>PR+16;
+  if(st.closed&&!drag.out){const i=keys.indexOf(drag.k),j=slotAt(p.x,p.y,i);if(j!==i){keys.splice(i,1);const id=st.strand.splice(i,1)[0];keys.splice(j,0,drag.k);st.strand.splice(j,0,id);sync()}}kick()});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;tray.style.cursor='default';
+  if(!d.on){const i=keys.indexOf(d.k);sel=sel===i?null:i;buzz();stats();kick();return}
+  if(d.out){rm(keys.indexOf(d.k));toast(t('removed'))}
+  else{const b=d.b,sp=Math.hypot(b.vx,b.vy);if(sp>1500){b.vx*=1500/sp;b.vy*=1500/sp}if(Math.hypot(b.x-200,b.y-200)>PR-b.r){const a=Math.atan2(b.y-200,b.x-200);b.x=200+Math.cos(a)*(PR-b.r);b.y=200+Math.sin(a)*(PR-b.r)}}
+  buzz();refresh()};
+/* phone: material sheet slides up over the tray */
+const sheet=$('sheet'),handle=$('handle');let hy=null;
+const setSheet=o=>{sheet.classList.toggle('open',o);$('handleTxt').textContent=o?t('sheetClose'):t('sheetOpen')};
+handle.addEventListener('pointerdown',e=>{hy=e.clientY;handle.setPointerCapture(e.pointerId)});
+handle.addEventListener('pointerup',e=>{if(hy==null)return;const dy=e.clientY-hy;hy=null;setSheet(dy<-15?true:dy>15?false:!sheet.classList.contains('open'))});
+tray.addEventListener('pointerdown',()=>{if(sheet.classList.contains('open'))setSheet(false)},true);
+tray.addEventListener('pointerup',endDrag);tray.addEventListener('pointercancel',endDrag);
+$('selBar').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m||sel==null)return;
+  if(m==='x'){sel=null}else if(m==='del'){push();rm(sel);sel=null}
+  else{const j=sel+ +m;if(j>=0&&j<st.strand.length){push();[st.strand[sel],st.strand[j]]=[st.strand[j],st.strand[sel]];[keys[sel],keys[j]]=[keys[j],keys[sel]];sel=j}}refresh()};
+addEventListener('keydown',e=>{if(location.hash!=='#diy'||e.target.closest('input,dialog'))return;
+  if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('undoBtn').click();return}
+  if(sel==null)return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();push();rm(sel);sel=null;refresh()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();$('selBar').querySelector(`[data-m="${e.key==='ArrowLeft'?-1:1}"]`).click()}
+  if(e.key==='Escape'){sel=null;stats();kick()}});
+$('undoBtn').onclick=()=>{if(!hist.length)return toast(t('noUndo'));setStrand(JSON.parse(hist.pop()));sel=null;if(st.strand.length<8)st.closed=false;refresh()};
+$('clearBtn').onclick=()=>{if(!st.strand.length)return;push();setStrand([]);st.closed=false;sel=null;refresh();toast(t('cleared'))};
+$('closeBtn').onclick=()=>{if(!st.closed&&st.strand.length<8)return toast(t('need8'));st.closed=!st.closed;sel=null;buzz();audioInit();refresh();if(!st.closed)scatter()};
+$('saveBtn').onclick=()=>{if(!st.strand.length)return toast(t('emptyTray'));st.saved.unshift({n:t('myDesign',{n:st.saved.length+1}),s:st.strand.slice(),t:new Date().toLocaleDateString({en:'en-US',de:'de-DE',zh:'zh-CN'}[lang])});save();toast(t('saved'))};
+$('boxBtn').onclick=()=>{const tn=TONES[Math.random()*TONES.length|0][0];let pool=LIST.filter(b=>b.def&&b.tone===tn&&!['acc','free'].includes(b.cat));if(pool.length<2)pool=LIST.filter(b=>b.def&&b.cat==='crystal');
+  const a=pool[Math.random()*pool.length|0].id,b=pool[Math.random()*pool.length|0].id,sp=Math.random()<.5?'sp4s':'sp4g';
+  push();setStrand([]);sync();setStrand(fit([a,a,b,sp],null,(st.wrist||16)*10+Math.PI*8+6));keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=true;sel=null;refresh();toast(t('blindGot',{t:toneN(tn)}))};
+/* a cart line keeps the community design it came from only while the beads still match it exactly */
+const refNow=()=>st.ref&&canon(st.strand)===st.ref.k?st.ref.id:null;
+$('addCart').onclick=()=>{if(st.strand.length<8)return toast(t('order8'));const ref=refNow(),d=ref&&COMM.byId(ref);st.cart.push({n:d?dName(d):null,s:st.strand.slice(),q:1,ref});save();cartBadge();toast(t('addedCart'))};
+
+/* dialogs */
+const dlg=$('dlg');
+function wristDlg(){let v=st.wrist||16;$('dlgBody').innerHTML=`<h3>${t('wristT')}</h3><p class="note" style="margin:0">${t('wristP')}</p><div class="wr"><button class="ic" data-w="-.5" aria-label="−">−</button><output id="wv">${f(v)}</output><button class="ic" data-w=".5" aria-label="+">+</button></div><p class="note" id="wvi" style="text-align:center;margin:-6px 0 8px">${cmS(v)}</p><input type="range" id="wrng" min="12" max="22" step=".5" value="${v}" aria-label="${t('wristT')}"><div style="display:flex;gap:8px;margin-top:16px"><button class="pill" data-ok style="flex:1">${t('ok')}</button><button class="ghost" data-clr>${t('clrSet')}</button></div>`;
+  const set=x=>{v=Math.min(22,Math.max(12,x));$('wv').textContent=f(v);$('wvi').textContent=cmS(v);$('wrng').value=v};
+  $('dlgBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)set(v+ +b.dataset.w);if('ok'in b.dataset){st.wrist=v;dlg.close();refresh();renderMe()}if('clr'in b.dataset){st.wrist=null;dlg.close();refresh();renderMe()}};
+  $('wrng').oninput=e=>set(+e.target.value);dlg.showModal()}
+$('wristBtn').onclick=wristDlg;$('meWristBtn').onclick=wristDlg;
+const okDlg=(h,body)=>{$('dlgBody').innerHTML=`<h3>${h}</h3>${body}<button class="pill" data-x>${t('okay')}</button>`;$('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close()};dlg.showModal()};
+$('guideBtn').onclick=()=>okDlg(t('guideT'),`<ol style="padding-left:20px;margin:0 0 18px">${tl('guideL').map(x=>`<li style="margin-bottom:6px">${x}</li>`).join('')}</ol>`);
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+/* galleries, cart, account */
+/* ================= community =================
+   Data layer: COMM.list() merges the studio's official designs with community posts.
+   Prototype stores posts in this browser (st.mine); at launch swap COMM for a shared backend. */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* a bracelet is a ring: the same beads rotated or flipped are the same design, and the same
+   repeating unit at another wrist size is the same design too */
+function unitOf(s){const n=s.length;for(let p=1;p<=n/2;p++){if(n%p)continue;let ok=true;for(let i=0;i<n&&ok;i++)ok=s[i]===s[(i+p)%n];if(ok)return s.slice(0,p)}return s.slice()}
+function canon(s){const u=unitOf(s),n=u.length,r=u.slice().reverse();let best=null;
+  for(const a of [u,r])for(let i=0;i<n;i++){const k=a.slice(i).concat(a.slice(0,i)).join(',');if(best===null||k<best)best=k}return best}
+const OFF=DESIGNS.map((d,i)=>({id:'o'+i,n:d.n,s:d.s,st:'off',by:'studio',at:0,likes:[40,36,29,33,22,18,25,15][i]||10}));
+const COMM={
+  list(){return OFF.concat(st.mine.map(d=>({...d,by:'me'})))},
+  byId(id){return this.list().find(d=>d.id===id)},
+  dupOf(s){const k=canon(s);return this.list().find(d=>canon(d.s)===k)},
+  publish(o){st.mine.unshift(o);save()},
+  remove(id){st.mine=st.mine.filter(d=>d.id!==id);save()}};
+const dName=d=>d.st==='off'?dN(d.n):d.n;
+const likeN=d=>(d.likes||0)+(st.likes.includes(d.id)?1:0);
+const badge=d=>d.st==='off'?`<span class="badge off">${t('bOff')}</span>`:d.st==='cert'?`<span class="badge cert">${t('bCert')}</span>`:`<span class="badge draft">${t('bDraft')}</span>`;
+function card(d){const from=d.from&&COMM.byId(d.from);const rep=st.reports.some(r=>r.id===d.id);
+  return `<div class="work glass"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
+  <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
+  <div class="by"><span>${d.by==='studio'?esc(t('brand'))+' · '+t('byStudio'):t('byMe')}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${f(netCm(d.s))} cm</span></div>
+  ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note" style="margin:0">${esc(d.story)}</p>`:''}
+  <div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="heart${st.likes.includes(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${st.likes.includes(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div>
+  ${d.by==='me'||d.st==='off'?'':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}</div>`}
+let itag='',isort='hot';
+function renderInspo(){let L=COMM.list();
+  if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
+  L.sort(isort==='new'?(a,b)=>b.at-a.at:(a,b)=>likeN(b)-likeN(a)||b.at-a.at);
+  $('inspoGal').innerHTML=L.length?L.map(card).join(''):`<div class="box glass note">${t('noPub')}</div>`;
+  $('homeGal').innerHTML=COMM.list().sort((a,b)=>likeN(b)-likeN(a)).slice(0,4).map(card).join('')}
+const segPick=(el,b)=>[...el.children].forEach(x=>x.classList.toggle('on',x===b));
+$('inspoSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;itag=b.dataset.t;segPick($('inspoSeg'),b);renderInspo()};
+$('sortSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;isort=b.dataset.s;segPick($('sortSeg'),b);renderInspo()};
+/* one-click copy: repeat the design's unit to fit the buyer's wrist */
+function copyDesign(d){const u=unitOf(d.s),periodic=u.length<d.s.length;let s=d.s.slice();
+  if(st.wrist&&periodic){s=fit(u,null,st.wrist*10+Math.PI*avgD(u)+6)}
+  push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=true;sel=null;st.from=d.id;st.ref={id:d.id,k:canon(d.s)};save();location.hash='diy';
+  toast(!periodic?t('copiedIrr',{n:dName(d)}):st.wrist?t('copied',{n:dName(d),w:cmS(st.wrist),c:s.length}):t('copiedNo',{n:dName(d)}))}
+function reportDlg(d){$('dlgBody').innerHTML=`<h3>${t('repH')}</h3><p class="note" style="margin:0">${esc(dName(d))}</p>${tl('repR').map((r,i)=>`<label class="fld" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="radio" name="rr" value="${i}" ${i?'':'checked'} style="width:auto">${r}</label>`).join('')}<label class="fld"><span>${t('repNote')}</span><textarea id="rn" maxlength="200"></textarea></label><div class="dlgacts"><button class="pill" data-go>${t('repGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(e.target.closest('[data-go]')){const r=+($('dlgBody').querySelector('input[name=rr]:checked')?.value||0);st.reports.push({id:d.id,r,note:$('rn').value.slice(0,200),at:Date.now()});save();dlg.close();renderInspo();toast(t('repOk'))}};dlg.showModal()}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-copy],[data-like],[data-rep],[data-try]');if(!el)return;const ds=el.dataset;
+  if(ds.copy){const d=COMM.byId(ds.copy);if(d)copyDesign(d)}
+  else if(ds.try){const d=COMM.byId(ds.try);if(d)tryDlg(d.s,dName(d))}
+  else if(ds.like){const i=st.likes.indexOf(ds.like);i<0?st.likes.push(ds.like):st.likes.splice(i,1);save();renderInspo()}
+  else if(ds.rep){const d=COMM.byId(ds.rep);if(d)reportDlg(d)}});
+/* publish from the design page */
+$('pubBtn').onclick=()=>{if(!st.closed||st.strand.length<8)return toast(t('pubNeed'));
+  const dup=COMM.dupOf(st.strand);if(dup)return okDlg(t('pubH'),`<p>${esc(t('pubDup',{n:dName(dup)}))}</p>`);
+  const from=st.from&&COMM.byId(st.from);
+  $('dlgBody').innerHTML=`<h3>${t('pubH')}</h3>${svgOf(st.strand)}<label class="fld"><span>${t('pubName')}</span><input id="pn" maxlength="20"></label><label class="fld"><span>${t('pubStory')}</span><textarea id="ps" maxlength="120"></textarea></label><label class="fld"><span>${t('pubFrom')}</span><select id="pf"><option value="">${t('pubNone')}</option>${from?`<option value="${from.id}" selected>${esc(dName(from))}</option>`:''}</select></label><div class="dlgacts"><button class="pill" data-go>${t('pubGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  $('dlgBody').querySelector('svg').style.cssText='width:150px;display:block;margin:8px auto';
+  $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(!e.target.closest('[data-go]'))return;const n=$('pn').value.trim();if(!n){$('pn').focus();return toast(t('pubNameNeed'))}
+    const o={id:'m'+Date.now().toString(36),n:n.slice(0,20),story:$('ps').value.trim().slice(0,120),s:st.strand.slice(),from:$('pf').value||null,st:'draft',at:Date.now(),likes:0};
+    COMM.publish(o);dlg.close();renderInspo();renderMe();
+    okDlg(t('pubOk'),`<p><b>${t('certH')}</b></p><p class="note">${t('certP')}</p><ol class="steps3">${tl('certL').map(x=>`<li>${x}</li>`).join('')}</ol>`)};
+  dlg.showModal();setTimeout(()=>$('pn').focus(),50)};
+
+/* ================= AR try-on =================
+   Phone: camera (or a wrist photo) right here. Desktop: a QR code carries the bead order to the phone.
+   The design travels in the link itself (#try=…), so no account or server is needed. */
+const enc=s=>{const o=[];for(let i=0;i<s.length;){let j=i;while(j<s.length&&s[j]===s[i])j++;o.push(j-i>1?s[i]+'*'+(j-i):s[i]);i=j}return o.join('.')};
+const dec=c=>{const o=[];for(const p of String(c).split('.')){const [id,n]=p.split('*');if(!B[id])return null;for(let i=0;i<Math.min(+n||1,60);i++)o.push(id)}return o.length>=4&&o.length<=120?o:null};
+/* where a phone should open the design. Inside the Claude preview the page runs in a sandboxed frame,
+   so point at the public link; on the shop's own domain this is simply the current page. */
+const PUBLIC_URL='https://claude.ai/artifact/GyBP2edeZhfqeucg5rB8G9';
+const framed=(()=>{try{return window.top!==window}catch(e){return true}})();
+const tryLink=s=>(framed?PUBLIC_URL:location.href.split('#')[0])+'#try='+enc(s);
+const isPhone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820;
+let qrLib=null;
+const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';sc.onload=()=>ok(window.qrcode);sc.onerror=()=>{qrLib=null;no()};document.head.append(sc)}));
+let tryMod=null;
+async function runTry(s,mode,file){
+  const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
+  try{tryMod=tryMod||await import('./tryon.js?v=1')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}
+  tryMod.openTryOn({beads,wristMm:(st.wrist||16)*10,mode,file,brand:t('brand'),txt:tl('tryTx')})}
+function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close();
+  const phone=isPhone(),link=tryLink(s);
+  $('dlgBody').innerHTML=`<h3>${t('tryH')}</h3>${name?`<p class="note" style="margin:0 0 6px">${esc(name)}</p>`:''}
+    ${phone?'':`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:10px 0"><div id="qrBox" style="width:164px;height:164px;background:#fff;border-radius:12px;display:grid;place-items:center" aria-label="QR"></div><div><b>${t('tryScan')}</b><p class="note" style="margin:6px 0 0">${t('tryScanP')}</p></div></div>`}
+    <p class="note">${t('tryPriv')}</p>
+    <div class="dlgacts"><button class="pill" data-cam>${phone?t('tryCam'):t('tryDesk')}</button><button class="ghost" data-ph>${t('tryPhoto')}</button></div>
+    <div class="dlgacts" style="margin-top:8px"><button class="ghost" data-link>${t('tryCopy')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  $('dlgBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if('x'in b.dataset)dlg.close();
+    if('cam'in b.dataset){dlg.close();runTry(s,'camera')}
+    if('ph'in b.dataset){dlg.close();runTry(s,'photo')}
+    if('link'in b.dataset){(navigator.clipboard?.writeText(link)||Promise.reject()).then(()=>toast(t('tryCopied')),()=>prompt(t('tryCopy'),link))}};
+  dlg.showModal();
+  if(!phone)loadQR().then(q=>{const g=q(0,'M');g.addData(link);g.make();const box=$('qrBox');if(box)box.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true})}).catch(()=>{const box=$('qrBox');if(box)box.textContent=t('tryQrFail')})}
+$('tryBtn').onclick=()=>tryDlg(st.strand,null);
+function cartBadge(){const n=st.cart.reduce((a,c)=>a+c.q,0);document.querySelectorAll('[data-cartn]').forEach(x=>x.textContent=n||'')}
+const itemName=c=>!c.n||c.n==='自定义手串'?t('custom'):esc(c.n);
+function renderCart(){const L=$('cartList');
+  if(!st.cart.length){L.innerHTML=`<div class="box glass" style="text-align:center;padding:44px"><p class="note">${t('cartEmpty')}</p><a class="pill" href="#diy">${t('goDesign')}</a></div>`;$('cartSum').hidden=true;return}
+  $('cartSum').hidden=false;
+  L.innerHTML=st.cart.map((c,i)=>`<div class="line glass">${svgOf(c.s)}<div><h3>${itemName(c)}</h3><div class="note">${t('beadsN',{n:c.s.length})} · ${t('innerApprox',{v:f(netCm(c.s))+' cm'})}</div><div class="note">${[...new Set(c.s)].map(id=>nm(B[id])).join(' / ')}</div></div><div class="acts"><span class="price">${fmt(sumP(c.s)*c.q)}</span><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div><button class="ghost" data-edit="${i}">${t('edit')}</button><button class="ghost" data-rm="${i}">${t('remove')}</button></div></div>`).join('');
+  const C=CUR[lang],tot=st.cart.reduce((a,c)=>a+sumP(c.s)*c.q,0)*C.r,ship=tot>=C.free?0:C.fee;
+  $('cartSum').innerHTML=`<div><div class="note">${t('sub',{a:fmtL(tot),s:ship?fmtL(ship):t('freeShip')})} ${t('freeOver',{x:fmtL(C.free)})}</div><span class="price">${t('total',{x:fmtL(tot+ship)})}</span></div><button class="pill" id="payBtn">${t('checkout')}</button>`;
+  $('payBtn').onclick=()=>{$('dlgBody').innerHTML=`<h3>${t('checkout')}</h3><p>${t('checkoutP')}</p><div class="dlgacts"><button class="pill" data-go>${t('checkoutGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+    $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(!e.target.closest('[data-go]'))return;
+      st.orders.unshift({id:'A'+String(Date.now()).slice(-6),at:Date.now(),status:'paid',items:st.cart.map(c=>({n:c.n,s:c.s,q:c.q,ref:c.ref||null}))});st.cart=[];save();cartBadge();dlg.close();renderCart();toast(t('orderOk'));location.hash='me'};
+    dlg.showModal()}}
+/* receipt: own draft designs in the order become eligible for the photo step. Someone else's verified
+   design would credit its author pending coins here – that needs the shared backend (and excludes self-purchases). */
+function confirmOrder(o){o.status='recv';o.recvAt=Date.now();for(const it of o.items){const d=it.ref&&st.mine.find(x=>x.id===it.ref);if(d&&d.st==='draft')d.recv=true}save();renderMe()}
+const shrink=file=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const m=640,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78))};im.src=fr.result};fr.readAsDataURL(file)});
+$('cartList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.q){const c=st.cart[+d.q];c.q=Math.max(1,c.q+ +d.d)}
+  if(d.rm)st.cart.splice(+d.rm,1);
+  if(d.edit){push();setStrand(st.cart[+d.edit].s);st.closed=true;location.hash='diy'}
+  save();cartBadge();renderCart()};
+function renderMe(){renderPub();
+  $('wallet').innerHTML=`<div class="coin">${st.coins.bal}</div><p style="margin:4px 0 10px">${t('coinsBal',{n:st.coins.bal})} · ${t('coinsPend',{n:st.coins.pend})}</p><p class="note" style="margin:0">${t('coinRule')}</p>`;
+  $('orderList').innerHTML=st.orders.length?st.orders.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:o.id})}</b> · <span class="note">${new Date(o.at).toLocaleDateString()} · ${o.status==='recv'?t('ordRecv'):t('ordPaid')}</span><div class="note">${o.items.map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.status==='paid'?`<button class="ghost" style="margin-top:8px" data-recv="${i}">${t('ordConfirm')}</button>`:''}</div>`).join(''):`<p class="note" style="margin:0">${t('noOrders')}</p>`;
+  $('meWrist').textContent=st.wrist?cmS(st.wrist):t('notSet');const L=$('savedList');
+  L.innerHTML=st.saved.length?st.saved.map((d,i)=>`<div class="line glass">${svgOf(d.s)}<div><h3>${d.n}</h3><div class="note">${d.t} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))}</div></div><div class="acts"><button class="ghost" data-load="${i}">${t('load')}</button><button class="ghost" data-del="${i}">${t('remove')}</button></div></div>`).join(''):`<div class="box glass note">${t('noSaved')}</div>`}
+function renderPub(){const L=$('pubList');
+  L.innerHTML=st.mine.length?st.mine.map(d=>{const ordered=st.orders.some(o=>o.items.some(it=>it.ref===d.id)),done=[ordered,!!d.recv,d.st==='cert'];
+    const act=d.st==='cert'?`<span class="badge cert">${t('certOk')}</span>`:d.recv?`<label class="pill" style="cursor:pointer">${t('upPhoto')}<input type="file" accept="image/*" data-photo="${d.id}" hidden></label>`:ordered?'':`<button class="ghost" data-ordme="${d.id}">${t('orderMine')}</button>`;
+    return `<div class="line glass">${svgOf(d.s)}<div><h3>${esc(d.n)}</h3><div class="note">${badge(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))} · ♥ ${likeN(d)}</div>${d.st==='cert'?'':`<ol class="steps3" style="margin:8px 0 0;font-size:13px">${tl('certL').map((x,i)=>`<li class="${done[i]?'ok':''}">${done[i]?'✓ ':''}${x}</li>`).join('')}</ol>`}</div><div class="acts">${act}<button class="ghost" data-delpub="${d.id}">${t('delPub')}</button></div></div>`}).join(''):`<div class="box glass note">${t('noPub')}</div>`}
+$('pubList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+  if(ds.ordme){const d=st.mine.find(x=>x.id===ds.ordme);if(!d)return;st.cart.push({n:d.n,s:d.s.slice(),q:1,ref:d.id});save();cartBadge();location.hash='cart'}
+  if(ds.delpub){const d=st.mine.find(x=>x.id===ds.delpub);if(d&&confirm(t('delQ',{n:d.n}))){COMM.remove(d.id);renderMe();renderInspo()}}};
+$('pubList').onchange=async e=>{const inp=e.target.closest('[data-photo]');if(!inp||!inp.files[0])return;const d=st.mine.find(x=>x.id===inp.dataset.photo);if(!d)return;
+  try{d.photo=await shrink(inp.files[0]);d.st='cert';d.certAt=Date.now();save();renderMe();renderInspo();toast(t('certOk'))}catch(x){toast(t('photoBig'))}};
+$('orderList').onclick=e=>{const b=e.target.closest('[data-recv]');if(b){confirmOrder(st.orders[+b.dataset.recv])}};
+$('savedList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.load){push();setStrand(st.saved[+b.dataset.load].s);st.closed=true;location.hash='diy'}
+  if(b.dataset.del){st.saved.splice(+b.dataset.del,1)}save();renderMe()};
+
+/* home */
+const ICONS=[['am10'],['sp4g','pl8','sp4g'],['pq8','pq8','pq8'],['ms8']];
+function renderHome(){$('heroFig').innerHTML=svgOf(DESIGNS[0].s);$('aboutFig').innerHTML=svgOf(DESIGNS[3].s,{mark:false});
+  $('steps').innerHTML=tl('steps').map((s,i)=>`<div class="step glass rv u" style="transition-delay:${i*.08}s"><svg viewBox="-28 -28 56 56">${ICONS[i].map((id,j,a)=>`<g transform="translate(${(j-(a.length-1)/2)*17},0)">${bead(B[id],a.length>1?8:16,j+2,Math.PI/2)}</g>`).join('')}</svg><span class="note">${t('stepN',{n:i+1})}</span><b>${s[0]}</b><span class="note">${s[1]}</span></div>`).join('');
+  watchReveal()}
+const imgs=a=>a.map(src=>`<img src="${src}" alt="" loading="lazy">`).join('');
+/* homepage showcase: real photos only (runs before any 3D render exists) */
+/* only the first-version studio photos, never the mini-program screenshots */
+const ORIG=new Set('ag8 am10 am8 aq8 bd10 ct8 ga6 gp8 gr8 lb8 lp8 lv8 ms8 nu1 nu2 nu3 nu4 ny8 ob10 ob8 pl8 pq10 pq8 pr8 sb8 sd8 sm8 sp4g sp4s te8 tq8 wa14 wq10 wq8'.split(' '));
+const isOrig=src=>ORIG.has(String(src).replace(/^.*\//,'').replace(/\.png.*$/,''));
+function renderShowcase(){const PHOTO=[...new Set(LIST.filter(b=>b.img&&!VEC(b)&&b.fx!=='nugget'&&isOrig(b.img)).map(b=>b.img))];
+  const a=PHOTO.filter((_,i)=>i%2===0),b=PHOTO.filter((_,i)=>i%2);$('marq1').innerHTML=imgs(a.concat(a));$('marq2').innerHTML=imgs(b.concat(b));
+  document.querySelectorAll('.tile').forEach((el,ti)=>{const R=rnd(ti*31+7),ids=[...new Set(LIST.filter(b=>b.cat===el.dataset.cat&&b.img&&!VEC(b)&&isOrig(b.img)).map(b=>b.img))];
+    el.querySelector('.tb').innerHTML=Array.from({length:6},(_,i)=>{const id=ids[i%ids.length],w=18+R()*16;return `<img src="${id}" alt="" style="width:${w}%;left:${(i%3)*33+R()*12-6}%;top:${(i>2?52:-4)+R()*20}%">`}).join('')})}
+renderShowcase();
+document.querySelectorAll('.tile').forEach(el=>{el.onclick=()=>{cat=el.dataset.cat;sub='';q='';$('q').value='';renderCats();renderGrid()}});
+let rotI=0;setInterval(()=>{if(reduce||document.hidden||document.body.className!=='v-home')return;rotI++;const w=tl('rot'),s=document.createElement('span');s.className='in';s.textContent=w[rotI%w.length];$('rotw').replaceChildren(s)},2300);
+
+/* reveal on scroll */
+const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{threshold:.15});
+function watchReveal(){document.querySelectorAll('.rv:not(.in)').forEach(el=>reduce?el.classList.add('in'):ioR.observe(el))}
+
+/* colour of the whole screen follows the section in view */
+let mRaf=0,curBg='';
+function morph(){mRaf=0;const v=$('v-'+(document.body.className.slice(2)||'home'));if(!v)return;
+  let pick=v;const cand=[...v.querySelectorAll('[data-bg]'),document.querySelector('footer')];const lim=innerHeight*.55;
+  for(const el of cand){if(!el.getClientRects().length)continue;if(el.getBoundingClientRect().top<lim)pick=el}
+  const bs=document.body.style;if(curBg!==pick.dataset.bg){curBg=pick.dataset.bg;bs.setProperty('--bg',pick.dataset.bg);bs.setProperty('--ink',pick.dataset.ink);bs.setProperty('--ac',pick.dataset.ac)}
+  $('topBtn').classList.toggle('on',scrollY>500)}
+addEventListener('scroll',()=>{if(!mRaf)mRaf=requestAnimationFrame(morph)},{passive:true});
+$('topBtn').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+/* menu */
+const menu=$('menu'),scrim=$('scrim');
+const setMenu=o=>{menu.classList.toggle('on',o);scrim.classList.toggle('on',o);$('menuBtn').setAttribute('aria-expanded',o);if(o)menu.querySelector('nav a').focus()};
+$('menuBtn').onclick=()=>setMenu(!menu.classList.contains('on'));$('menuX').onclick=()=>setMenu(false);scrim.onclick=()=>setMenu(false);
+menu.querySelector('nav').onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))setMenu(false)});
+
+/* language */
+function applyI18n(){document.documentElement.lang={en:'en',de:'de',zh:'zh-CN'}[lang];document.title=t('docTitle');
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  document.querySelectorAll('[data-ih]').forEach(el=>el.innerHTML=t(el.dataset.ih));
+  document.querySelectorAll('[data-ip]').forEach(el=>el.placeholder=t(el.dataset.ip));
+  document.querySelectorAll('[data-ia]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ia));el.title=t(el.dataset.ia)});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  $('rotw').replaceChildren(Object.assign(document.createElement('span'),{textContent:tl('rot')[rotI%4]}));
+  PLATE=null;renderCats();renderGrid();renderInspo();renderHome();stats();kick();cartBadge();setSheet(sheet.classList.contains('open'));
+  const v=document.body.className;if(v==='v-cart')renderCart();if(v==='v-me')renderMe()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('bead-lang',lang)}catch(x){}applyI18n();toast(b.textContent)});
+document.fonts&&document.fonts.ready.then(()=>{PLATE=null;kick()});
+
+/* router */
+const VIEWS=['home','inspo','diy','cart','me'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.body.className='v-'+v;document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  if(v==='diy'){setSheet(false);stats();animTo();renderGrid()}if(v==='cart')renderCart();if(v==='me')renderMe();if(v==='inspo')renderInspo();
+  scrollTo({top:0,behavior:'instant'});curBg='';morph();watchReveal()}
+addEventListener('hashchange',route);
+let fresh=true;try{fresh=!localStorage.getItem(KEY)}catch(e){}
+if(!st.strand.length&&fresh){st.strand=DESIGNS[1].s.slice(0,9);st.closed=false}
+/* opened from a try-on QR code / link: load that design and offer the try-on straight away */
+let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(decodeURIComponent(m[1]));try{history.replaceState(null,'','#diy')}catch(e){location.hash='diy'}if(tryIn){st.strand=tryIn.slice();st.closed=true}}}
+keys=st.strand.map(newKey);applyI18n();route();
+if(tryIn)setTimeout(()=>tryDlg(tryIn,null),400);
+/* real 3D renders (Three.js) for every material that has no photo yet; vector shapes stay as SVG */
+{const need=MLIST.map(m=>B[m.cur]).filter(b=>!b.img&&!VEC(b)&&!['flower','rondelle'].includes(b.fx));
+  const redraw=()=>{try{drawTray();renderGrid();renderInspo();renderHome()}catch(e){}};
+  if(need.length)import('./bead3d.js?v=11').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
+}
+</script>
+</body>
+</html>
