@@ -1,0 +1,20 @@
+:root{--deep:#24113f;--ink:#2a1a3f;--mute:#6b5a80;--ac:#8a5cd6;--bg:#f6efe6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans SC",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+header a{color:var(--deep);font-weight:700;text-decoration:none}
+.lang{display:flex;gap:6px}
+.lang button{border:1px solid #d8cde6;background:#fff;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+h1{font:800 clamp(36px,7vw,56px)/1 "Barlow Condensed","Noto Sans SC",sans-serif;text-transform:uppercase;margin:0 0 8px;color:var(--deep)}
+h2{font-size:20px;margin:34px 0 8px;color:var(--deep)}
+h3{font-size:17px;margin:22px 0 6px;color:var(--deep)}
+p,li{margin:0 0 10px}
+ul{padding-left:20px}
+.stand{color:var(--mute);font-size:14px}
+.box{background:#fff;border-radius:14px;padding:14px 18px;margin:12px 0}
+a{color:var(--ac)}
+nav.legal{display:flex;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:16px;border-top:1px solid #e2d8cc;font-size:14px}
+[data-l]{display:none}
+[data-l].on{display:block}
