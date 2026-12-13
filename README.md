@@ -1,4 +1,4 @@
-# Lumora · 光语晶坊
+﻿# Lumora · 光语晶坊
 
 Crystal bead bracelet shop: design on a physics bead plate, community designs and AR try-on, in EN / DE / ZH.
 
@@ -8,4 +8,6 @@ Crystal bead bracelet shop: design on a physics bead plate, community designs an
 - `beads/`: bead photos
 - `catalog.csv` + `tools/build_catalog.ps1`: the material list and the script that writes it into `index.html`
 
-Every push to `main` is published to GitHub Pages by `.github/workflows/pages.yml`.
+Every push to `main` is published automatically by GitHub Pages (Settings → Pages → Deploy from branch: main /root).  
+Live: https://linjun602.github.io/lumora/
+
