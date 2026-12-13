@@ -829,8 +829,113 @@ const brandFont=px=>lang==='zh'?`600 ${px}px "Noto Serif SC",serif`:`800 ${px*1.
 ['la96','配饰','隔珠','通用小隔珠金','Round spacer, gold','Runde Zwischenperle, gold','4','1','黄','#fff4c8 #e0b553 #9a6d17','metal','','la96'],
 ['la97','配饰','隔珠','藏银祥云隔珠','Tibetan silver cloud bead','Tibetsilber-Wolkenperle','11','3','白','#ffffff #c9ced3 #7d858c','metal','','la97'],
 ['la98','配饰','隔珠','藏银棱形隔珠','Tibetan silver diamond bead','Tibetsilber-Rautenperle','9','2.5','白','#ffffff #c9ced3 #7d858c','metal','','la98'],
-['la99','配饰','隔片','金色厚隔片','Thick gold disc','Dicke Goldscheibe','5','1.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la99']];
-const PHOTOS=new Set(['ag8','am10','am8','amu','aq8','bd10','ct8','ga6','gms','gob','gp8','gr8','kun','kya','la01','la02','la03','la04','la05','la06','la07','la08','la09','la10','la11','la12','la13','la14','la15','la16','la17','la18','la19','la20','la21','la22','la23','la24','la25','la26','la27','la28','la29','la30','la31','la32','la33','la34','la35','la36','la37','la38','la39','la40','la41','la42','la43','la44','la45','la46','la47','la48','la49','la50','la51','la52','la53','la54','la55','la56','la57','la58','la59','la60','la61','la62','la63','la64','la65','la66','la67','la68','la69','la70','la71','la72','la73','la74','la75','la76','la77','la78','la79','la80','la81','la82','la83','la84','la85','la86','la87','la88','la89','la90','la91','la92','la93','la94','la95','la96','la97','la98','la99','lb8','ln01','ln02','ln03','ln04','ln05','ln06','ln07','ln08','ln09','ln10','ln11','ln12','lp8','lq','lv8','lx01','lx02','lx03','lx04','lx05','lx06','lx07','lx08','lx09','lx10','lx11','lx12','lx13','lx14','lx15','lx16','lx17','lx18','lx19','lx20','lx21','lx22','lx23','lx24','lx25','lx26','lx27','lx28','lx29','lx30','lx31','lx32','lx33','lx34','ms8','nu1','nu2','nu3','nu4','ny8','ob10','ob8','pl8','pq10','pq8','pr8','sb8','sd8','sm8','sml','sp4g','sp4s','sun','te8','tq8','wa14','wph','wq10','wq8','wqp']);/*END MATS*/
+['la99','配饰','隔片','金色厚隔片','Thick gold disc','Dicke Goldscheibe','5','1.5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la99'],
+['la100','配饰','磨盒','雪花磨盒','Snowflake bezel bead','Schneeflocken-Fassungsperle','14','5','白','#ffffff #c9ced3 #7d858c','metal','','la100'],
+['la101','配饰','磨盒','椭圆锆石磨盒金','Oval zircon bezel, gold','Ovale Zirkonfassung, gold','12','4','黄','#fff4c8 #e0b553 #9a6d17','metal','','la101'],
+['la102','配饰','磨盒','四叶草磨盒','Clover bezel bead (spins)','Kleeblatt-Fassung (drehbar)','14','8','白','#ffffff #c9ced3 #7d858c','metal','','la102'],
+['la103','配饰','磨盒','椭圆锆石磨盒银','Oval zircon bezel, silver','Ovale Zirkonfassung, silber','12','4','白','#ffffff #c9ced3 #7d858c','metal','','la103'],
+['la104','配饰','磨盒','千层花金','Layered flower bead, gold','Blütenperle, gold','14','8','黄','#fff4c8 #e0b553 #9a6d17','metal','','la104'],
+['la105','配饰','磨盒','葫芦磨盒奶黄','Gourd bezel, cream','Kürbisfassung, creme','13','4','黄','#fff4c8 #e0b553 #9a6d17','metal','','la105'],
+['la106','配饰','磨盒','白水晶五角星','Clear quartz star bezel','Bergkristall-Sternfassung','19','22','白','#ffffff #e4eaee #aab6bd','clear','','la106'],
+['la107','配饰','磨盒','紫锆磨盒','Purple zircon bezel','Lila Zirkonfassung','10','6','紫','#ffffff #c9ced3 #7d858c','metal','','la107'],
+['la108','配饰','磨盒','花型磨盒银','Flower bezel, silver','Blütenfassung, silber','9','4','白','#ffffff #c9ced3 #7d858c','metal','','la108'],
+['la109','配饰','磨盒','葫芦磨盒黄','Gourd bezel, amber','Kürbisfassung, bernstein','13','4','黄','#fff4c8 #e0b553 #9a6d17','metal','','la109'],
+['la110','配饰','磨盒','葫芦磨盒蓝','Gourd bezel, blue','Kürbisfassung, blau','13','4','蓝','#ffffff #c9ced3 #7d858c','metal','','la110'],
+['la111','配饰','磨盒','千层花银','Layered flower bead, silver','Blütenperle, silber','14','8','白','#ffffff #c9ced3 #7d858c','metal','','la111'],
+['la112','配饰','磨盒','粉水晶五角星','Rose quartz star bezel','Rosenquarz-Sternfassung','19','22','粉','#ffe8ee #f4b6c6 #d0849b','clear','','la112'],
+['la113','配饰','磨盒','黄水晶五角星','Citrine star bezel','Citrin-Sternfassung','19','22','黄','#fff5d2 #f0cc66 #c48f22','clear','','la113'],
+['la114','配饰','花托','多角花托金','Star bead cap, gold','Sternkappe, gold','5','5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la114'],
+['la115','配饰','花托','多角花托银','Star bead cap, silver','Sternkappe, silber','5','5','白','#ffffff #c9ced3 #7d858c','metal','','la115'],
+['la116','配饰','花托','小金花花托','Small flower cap, gold','Kleine Blütenkappe, gold','4','1','黄','#fff4c8 #e0b553 #9a6d17','metal','','la116'],
+['la117','配饰','花托','小银花花托','Small flower cap, silver','Kleine Blütenkappe, silber','4','1','白','#ffffff #c9ced3 #7d858c','metal','','la117'],
+['la118','配饰','花托','梅花花托','Plum blossom cap','Pflaumenblüten-Kappe','4','5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la118'],
+['la119','配饰','花托','花瓣锆石花托','Petal zircon cap','Blütenblatt-Zirkonkappe','4','4','黄','#fff4c8 #e0b553 #9a6d17','metal','','la119'],
+['la120','配饰','花托','锆石花托','Zircon bead cap','Zirkon-Perlkappe','4','5','黄','#fff4c8 #e0b553 #9a6d17','metal','','la120'],
+['la121','配饰','跑环','紫水晶跑环','Amethyst bead ring','Amethyst-Perlring','5','20','紫','#eadbff #a57ad6 #5b3790','clear','','la121'],
+['la122','配饰','跑环','透明白跑环','Clear bead ring','Klarer Perlring','6','13','白','#ffffff #e4eaee #aab6bd','clear','','la122'],
+['la123','配饰','跑环','黑曜石跑环','Obsidian bead ring','Obsidian-Perlring','5','13','黑','#5b5e68 #1d1e23 #060608','opaque','','la123'],
+['la124','配饰','跑环','檀木跑环','Sandalwood bead ring','Sandelholz-Perlring','6','13','棕','#ead9c7 #9a785b #553f2e','wood','','la124'],
+['la125','配饰','跑环','冰曜石跑环','Ice obsidian bead ring','Eis-Obsidian-Perlring','5','13','黑','#5b5e68 #1d1e23 #060608','clear','','la125'],
+['la126','配饰','跑环','贝珠跑环','Shell pearl ring','Muschelperlen-Ring','5','13','白','#ffffff #e4eaee #aab6bd','opaque','','la126'],
+['la127','配饰','跑环','海蓝宝跑环','Aquamarine bead ring','Aquamarin-Perlring','5','22','蓝','#e6f4fb #8cc4e0 #3f7fa6','clear','','la127'],
+['la128','配饰','跑环','灰月光跑环','Grey moonstone ring','Grauer Mondstein-Ring','5','24','黑','#5b5e68 #1d1e23 #060608','opaque','','la128'],
+['la129','配饰','跑环','绿纹石跑环','Prehnite bead ring','Prehnit-Perlring','6','13','绿','#e8f3e2 #9cc48e #4f7f45','opaque','','la129'],
+['la130','配饰','跑环','红玛瑙跑环','Red agate bead ring','Roter Achat-Perlring','5','7','红','#f6a07c #c8442b #7a1d10','clear','','la130'],
+['la131','配饰','跑环','草莓晶跑环','Strawberry quartz ring','Erdbeerquarz-Ring','5','13','粉','#ffe8ee #f4b6c6 #d0849b','clear','','la131'],
+['la132','配饰','跑环','蓝月光跑环','Blue moonstone ring','Blauer Mondstein-Ring','5','18','白','#ffffff #e4eaee #aab6bd','opaque','','la132'],
+['la133','配饰','跑环','银曜石跑环','Silver obsidian ring','Silberobsidian-Ring','6','15','黑','#5b5e68 #1d1e23 #060608','opaque','','la133'],
+['lf01','随型','随型','黄塔晶随型','Raw golden quartz','Goldquarz roh','14','42','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf01'],
+['lf02','随型','方糖','白水晶方糖切面','Faceted clear quartz cube','Facettierter Bergkristall-Würfel','11','14','白','#ffffff #e4eaee #aab6bd','clear','','lf02'],
+['lf03','随型','随型','粉水晶随型','Raw rose quartz nugget','Rosenquarz-Nugget','15','18','粉','#ffe8ee #f4b6c6 #d0849b','clear','','lf03'],
+['lf04','随型','切面','柠檬晶菠萝珠','Lemon quartz pineapple cut','Zitronenquarz Ananasschliff','12','24','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf04'],
+['lf05','随型','随型','蜜蜡桶珠','Amber barrel bead','Bernstein-Tönnchen','6','10','黄','#fff5d2 #f0cc66 #c48f22','opaque','','lf05'],
+['lf06','随型','随型','银曜石平安扣','Silver obsidian donut','Silberobsidian-Donut','8','13','黑','#5b5e68 #1d1e23 #060608','opaque','','lf06'],
+['lf07','随型','随型','琥珀隔珠','Amber spacer','Bernstein-Zwischenperle','10','19','棕','#ead9c7 #9a785b #553f2e','clear','','lf07'],
+['lf08','随型','随型','粉水晶平安扣','Rose quartz donut','Rosenquarz-Donut','6','14','粉','#ffe8ee #f4b6c6 #d0849b','opaque','','lf08'],
+['lf09','随型','随型','白水晶平安扣','Clear quartz donut','Bergkristall-Donut','8','18','白','#ffffff #e4eaee #aab6bd','clear','','lf09'],
+['lf10','随型','切面','白水晶切面隔珠','Faceted clear quartz spacer','Facettierte Bergkristall-Zwischenperle','5','10','白','#ffffff #e4eaee #aab6bd','clear','','lf10'],
+['lf11','随型','随型','白水晶桶珠','Clear quartz barrel','Bergkristall-Tönnchen','4','6','白','#ffffff #e4eaee #aab6bd','clear','','lf11'],
+['lf12','随型','切面','茶晶切面隔珠','Faceted smoky quartz spacer','Facettierte Rauchquarz-Zwischenperle','7','15','棕','#ead9c7 #9a785b #553f2e','clear','','lf12'],
+['lf13','随型','切面','黄水晶切面隔珠','Faceted citrine spacer','Facettierte Citrin-Zwischenperle','7','15','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf13'],
+['lf14','随型','随型','黄虎眼隔珠','Tiger\'s eye spacer','Tigerauge-Zwischenperle','4','6','棕','#ead9c7 #9a785b #553f2e','opaque','','lf14'],
+['lf15','随型','随型','青提奶盖平安扣','Green grape donut','Traubengrüner Donut','12','13','绿','#e8f3e2 #9cc48e #4f7f45','opaque','','lf15'],
+['lf16','随型','随型','黄塔晶随型小','Raw golden quartz, flat','Goldquarz roh, flach','18','23','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf16'],
+['lf17','随型','随型','薰衣草随型','Raw lavender amethyst','Lavendel-Amethyst roh','17','27','紫','#eadbff #a57ad6 #5b3790','clear','','lf17'],
+['lf18','随型','随型','紫水晶随型','Raw amethyst nugget','Amethyst-Nugget','15','28','紫','#eadbff #a57ad6 #5b3790','clear','','lf18'],
+['lf19','随型','随型','白水晶随型','Raw clear quartz nugget','Bergkristall-Nugget','18','12','白','#ffffff #e4eaee #aab6bd','clear','','lf19'],
+['lf20','随型','方糖','薰衣草方糖','Lavender amethyst cube','Lavendel-Amethyst-Würfel','10','16','紫','#eadbff #a57ad6 #5b3790','clear','','lf20'],
+['lf21','随型','方糖','绿幽灵方糖','Green phantom cube','Grüner Phantom-Würfel','8','21','绿','#e8f3e2 #9cc48e #4f7f45','clear','','lf21'],
+['lf22','随型','方糖','柠檬晶方糖','Lemon quartz cube','Zitronenquarz-Würfel','8','9','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf22'],
+['lf23','随型','方糖','黄胶花方糖','Golden healer cube','Goldheiler-Würfel','12','21','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf23'],
+['lf24','随型','方糖','黑发晶方糖','Black rutile quartz cube','Schwarzer Rutilquarz-Würfel','12','52','白','#ffffff #e4eaee #aab6bd','clear','','lf24'],
+['lf25','随型','方糖','银曜石方糖','Silver obsidian cube','Silberobsidian-Würfel','12','15','黑','#5b5e68 #1d1e23 #060608','opaque','','lf25'],
+['lf26','随型','方糖','茶晶方糖','Smoky quartz cube','Rauchquarz-Würfel','12','11','棕','#ead9c7 #9a785b #553f2e','clear','','lf26'],
+['lf27','随型','方糖','白水晶方糖','Clear quartz cube','Bergkristall-Würfel','11','13','白','#ffffff #e4eaee #aab6bd','clear','','lf27'],
+['lf28','随型','方糖','白水晶长方','Clear quartz bar','Bergkristall-Riegel','17','28','白','#ffffff #e4eaee #aab6bd','clear','','lf28'],
+['lf29','随型','方糖','奶体白方糖','Milky quartz cube','Milchquarz-Würfel','10','11','白','#ffffff #e4eaee #aab6bd','opaque','','lf29'],
+['lf30','随型','方糖','白水晶方糖对角','Clear quartz cube, diagonal','Bergkristall-Würfel, diagonal','12','38','白','#ffffff #e4eaee #aab6bd','clear','','lf30'],
+['lf31','随型','双尖','紫水晶双尖','Amethyst double point','Amethyst-Doppelender','8','15','紫','#eadbff #a57ad6 #5b3790','clear','','lf31'],
+['lf32','随型','双尖','粉水晶双尖','Rose quartz double point','Rosenquarz-Doppelender','9','12','粉','#ffe8ee #f4b6c6 #d0849b','clear','','lf32'],
+['lf33','随型','双尖','黄水晶双尖','Citrine double point','Citrin-Doppelender','9','23','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf33'],
+['lf34','随型','双尖','奶体白双尖','Milky quartz double point','Milchquarz-Doppelender','10','10','白','#ffffff #e4eaee #aab6bd','opaque','','lf34'],
+['lf35','随型','双尖','银曜石双尖','Silver obsidian double point','Silberobsidian-Doppelender','9','13','黑','#5b5e68 #1d1e23 #060608','opaque','','lf35'],
+['lf36','随型','双尖','黄塔晶双尖','Golden quartz double point','Goldquarz-Doppelender','8','15','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf36'],
+['lf37','随型','双尖','白水晶双尖','Clear quartz double point','Bergkristall-Doppelender','8','19','白','#ffffff #e4eaee #aab6bd','clear','','lf37'],
+['lf38','随型','双尖','红胶花双尖','Red healer double point','Roter Heiler-Doppelender','10','23','红','#f6a07c #c8442b #7a1d10','clear','','lf38'],
+['lf39','随型','双尖','深色红胶花双尖','Deep red healer double point','Dunkelroter Heiler-Doppelender','10','23','红','#f6a07c #c8442b #7a1d10','clear','','lf39'],
+['lf40','随型','双尖','茶晶双尖','Smoky quartz double point','Rauchquarz-Doppelender','10','10','棕','#ead9c7 #9a785b #553f2e','clear','','lf40'],
+['lf41','随型','雕刻','青金石五星','Lapis star','Lapis-Stern','14','17','蓝','#e6f4fb #8cc4e0 #3f7fa6','opaque','','lf41'],
+['lf42','随型','雕刻','柠檬晶小花','Lemon quartz rose','Zitronenquarz-Rose','14','21','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf42'],
+['lf43','随型','雕刻','海蓝宝月亮','Aquamarine moon','Aquamarin-Mond','15','27','蓝','#e6f4fb #8cc4e0 #3f7fa6','clear','','lf43'],
+['lf44','随型','雕刻','银曜石貔貅','Silver obsidian pixiu','Silberobsidian-Pixiu','20','17','黑','#5b5e68 #1d1e23 #060608','opaque','','lf44'],
+['lf45','随型','雕刻','海蓝宝四叶草','Aquamarine clover','Aquamarin-Kleeblatt','15','31','蓝','#e6f4fb #8cc4e0 #3f7fa6','clear','','lf45'],
+['lf46','随型','雕刻','草莓晶爱心','Strawberry quartz heart','Erdbeerquarz-Herz','12','13','粉','#ffe8ee #f4b6c6 #d0849b','clear','','lf46'],
+['lf47','随型','雕刻','海蓝宝爱心','Aquamarine heart','Aquamarin-Herz','13','42','蓝','#e6f4fb #8cc4e0 #3f7fa6','clear','','lf47'],
+['lf48','随型','雕刻','白水晶胖星星','Clear quartz puffy star','Bergkristall-Pummelstern','15','31','白','#ffffff #e4eaee #aab6bd','clear','','lf48'],
+['lf49','随型','雕刻','银曜石月球','Silver obsidian moon ball','Silberobsidian-Mondkugel','12','15','黑','#5b5e68 #1d1e23 #060608','opaque','','lf49'],
+['lf50','随型','雕刻','白水晶爱心','Clear quartz heart','Bergkristall-Herz','18','31','白','#ffffff #e4eaee #aab6bd','clear','','lf50'],
+['lf51','随型','雕刻','银曜石猫猫','Silver obsidian cat','Silberobsidian-Katze','15','15','黑','#5b5e68 #1d1e23 #060608','opaque','','lf51'],
+['lf52','随型','雕刻','银曜石醒狮','Silver obsidian lion','Silberobsidian-Löwe','14','15','黑','#5b5e68 #1d1e23 #060608','opaque','','lf52'],
+['lf53','随型','雕刻','茶晶蝴蝶结','Smoky quartz bow','Rauchquarz-Schleife','15','10','棕','#ead9c7 #9a785b #553f2e','clear','','lf53'],
+['lf54','随型','雕刻','粉水晶爱心','Rose quartz heart','Rosenquarz-Herz','12','13','粉','#ffe8ee #f4b6c6 #d0849b','clear','','lf54'],
+['lf55','随型','雕刻','黑金超貔貅','Super seven pixiu','Super-Seven-Pixiu','17','31','红','#f6a07c #c8442b #7a1d10','opaque','','lf55'],
+['lf56','随型','雕刻','银曜石猫爪','Silver obsidian paw','Silberobsidian-Pfote','15','15','黑','#5b5e68 #1d1e23 #060608','opaque','','lf56'],
+['lf57','随型','雕刻','银曜石小貔貅','Small silver obsidian pixiu','Kleiner Silberobsidian-Pixiu','17','13','黑','#5b5e68 #1d1e23 #060608','opaque','','lf57'],
+['lf58','随型','雕刻','白水晶小熊','Clear quartz bear','Bergkristall-Bär','17','15','白','#ffffff #e4eaee #aab6bd','clear','','lf58'],
+['lf59','随型','雕刻','银曜石胖星星','Silver obsidian puffy star','Silberobsidian-Pummelstern','13','15','黑','#5b5e68 #1d1e23 #060608','opaque','','lf59'],
+['lf60','随型','雕刻','白水晶花托','Clear quartz lotus','Bergkristall-Lotus','16','15','白','#ffffff #e4eaee #aab6bd','clear','','lf60'],
+['lf61','随型','雕刻','黑曜石爱心','Obsidian heart','Obsidian-Herz','14','15','黑','#5b5e68 #1d1e23 #060608','opaque','','lf61'],
+['lf62','随型','雕刻','粉晶小花','Rose quartz rose','Rosenquarz-Rose','16','13','粉','#ffe8ee #f4b6c6 #d0849b','clear','','lf62'],
+['lf63','随型','切面','白水晶切面珠','Faceted clear quartz','Facettierter Bergkristall','8','5','白','#ffffff #e4eaee #aab6bd','clear','','lf63'],
+['lf64','随型','切面','黄水晶切面珠大','Large faceted citrine','Großer facettierter Citrin','15','37','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf64'],
+['lf65','随型','切面','黄水晶弧形切面','Curved-cut citrine','Citrin Bogenschliff','18','47','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf65'],
+['lf66','随型','切面','白水晶钻切','Diamond-cut clear quartz','Bergkristall Diamantschliff','10','13','白','#ffffff #e4eaee #aab6bd','clear','','lf66'],
+['lf67','随型','切面','白水晶圆柱切面','Faceted quartz cylinder','Facettierter Bergkristall-Zylinder','16','31','白','#ffffff #e4eaee #aab6bd','clear','','lf67'],
+['lf68','随型','切面','茶晶切面珠','Faceted smoky quartz','Facettierter Rauchquarz','15','21','棕','#ead9c7 #9a785b #553f2e','clear','','lf68'],
+['lf69','随型','切面','白水晶弧形切面','Curved-cut clear quartz','Bergkristall Bogenschliff','12','17','白','#ffffff #e4eaee #aab6bd','clear','','lf69'],
+['lf70','随型','切面','黄水晶切面珠','Faceted citrine','Facettierter Citrin','12','21','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf70'],
+['lw01','文玩','木珠','沉香奇楠','Kynam agarwood','Kynam-Adlerholz','10','28','棕','#ead9c7 #9a785b #553f2e','wood','','lw01']];
+const PHOTOS=new Set(['ag8','am10','am8','amu','aq8','bd10','ct8','ga6','gms','gob','gp8','gr8','kun','kya','la01','la02','la03','la04','la05','la06','la07','la08','la09','la10','la100','la101','la102','la103','la104','la105','la106','la107','la108','la109','la11','la110','la111','la112','la113','la114','la115','la116','la117','la118','la119','la12','la120','la121','la122','la123','la124','la125','la126','la127','la128','la129','la13','la130','la131','la132','la133','la14','la15','la16','la17','la18','la19','la20','la21','la22','la23','la24','la25','la26','la27','la28','la29','la30','la31','la32','la33','la34','la35','la36','la37','la38','la39','la40','la41','la42','la43','la44','la45','la46','la47','la48','la49','la50','la51','la52','la53','la54','la55','la56','la57','la58','la59','la60','la61','la62','la63','la64','la65','la66','la67','la68','la69','la70','la71','la72','la73','la74','la75','la76','la77','la78','la79','la80','la81','la82','la83','la84','la85','la86','la87','la88','la89','la90','la91','la92','la93','la94','la95','la96','la97','la98','la99','lb8','lf01','lf02','lf03','lf04','lf05','lf06','lf07','lf08','lf09','lf10','lf11','lf12','lf13','lf14','lf15','lf16','lf17','lf18','lf19','lf20','lf21','lf22','lf23','lf24','lf25','lf26','lf27','lf28','lf29','lf30','lf31','lf32','lf33','lf34','lf35','lf36','lf37','lf38','lf39','lf40','lf41','lf42','lf43','lf44','lf45','lf46','lf47','lf48','lf49','lf50','lf51','lf52','lf53','lf54','lf55','lf56','lf57','lf58','lf59','lf60','lf61','lf62','lf63','lf64','lf65','lf66','lf67','lf68','lf69','lf70','ln01','ln02','ln03','ln04','ln05','ln06','ln07','ln08','ln09','ln10','ln11','ln12','lp8','lq','lv8','lw01','lx01','lx02','lx03','lx04','lx05','lx06','lx07','lx08','lx09','lx10','lx11','lx12','lx13','lx14','lx15','lx16','lx17','lx18','lx19','lx20','lx21','lx22','lx23','lx24','lx25','lx26','lx27','lx28','lx29','lx30','lx31','lx32','lx33','lx34','ms8','nu1','nu2','nu3','nu4','ny8','ob10','ob8','pl8','pq10','pq8','pr8','sb8','sd8','sm8','sml','sp4g','sp4s','sun','te8','tq8','wa14','wph','wq10','wq8','wqp']);/*END MATS*/
 const CK={'水晶':'crystal','天然石':'stone','配饰':'acc','随型':'free','文玩':'wood'};
 const CATS=[];const B={},LIST=[],MAT={},MLIST=[];
 MATS.forEach(r=>{const [id,cz,sb,zh,en,de,sz,pr,tone,col,fx,k,ph]=r,cat=CK[cz],sizes=sz.split('/').map(Number),prices=pr.split('/').map(Number);
@@ -959,7 +1064,7 @@ function buildPlate(px){PLATE=mkC(px,g=>{g.scale(px/400,px/400);
   arc(PR,0,Math.PI*2,'rgba(120,102,80,.22)',1);
   const bt=t('brand').toUpperCase();g.font=brandFont(24);g.textAlign='center';g.fillStyle='rgba(255,255,255,.8)';g.fillText(bt,200.8,238.8);g.fillStyle='rgba(165,150,130,.32)';g.fillText(bt,200,238)})}
 function sprite(id){const b=B[id],key=b.img||'svg';let s=SPR[id];if(s&&s.key===key)return s;const im=new Image();
-  if(b.img&&!VEC(b)){im.src=b.img;s={key,im,h:1,photo:b.fx!=='nugget'&&!b.r3}}
+  if(b.img&&!VEC(b)){im.src=b.img;s={key,im,h:1,photo:b.fx!=='nugget'&&!b.r3&&b.cat!=='acc'&&b.cat!=='free',flat:b.cat==='acc'||b.cat==='free'}}
   else{const H=['tassel','heart','charm'].includes(b.fx)?10:b.fx==='bow'?1.7:1.15,R=20,px=Math.round(H*R*8);
     const defs=[...new Set([id,'pl8','sp4g','sp4s'])].map(i=>{const c=B[i].c;return `<radialGradient id="g_${i}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`}).join('');
     const body=bead(b,R,3,Math.PI/2).replace(/<ellipse[^>]*fill="#000"[^>]*\/>/,'');
@@ -1016,9 +1121,9 @@ function draw(){const W=tray.width;if(!W)return;ctx.setTransform(1,0,0,1,0,0);ct
   if(!keys.length){ctx.fillStyle='#55574f';ctx.font='600 16px Inter,"Noto Sans SC",sans-serif';ctx.textAlign='center';ctx.fillText(t('trayEmpty'),200,176)}
   if(thrO>.02){ctx.strokeStyle=`rgba(140,125,105,${.6*thrO})`;ctx.lineWidth=1.3;circ(ctx,200,200,thrR);ctx.stroke()}
   const list=[...bodies.values()].sort((a,b)=>isDrag(a)-isDrag(b));
-  for(const b of list){const r=b.r;if(r<.3)continue;const L=isDrag(b)?1:0;ctx.globalAlpha=Math.min(1,b.s)*(L&&drag.out?.5:1);ctx.drawImage(SHADOW,b.x+r*(.18+L*.45)-r*1.3,b.y+r*(.3+L*.7)-r*1.3,r*2.6,r*2.6)}
+  for(const b of list){const r=b.r;if(r<.3||sprite(b.id).flat)continue;const L=isDrag(b)?1:0;ctx.globalAlpha=Math.min(1,b.s)*(L&&drag.out?.5:1);ctx.drawImage(SHADOW,b.x+r*(.18+L*.45)-r*1.3,b.y+r*(.3+L*.7)-r*1.3,r*2.6,r*2.6)}
   for(const b of list){const r=b.r*(isDrag(b)?1.12:1);if(r<.3)continue;const sp=sprite(b.id);ctx.globalAlpha=b.dead?Math.max(0,b.s):(isDrag(b)&&drag.out?.5:1);
-    if(sp.im.complete&&sp.im.naturalWidth){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);const h=sp.h*r;ctx.drawImage(sp.im,-h,-h,2*h,2*h);ctx.restore();if(sp.photo)ctx.drawImage(SHADE,b.x-r,b.y-r,2*r,2*r)}
+    if(sp.im.complete&&sp.im.naturalWidth){ctx.save();if(sp.flat){ctx.shadowColor='rgba(70,50,30,.38)';ctx.shadowBlur=r*s*.35;ctx.shadowOffsetX=r*s*.12;ctx.shadowOffsetY=r*s*.28}ctx.translate(b.x,b.y);ctx.rotate(b.a);const h=sp.h*r;ctx.drawImage(sp.im,-h,-h,2*h,2*h);ctx.restore();if(sp.photo)ctx.drawImage(SHADE,b.x-r,b.y-r,2*r,2*r)}
     else{ctx.fillStyle=B[b.id].c[1];circ(ctx,b.x,b.y,r);ctx.fill()}}
   ctx.globalAlpha=1;const sb=sel!=null&&bodies.get(keys[sel]);if(sb){ctx.strokeStyle='#c8423f';ctx.lineWidth=2.5;circ(ctx,sb.x,sb.y,sb.r+4);ctx.stroke()}}
 function drawTray(){for(const k in SPR)delete SPR[k];kick()}

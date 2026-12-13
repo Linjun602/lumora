@@ -1,105 +1,105 @@
 ﻿"id","category","subcategory","name_zh","name_en","name_de","sizes_mm","price_cny","tone","photo","note","render","look"
-"wq","水晶","白水晶","白水晶","Clear quartz","Bergkristall","6/8/10/12","3/4/7/10","白","有","","clear colourless quartz, water-clear with a few tiny natural inclusions",
-"wqp","水晶","白水晶","高品净体白水晶","Premium clear quartz","Bergkristall Premium","8/10/12","8/11/16","白","","","flawless eye-clean colourless quartz, glass-like transparency, strong refraction",
-"wa","水晶","白水晶","白阿塞","Azeztulite","Azeztulith","10/12/14","8/11/15","白","有","","milky white translucent quartz with frosty cloudy interior",
-"wqc","水晶","白水晶","冰裂白水晶","Crackle quartz","Crackle-Quarz","8/10","3/5","白","","","clear quartz with internal crackle fractures that sparkle like ice",
-"wph","水晶","白水晶","白幽灵","White phantom quartz","Weißer Phantomquarz","8/10","12/18","白","","","clear quartz with soft white phantom layers and snowy inclusions",
-"pq","水晶","粉水晶","粉晶","Rose quartz","Rosenquarz","6/8/10/12","3/5/8/12","粉","有","","soft pale pink translucent rose quartz, slightly milky",
-"pqm","水晶","粉水晶","莫桑比克粉晶","Mozambique rose quartz","Mosambik-Rosenquarz","8/10","12/17","粉","","","deeper clear pink rose quartz, high transparency, glowing pink",
-"pqs","水晶","粉水晶","星光粉晶","Star rose quartz","Sternrosenquarz","8/10","15/22","粉","","","translucent pink rose quartz with silky inner sheen",
-"sb","水晶","粉水晶","草莓晶","Strawberry quartz","Erdbeerquarz","6/8/10","6/9/14","粉","有","","clear quartz filled with red flecks and needles like strawberry seeds",
-"am","水晶","紫水晶","紫水晶","Amethyst","Amethyst","6/8/10/12","5/7/10/14","紫","有","","transparent violet amethyst with natural colour zoning",
-"lv","水晶","紫水晶","薰衣草紫晶","Lavender amethyst","Lavendel-Amethyst","8/10","8/12","紫","有","","pale lilac lavender amethyst, milky translucent",
-"amu","水晶","紫水晶","乌拉圭紫晶","Uruguay amethyst","Uruguay-Amethyst","8/10","14/20","紫","","","deep saturated royal purple amethyst, very rich colour",
-"ame","水晶","紫水晶","紫黄晶","Ametrine","Ametrin","8/10","12/18","紫","","","bicolour quartz, half purple amethyst half golden citrine, blended zones",
-"kun","水晶","紫水晶","紫锂辉","Kunzite","Kunzit","8/10","18/26","紫","","","pale pink-violet kunzite with silky streaks, translucent",
-"ct","水晶","黄水晶","黄水晶","Citrine","Citrin","6/8/10","5/7/10","黄","有","","transparent golden yellow citrine, honey tone",
-"lq","水晶","黄水晶","柠檬黄晶","Lemon quartz","Zitronenquarz","8/10","8/12","黄","","","bright lemon-yellow transparent quartz, slightly greenish yellow",
-"gr","水晶","发晶","金发晶","Golden rutilated quartz","Goldrutilquarz","8/10","19/28","黄","有","","clear quartz with fine golden rutile needles running through it",
-"ti","水晶","发晶","钛晶","Titanium rutilated quartz","Titan-Rutilquarz","8/10","35/50","黄","","","clear quartz with thick flat bright gold rutile blades",
-"bkr","水晶","发晶","黑发晶","Black rutilated quartz","Schwarzer Rutilquarz","8/10","10/15","黑","","","clear quartz with black tourmaline needles inside",
-"gru","水晶","发晶","绿发晶","Green rutilated quartz","Grüner Rutilquarz","8/10","15/22","绿","","","clear quartz with fine green actinolite needles",
-"sm","水晶","茶水晶","茶晶","Smoky quartz","Rauchquarz","8/10","4/6","棕","有","","transparent smoky brown quartz",
-"sml","水晶","茶水晶","浅茶晶","Light smoky quartz","Heller Rauchquarz","8/10","5/7","棕","","","pale tea-coloured transparent smoky quartz",
-"gp","水晶","幽灵","绿幽灵","Green phantom quartz","Grüner Phantomquarz","8/10","16/24","绿","有","","clear quartz with green chlorite phantom gardens inside",
-"fsp","水晶","幽灵","四季幽灵","Four-season phantom quartz","Vierjahreszeiten-Phantom","8/10","18/26","绿","","","clear quartz with multicoloured green red and white phantom inclusions",
-"gdq","水晶","幽灵","胶花","Garden quartz","Gartenquarz","8/10","12/18","绿","","","clear quartz with mossy landscape-like inclusions in green and brown",
-"ms","天然石","月光石","月光石","Moonstone","Mondstein","6/8/10","8/11/16","白","有","","white translucent moonstone with blue adularescent glow",
-"rms","天然石","月光石","彩虹月光石","Rainbow moonstone","Regenbogenmondstein","8/10","15/22","白","","","white moonstone with vivid blue flash and black tourmaline specks",
-"gms","天然石","月光石","灰月光","Grey moonstone","Grauer Mondstein","8/10","7/10","黑","","","smoky grey moonstone with silvery sheen",
-"pms","天然石","月光石","橙月光","Peach moonstone","Pfirsich-Mondstein","8/10","7/10","粉","","","peach orange moonstone with soft shimmer",
-"lb","天然石","月光石","拉长石","Labradorite","Labradorit","8/10","10/14","黑","有","","grey labradorite with flashes of blue and gold labradorescence",
-"ob","天然石","黑色系","黑曜石","Obsidian","Obsidian","8/10/12","4/6/8","黑","有","","glossy jet black obsidian with faint silver sheen",
-"rob","天然石","黑色系","彩虹黑曜石","Rainbow obsidian","Regenbogenobsidian","8/10","8/12","黑","","","black obsidian with concentric rainbow sheen bands",
-"gob","天然石","黑色系","金曜石","Gold sheen obsidian","Goldobsidian","8/10","6/9","黑","","","black obsidian with golden sheen",
-"ony","天然石","黑色系","黑玛瑙","Black onyx","Schwarzer Onyx","6/8/10","2/3/4","黑","","","opaque polished pure black onyx, high gloss",
-"hem","天然石","黑色系","赤铁矿","Hematite","Hämatit","6/8","2/3","黑","","","metallic gunmetal silver hematite, mirror polish",
-"aq","天然石","蓝色系","海蓝宝","Aquamarine","Aquamarin","6/8/10","9/13/19","蓝","有","","pale sea-blue translucent aquamarine, slightly milky",
-"lp","天然石","蓝色系","青金石","Lapis lazuli","Lapislazuli","6/8/10","6/9/13","蓝","有","","deep royal blue lapis lazuli with golden pyrite flecks",
-"kya","天然石","蓝色系","蓝晶石","Kyanite","Kyanit","8","14","蓝","","","blue kyanite with fibrous streaks and pearly lustre",
-"sod","天然石","蓝色系","方钠石","Sodalite","Sodalith","8/10","4/6","蓝","","","navy blue sodalite with white veins",
-"apa","天然石","蓝色系","磷灰石","Blue apatite","Blauer Apatit","8","12","蓝","","","teal blue apatite, semi-translucent",
-"lar","天然石","蓝色系","海纹石","Larimar","Larimar","8/10","38/55","蓝","","","sky blue larimar with white wave-like patterns",
-"tqs","天然石","蓝色系","绿松石","Turquoise","Türkis","6/8","15/22","蓝","","","robin-egg blue turquoise with fine brown matrix lines",
-"ny","天然石","红色系","南红玛瑙","Southern red agate","Südroter Achat","8/10","22/32","红","有","","opaque persimmon red agate, waxy lustre",
-"ga","天然石","红色系","石榴石","Garnet","Granat","4/6/8","4/6/9","红","有","","dark wine red transparent garnet",
-"car","天然石","红色系","红玛瑙","Carnelian","Karneol","8/10","3/4","红","","","translucent orange-red carnelian with soft banding",
-"rho","天然石","红色系","红纹石","Rhodochrosite","Rhodochrosit","8/10","40/60","粉","","","pink rhodochrosite with white and rose banding",
-"rhq","天然石","红色系","红兔毛","Red hair quartz","Roter Haarquarz","8/10","14/20","红","","","clear quartz with dense fine red hair-like needles",
-"sun","天然石","红色系","太阳石","Sunstone","Sonnenstein","8/10","16/24","红","","","orange sunstone with glittering copper flakes",
-"te","天然石","棕色系","虎眼石","Tiger's eye","Tigerauge","6/8/10","4/5/7","棕","有","","golden brown tiger's eye with silky chatoyant bands",
-"smt","天然石","棕色系","咖啡碧玺","Brown tourmaline","Brauner Turmalin","6/8","18/26","棕","","","translucent cognac brown tourmaline",
-"tq","天然石","绿色系","天河石","Amazonite","Amazonit","6/8/10","4/6/8","绿","有","","mint green-blue amazonite with white streaks",
-"pr","天然石","绿色系","葡萄石","Prehnite","Prehnit","8/10","12/17","绿","有","","pale grape-green prehnite with dark epidote needles",
-"nep","天然石","绿色系","碧玉","Nephrite jade","Nephrit-Jade","8/10","18/26","绿","","","deep spinach green nephrite jade, smooth waxy polish",
-"mal","天然石","绿色系","孔雀石","Malachite","Malachit","8/10","12/18","绿","","","vivid green malachite with concentric dark green bands",
-"ave","天然石","绿色系","东陵玉","Green aventurine","Grüner Aventurin","6/8/10","2/3/4","绿","","","green aventurine with fine glittering mica",
-"flu","天然石","绿色系","萤石","Fluorite","Fluorit","8/10","5/7","绿","","","translucent fluorite banded in green and purple",
-"gtm","天然石","碧玺","绿碧玺","Green tourmaline","Grüner Turmalin","6/8","25/38","绿","","","transparent green tourmaline",
-"rtm","天然石","碧玺","彩虹碧玺","Rainbow tourmaline","Regenbogen-Turmalin","6/8","28/42","粉","","","mixed tourmaline bead in pink green and yellow zones, transparent",
-"how","天然石","白色系","白松石","Howlite","Howlith","8/10","2/3","白","","","opaque white howlite with fine grey veins",
-"wch","天然石","白色系","白玉髓","White chalcedony","Weißer Chalcedon","8/10","4/6","白","","","milky white translucent chalcedony, soft glow",
-"sp4s","配饰","隔珠","银色隔珠","Silver spacer","Silberne Zwischenperle","3/4","1/2","白","有","","",
-"sp4g","配饰","隔珠","金色隔珠","Gold spacer","Goldene Zwischenperle","3/4","2/3","黄","有","","",
-"s925","配饰","隔珠","925银隔片","Sterling silver disc","Sterlingsilber-Scheibe","4","6","白","","925 银需标注","thin sterling silver disc spacer, polished, seen face-on",
-"sgf","配饰","隔珠","14K包金珠","14k gold-filled bead","14K-Gold-filled-Perle","3/4","8/10","黄","","包金需写明 gold-filled","small round 14k gold-filled bead, warm polished gold",
-"srh","配饰","隔珠","镶钻隔珠","Rhinestone rondelle","Strass-Rondelle","6/8","3/4","白","","","silver rondelle spacer set with sparkling clear rhinestones",
-"cap","配饰","隔珠","花托","Bead cap","Perlkappe","6","2","黄","","","small gold filigree flower bead cap",
-"pd1","配饰","吊坠挂件","珍珠流苏吊坠","Pearl tassel charm","Perlenquasten-Anhänger","4","15","白","矢量","","",
-"pd2","配饰","吊坠挂件","爱心银吊坠","Silver heart charm","Silberner Herzanhänger","4","12","白","矢量","","",
-"bw6","配饰","吊坠挂件","蝴蝶结银扣","Silver bow","Silberne Schleife","6","8","白","矢量","","",
-"pmo","配饰","吊坠挂件","月亮吊坠","Moon charm","Mondanhänger","4","10","黄","","","small gold crescent moon charm with jump ring",
-"pst","配饰","吊坠挂件","星星吊坠","Star charm","Sternanhänger","4","10","黄","","","small gold five-point star charm with jump ring",
-"pcl","配饰","吊坠挂件","四叶草吊坠","Clover charm","Kleeblatt-Anhänger","4","12","白","","","small silver four-leaf clover charm with white enamel",
-"pbf","配饰","吊坠挂件","蝴蝶吊坠","Butterfly charm","Schmetterling-Anhänger","4","12","白","","","small silver butterfly charm",
-"pin","配饰","吊坠挂件","字母吊坠","Initial charm","Buchstabenanhänger","4","9","黄","","可让顾客选字母","small gold disc charm engraved with a letter A",
-"pl","配饰","珍珠","淡水珍珠","Freshwater pearl","Süßwasserperle","6/8","6/9","白","有","","white freshwater pearl, soft pink overtone, slightly off-round",
-"plb","配饰","珍珠","巴洛克珍珠","Baroque pearl","Barockperle","10","14","白","","","irregular baroque freshwater pearl with lustrous surface",
-"pls","配饰","珍珠","米珠","Seed pearl","Saatperle","3","1","白","","","tiny white seed pearl",
-"shp","配饰","珍珠","贝珠","Shell pearl","Muschelkernperle","8/10","3/4","白","","","perfectly round white shell pearl, high lustre",
-"mop","配饰","珍珠","贝母","Mother-of-pearl","Perlmutt","8","4","白","","","iridescent mother-of-pearl bead",
-"nu1","随型","随型","随型白水晶","Raw clear quartz","Bergkristall roh","12","14","白","有","","",
-"nu2","随型","随型","随型紫水晶","Raw amethyst","Amethyst roh","12","18","紫","有","","",
-"nu3","随型","随型","随型粉晶","Raw rose quartz","Rosenquarz roh","12","16","粉","有","","",
-"nu4","随型","随型","随型黄水晶","Raw citrine","Citrin roh","12","16","黄","有","","",
-"nu5","随型","随型","随型绿幽灵","Raw green phantom","Grüner Phantom roh","12","20","绿","","","tumbled freeform nugget of green phantom quartz, irregular shape, drilled",
-"nu6","随型","随型","随型海蓝宝","Raw aquamarine","Aquamarin roh","12","22","蓝","","","tumbled freeform aquamarine nugget, irregular shape, drilled",
-"nu7","随型","随型","随型月光石","Raw moonstone","Mondstein roh","12","18","白","","","tumbled freeform moonstone nugget with blue glow, drilled",
-"nu8","随型","随型","随型拉长石","Raw labradorite","Labradorit roh","12","16","黑","","","tumbled freeform labradorite nugget with blue flash, drilled",
-"nu9","随型","随型","随型草莓晶","Raw strawberry quartz","Erdbeerquarz roh","12","18","粉","","","tumbled freeform strawberry quartz nugget, drilled",
-"cfl","随型","雕刻","粉晶花朵","Carved rose quartz flower","Rosenquarz-Blüte","14","20","粉","","","rose quartz carved into a five-petal flower bead, drilled through centre",
-"fam","随型","切面","切面紫水晶","Faceted amethyst","Facettierter Amethyst","8","10","紫","","","faceted round amethyst bead with sharp sparkling facets",
-"fwq","随型","切面","切面白水晶","Faceted clear quartz","Facettierter Bergkristall","8","7","白","","","faceted round clear quartz bead, brilliant sparkle",
-"fpq","随型","切面","切面粉晶","Faceted rose quartz","Facettierter Rosenquarz","8","8","粉","","","faceted round rose quartz bead",
-"sd","文玩","木珠","小叶紫檀","Red sandalwood","Rotes Sandelholz","8/10","6/9","棕","有","CITES II：成品珠一般不受限，出口前核实","",
-"ag","文玩","木珠","沉香","Agarwood","Adlerholz","8/10","18/26","棕","有","CITES II：出口欧美需核实许可","",
-"nan","文玩","木珠","金丝楠","Golden nanmu","Goldnanmu","8/10","8/12","棕","","","golden nanmu wood bead with shimmering gold grain",
-"vgs","文玩","木珠","绿檀","Verawood","Grünes Sandelholz","8/10","4/6","绿","","","olive green verawood bead with fine grain",
-"san","文玩","木珠","檀香木","Sandalwood","Sandelholz","8","10","棕","","","light tan sandalwood bead with subtle grain",
-"bd","文玩","菩提","星月菩提","Star-moon bodhi","Sternmond-Bodhi","10","3","白","有","","",
-"rud","文玩","菩提","金刚菩提","Rudraksha","Rudraksha","8/10","3/4","棕","","","rudraksha seed bead, deeply ridged brown surface",
-"fen","文玩","菩提","凤眼菩提","Phoenix-eye bodhi","Phönixaugen-Bodhi","10","3","棕","","","tan bodhi seed with eye-shaped markings",
-"wjb","文玩","菩提","白玉菩提","White jade bodhi","Weißer Jade-Bodhi","8/10","2/3","白","","","ivory white polished bodhi seed bead, smooth",
+"wq","水晶","白水晶","白水晶","Clear quartz","Bergkristall","6/8/10/12","3/4/7/10","白","有","","clear colourless quartz, water-clear with a few tiny natural inclusions",""
+"wqp","水晶","白水晶","高品净体白水晶","Premium clear quartz","Bergkristall Premium","8/10/12","8/11/16","白","","","flawless eye-clean colourless quartz, glass-like transparency, strong refraction",""
+"wa","水晶","白水晶","白阿塞","Azeztulite","Azeztulith","10/12/14","8/11/15","白","有","","milky white translucent quartz with frosty cloudy interior",""
+"wqc","水晶","白水晶","冰裂白水晶","Crackle quartz","Crackle-Quarz","8/10","3/5","白","","","clear quartz with internal crackle fractures that sparkle like ice",""
+"wph","水晶","白水晶","白幽灵","White phantom quartz","Weißer Phantomquarz","8/10","12/18","白","","","clear quartz with soft white phantom layers and snowy inclusions",""
+"pq","水晶","粉水晶","粉晶","Rose quartz","Rosenquarz","6/8/10/12","3/5/8/12","粉","有","","soft pale pink translucent rose quartz, slightly milky",""
+"pqm","水晶","粉水晶","莫桑比克粉晶","Mozambique rose quartz","Mosambik-Rosenquarz","8/10","12/17","粉","","","deeper clear pink rose quartz, high transparency, glowing pink",""
+"pqs","水晶","粉水晶","星光粉晶","Star rose quartz","Sternrosenquarz","8/10","15/22","粉","","","translucent pink rose quartz with silky inner sheen",""
+"sb","水晶","粉水晶","草莓晶","Strawberry quartz","Erdbeerquarz","6/8/10","6/9/14","粉","有","","clear quartz filled with red flecks and needles like strawberry seeds",""
+"am","水晶","紫水晶","紫水晶","Amethyst","Amethyst","6/8/10/12","5/7/10/14","紫","有","","transparent violet amethyst with natural colour zoning",""
+"lv","水晶","紫水晶","薰衣草紫晶","Lavender amethyst","Lavendel-Amethyst","8/10","8/12","紫","有","","pale lilac lavender amethyst, milky translucent",""
+"amu","水晶","紫水晶","乌拉圭紫晶","Uruguay amethyst","Uruguay-Amethyst","8/10","14/20","紫","","","deep saturated royal purple amethyst, very rich colour",""
+"ame","水晶","紫水晶","紫黄晶","Ametrine","Ametrin","8/10","12/18","紫","","","bicolour quartz, half purple amethyst half golden citrine, blended zones",""
+"kun","水晶","紫水晶","紫锂辉","Kunzite","Kunzit","8/10","18/26","紫","","","pale pink-violet kunzite with silky streaks, translucent",""
+"ct","水晶","黄水晶","黄水晶","Citrine","Citrin","6/8/10","5/7/10","黄","有","","transparent golden yellow citrine, honey tone",""
+"lq","水晶","黄水晶","柠檬黄晶","Lemon quartz","Zitronenquarz","8/10","8/12","黄","","","bright lemon-yellow transparent quartz, slightly greenish yellow",""
+"gr","水晶","发晶","金发晶","Golden rutilated quartz","Goldrutilquarz","8/10","19/28","黄","有","","clear quartz with fine golden rutile needles running through it",""
+"ti","水晶","发晶","钛晶","Titanium rutilated quartz","Titan-Rutilquarz","8/10","35/50","黄","","","clear quartz with thick flat bright gold rutile blades",""
+"bkr","水晶","发晶","黑发晶","Black rutilated quartz","Schwarzer Rutilquarz","8/10","10/15","黑","","","clear quartz with black tourmaline needles inside",""
+"gru","水晶","发晶","绿发晶","Green rutilated quartz","Grüner Rutilquarz","8/10","15/22","绿","","","clear quartz with fine green actinolite needles",""
+"sm","水晶","茶水晶","茶晶","Smoky quartz","Rauchquarz","8/10","4/6","棕","有","","transparent smoky brown quartz",""
+"sml","水晶","茶水晶","浅茶晶","Light smoky quartz","Heller Rauchquarz","8/10","5/7","棕","","","pale tea-coloured transparent smoky quartz",""
+"gp","水晶","幽灵","绿幽灵","Green phantom quartz","Grüner Phantomquarz","8/10","16/24","绿","有","","clear quartz with green chlorite phantom gardens inside",""
+"fsp","水晶","幽灵","四季幽灵","Four-season phantom quartz","Vierjahreszeiten-Phantom","8/10","18/26","绿","","","clear quartz with multicoloured green red and white phantom inclusions",""
+"gdq","水晶","幽灵","胶花","Garden quartz","Gartenquarz","8/10","12/18","绿","","","clear quartz with mossy landscape-like inclusions in green and brown",""
+"ms","天然石","月光石","月光石","Moonstone","Mondstein","6/8/10","8/11/16","白","有","","white translucent moonstone with blue adularescent glow",""
+"rms","天然石","月光石","彩虹月光石","Rainbow moonstone","Regenbogenmondstein","8/10","15/22","白","","","white moonstone with vivid blue flash and black tourmaline specks",""
+"gms","天然石","月光石","灰月光","Grey moonstone","Grauer Mondstein","8/10","7/10","黑","","","smoky grey moonstone with silvery sheen",""
+"pms","天然石","月光石","橙月光","Peach moonstone","Pfirsich-Mondstein","8/10","7/10","粉","","","peach orange moonstone with soft shimmer",""
+"lb","天然石","月光石","拉长石","Labradorite","Labradorit","8/10","10/14","黑","有","","grey labradorite with flashes of blue and gold labradorescence",""
+"ob","天然石","黑色系","黑曜石","Obsidian","Obsidian","8/10/12","4/6/8","黑","有","","glossy jet black obsidian with faint silver sheen",""
+"rob","天然石","黑色系","彩虹黑曜石","Rainbow obsidian","Regenbogenobsidian","8/10","8/12","黑","","","black obsidian with concentric rainbow sheen bands",""
+"gob","天然石","黑色系","金曜石","Gold sheen obsidian","Goldobsidian","8/10","6/9","黑","","","black obsidian with golden sheen",""
+"ony","天然石","黑色系","黑玛瑙","Black onyx","Schwarzer Onyx","6/8/10","2/3/4","黑","","","opaque polished pure black onyx, high gloss",""
+"hem","天然石","黑色系","赤铁矿","Hematite","Hämatit","6/8","2/3","黑","","","metallic gunmetal silver hematite, mirror polish",""
+"aq","天然石","蓝色系","海蓝宝","Aquamarine","Aquamarin","6/8/10","9/13/19","蓝","有","","pale sea-blue translucent aquamarine, slightly milky",""
+"lp","天然石","蓝色系","青金石","Lapis lazuli","Lapislazuli","6/8/10","6/9/13","蓝","有","","deep royal blue lapis lazuli with golden pyrite flecks",""
+"kya","天然石","蓝色系","蓝晶石","Kyanite","Kyanit","8","14","蓝","","","blue kyanite with fibrous streaks and pearly lustre",""
+"sod","天然石","蓝色系","方钠石","Sodalite","Sodalith","8/10","4/6","蓝","","","navy blue sodalite with white veins",""
+"apa","天然石","蓝色系","磷灰石","Blue apatite","Blauer Apatit","8","12","蓝","","","teal blue apatite, semi-translucent",""
+"lar","天然石","蓝色系","海纹石","Larimar","Larimar","8/10","38/55","蓝","","","sky blue larimar with white wave-like patterns",""
+"tqs","天然石","蓝色系","绿松石","Turquoise","Türkis","6/8","15/22","蓝","","","robin-egg blue turquoise with fine brown matrix lines",""
+"ny","天然石","红色系","南红玛瑙","Southern red agate","Südroter Achat","8/10","22/32","红","有","","opaque persimmon red agate, waxy lustre",""
+"ga","天然石","红色系","石榴石","Garnet","Granat","4/6/8","4/6/9","红","有","","dark wine red transparent garnet",""
+"car","天然石","红色系","红玛瑙","Carnelian","Karneol","8/10","3/4","红","","","translucent orange-red carnelian with soft banding",""
+"rho","天然石","红色系","红纹石","Rhodochrosite","Rhodochrosit","8/10","40/60","粉","","","pink rhodochrosite with white and rose banding",""
+"rhq","天然石","红色系","红兔毛","Red hair quartz","Roter Haarquarz","8/10","14/20","红","","","clear quartz with dense fine red hair-like needles",""
+"sun","天然石","红色系","太阳石","Sunstone","Sonnenstein","8/10","16/24","红","","","orange sunstone with glittering copper flakes",""
+"te","天然石","棕色系","虎眼石","Tiger's eye","Tigerauge","6/8/10","4/5/7","棕","有","","golden brown tiger's eye with silky chatoyant bands",""
+"smt","天然石","棕色系","咖啡碧玺","Brown tourmaline","Brauner Turmalin","6/8","18/26","棕","","","translucent cognac brown tourmaline",""
+"tq","天然石","绿色系","天河石","Amazonite","Amazonit","6/8/10","4/6/8","绿","有","","mint green-blue amazonite with white streaks",""
+"pr","天然石","绿色系","葡萄石","Prehnite","Prehnit","8/10","12/17","绿","有","","pale grape-green prehnite with dark epidote needles",""
+"nep","天然石","绿色系","碧玉","Nephrite jade","Nephrit-Jade","8/10","18/26","绿","","","deep spinach green nephrite jade, smooth waxy polish",""
+"mal","天然石","绿色系","孔雀石","Malachite","Malachit","8/10","12/18","绿","","","vivid green malachite with concentric dark green bands",""
+"ave","天然石","绿色系","东陵玉","Green aventurine","Grüner Aventurin","6/8/10","2/3/4","绿","","","green aventurine with fine glittering mica",""
+"flu","天然石","绿色系","萤石","Fluorite","Fluorit","8/10","5/7","绿","","","translucent fluorite banded in green and purple",""
+"gtm","天然石","碧玺","绿碧玺","Green tourmaline","Grüner Turmalin","6/8","25/38","绿","","","transparent green tourmaline",""
+"rtm","天然石","碧玺","彩虹碧玺","Rainbow tourmaline","Regenbogen-Turmalin","6/8","28/42","粉","","","mixed tourmaline bead in pink green and yellow zones, transparent",""
+"how","天然石","白色系","白松石","Howlite","Howlith","8/10","2/3","白","","","opaque white howlite with fine grey veins",""
+"wch","天然石","白色系","白玉髓","White chalcedony","Weißer Chalcedon","8/10","4/6","白","","","milky white translucent chalcedony, soft glow",""
+"sp4s","配饰","隔珠","银色隔珠","Silver spacer","Silberne Zwischenperle","3/4","1/2","白","有","","",""
+"sp4g","配饰","隔珠","金色隔珠","Gold spacer","Goldene Zwischenperle","3/4","2/3","黄","有","","",""
+"s925","配饰","隔珠","925银隔片","Sterling silver disc","Sterlingsilber-Scheibe","4","6","白","","925 银需标注","thin sterling silver disc spacer, polished, seen face-on",""
+"sgf","配饰","隔珠","14K包金珠","14k gold-filled bead","14K-Gold-filled-Perle","3/4","8/10","黄","","包金需写明 gold-filled","small round 14k gold-filled bead, warm polished gold",""
+"srh","配饰","隔珠","镶钻隔珠","Rhinestone rondelle","Strass-Rondelle","6/8","3/4","白","","","silver rondelle spacer set with sparkling clear rhinestones",""
+"cap","配饰","隔珠","花托","Bead cap","Perlkappe","6","2","黄","","","small gold filigree flower bead cap",""
+"pd1","配饰","吊坠挂件","珍珠流苏吊坠","Pearl tassel charm","Perlenquasten-Anhänger","4","15","白","矢量","","",""
+"pd2","配饰","吊坠挂件","爱心银吊坠","Silver heart charm","Silberner Herzanhänger","4","12","白","矢量","","",""
+"bw6","配饰","吊坠挂件","蝴蝶结银扣","Silver bow","Silberne Schleife","6","8","白","矢量","","",""
+"pmo","配饰","吊坠挂件","月亮吊坠","Moon charm","Mondanhänger","4","10","黄","","","small gold crescent moon charm with jump ring",""
+"pst","配饰","吊坠挂件","星星吊坠","Star charm","Sternanhänger","4","10","黄","","","small gold five-point star charm with jump ring",""
+"pcl","配饰","吊坠挂件","四叶草吊坠","Clover charm","Kleeblatt-Anhänger","4","12","白","","","small silver four-leaf clover charm with white enamel",""
+"pbf","配饰","吊坠挂件","蝴蝶吊坠","Butterfly charm","Schmetterling-Anhänger","4","12","白","","","small silver butterfly charm",""
+"pin","配饰","吊坠挂件","字母吊坠","Initial charm","Buchstabenanhänger","4","9","黄","","可让顾客选字母","small gold disc charm engraved with a letter A",""
+"pl","配饰","珍珠","淡水珍珠","Freshwater pearl","Süßwasserperle","6/8","6/9","白","有","","white freshwater pearl, soft pink overtone, slightly off-round",""
+"plb","配饰","珍珠","巴洛克珍珠","Baroque pearl","Barockperle","10","14","白","","","irregular baroque freshwater pearl with lustrous surface",""
+"pls","配饰","珍珠","米珠","Seed pearl","Saatperle","3","1","白","","","tiny white seed pearl",""
+"shp","配饰","珍珠","贝珠","Shell pearl","Muschelkernperle","8/10","3/4","白","","","perfectly round white shell pearl, high lustre",""
+"mop","配饰","珍珠","贝母","Mother-of-pearl","Perlmutt","8","4","白","","","iridescent mother-of-pearl bead",""
+"nu1","随型","随型","随型白水晶","Raw clear quartz","Bergkristall roh","12","14","白","有","","",""
+"nu2","随型","随型","随型紫水晶","Raw amethyst","Amethyst roh","12","18","紫","有","","",""
+"nu3","随型","随型","随型粉晶","Raw rose quartz","Rosenquarz roh","12","16","粉","有","","",""
+"nu4","随型","随型","随型黄水晶","Raw citrine","Citrin roh","12","16","黄","有","","",""
+"nu5","随型","随型","随型绿幽灵","Raw green phantom","Grüner Phantom roh","12","20","绿","","","tumbled freeform nugget of green phantom quartz, irregular shape, drilled",""
+"nu6","随型","随型","随型海蓝宝","Raw aquamarine","Aquamarin roh","12","22","蓝","","","tumbled freeform aquamarine nugget, irregular shape, drilled",""
+"nu7","随型","随型","随型月光石","Raw moonstone","Mondstein roh","12","18","白","","","tumbled freeform moonstone nugget with blue glow, drilled",""
+"nu8","随型","随型","随型拉长石","Raw labradorite","Labradorit roh","12","16","黑","","","tumbled freeform labradorite nugget with blue flash, drilled",""
+"nu9","随型","随型","随型草莓晶","Raw strawberry quartz","Erdbeerquarz roh","12","18","粉","","","tumbled freeform strawberry quartz nugget, drilled",""
+"cfl","随型","雕刻","粉晶花朵","Carved rose quartz flower","Rosenquarz-Blüte","14","20","粉","","","rose quartz carved into a five-petal flower bead, drilled through centre",""
+"fam","随型","切面","切面紫水晶","Faceted amethyst","Facettierter Amethyst","8","10","紫","","","faceted round amethyst bead with sharp sparkling facets",""
+"fwq","随型","切面","切面白水晶","Faceted clear quartz","Facettierter Bergkristall","8","7","白","","","faceted round clear quartz bead, brilliant sparkle",""
+"fpq","随型","切面","切面粉晶","Faceted rose quartz","Facettierter Rosenquarz","8","8","粉","","","faceted round rose quartz bead",""
+"sd","文玩","木珠","小叶紫檀","Red sandalwood","Rotes Sandelholz","8/10","6/9","棕","有","CITES II：成品珠一般不受限，出口前核实","",""
+"ag","文玩","木珠","沉香","Agarwood","Adlerholz","8/10","18/26","棕","有","CITES II：出口欧美需核实许可","",""
+"nan","文玩","木珠","金丝楠","Golden nanmu","Goldnanmu","8/10","8/12","棕","","","golden nanmu wood bead with shimmering gold grain",""
+"vgs","文玩","木珠","绿檀","Verawood","Grünes Sandelholz","8/10","4/6","绿","","","olive green verawood bead with fine grain",""
+"san","文玩","木珠","檀香木","Sandalwood","Sandelholz","8","10","棕","","","light tan sandalwood bead with subtle grain",""
+"bd","文玩","菩提","星月菩提","Star-moon bodhi","Sternmond-Bodhi","10","3","白","有","","",""
+"rud","文玩","菩提","金刚菩提","Rudraksha","Rudraksha","8/10","3/4","棕","","","rudraksha seed bead, deeply ridged brown surface",""
+"fen","文玩","菩提","凤眼菩提","Phoenix-eye bodhi","Phönixaugen-Bodhi","10","3","棕","","","tan bodhi seed with eye-shaped markings",""
+"wjb","文玩","菩提","白玉菩提","White jade bodhi","Weißer Jade-Bodhi","8/10","2/3","白","","","ivory white polished bodhi seed bead, smooth",""
 "lx01","水晶","粉水晶","莫粉","Morganite-pink quartz","Morganit-Rosenquarz","10","17","粉","mp","mini-program screenshot","","clear"
 "lx02","水晶","粉水晶","紫马粉","Purple-horse rose quartz","Violetter Rosenquarz","10","17","粉","mp","mini-program screenshot","","cloud"
 "lx03","水晶","粉水晶","浅色草莓晶","Light strawberry quartz","Heller Erdbeerquarz","10","7","粉","mp","mini-program screenshot","","dots"
@@ -245,3 +245,108 @@
 "la97","配饰","隔珠","藏银祥云隔珠","Tibetan silver cloud bead","Tibetsilber-Wolkenperle","11","3","白","mp","mini-program screenshot","","metal"
 "la98","配饰","隔珠","藏银棱形隔珠","Tibetan silver diamond bead","Tibetsilber-Rautenperle","9","2.5","白","mp","mini-program screenshot","","metal"
 "la99","配饰","隔片","金色厚隔片","Thick gold disc","Dicke Goldscheibe","5","1.5","黄","mp","mini-program screenshot","","metal"
+"la100","配饰","磨盒","雪花磨盒","Snowflake bezel bead","Schneeflocken-Fassungsperle","14","5","白","mp","mini-program screenshot","","metal"
+"la101","配饰","磨盒","椭圆锆石磨盒金","Oval zircon bezel, gold","Ovale Zirkonfassung, gold","12","4","黄","mp","mini-program screenshot","","metal"
+"la102","配饰","磨盒","四叶草磨盒","Clover bezel bead (spins)","Kleeblatt-Fassung (drehbar)","14","8","白","mp","mini-program screenshot","","metal"
+"la103","配饰","磨盒","椭圆锆石磨盒银","Oval zircon bezel, silver","Ovale Zirkonfassung, silber","12","4","白","mp","mini-program screenshot","","metal"
+"la104","配饰","磨盒","千层花金","Layered flower bead, gold","Blütenperle, gold","14","8","黄","mp","mini-program screenshot","","metal"
+"la105","配饰","磨盒","葫芦磨盒奶黄","Gourd bezel, cream","Kürbisfassung, creme","13","4","黄","mp","mini-program screenshot","","metal"
+"la106","配饰","磨盒","白水晶五角星","Clear quartz star bezel","Bergkristall-Sternfassung","19","22","白","mp","mini-program screenshot","","clear"
+"la107","配饰","磨盒","紫锆磨盒","Purple zircon bezel","Lila Zirkonfassung","10","6","紫","mp","mini-program screenshot","","metal"
+"la108","配饰","磨盒","花型磨盒银","Flower bezel, silver","Blütenfassung, silber","9","4","白","mp","mini-program screenshot","","metal"
+"la109","配饰","磨盒","葫芦磨盒黄","Gourd bezel, amber","Kürbisfassung, bernstein","13","4","黄","mp","mini-program screenshot","","metal"
+"la110","配饰","磨盒","葫芦磨盒蓝","Gourd bezel, blue","Kürbisfassung, blau","13","4","蓝","mp","mini-program screenshot","","metal"
+"la111","配饰","磨盒","千层花银","Layered flower bead, silver","Blütenperle, silber","14","8","白","mp","mini-program screenshot","","metal"
+"la112","配饰","磨盒","粉水晶五角星","Rose quartz star bezel","Rosenquarz-Sternfassung","19","22","粉","mp","mini-program screenshot","","clear"
+"la113","配饰","磨盒","黄水晶五角星","Citrine star bezel","Citrin-Sternfassung","19","22","黄","mp","mini-program screenshot","","clear"
+"la114","配饰","花托","多角花托金","Star bead cap, gold","Sternkappe, gold","5","5","黄","mp","mini-program screenshot","","metal"
+"la115","配饰","花托","多角花托银","Star bead cap, silver","Sternkappe, silber","5","5","白","mp","mini-program screenshot","","metal"
+"la116","配饰","花托","小金花花托","Small flower cap, gold","Kleine Blütenkappe, gold","4","1","黄","mp","mini-program screenshot","","metal"
+"la117","配饰","花托","小银花花托","Small flower cap, silver","Kleine Blütenkappe, silber","4","1","白","mp","mini-program screenshot","","metal"
+"la118","配饰","花托","梅花花托","Plum blossom cap","Pflaumenblüten-Kappe","4","5","黄","mp","mini-program screenshot","","metal"
+"la119","配饰","花托","花瓣锆石花托","Petal zircon cap","Blütenblatt-Zirkonkappe","4","4","黄","mp","mini-program screenshot","","metal"
+"la120","配饰","花托","锆石花托","Zircon bead cap","Zirkon-Perlkappe","4","5","黄","mp","mini-program screenshot","","metal"
+"la121","配饰","跑环","紫水晶跑环","Amethyst bead ring","Amethyst-Perlring","5","20","紫","mp","mini-program screenshot","","clear"
+"la122","配饰","跑环","透明白跑环","Clear bead ring","Klarer Perlring","6","13","白","mp","mini-program screenshot","","clear"
+"la123","配饰","跑环","黑曜石跑环","Obsidian bead ring","Obsidian-Perlring","5","13","黑","mp","mini-program screenshot","","opaque"
+"la124","配饰","跑环","檀木跑环","Sandalwood bead ring","Sandelholz-Perlring","6","13","棕","mp","mini-program screenshot","","wood"
+"la125","配饰","跑环","冰曜石跑环","Ice obsidian bead ring","Eis-Obsidian-Perlring","5","13","黑","mp","mini-program screenshot","","clear"
+"la126","配饰","跑环","贝珠跑环","Shell pearl ring","Muschelperlen-Ring","5","13","白","mp","mini-program screenshot","","opaque"
+"la127","配饰","跑环","海蓝宝跑环","Aquamarine bead ring","Aquamarin-Perlring","5","22","蓝","mp","mini-program screenshot","","clear"
+"la128","配饰","跑环","灰月光跑环","Grey moonstone ring","Grauer Mondstein-Ring","5","24","黑","mp","mini-program screenshot","","opaque"
+"la129","配饰","跑环","绿纹石跑环","Prehnite bead ring","Prehnit-Perlring","6","13","绿","mp","mini-program screenshot","","opaque"
+"la130","配饰","跑环","红玛瑙跑环","Red agate bead ring","Roter Achat-Perlring","5","7","红","mp","mini-program screenshot","","clear"
+"la131","配饰","跑环","草莓晶跑环","Strawberry quartz ring","Erdbeerquarz-Ring","5","13","粉","mp","mini-program screenshot","","clear"
+"la132","配饰","跑环","蓝月光跑环","Blue moonstone ring","Blauer Mondstein-Ring","5","18","白","mp","mini-program screenshot","","opaque"
+"la133","配饰","跑环","银曜石跑环","Silver obsidian ring","Silberobsidian-Ring","6","15","黑","mp","mini-program screenshot","","opaque"
+"lf01","随型","随型","黄塔晶随型","Raw golden quartz","Goldquarz roh","14","42","黄","mp","mini-program screenshot","","clear"
+"lf02","随型","方糖","白水晶方糖切面","Faceted clear quartz cube","Facettierter Bergkristall-Würfel","11","14","白","mp","mini-program screenshot","","clear"
+"lf03","随型","随型","粉水晶随型","Raw rose quartz nugget","Rosenquarz-Nugget","15","18","粉","mp","mini-program screenshot","","clear"
+"lf04","随型","切面","柠檬晶菠萝珠","Lemon quartz pineapple cut","Zitronenquarz Ananasschliff","12","24","黄","mp","mini-program screenshot","","clear"
+"lf05","随型","随型","蜜蜡桶珠","Amber barrel bead","Bernstein-Tönnchen","6","10","黄","mp","mini-program screenshot","","opaque"
+"lf06","随型","随型","银曜石平安扣","Silver obsidian donut","Silberobsidian-Donut","8","13","黑","mp","mini-program screenshot","","opaque"
+"lf07","随型","随型","琥珀隔珠","Amber spacer","Bernstein-Zwischenperle","10","19","棕","mp","mini-program screenshot","","clear"
+"lf08","随型","随型","粉水晶平安扣","Rose quartz donut","Rosenquarz-Donut","6","14","粉","mp","mini-program screenshot","","opaque"
+"lf09","随型","随型","白水晶平安扣","Clear quartz donut","Bergkristall-Donut","8","18","白","mp","mini-program screenshot","","clear"
+"lf10","随型","切面","白水晶切面隔珠","Faceted clear quartz spacer","Facettierte Bergkristall-Zwischenperle","5","10","白","mp","mini-program screenshot","","clear"
+"lf11","随型","随型","白水晶桶珠","Clear quartz barrel","Bergkristall-Tönnchen","4","6","白","mp","mini-program screenshot","","clear"
+"lf12","随型","切面","茶晶切面隔珠","Faceted smoky quartz spacer","Facettierte Rauchquarz-Zwischenperle","7","15","棕","mp","mini-program screenshot","","clear"
+"lf13","随型","切面","黄水晶切面隔珠","Faceted citrine spacer","Facettierte Citrin-Zwischenperle","7","15","黄","mp","mini-program screenshot","","clear"
+"lf14","随型","随型","黄虎眼隔珠","Tiger's eye spacer","Tigerauge-Zwischenperle","4","6","棕","mp","mini-program screenshot","","opaque"
+"lf15","随型","随型","青提奶盖平安扣","Green grape donut","Traubengrüner Donut","12","13","绿","mp","mini-program screenshot","","opaque"
+"lf16","随型","随型","黄塔晶随型小","Raw golden quartz, flat","Goldquarz roh, flach","18","23","黄","mp","mini-program screenshot","","clear"
+"lf17","随型","随型","薰衣草随型","Raw lavender amethyst","Lavendel-Amethyst roh","17","27","紫","mp","mini-program screenshot","","clear"
+"lf18","随型","随型","紫水晶随型","Raw amethyst nugget","Amethyst-Nugget","15","28","紫","mp","mini-program screenshot","","clear"
+"lf19","随型","随型","白水晶随型","Raw clear quartz nugget","Bergkristall-Nugget","18","12","白","mp","mini-program screenshot","","clear"
+"lf20","随型","方糖","薰衣草方糖","Lavender amethyst cube","Lavendel-Amethyst-Würfel","10","16","紫","mp","mini-program screenshot","","clear"
+"lf21","随型","方糖","绿幽灵方糖","Green phantom cube","Grüner Phantom-Würfel","8","21","绿","mp","mini-program screenshot","","clear"
+"lf22","随型","方糖","柠檬晶方糖","Lemon quartz cube","Zitronenquarz-Würfel","8","9","黄","mp","mini-program screenshot","","clear"
+"lf23","随型","方糖","黄胶花方糖","Golden healer cube","Goldheiler-Würfel","12","21","黄","mp","mini-program screenshot","","clear"
+"lf24","随型","方糖","黑发晶方糖","Black rutile quartz cube","Schwarzer Rutilquarz-Würfel","12","52","白","mp","mini-program screenshot","","clear"
+"lf25","随型","方糖","银曜石方糖","Silver obsidian cube","Silberobsidian-Würfel","12","15","黑","mp","mini-program screenshot","","opaque"
+"lf26","随型","方糖","茶晶方糖","Smoky quartz cube","Rauchquarz-Würfel","12","11","棕","mp","mini-program screenshot","","clear"
+"lf27","随型","方糖","白水晶方糖","Clear quartz cube","Bergkristall-Würfel","11","13","白","mp","mini-program screenshot","","clear"
+"lf28","随型","方糖","白水晶长方","Clear quartz bar","Bergkristall-Riegel","17","28","白","mp","mini-program screenshot","","clear"
+"lf29","随型","方糖","奶体白方糖","Milky quartz cube","Milchquarz-Würfel","10","11","白","mp","mini-program screenshot","","opaque"
+"lf30","随型","方糖","白水晶方糖对角","Clear quartz cube, diagonal","Bergkristall-Würfel, diagonal","12","38","白","mp","mini-program screenshot","","clear"
+"lf31","随型","双尖","紫水晶双尖","Amethyst double point","Amethyst-Doppelender","8","15","紫","mp","mini-program screenshot","","clear"
+"lf32","随型","双尖","粉水晶双尖","Rose quartz double point","Rosenquarz-Doppelender","9","12","粉","mp","mini-program screenshot","","clear"
+"lf33","随型","双尖","黄水晶双尖","Citrine double point","Citrin-Doppelender","9","23","黄","mp","mini-program screenshot","","clear"
+"lf34","随型","双尖","奶体白双尖","Milky quartz double point","Milchquarz-Doppelender","10","10","白","mp","mini-program screenshot","","opaque"
+"lf35","随型","双尖","银曜石双尖","Silver obsidian double point","Silberobsidian-Doppelender","9","13","黑","mp","mini-program screenshot","","opaque"
+"lf36","随型","双尖","黄塔晶双尖","Golden quartz double point","Goldquarz-Doppelender","8","15","黄","mp","mini-program screenshot","","clear"
+"lf37","随型","双尖","白水晶双尖","Clear quartz double point","Bergkristall-Doppelender","8","19","白","mp","mini-program screenshot","","clear"
+"lf38","随型","双尖","红胶花双尖","Red healer double point","Roter Heiler-Doppelender","10","23","红","mp","mini-program screenshot","","clear"
+"lf39","随型","双尖","深色红胶花双尖","Deep red healer double point","Dunkelroter Heiler-Doppelender","10","23","红","mp","mini-program screenshot","","clear"
+"lf40","随型","双尖","茶晶双尖","Smoky quartz double point","Rauchquarz-Doppelender","10","10","棕","mp","mini-program screenshot","","clear"
+"lf41","随型","雕刻","青金石五星","Lapis star","Lapis-Stern","14","17","蓝","mp","mini-program screenshot","","opaque"
+"lf42","随型","雕刻","柠檬晶小花","Lemon quartz rose","Zitronenquarz-Rose","14","21","黄","mp","mini-program screenshot","","clear"
+"lf43","随型","雕刻","海蓝宝月亮","Aquamarine moon","Aquamarin-Mond","15","27","蓝","mp","mini-program screenshot","","clear"
+"lf44","随型","雕刻","银曜石貔貅","Silver obsidian pixiu","Silberobsidian-Pixiu","20","17","黑","mp","mini-program screenshot","","opaque"
+"lf45","随型","雕刻","海蓝宝四叶草","Aquamarine clover","Aquamarin-Kleeblatt","15","31","蓝","mp","mini-program screenshot","","clear"
+"lf46","随型","雕刻","草莓晶爱心","Strawberry quartz heart","Erdbeerquarz-Herz","12","13","粉","mp","mini-program screenshot","","clear"
+"lf47","随型","雕刻","海蓝宝爱心","Aquamarine heart","Aquamarin-Herz","13","42","蓝","mp","mini-program screenshot","","clear"
+"lf48","随型","雕刻","白水晶胖星星","Clear quartz puffy star","Bergkristall-Pummelstern","15","31","白","mp","mini-program screenshot","","clear"
+"lf49","随型","雕刻","银曜石月球","Silver obsidian moon ball","Silberobsidian-Mondkugel","12","15","黑","mp","mini-program screenshot","","opaque"
+"lf50","随型","雕刻","白水晶爱心","Clear quartz heart","Bergkristall-Herz","18","31","白","mp","mini-program screenshot","","clear"
+"lf51","随型","雕刻","银曜石猫猫","Silver obsidian cat","Silberobsidian-Katze","15","15","黑","mp","mini-program screenshot","","opaque"
+"lf52","随型","雕刻","银曜石醒狮","Silver obsidian lion","Silberobsidian-Löwe","14","15","黑","mp","mini-program screenshot","","opaque"
+"lf53","随型","雕刻","茶晶蝴蝶结","Smoky quartz bow","Rauchquarz-Schleife","15","10","棕","mp","mini-program screenshot","","clear"
+"lf54","随型","雕刻","粉水晶爱心","Rose quartz heart","Rosenquarz-Herz","12","13","粉","mp","mini-program screenshot","","clear"
+"lf55","随型","雕刻","黑金超貔貅","Super seven pixiu","Super-Seven-Pixiu","17","31","红","mp","mini-program screenshot","","opaque"
+"lf56","随型","雕刻","银曜石猫爪","Silver obsidian paw","Silberobsidian-Pfote","15","15","黑","mp","mini-program screenshot","","opaque"
+"lf57","随型","雕刻","银曜石小貔貅","Small silver obsidian pixiu","Kleiner Silberobsidian-Pixiu","17","13","黑","mp","mini-program screenshot","","opaque"
+"lf58","随型","雕刻","白水晶小熊","Clear quartz bear","Bergkristall-Bär","17","15","白","mp","mini-program screenshot","","clear"
+"lf59","随型","雕刻","银曜石胖星星","Silver obsidian puffy star","Silberobsidian-Pummelstern","13","15","黑","mp","mini-program screenshot","","opaque"
+"lf60","随型","雕刻","白水晶花托","Clear quartz lotus","Bergkristall-Lotus","16","15","白","mp","mini-program screenshot","","clear"
+"lf61","随型","雕刻","黑曜石爱心","Obsidian heart","Obsidian-Herz","14","15","黑","mp","mini-program screenshot","","opaque"
+"lf62","随型","雕刻","粉晶小花","Rose quartz rose","Rosenquarz-Rose","16","13","粉","mp","mini-program screenshot","","clear"
+"lf63","随型","切面","白水晶切面珠","Faceted clear quartz","Facettierter Bergkristall","8","5","白","mp","mini-program screenshot","","clear"
+"lf64","随型","切面","黄水晶切面珠大","Large faceted citrine","Großer facettierter Citrin","15","37","黄","mp","mini-program screenshot","","clear"
+"lf65","随型","切面","黄水晶弧形切面","Curved-cut citrine","Citrin Bogenschliff","18","47","黄","mp","mini-program screenshot","","clear"
+"lf66","随型","切面","白水晶钻切","Diamond-cut clear quartz","Bergkristall Diamantschliff","10","13","白","mp","mini-program screenshot","","clear"
+"lf67","随型","切面","白水晶圆柱切面","Faceted quartz cylinder","Facettierter Bergkristall-Zylinder","16","31","白","mp","mini-program screenshot","","clear"
+"lf68","随型","切面","茶晶切面珠","Faceted smoky quartz","Facettierter Rauchquarz","15","21","棕","mp","mini-program screenshot","","clear"
+"lf69","随型","切面","白水晶弧形切面","Curved-cut clear quartz","Bergkristall Bogenschliff","12","17","白","mp","mini-program screenshot","","clear"
+"lf70","随型","切面","黄水晶切面珠","Faceted citrine","Facettierter Citrin","12","21","黄","mp","mini-program screenshot","","clear"
+"lw01","文玩","木珠","沉香奇楠","Kynam agarwood","Kynam-Adlerholz","10","28","棕","mp","mini-program screenshot","","wood"
