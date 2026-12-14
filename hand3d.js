@@ -342,7 +342,7 @@ export async function openHand3D(opts) {
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v) } catch (e) { } return v };
   let gender = store('lumora-hand') === 'm' ? 'm' : 'f', toneI = Math.min(TONES.length - 1, +(store('lumora-tone') || 0) || 0);
   const skin = new T.MeshPhysicalMaterial({ color: TONES[0].c, vertexColors: true, specularIntensity: .45 });
-  const hand = new T.Mesh(new T.BufferGeometry(), skin); hand.castShadow = hand.receiveShadow = true; world.add(hand);
+  const hand = new T.Mesh(new T.BufferGeometry(), skin); hand.visible = false; hand.castShadow = hand.receiveShadow = true; world.add(hand);
   let M = null;
   const setTone = i => { const t = TONES[i]; toneI = i; skin.color.set(t.c); skin.roughness = t.rough; skin.clearcoat = t.coat; skin.clearcoatRoughness = .4; skin.sheen = t.sheen; skin.sheenRoughness = .55;
     t.skin ? skin.sheenColor.set('#ffb8a2') : skin.sheenColor.set(t.c).offsetHSL(0, 0, .15); skin.needsUpdate = true;
@@ -355,7 +355,7 @@ export async function openHand3D(opts) {
     if (!MODELS[g]) { loadEl.hidden = false; await new Promise(r => setTimeout(r, 30)) }   // let the 'loading' text paint first
     M = getModel(g); loadEl.hidden = true;
     home.yaw = O.yaw = g === 'm' ? Math.PI - .35 : -.45; O.pitch = home.pitch; O.vy = O.vp = 0;   // the man's hand is shown palm first, like the reference
-    hand.geometry = M.geo; setTone(toneI); rest();
+    hand.geometry = M.geo; hand.visible = true; setTone(toneI); rest();
   }
   const stand = new T.Mesh(new T.CylinderGeometry(62, 62, 14, 72), new T.MeshPhysicalMaterial({ color: '#fbfbf9', roughness: .12, clearcoat: 1, clearcoatRoughness: .05 }));   // white acrylic base
   stand.position.y = -178; stand.castShadow = stand.receiveShadow = true; world.add(stand);

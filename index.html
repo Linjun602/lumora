@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumora – design your bracelet</title>
+<title>Hello Stone – design your bracelet</title>
 <meta name="claude:search" content="A crystal bead bracelet shop prototype in English, German and Chinese. Visitors toss and roll real-looking crystal, stone and charm beads on a ceramic plate with physics, string them into a bracelet sized to their wrist, save designs and add them to a cart. Bold condensed headlines, colour that shifts while scrolling, glass cards and category tiles. A bead designer, bracelet configurator or jewellery customiser.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -11,9 +11,9 @@
    IDEA the page is a run of coloured fields (amethyst, rose quartz, citrine, sea glass) that the whole screen shifts through as you scroll
    PICTURE the ceramic bead plate, huge and tilted in the hero; real bead photos drifting in bands and filling the category tiles
    COLOUR deep amethyst #24113f, rose quartz #f2b8c6, citrine #f4d35e, sea glass #a8ddd3; white glass cards; dark amethyst marker chips
-   TYPE Barlow Condensed 800 uppercase for headlines, Inter for text, Noto Sans SC for Chinese
+   TYPE Fredoka (round, bubbly) + ZCOOL KuaiLe for headlines, in normal case, Inter for text, Noto Sans SC for Chinese
    LAYOUT floating menu button + glass slide-out menu, vertical side tab, language pill, back-to-top; full-bleed bands, 2x2 tiles; phone: design view is an app screen with a pull-up material drawer */
-:root{color-scheme:light;--bg:#24113f;--ink:#fbf6ff;--ac:#8a5cd6;--deep:#24113f;--price:#b0185a;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Barlow Condensed","Noto Sans SC",sans-serif}
+:root{color-scheme:light;--bg:#24113f;--ink:#fbf6ff;--ac:#8a5cd6;--deep:#24113f;--price:#b0185a;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Fredoka","ZCOOL KuaiLe","Noto Sans SC",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip;transition:background-color .8s ease,color .5s ease}
@@ -25,20 +25,21 @@ a{color:inherit}
 section[hidden]{display:none!important}
 mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .glass{background:var(--glass);border:1px solid rgba(255,255,255,.5);border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 50px -32px rgba(20,8,40,.5)}
-.mega,.giant,.title span{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
-.mega{font-size:clamp(72px,16vw,240px);line-height:.82}
-.giant{font-size:clamp(64px,13vw,200px);line-height:.85}
+.mega,.giant,.title span{font-family:var(--cond);font-weight:700;text-transform:none;letter-spacing:-.01em}
+:lang(zh) .mega,:lang(zh) .giant,:lang(zh) .title span,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-synthesis:none;letter-spacing:.02em}
+.mega{font-size:clamp(60px,12vw,190px);line-height:.88}
+.giant{font-size:clamp(50px,9.5vw,150px);line-height:.9}
 .title{margin-bottom:34px}
-.title span{display:block;font-size:clamp(50px,8vw,112px);line-height:.88}
-.title em{display:block;font:700 clamp(24px,3.4vw,46px)/1 var(--cond);font-style:normal;text-transform:uppercase;color:#fff;margin:-.3em 0 0 min(28vw,360px);text-shadow:0 2px 20px rgba(0,0,0,.14)}
-.pill{border:0;border-radius:14px;background:var(--deep);color:#fff;padding:12px 22px;min-height:46px;font:700 18px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.title span{display:block;font-size:clamp(40px,6.2vw,88px);line-height:.95}
+.title em{display:block;font:700 clamp(24px,3.4vw,46px)/1 var(--cond);font-style:normal;text-transform:none;color:#fff;margin:-.3em 0 0 min(28vw,360px);text-shadow:0 2px 20px rgba(0,0,0,.14)}
+.pill{border:0;border-radius:14px;background:var(--deep);color:#fff;padding:12px 22px;min-height:46px;font:700 18px/1 var(--cond);text-transform:none;letter-spacing:.04em;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .ghost{border:1px solid rgba(255,255,255,.6);border-radius:14px;background:var(--soft);backdrop-filter:blur(10px);padding:10px 16px;min-height:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
 .price{color:var(--price);font-weight:700;white-space:nowrap}
 .note{font-size:13px;color:var(--mute)}
 .pill,.ghost,.ic,.chip,.fab{transition:transform .12s,background-color .7s}
 .pill:active,.ghost:active,.ic:active,.chip:active,.fab:active{transform:scale(.94)}
 /* floating chrome */
-.brandmark{position:fixed;left:20px;top:18px;z-index:40;font:800 26px/1 var(--cond);text-transform:uppercase;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;transition:color .5s}
+.brandmark{position:fixed;left:20px;top:18px;z-index:40;font:800 26px/1 var(--cond);text-transform:none;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;transition:color .5s}
 .brandmark i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d7c2f5 50%,#7b4fc4);box-shadow:0 4px 10px rgba(0,0,0,.2)}
 .fab{position:fixed;z-index:45;width:54px;height:54px;border-radius:15px;border:1px solid rgba(255,255,255,.4);background:var(--ac);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -12px rgba(0,0,0,.5);text-decoration:none;padding:0}
 .fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -49,7 +50,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 #topBtn.on{opacity:1;pointer-events:auto}
 .badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#fff;color:#24113f;font-size:12px;font-weight:700;line-height:20px;text-align:center}
 .badge:empty{display:none}
-.sidetab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:35;writing-mode:vertical-rl;text-orientation:upright;font:800 16px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:18px 12px;border-radius:0 16px 16px 0;background:var(--glass);border:1px solid rgba(255,255,255,.5);border-left:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-decoration:none;color:var(--ink)}
+.sidetab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:35;writing-mode:vertical-rl;text-orientation:upright;font:800 16px/1 var(--cond);letter-spacing:.12em;text-transform:none;padding:18px 12px;border-radius:0 16px 16px 0;background:var(--glass);border:1px solid rgba(255,255,255,.5);border-left:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-decoration:none;color:var(--ink)}
 .langpill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;gap:4px;padding:5px;border-radius:14px;background:var(--glass);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .langpill button,.langs button{border:0;background:none;min-width:44px;min-height:38px;border-radius:10px;font:700 16px/1 var(--cond)}
 .langpill button.on{background:var(--ac);color:#fff}
@@ -57,10 +58,10 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 #scrim.on{opacity:1;pointer-events:auto}
 #menu{position:fixed;top:10px;right:10px;bottom:10px;width:min(390px,calc(100vw - 20px));z-index:50;border-radius:24px;background:rgba(30,12,52,.74);color:#fbf6ff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.18);padding:18px 22px 22px;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
 #menu.on{transform:none;visibility:visible}
-.mtop{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px;font:800 22px/1 var(--cond);text-transform:uppercase}
+.mtop{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px;font:800 22px/1 var(--cond);text-transform:none}
 .mtop i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d7c2f5 50%,#7b4fc4)}
 .mtop button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);font-size:20px}
-#menu nav a{display:flex;justify-content:space-between;align-items:center;font:700 clamp(30px,4vh,38px)/1.2 var(--cond);text-transform:uppercase;text-decoration:none;padding:5px 0}
+#menu nav a{display:flex;justify-content:space-between;align-items:center;font:700 clamp(30px,4vh,38px)/1.2 var(--cond);text-transform:none;text-decoration:none;padding:5px 0}
 #menu nav a.on{color:#f4d35e}
 #menu nav a::after{content:"→";font-size:22px;opacity:.45}
 #menu .mlab{margin:auto 0 8px;font-size:13px;opacity:.7}
@@ -80,7 +81,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 .hero-fig svg{width:100%;display:block}
 .hero .mega{position:relative;text-align:right}
 .hero-sub{position:relative;align-self:flex-end;max-width:520px;padding:clamp(22px,3vw,34px);background:rgba(36,17,63,.55);border-color:rgba(255,255,255,.25)}
-.hero-sub h2{font:700 clamp(30px,3.6vw,48px)/1 var(--cond);text-transform:uppercase;margin-bottom:12px}
+.hero-sub h2{font:700 clamp(30px,3.6vw,48px)/1 var(--cond);text-transform:none;margin-bottom:12px}
 .hero-sub p{margin:0 0 20px;color:#eadff7}
 .hero-sub .acts{display:flex;gap:10px;flex-wrap:wrap}
 .hero .pill{background:#f4d35e;color:#24113f}.hero .ghost{color:#fff;background:rgba(255,255,255,.12)}
@@ -98,7 +99,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 @keyframes marq{to{transform:translateX(-50%)}}
 .words{text-align:center;padding:clamp(24px,4vw,50px) 16px}
 .words .giant{color:var(--deep)}
-.rotw{font:800 clamp(52px,9vw,130px)/1.05 var(--cond);text-transform:uppercase;color:#fff;text-shadow:0 4px 30px rgba(140,90,0,.35);height:1.05em;overflow:hidden}
+.rotw{font:800 clamp(52px,9vw,130px)/1.05 var(--cond);text-transform:none;color:#fff;text-shadow:0 4px 30px rgba(140,90,0,.35);height:1.05em;overflow:hidden}
 .rotw span{display:block}
 .rotw span.in{animation:up .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(100%);opacity:0}}
@@ -107,22 +108,22 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 .tile .tb{position:absolute;inset:0}
 .tile .tb img{position:absolute;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .tile::after{content:"";position:absolute;inset:0;background:var(--tc);opacity:.6;transition:opacity .45s}
-.tile span{position:relative;z-index:1;font:800 clamp(40px,7.5vw,116px)/1 var(--cond);text-transform:uppercase;letter-spacing:-.01em;transition:transform .45s}
+.tile span{position:relative;z-index:1;font:800 clamp(40px,7.5vw,116px)/1 var(--cond);text-transform:none;letter-spacing:-.01em;transition:transform .45s}
 .tile:hover::after,.tile:focus-visible::after{opacity:.3}.tile:hover span{transform:scale(1.07)}.tile:hover img{transform:scale(1.14) rotate(10deg)}
 .stepgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .step{padding:24px 20px;text-align:center;color:#13302b}
 .step svg{width:76px;height:76px}
 .step .note{color:#2c5a52}
-.step b{display:block;font:800 26px/1.05 var(--cond);text-transform:uppercase;margin:12px 0 6px}
+.step b{display:block;font:800 26px/1.05 var(--cond);text-transform:none;margin:12px 0 6px}
 .steps .title span{color:#13302b}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .work{padding:14px;display:flex;flex-direction:column;gap:8px}
 .work svg{width:100%;aspect-ratio:1;display:block}
 .work .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.work h3{font-size:26px;font-weight:800;text-transform:uppercase}
+.work h3{font-size:26px;font-weight:800;text-transform:none}
 .work .tag{font-size:13px;color:var(--mute)}
 .seg{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
-.seg button{border:1px solid rgba(255,255,255,.6);background:var(--glass);border-radius:12px;padding:8px 18px;min-height:44px;font:700 18px/1 var(--cond);text-transform:uppercase}
+.seg button{border:1px solid rgba(255,255,255,.6);background:var(--glass);border-radius:12px;padding:8px 18px;min-height:44px;font:700 18px/1 var(--cond);text-transform:none}
 .seg button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
 /* community */
 .cbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -184,7 +185,7 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#fbf6ff}
 .search{display:flex;gap:8px;padding:14px}
 .search input{flex:1;font:inherit;font-size:16px;border:1px solid #ddd2ea;border-radius:13px;padding:10px 16px;background:#fff;color:#24113f}
 .cats{display:flex;gap:4px;padding:0 10px;border-bottom:1px solid #e3d9ee;overflow-x:auto}
-.cats button{border:0;background:none;padding:10px 12px;min-height:44px;color:#6a5a7c;border-bottom:3px solid transparent;white-space:nowrap;font:700 18px/1 var(--cond);text-transform:uppercase}
+.cats button{border:0;background:none;padding:10px 12px;min-height:44px;color:#6a5a7c;border-bottom:3px solid transparent;white-space:nowrap;font:700 18px/1 var(--cond);text-transform:none}
 .cats button.on{color:#24113f;border-color:var(--ac)}
 .tones{display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #e3d9ee}
 .tones button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d8cde6;padding:0}
@@ -221,7 +222,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .list{display:flex;flex-direction:column;gap:12px}
 .line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;color:#24113f}
 .line svg{width:96px;height:96px}
-.line h3{font-size:24px;font-weight:800;text-transform:uppercase}
+.line h3{font-size:24px;font-weight:800;text-transform:none}
 .line .note{color:#5a4a6c}
 .line .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .qty{display:flex;align-items:center;border:1px solid rgba(36,17,63,.2);border-radius:12px}
@@ -232,11 +233,11 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
 .box{padding:20px;color:#24113f}
 .box .note{color:#4a5a58}
-.box h3{font-size:26px;font-weight:800;text-transform:uppercase;margin-bottom:8px}
-.vband h3.sub{font:800 30px/1 var(--cond);text-transform:uppercase;margin-bottom:12px}
+.box h3{font-size:26px;font-weight:800;text-transform:none;margin-bottom:8px}
+.vband h3.sub{font:800 30px/1 var(--cond);text-transform:none;margin-bottom:12px}
 dialog{border:0;border-radius:24px;padding:26px;max-width:min(440px,calc(100vw - 32px));background:#fbf6ff;color:#24113f}
 dialog::backdrop{background:rgba(20,8,40,.45);backdrop-filter:blur(4px)}
-dialog h3{font-size:32px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+dialog h3{font-size:32px;font-weight:800;text-transform:none;margin-bottom:10px}
 dialog .note{color:#5a4a6c}
 dialog .ghost{border-color:#d8cde6;background:#fff}
 .wr{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0}
@@ -257,12 +258,13 @@ body.v-diy .sidetab,body.v-diy .langpill,body.v-diy #topBtn,body.v-diy footer{di
 .hero{padding-top:84px}
 .tile{aspect-ratio:1}
 body.v-diy .brandmark{display:none}
-#v-diy{position:fixed;inset:0;z-index:5;background:var(--bg);--sheet:34dvh}
+#v-diy{position:fixed;inset:0;z-index:5;background:transparent;--sheet:34dvh}
 #v-diy .diy{display:block;position:static;padding:0;max-width:none}
 #v-diy .trayside{position:absolute;left:0;right:0;top:0;bottom:var(--sheet);align-self:auto;display:flex;flex-direction:column;padding:12px 12px 8px;gap:4px}
 #v-diy .stat{flex-wrap:nowrap;font-size:13px;gap:8px;white-space:nowrap;align-items:center;padding-right:112px;min-height:46px}
 #v-diy .stat .net{display:none}
-#v-diy .stat .price{font-size:26px}
+#v-diy .stat .price{font-size:23px}
+#v-diy .stat>div:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #v-diy .fitmsg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 #v-diy .traybox{flex:1;min-height:0;container-type:size;display:grid;place-items:center;margin:0 -8px}
 #v-diy #tray{width:min(100cqw,100cqh);height:min(100cqw,100cqh);margin:0}
@@ -291,11 +293,16 @@ body.v-diy .brandmark{display:none}
 @media(max-width:700px){.sidetab{display:none}.title em{margin-left:18vw}.langpill{left:12px;bottom:12px}}
 @media(min-width:600px) and (max-width:900px){#v-diy .trayside{max-width:640px;margin:0 auto}}
 @media(max-width:420px){.stepgrid{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+/* the design view: a candy-coloured gem field – soft glows of amethyst, citrine, rose, aqua and peridot, scattered cut gems and sparkles; the middle stays calm for the plate */
+#v-diy{isolation:isolate}
+#v-diy::before,#v-diy::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+#v-diy::before{background:radial-gradient(38vmax 30vmax at 8% 12%,rgba(176,124,255,.42),transparent 70%),radial-gradient(34vmax 28vmax at 92% 8%,rgba(255,200,61,.45),transparent 70%),radial-gradient(40vmax 32vmax at 96% 88%,rgba(63,208,201,.4),transparent 70%),radial-gradient(36vmax 30vmax at 4% 92%,rgba(255,126,182,.42),transparent 70%),radial-gradient(30vmax 24vmax at 55% 105%,rgba(158,227,79,.32),transparent 70%),linear-gradient(160deg,#fff4fa,#f6f0ff 45%,#effcf8);animation:gemglow 26s ease-in-out infinite alternate}
+#v-diy::after{opacity:.78!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cdefs%3E%3Csymbol id='r' viewBox='-11 -11 22 22' overflow='visible'%3E%3Cpath fill='currentColor' d='M0-10 7-7 10 0 7 7 0 10-7 7-10 0-7-7z'/%3E%3Cpath fill='%23fff' opacity='.32' d='M-10 0-7-7 0-10 0-5-3.5-3.5-5 0z'/%3E%3Cpath fill='%23000' opacity='.14' d='M10 0 7 7 0 10 0 5 3.5 3.5 5 0z'/%3E%3Cpath fill='%23fff' opacity='.38' d='M0-5 3.5-3.5 5 0 3.5 3.5 0 5-3.5 3.5-5 0-3.5-3.5z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='.5' d='M0-10 0-5M7-7 3.5-3.5M10 0 5 0M7 7 3.5 3.5M0 10 0 5M-7 7-3.5 3.5M-10 0-5 0M-7-7-3.5-3.5'/%3E%3C/symbol%3E%3Csymbol id='d' viewBox='-11 -11 22 22' overflow='visible'%3E%3Cpath fill='currentColor' d='M-10-3-6-8 6-8 10-3 0 10z'/%3E%3Cpath fill='%23fff' opacity='.34' d='M-10-3-6-8 6-8 10-3z'/%3E%3Cpath fill='%23fff' opacity='.16' d='M-10-3 0-3 0 10z'/%3E%3Cpath fill='%23000' opacity='.13' d='M10-3 0-3 0 10z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='.5' d='M-10-3 10-3M-3-8-5-3 0 10 5-3 3-8'/%3E%3C/symbol%3E%3Csymbol id='e' viewBox='-11 -11 22 22' overflow='visible'%3E%3Cpath fill='currentColor' d='M-6-10 6-10 8-8 8 8 6 10-6 10-8 8-8-8z'/%3E%3Cpath fill='%23fff' opacity='.36' d='M-4-7 4-7 4 7-4 7z'/%3E%3Cpath fill='%23fff' opacity='.26' d='M-8-8-6-10 6-10 4-7-4-7-4 7-6 10-8 8z'/%3E%3Cpath fill='%23000' opacity='.12' d='M8-8 8 8 6 10 4 7 4-7z'/%3E%3C/symbol%3E%3Csymbol id='h' viewBox='-11 -11 22 22' overflow='visible'%3E%3Cpath fill='currentColor' d='M0 9C-6 4-10 0-10-4.5-10-8-7-10-4.8-10-2.6-10-1-8.6 0-7 1-8.6 2.6-10 4.8-10 7-10 10-8 10-4.5 10 0 6 4 0 9z'/%3E%3Cpath fill='%23fff' opacity='.38' d='M-7.5-6.5C-6-8.5-3.5-8.5-2.5-6.8-4.5-6.2-6-4.8-7-3z'/%3E%3C/symbol%3E%3Csymbol id='s' viewBox='-11 -11 22 22' overflow='visible'%3E%3Cpath fill='currentColor' d='M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10z'/%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23r' x='12' y='14' width='46' height='46' color='%23a66cff' transform='rotate(-12 35 37)'/%3E%3Cuse href='%23d' x='300' y='30' width='40' height='40' color='%233fd0c9' transform='rotate(14 320 50)'/%3E%3Cuse href='%23e' x='170' y='70' width='30' height='30' color='%23ffc83d' transform='rotate(24 185 85)'/%3E%3Cuse href='%23h' x='92' y='160' width='34' height='34' color='%23ff7eb6' transform='rotate(-14 109 177)'/%3E%3Cuse href='%23r' x='350' y='170' width='30' height='30' color='%234f7dff'/%3E%3Cuse href='%23d' x='225' y='200' width='48' height='48' color='%23ff4f6d' transform='rotate(-8 249 224)'/%3E%3Cuse href='%23e' x='20' y='290' width='38' height='38' color='%239ee34f' transform='rotate(-30 39 309)'/%3E%3Cuse href='%23r' x='150' y='318' width='36' height='36' color='%23ff9a3c'/%3E%3Cuse href='%23h' x='330' y='330' width='40' height='40' color='%23a66cff' transform='rotate(12 350 350)'/%3E%3Cuse href='%23d' x='262' y='362' width='26' height='26' color='%23ffc83d'/%3E%3Cuse href='%23s' x='130' y='20' width='18' height='18' color='%23ffc83d'/%3E%3Cuse href='%23s' x='380' y='110' width='14' height='14' color='%23ff7eb6'/%3E%3Cuse href='%23s' x='60' y='110' width='12' height='12' color='%233fd0c9'/%3E%3Cuse href='%23s' x='200' y='150' width='10' height='10' color='%23a66cff'/%3E%3Cuse href='%23s' x='310' y='265' width='16' height='16' color='%234f7dff'/%3E%3Cuse href='%23s' x='96' y='250' width='12' height='12' color='%23ff9a3c'/%3E%3Cuse href='%23s' x='220' y='300' width='12' height='12' color='%239ee34f'/%3E%3Cuse href='%23s' x='395' y='395' width='12' height='12' color='%23ff4f6d'/%3E%3Cg opacity='.7'%3E%3Ccircle cx='250' cy='110' r='3' fill='%23ff7eb6'/%3E%3Ccircle cx='40' cy='220' r='2.5' fill='%23ffc83d'/%3E%3Ccircle cx='190' cy='255' r='2' fill='%233fd0c9'/%3E%3Ccircle cx='370' cy='250' r='2.5' fill='%239ee34f'/%3E%3Ccircle cx='110' cy='380' r='3' fill='%234f7dff'/%3E%3Ccircle cx='300' cy='140' r='2' fill='%23a66cff'/%3E%3C/g%3E%3C/svg%3E") 0 0/420px 420px;opacity:.5;-webkit-mask:radial-gradient(closest-side at 50% 46%,transparent 38%,#000 85%) 50% 50%/130vmax 130vmax no-repeat,linear-gradient(transparent 70px,#000 150px);-webkit-mask-composite:source-in;mask:radial-gradient(closest-side at 50% 46%,transparent 38%,#000 85%) 50% 50%/130vmax 130vmax no-repeat,linear-gradient(transparent 70px,#000 150px);mask-composite:intersect}   /* keep the price row and the plate clear */
+@keyframes gemglow{to{filter:hue-rotate(28deg) saturate(1.15)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="brandmark" href="#home"><i></i><span data-i="brand">Lumora</span></a>
+<a class="brandmark" href="#home"><i></i><span data-i="brand">Hello Stone</span></a>
 <a class="fab" id="cartBtn" href="#cart" data-ia="nav_cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><span class="badge" data-cartn></span></a>
 <button class="fab" id="menuBtn" data-ia="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
 <a class="sidetab" href="#diy" data-i="side">Design</a>
@@ -303,7 +310,7 @@ body.v-diy .brandmark{display:none}
 <button class="fab" id="topBtn" data-ia="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="scrim"></div>
 <aside id="menu" aria-label="Menu">
-  <div class="mtop"><i></i><span data-i="brand">Lumora</span><button id="menuX" data-ia="close" aria-label="Close">×</button></div>
+  <div class="mtop"><i></i><span data-i="brand">Hello Stone</span><button id="menuX" data-ia="close" aria-label="Close">×</button></div>
   <nav>
     <a href="#home" data-v="home" data-i="nav_home">Home</a>
     <a href="#inspo" data-v="inspo" data-i="nav_inspo">Inspiration</a>
@@ -320,7 +327,7 @@ body.v-diy .brandmark{display:none}
   <div class="hero" data-bg="#24113f" data-ink="#fbf6ff" data-ac="#8a5cd6">
     <div class="strips"></div>
     <div class="hero-fig" id="heroFig"></div>
-    <h1 class="mega rv r" data-i="brandMega">Lumora</h1>
+    <h1 class="mega rv r" data-i="brandMega">Hello Stone</h1>
     <div class="hero-sub glass rv u">
       <h2 data-i="heroH">String your own light.</h2>
       <p data-i="heroP">Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.</p>
@@ -377,7 +384,7 @@ body.v-diy .brandmark{display:none}
   </div>
 </section>
 
-<section id="v-diy" data-bg="#ece4f6" data-ink="#24113f" data-ac="#7b4fc4" hidden>
+<section id="v-diy" data-bg="#fbf3fb" data-ink="#24113f" data-ac="#7b4fc4" hidden>
   <div class="wrap diy">
     <div class="trayside">
       <div class="stat"><div><span class="price" id="sPrice">$0</span><span class="note" id="sCount" style="border-left:1px solid #cdbfdd;margin-left:8px;padding-left:8px">0</span></div><div class="net" id="sNet"></div><button class="link" id="guideBtn"><span data-i="guide">Guide</span> <span class="qm">?</span></button></div>
@@ -444,7 +451,7 @@ body.v-diy .brandmark{display:none}
       <div class="fline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="ships">Ships worldwide from our studio</span></div>
     </div>
   </div>
-  <div class="fnote"><span data-i="footNote">Natural stones vary – each piece is unique.</span><span>© Lumora</span></div>
+  <div class="fnote"><span data-i="footNote">Natural stones vary – each piece is unique.</span><span>© Hello Stone</span></div>
 </div></footer>
 
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
@@ -457,7 +464,7 @@ body.v-diy .brandmark{display:none}
 {
 /* ---- i18n ---- */
 const I18N={
-en:{docTitle:'Lumora – design your bracelet',brand:'Lumora',brandMega:'Lumora',side:'Design',menu:'Menu',close:'Close',top:'Back to top',langLab:'Language',
+en:{docTitle:'Hello Stone – design your bracelet',brand:'Hello Stone',brandMega:'Hello Stone',side:'Design',menu:'Menu',close:'Close',top:'Back to top',langLab:'Language',
 nav_home:'Home',nav_inspo:'Inspiration',nav_diy:'Design yours',nav_cart:'Cart',nav_me:'Account',
 heroH:'String your own light.',heroP:'Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
 aboutW:'We string',aboutH:'every bead by hand.',aboutP1:'Choose from <mark>over 350 crystals, stones and charms</mark>, each one measured <mark>to the millimetre</mark>.',aboutP2:'Set your wrist size once and the plate tells you <mark>how many beads you still need</mark> – tight, loose or just right.',aboutP3:'Natural stones are never identical. <mark>Your bracelet is one of a kind.</mark>',
@@ -476,7 +483,7 @@ guideT:'How to design',guideL:['Set your wrist size – the plate tells you how 
 cartT:'Cart',cartS:'almost yours',cartEmpty:'Your cart is empty',goDesign:'Design one',innerApprox:'inner ≈ {v}',edit:'Edit',sub:'Items {a} · Shipping {s}',freeShip:'free',freeOver:'(free over {x})',total:'Total {x}',checkout:'Checkout',checkoutP:'This is a prototype – checkout and payment are not connected yet. At launch this can run on Shopify or Stripe.',okay:'OK',
 meT:'Account',meS:'your designs',savedT:'My saved designs',myWrist:'My wrist size',changeWrist:'Change',notSet:'Not set yet',ordersT:'My orders',ordersP:'No orders yet. Tracking appears here once payment is connected.',helpT:'Need help?',helpP:'Unsure about the size? Send us a screenshot of your design and we’ll check it.',load:'Load',noSaved:'No saved designs yet. Tap the save icon on the design page.',
 contactT:'Contact',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',ships:'Ships worldwide from our studio',footNote:'Natural stones vary – each piece is unique.'},
-de:{docTitle:'Lumora – gestalte dein Armband',brand:'Lumora',brandMega:'Lumora',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',langLab:'Sprache',
+de:{docTitle:'Hello Stone – gestalte dein Armband',brand:'Hello Stone',brandMega:'Hello Stone',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',langLab:'Sprache',
 nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
 heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle, Natursteine und Anhänger auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
 aboutW:'Wir fädeln',aboutH:'jede Perle von Hand.',aboutP1:'Wähle aus <mark>über 350 Kristallen, Steinen und Anhängern</mark> – jede Perle <mark>millimetergenau</mark> vermessen.',aboutP2:'Gib einmal deinen Handgelenkumfang ein, und der Teller sagt dir, <mark>wie viele Perlen noch fehlen</mark> – eng, locker oder genau richtig.',aboutP3:'Natursteine gleichen sich nie. <mark>Dein Armband ist ein Unikat.</mark>',
@@ -495,7 +502,7 @@ guideT:'So gestaltest du',guideL:['Lege deinen Handgelenkumfang fest – der Tel
 cartT:'Warenkorb',cartS:'fast deins',cartEmpty:'Dein Warenkorb ist leer',goDesign:'Jetzt eins gestalten',innerApprox:'Innenweite ≈ {v}',edit:'Bearbeiten',sub:'Artikel {a} · Versand {s}',freeShip:'kostenlos',freeOver:'(kostenlos ab {x})',total:'Gesamt {x}',checkout:'Zur Kasse',checkoutP:'Dies ist ein Prototyp – Kasse und Zahlung sind noch nicht angebunden. Zum Start z. B. über Shopify oder Stripe.',okay:'OK',
 meT:'Mein Konto',meS:'deine Designs',savedT:'Meine gespeicherten Designs',myWrist:'Mein Handgelenk',changeWrist:'Ändern',notSet:'Noch nicht festgelegt',ordersT:'Meine Bestellungen',ordersP:'Noch keine Bestellungen. Die Sendungsverfolgung erscheint hier, sobald die Zahlung angebunden ist.',helpT:'Hilfe?',helpP:'Unsicher mit der Größe? Schick uns einen Screenshot deines Designs – wir prüfen es.',load:'Laden',noSaved:'Noch keine Designs gespeichert. Tippe auf der Gestalten-Seite auf Speichern.',
 contactT:'Kontakt',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',ships:'Weltweiter Versand aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
-zh:{docTitle:'光语晶坊 · 水晶手串定制',brand:'光语晶坊',brandMega:'光语晶坊',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',langLab:'语言',
+zh:{docTitle:'你好石头 · 水晶手串定制',brand:'你好石头',brandMega:'你好石头',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',langLab:'语言',
 nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
 heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶、天然石和配饰，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
 aboutW:'我们',aboutH:'亲手串起每一颗。',aboutP1:'从 <mark>350 多种水晶、天然石和配饰</mark> 里挑选，每颗珠子都 <mark>精确到毫米</mark>。',aboutP2:'设好一次手围，托盘就会告诉你 <mark>还差几颗</mark>——偏紧、偏松还是刚好。',aboutP3:'天然石没有两颗一样。<mark>你的手串独一无二。</mark>',
@@ -602,7 +609,7 @@ const CUR={en:{r:.14,free:49,fee:6.9},de:{r:.13,free:45,fee:5.9},zh:{r:1,free:99
 function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='de'?v.toFixed(2).replace('.',',')+' €':'¥'+(Math.round(v*10)/10)}
 function fmt(base){return fmtL(base*CUR[lang].r)}
 function cmS(v){return v.toFixed(1)+' cm'+(lang==='en'?' ('+(v/2.54).toFixed(1)+' in)':'')}
-const brandFont=px=>lang==='zh'?`600 ${px}px "Noto Serif SC",serif`:`800 ${px*1.15}px "Barlow Condensed",sans-serif`;
+const brandFont=px=>lang==='zh'?`600 ${px}px "Noto Serif SC",serif`:`800 ${px*1.15}px "Fredoka","ZCOOL KuaiLe",sans-serif`;
 /* catalogue: generated from catalog.csv by tools/build_catalog.ps1 — do not edit by hand */
 /*MATS*/const MATS=[
 ['wq','水晶','白水晶','白水晶','Clear quartz','Bergkristall','6/8/10/12','3/4/7/10','白','#ffffff #e4eaee #aab6bd','clear','','wq10'],
@@ -1022,7 +1029,7 @@ function bead(b,r,seed,th){
 function layout(s,R,km=6.4,rm=150){const L=sumD(s);let k=Math.min(km,2*Math.PI*rm/Math.max(L,1));const S=L*k;R=R??S/(2*Math.PI);let c=0;
   return {k,R,pos:s.map(id=>{const d=B[id].d*k,th=-Math.PI/2+(c+d/2)/R;c+=d;return{x:200+Math.cos(th)*R,y:200+Math.sin(th)*R,r:d/2,th}})}}
 function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="200" cy="210" r="193" fill="#000" opacity=".08"/><circle cx="200" cy="200" r="191" fill="url(#rimG)"/><circle cx="200" cy="200" r="172" fill="url(#plateG)"/><circle cx="200" cy="200" r="172" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="2"/><circle cx="200" cy="201" r="171" fill="none" stroke="#fff" stroke-opacity=".5"/>`;
-  if(o.mark!==false){const ff=lang==='zh'?'font-size="20" font-family="Noto Serif SC,serif"':'font-size="24" font-weight="800" font-family="Barlow Condensed,sans-serif" letter-spacing="1"',bt=t('brand').toUpperCase();h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
+  if(o.mark!==false){const ff=lang==='zh'?'font-size="22" font-family="ZCOOL KuaiLe,sans-serif"':'font-size="22" font-weight="700" font-family="Fredoka,sans-serif"',bt=t('brand');h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
   if(!s.length)h+=`<text x="200" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${o.empty||''}</text>`;
   else if(o.closed!==false)h+=`<circle cx="200" cy="200" r="${f(lay.R)}" fill="none" stroke="#bfb8aa" stroke-width="1"/>`;
   lay.pos.forEach((p,i)=>{h+=`<g data-i="${i}" transform="translate(${f(p.x)},${f(p.y)})">${bead(B[s[i]],p.r,i+1,p.th)}${o.sel===i?`<circle r="${f(p.r+4)}" fill="none" stroke="var(--price)" stroke-width="2.5"/>`:''}</g>`});
@@ -1083,7 +1090,7 @@ function buildPlate(px){PLATE=mkC(px,g=>{g.scale(px/400,px/400);
   arc(OR-1,Math.PI*.75,Math.PI*1.75,'rgba(255,255,255,.95)',1.6);arc(OR-.5,-Math.PI*.25,Math.PI*.75,'rgba(110,92,70,.35)',1.2);
   arc(WR+.6,-Math.PI*.25,Math.PI*.75,'rgba(255,255,255,.9)',1.4);arc(WR+.6,Math.PI*.75,Math.PI*1.75,'rgba(120,100,78,.35)',1.2);
   arc(PR,0,Math.PI*2,'rgba(120,102,80,.22)',1);
-  const bt=t('brand').toUpperCase();g.font=brandFont(24);g.textAlign='center';g.fillStyle='rgba(255,255,255,.8)';g.fillText(bt,200.8,238.8);g.fillStyle='rgba(165,150,130,.32)';g.fillText(bt,200,238)})}
+  const bt=t('brand');g.font=brandFont(24);g.textAlign='center';g.fillStyle='rgba(255,255,255,.8)';g.fillText(bt,200.8,238.8);g.fillStyle='rgba(165,150,130,.32)';g.fillText(bt,200,238)})}
 function sprite(id){const b=B[id],key=b.img||'svg';let s=SPR[id];if(s&&s.key===key)return s;const im=new Image();
   if(b.img&&!VEC(b)){im.src=b.img;s={key,im,h:1,photo:b.fx!=='nugget'&&!b.r3&&b.cat!=='acc'&&b.cat!=='free',flat:b.cat==='acc'||b.cat==='free'}}
   else{const H=['tassel','heart','charm'].includes(b.fx)?10:b.fx==='bow'?1.7:1.15,R=20,px=Math.round(H*R*8);
@@ -1402,7 +1409,7 @@ async function runTry(s,mode,file){
 let h3Mod=null;
 async function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close();
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
-  try{h3Mod=h3Mod||await import('./hand3d.js?v=20')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
+  try{h3Mod=h3Mod||await import('./hand3d.js?v=21')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
   h3Mod.openHand3D({beads,wristCm:st.wrist||16,fixedWrist:!!st.wrist,brand:t('brand'),txt:tl('try3'),onPhoto:()=>runTry(s,'photo')})}
 $('tryBtn').onclick=()=>tryDlg(st.strand,null);
 function cartBadge(){const n=st.cart.reduce((a,c)=>a+c.q,0);document.querySelectorAll('[data-cartn]').forEach(x=>x.textContent=n||'')}

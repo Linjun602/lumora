@@ -1,4 +1,4 @@
-﻿# Lumora · 光语晶坊
+# Hello Stone · 你好石头
 
 Crystal bead bracelet shop: design on a physics bead plate, community designs and AR try-on, in EN / DE / ZH.
 
