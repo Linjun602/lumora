@@ -247,7 +247,7 @@ export async function openHand3D(opts) {
     const size = b.d * (b.h || 1), x = Math.cos(th) * R, z = Math.sin(th) * R;
     sp.scale.set(size, size, 1); sp.position.set(x, 0, z); spin.add(sp);
     const sh = new T.Mesh(sph, ghost); sh.scale.setScalar(b.d * .48); sh.position.set(x, 0, z); sh.castShadow = true; spin.add(sh);
-    beadPos.push({ x, z, r: b.d / 2 });
+    beadPos.push({ x, z, r: b.d / 2, sp });
   }
   const cord = new T.Mesh(new T.TorusGeometry(R, .45, 6, 96), new T.MeshStandardMaterial({ color: '#f2ede4', roughness: .6 }));
   cord.rotation.x = Math.PI / 2; ring.add(cord);
@@ -258,14 +258,14 @@ export async function openHand3D(opts) {
   const userW = Math.min(22, Math.max(10, opts.wristCm || 16));
   let wristCm = fitOf(userW) < .3 ? Math.max(10, Math.round((netCm - .8) * 2) / 2) : userW;
   const shownNote = wristCm !== userW ? tx.shownAt.replace('{u}', userW.toFixed(1)).replace('{w}', wristCm.toFixed(1)) : '';
-  const tiltM = new T.Matrix4(), tmp = new T.Vector3();
+  const tiltM = new T.Matrix4(), tmp = new T.Vector3(), camL = new T.Vector3();
   function rest() {
     const s = wristCm / 16, P = 2 * Math.PI * (R - L / opts.beads.length / 2) / (wristCm * 10);  // inner length vs wrist
     hand.scale.setScalar(s); stand.scale.set(s, 1, s); stand.position.y = BASE_Y * s - 8; floor.position.y = BASE_Y * s - 16;
     const tilt = Math.min(.32, Math.max(.05, (P - 1) * 1.2));
     ring.rotation.set(tilt, 0, tilt * .35); ring.updateMatrix(); tiltM.makeRotationFromEuler(ring.rotation);
     // the beads keep turning, so test the whole circle with the largest bead
-    const hits = y => { for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; tmp.set(Math.cos(a) * R, 0, Math.sin(a) * R).applyMatrix4(tiltM); if (handSDF(tmp.x / s, (tmp.y + y) / s, tmp.z / s) * s < maxR * .9) return true } return false };
+    const hits = y => { for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2; tmp.set(Math.cos(a) * R, 0, Math.sin(a) * R).applyMatrix4(tiltM); if (handSDF(tmp.x / s, (tmp.y + y) / s, tmp.z / s) * s < maxR + .5) return true } return false };
     let y = 4 * s;
     if (!hits(y)) { while (y > (BASE_Y + 12) * s && !hits(y - 1)) y -= 1 }
     ring.position.set(0, y, 0);
@@ -305,7 +305,11 @@ export async function openHand3D(opts) {
     if (!dirty) return; dirty = Math.max(0, dirty - 1);
     O.pitch = Math.min(.9, Math.max(-.35, O.pitch)); O.dist = Math.min(1100, Math.max(200, O.dist));
     cam.position.set(target.x + Math.sin(O.yaw) * Math.cos(O.pitch) * O.dist, target.y + Math.sin(O.pitch) * O.dist, target.z + Math.cos(O.yaw) * Math.cos(O.pitch) * O.dist);
-    cam.lookAt(target); renderer.render(scene, cam);
+    cam.lookAt(target);
+    // a sprite is flat: bring each one forward by its bead's radius so depth is judged at the bead's front, not its centre
+    world.updateMatrixWorld(); camL.copy(cam.position); spin.worldToLocal(camL);
+    for (const b of beadPos) { tmp.set(camL.x - b.x, camL.y, camL.z - b.z).normalize().multiplyScalar(b.r * .95); b.sp.position.set(b.x + tmp.x, tmp.y, b.z + tmp.z) }
+    renderer.render(scene, cam);
   }
 
   // controls
