@@ -33,10 +33,10 @@ input{font:inherit;padding:8px 10px;border:1px solid #d8cde6;border-radius:10px;
 <div id="msg" class="mute"></div>
 
 <div id="login" hidden>
-  <p>用管理员邮箱登录。我们会发送 6 位验证码。</p>
+  <p>用管理员邮箱登录。我们会发一封登录邮件，请在这个浏览器里点邮件中的链接；如果邮件里有验证码，也可以填在下面。</p>
   <p><input id="em" type="email" placeholder="邮箱" autocomplete="email"></p>
   <p id="cw" hidden><input id="code" inputmode="numeric" placeholder="验证码" autocomplete="one-time-code"></p>
-  <p><button class="btn go" id="lg">发送验证码</button></p>
+  <p><button class="btn go" id="lg">发送登录邮件</button></p>
 </div>
 
 <div id="app" hidden>
@@ -81,8 +81,8 @@ $('lg').onclick = async () => {
   if (!sent) {
     const r = await sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false, emailRedirectTo: location.href.split('?')[0] } });
     $('lg').disabled = false;
-    if (r.error) { $('msg').textContent = '发送失败：' + r.error.message; return; }
-    sent = true; $('cw').hidden = false; $('lg').textContent = '登录'; $('msg').textContent = '验证码已发送。';
+    if (r.error) { $('msg').textContent = r.error.status === 429 ? '发信次数超限（自带发信服务每小时只能发很少几封），请过一小时再试。' : '发送失败：' + r.error.message; return; }
+    sent = true; $('cw').hidden = false; $('lg').textContent = '用验证码登录'; $('msg').textContent = '邮件已发送，请查收。';
   } else {
     const r = await sb.auth.verifyOtp({ email: em, token: $('code').value.trim(), type: 'email' });
     $('lg').disabled = false;
