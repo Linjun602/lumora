@@ -1,19 +1,22 @@
-// 3D try-on: the bracelet on a display hand (like a jeweller's ceramic hand), drag to turn, pinch / wheel to zoom.
-// The hand is built from a signed distance field (forearm, palm, thumb, fingers blended together) and
+// 3D try-on: the bracelet on a lifelike hand (a woman's or a man's), drag to turn, pinch / wheel to zoom.
+// The hand is a signed distance field – forearm, palm, knuckles, tendons, fingers with joints and nails –
 // meshed in the browser with surface nets, so it ships as code, not as a model file. Units: millimetres.
+// Creases get baked ambient occlusion and fingertips / knuckles a touch of colour, stored as vertex colours.
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 
-/* ---------------------------------------------------------------- signed distance field */
-const v3 = (x, y, z) => [x, y, z];
+/* ---------------------------------------------------------------- small vector helpers */
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => mul(a, 1 / Math.hypot(a[0], a[1], a[2]));
 const len3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
 const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25 };
 const lerp = (a, b, t) => a + (b - a) * t;
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) };
 
+/* ---------------------------------------------------------------- primitives */
 // round cone between a (radius r1) and b (radius r2) – Inigo Quilez
 function roundCone(px, py, pz, c) {
   const pax = px - c.a[0], pay = py - c.a[1], paz = pz - c.a[2];
@@ -36,73 +39,145 @@ function ellipsoid(px, py, pz, c, r) {
   const k0 = len3(x / r[0], y / r[1], z / r[2]), k1 = len3(x / (r[0] * r[0]), y / (r[1] * r[1]), z / (r[2] * r[2]));
   return k0 * (k0 - 1) / k1;
 }
+// ellipsoid in its own frame (axes u, v, w with radii r)
+function ellipsoidF(px, py, pz, e) {
+  const q = [px - e.c[0], py - e.c[1], pz - e.c[2]];
+  return ellipsoid(dot(q, e.u), dot(q, e.v), dot(q, e.w), [0, 0, 0], e.r);
+}
+const sphere = (px, py, pz, c, r) => len3(px - c[0], py - c[1], pz - c[2]) - r;
+const boxDist = (px, py, pz, lo, hi) => len3(Math.max(lo[0] - px, 0, px - hi[0]), Math.max(lo[1] - py, 0, py - hi[1]), Math.max(lo[2] - pz, 0, pz - hi[2]));
 
-// The pose: a right hand standing upright, back of the hand towards +z (the viewer), thumb to -x,
-// fingers relaxed and slightly curled towards the palm (-z). Wrist crease at y = 0, base at y = -170.
-const BASE_Y = -170;
-const FINGERS = [ // knuckle, spread (rad, + = towards pinky), curl per joint (deg), lengths, radii (base … tip)
-  // a woman's hand: slim, long, tapering fingers, the pinky a little lifted
-  { m: v3(-23, 83, .5), s: -.12, c: [4, 12, 18], l: [43, 27, 22], r: [8.1, 7.1, 6.2, 5.3] },
-  { m: v3(-7.5, 86.5, 1), s: -.03, c: [6, 16, 23], l: [48, 31, 23], r: [8.4, 7.4, 6.5, 5.5] },
-  { m: v3(7.5, 83.5, .5), s: .07, c: [8, 19, 27], l: [45, 30, 22], r: [7.9, 6.9, 6.1, 5.2] },
-  { m: v3(21.5, 75, 0), s: .21, c: [6, 15, 21], l: [35, 22, 19], r: [6.9, 6.0, 5.3, 4.6] },
-];
-const fingerCones = FINGERS.map(f => {
-  let p = f.m; const out = [];
-  for (let j = 0; j < 3; j++) {
-    const phi = f.c[j] * Math.PI / 180;
-    const d = v3(Math.sin(f.s) * Math.cos(phi), Math.cos(f.s) * Math.cos(phi), -Math.sin(phi));
-    const q = add(p, mul(d, f.l[j])); out.push(cone(p, q, f.r[j], f.r[j + 1])); p = q;
-  }
-  return out;
-});
-const thumbCones = [cone(v3(-21, 16, -6), v3(-44, 50, -13), 11.5, 9.4), cone(v3(-44, 50, -13), v3(-53, 77, -20), 9.4, 7.9), cone(v3(-53, 77, -20), v3(-56, 98, -24), 7.9, 6.3)];
-const inBox = (px, py, pz, c, m) => px > c.lo[0] - m && px < c.hi[0] + m && py > c.lo[1] - m && py < c.hi[1] + m && pz > c.lo[2] - m && pz < c.hi[2] + m;
+/* ---------------------------------------------------------------- the hand, as parameters */
+// A right hand standing upright, back of the hand towards +z (the viewer), thumb to -x, fingers relaxed
+// and gently curled towards the palm (-z). Wrist crease at y = 0.
+const HANDS = {
+  f: { base: -170, box: [[-80, -174, -50], [58, 198, 38]], size: [1, 1, 1], rad: 1,
+       arm: { a: 29.5, b: 20, ka: .045, kb: .05 },
+       palm: { hx0: 29.5, hx1: 36, hz0: 20, hz1: 12, cy: 43, hy: 43, r: 11.5 },
+       thenar: [[-17, 24, -8], [13, 22, 10.5]], hypo: [[20, 28, -6], [9.5, 23, 8]], styloid: [[24, -9, 6.5], 5],
+       tendon: 1.3, knuckle: .62,
+       fingers: [
+         { m: [-23, 83, .5], s: -.12, c: [5, 13, 19], l: [43, 27, 22], r: [8.1, 7.2, 6.3, 5.2] },
+         { m: [-7.5, 86.5, 1], s: -.03, c: [7, 17, 24], l: [48, 31, 23], r: [8.4, 7.5, 6.6, 5.4] },
+         { m: [7.5, 83.5, .5], s: .07, c: [9, 20, 28], l: [45, 30, 22], r: [7.9, 7.0, 6.2, 5.1] },
+         { m: [21.5, 75, 0], s: .21, c: [7, 16, 22], l: [35, 22, 19], r: [6.9, 6.1, 5.4, 4.5] }],
+       thumb: { j: [[-21, 16, -6], [-44, 50, -13], [-53, 77, -20], [-56, 98, -24]], r: [11.5, 9.4, 7.9, 6.2] } },
+  m: { base: -180, box: [[-92, -184, -58], [68, 216, 44]], size: [1.14, 1.08, 1.12], rad: 1.2,
+       arm: { a: 33, b: 22.5, ka: .07, kb: .075 },
+       palm: { hx0: 33, hx1: 42, hz0: 23, hz1: 14.5, cy: 47, hy: 47, r: 13 },
+       thenar: [[-19, 26, -9], [15.5, 25, 12.5]], hypo: [[23, 30, -7], [11, 26, 9.5]], styloid: [[27.5, -9, 7.5], 6.2],
+       tendon: 2, knuckle: .75,
+       fingers: [
+         { m: [-27, 91, .5], s: -.1, c: [7, 17, 23], l: [46, 28, 23], r: [9.7, 8.7, 7.6, 6.4] },
+         { m: [-8.5, 95, 1], s: -.02, c: [9, 21, 28], l: [51, 32, 24], r: [10.1, 9.0, 7.9, 6.6] },
+         { m: [8.5, 91.5, .5], s: .07, c: [11, 24, 31], l: [48, 31, 23], r: [9.5, 8.5, 7.4, 6.2] },
+         { m: [24.5, 82, 0], s: .17, c: [10, 21, 27], l: [37, 23, 20], r: [8.3, 7.4, 6.5, 5.5] }],
+       thumb: { j: [[-23, 17, -7], [-49, 54, -15], [-59, 83, -22], [-62, 105, -27]], r: [13.8, 11.3, 9.5, 7.5] } },
+};
 
-function chain(px, py, pz, cs, k) {
-  let d = 1e9;
-  for (const c of cs) { if (!inBox(px, py, pz, c, (d < 1e8 ? d : 30) + k)) continue; const e = roundCone(px, py, pz, c); d = d > 1e8 ? e : smin(d, e, k) }
-  return d;
-}
-function forearm(px, py, pz) {
-  const t = Math.max(0, -py);
-  const up = sstep(0, 70, py);                                   // above the wrist it tapers away inside the palm
-  const a = 29.5 + t * .045 - up * 23, b = 21 + t * .05 - up * 17;
-  const k0 = Math.sqrt((px / a) ** 2 + (pz / b) ** 2);
-  return Math.max((k0 - 1) * Math.min(a, b), py - 70, BASE_Y - py);
-}
-function palm(px, py, pz) {
-  const hx = lerp(29.5, 35.5, sstep(0, 60, py)), hz = lerp(21, 12, sstep(0, 75, py)), cy = 43, hy = 43, r = 11.5;
-  const qz = pz + .0035 * px * px - 1;                       // a slight cup towards the palm
-  const qx = Math.abs(px - 1) - hx + r, qy = Math.abs(py - cy) - hy + r, q3 = Math.abs(qz) - hz + r;
-  return len3(Math.max(qx, 0), Math.max(qy, 0), Math.max(q3, 0)) + Math.min(Math.max(qx, qy, q3), 0) - r;
-}
-export function handSDF(px, py, pz) {
-  let d = smin(forearm(px, py, pz), palm(px, py, pz), 16);
-  if (py > -25 && py < 95) {
-    d = smin(d, ellipsoid(px, py, pz, [-17, 24, -8], [13, 22, 10.5]), 10);  // thenar
-    d = smin(d, ellipsoid(px, py, pz, [20, 28, -6], [9.5, 23, 8]), 9);     // hypothenar
+function buildModel(H) {
+  // ---- fingers: two cones per phalanx (slimmer in the middle, fuller at the joints), knuckle bumps, a nail
+  const dorsalOf = (s, phi) => [Math.sin(s) * Math.sin(phi), Math.cos(s) * Math.sin(phi), Math.cos(phi)];
+  const digits = [], tips = [], knuckles = [], nails = [];
+  const makeDigit = (J, r, dors) => {
+    const cones = [];
+    for (let i = 0; i < 3; i++) {
+      const mid = mul(add(J[i], J[i + 1]), .5), rm = (r[i] + r[i + 1]) / 2 * (i === 2 ? .99 : .965);
+      cones.push(cone(J[i], mid, r[i], rm), cone(mid, J[i + 1], rm, r[i + 1]));
+    }
+    const bumps = [];
+    // nail plate on the last phalanx: a thin ellipsoid lying on the back of the finger
+    const d = norm(sub(J[3], J[2])), w = norm(sub(dors[2], mul(d, dot(dors[2], d)))), u = cross(d, w), L = Math.hypot(...sub(J[3], J[2]));
+    const nr = lerp(r[2], r[3], .6);
+    const nail = { c: add(add(J[2], mul(d, L * .64)), mul(w, nr * .62)), u, v: d, w, r: [nr * .8, L * .42, 2.2] };
+    nails.push(nail); tips.push(J[3]);
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+    for (const c of cones) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], c.lo[k]); hi[k] = Math.max(hi[k], c.hi[k]) }
+    const dg = { cones, bumps, nail, lo, hi };
+    digits.push(dg); return dg;
+  };
+  const S = H.size, R = H.rad;
+  const sc = p => [p[0] * S[0], p[1] * S[1], p[2] * S[2]];
+  for (const f of H.fingers) {
+    const J = [f.m]; const dors = [];
+    for (let j = 0; j < 3; j++) {
+      const phi = f.c[j] * Math.PI / 180;
+      const d = [Math.sin(f.s) * Math.cos(phi), Math.cos(f.s) * Math.cos(phi), -Math.sin(phi)];
+      dors.push(dorsalOf(f.s, phi)); J.push(add(J[j], mul(d, f.l[j])));
+    }
+    const dg = makeDigit(J, f.r, dors);
+    // knuckle heads on the back of the hand (MCP) and the middle joints (PIP)
+    const mcp = add(J[0], mul(dors[0], f.r[0] * .5));
+    dg.bumps.push({ c: mcp, r: f.r[0] * H.knuckle, k: 3.2 }, { c: add(J[1], mul(dors[1], f.r[1] * .3)), r: f.r[1] * .62, k: 3 });
+    knuckles.push(mcp, J[1]);
   }
-  if (px < 12 && py > -20) d = smin(d, chain(px, py, pz, thumbCones, 4), 10);
-  if (py > 45) {
+  {
+    const t = H.thumb, J = t.j, dors = [];
+    for (let i = 0; i < 3; i++) { const d = norm(sub(J[i + 1], J[i])); dors.push(norm(sub([-.72, -.05, .7], mul(d, dot([-.72, -.05, .7], d))))) }
+    const dg = makeDigit(J, t.r, dors);
+    dg.bumps.push({ c: add(J[1], mul(dors[1], t.r[1] * .35)), r: t.r[1] * .7, k: 2.5 });
+    knuckles.push(J[1], J[2]);
+  }
+  // tendons on the back of the hand, from the wrist to each knuckle
+  const tendons = H.fingers.map((f, i) => { const k = knuckles[i * 2]; return cone([f.m[0] * .42, 10, H.palm.hz0 - 3.2], [k[0], k[1] - 6, k[2] + f.r[0] * .25], H.tendon, H.tendon * .8) });
+
+  const A = H.arm, P = H.palm, BASE = H.base;
+  function forearm(px, py, pz) {
+    const t = Math.max(0, -py), up = sstep(0, 70, py);         // above the wrist it tapers away inside the palm
+    const a = A.a + t * A.ka - up * (A.a - 6), b = A.b + t * A.kb - up * (A.b - 4);
+    const k0 = Math.sqrt((px / a) ** 2 + (pz / b) ** 2);
+    return Math.max((k0 - 1) * Math.min(a, b), py - 70, BASE - py);
+  }
+  function palm(px, py, pz) {
+    const hx = lerp(P.hx0, P.hx1, sstep(0, 60, py)), hz = lerp(P.hz0, P.hz1, sstep(0, 75, py));
+    // cross-section between an ellipse and a rectangle: the back of the hand arches, the edges stay rounded
+    const qz = pz + .003 * px * px - 1, n = 2.5;                // a slight cup towards the palm
+    const k0 = Math.pow(Math.pow(Math.abs(px - 1) / hx, n) + Math.pow(Math.abs(qz) / hz, n), 1 / n);
+    const side = (k0 - 1) * Math.min(hx, hz) * .9;
+    const top = py - (P.cy + P.hy) + .004 * px * px;             // the knuckle line arches too
+    return -smin(-side, -Math.max(top, -py - 30), P.r);
+  }
+  function digit(px, py, pz, dg, best) {
+    if (boxDist(px, py, pz, dg.lo, dg.hi) > best + 8) return 1e9;
+    let d = 1e9;
+    for (const c of dg.cones) {
+      if (d < 1e8 && boxDist(px, py, pz, c.lo, c.hi) > d + .5) continue;
+      const e = roundCone(px, py, pz, c); d = d > 1e8 ? e : smin(d, e, .5);   // collinear pieces: a soft blend would bulge at every seam
+    }
+    for (const b of dg.bumps) { const e = sphere(px, py, pz, b.c, b.r); if (e < d + b.k) d = smin(d, e, b.k) }
+    const e = ellipsoidF(px, py, pz, dg.nail); if (e < d + 1.5) d = smin(d, e, 1.2);
+    return d;
+  }
+  // the shapes are defined around a "female-sized" layout; the man's hand is the same layout scaled
+  function sdf0(px, py, pz) {
+    let d = smin(forearm(px, py, pz), palm(px, py, pz), 16);
+    if (py > -30 && py < 100) {
+      d = smin(d, ellipsoid(px, py, pz, H.thenar[0], H.thenar[1]), 10);
+      d = smin(d, ellipsoid(px, py, pz, H.hypo[0], H.hypo[1]), 9);
+      if (py < 15) d = smin(d, sphere(px, py, pz, H.styloid[0], H.styloid[1]), 6);
+      if (pz > 0 && py > 0) for (const c of tendons) if (boxDist(px, py, pz, c.lo, c.hi) < 6) d = smin(d, roundCone(px, py, pz, c), 5);
+    }
     let f = 1e9;
-    for (const fc of fingerCones) f = Math.min(f, chain(px, py, pz, fc, 3));
+    if (py > 40) for (let i = 0; i < 4; i++) f = Math.min(f, digit(px, py, pz, digits[i], Math.min(f, d)));
     d = smin(d, f, 7);
+    if (px < 15 && py > -20) d = smin(d, digit(px, py, pz, digits[4], d), 9);
+    return d;
   }
-  return d;
+  const sdf = sdf0;
+  return { sdf, H, tips, knuckles, nails, box: H.box, base: BASE };
 }
 
 /* ---------------------------------------------------------------- surface nets mesher */
-function buildHandGeometry(h = 1.8) {
-  const lo = [-82, BASE_Y - 4, -52], hi = [58, 196, 38];
+function buildGeometry(M, h = 1.5) {
+  const sdf = M.sdf, [lo, hi] = M.box;
   const nx = Math.ceil((hi[0] - lo[0]) / h) + 1, ny = Math.ceil((hi[1] - lo[1]) / h) + 1, nz = Math.ceil((hi[2] - lo[2]) / h) + 1;
   const F = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k);
   const B = 4, far = B * h * .87 * 1.3 + 3 * h;
   for (let bk = 0; bk < nz; bk += B) for (let bj = 0; bj < ny; bj += B) for (let bi = 0; bi < nx; bi += B) {
-    const dc = handSDF(lo[0] + (bi + B / 2) * h, lo[1] + (bj + B / 2) * h, lo[2] + (bk + B / 2) * h);
+    const dc = sdf(lo[0] + (bi + B / 2) * h, lo[1] + (bj + B / 2) * h, lo[2] + (bk + B / 2) * h);
     const ei = Math.min(nx, bi + B), ej = Math.min(ny, bj + B), ek = Math.min(nz, bk + B);
     for (let k = bk; k < ek; k++) for (let j = bj; j < ej; j++) for (let i = bi; i < ei; i++)
-      F[id(i, j, k)] = Math.abs(dc) > far ? dc : handSDF(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h);
+      F[id(i, j, k)] = Math.abs(dc) > far ? dc : sdf(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h);
   }
   const C = new Int32Array(nx * ny * nz).fill(-1), P = [];
   const E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
@@ -128,41 +203,66 @@ function buildHandGeometry(h = 1.8) {
     if (in0 !== (F[id(i, j + 1, k)] < 0)) quad(C[id(i - 1, j, k - 1)], C[id(i - 1, j, k)], C[id(i, j, k)], C[id(i, j, k - 1)], !in0);
     if (in0 !== (F[id(i, j, k + 1)] < 0)) quad(C[id(i - 1, j - 1, k)], C[id(i, j - 1, k)], C[id(i, j, k)], C[id(i - 1, j, k)], !in0);
   }
-  // pull every vertex onto the surface and take the normal from the field's gradient
-  const N = new Float32Array(P.length), e = .25;
+  // pull every vertex onto the surface; normal from the field's gradient; then bake occlusion and colour
+  const nv = P.length / 3, N = new Float32Array(P.length), skinC = new Float32Array(P.length), plainC = new Float32Array(P.length), e = .25;
+  const near = (p, list, s) => { let m = 0; for (const q of list) { const d2 = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; m = Math.max(m, Math.exp(-d2 / (2 * s * s))) } return m };
   for (let v = 0; v < P.length; v += 3) {
-    let x = P[v], y = P[v + 1], z = P[v + 2];
+    let x = P[v], y = P[v + 1], z = P[v + 2], gx = 0, gy = 1, gz = 0;
     for (let it = 0; it < 2; it++) {
-      const d = handSDF(x, y, z);
-      let gx = handSDF(x + e, y, z) - handSDF(x - e, y, z), gy = handSDF(x, y + e, z) - handSDF(x, y - e, z), gz = handSDF(x, y, z + e) - handSDF(x, y, z - e);
+      const d = sdf(x, y, z);
+      gx = sdf(x + e, y, z) - sdf(x - e, y, z); gy = sdf(x, y + e, z) - sdf(x, y - e, z); gz = sdf(x, y, z + e) - sdf(x, y, z - e);
       const gl = len3(gx, gy, gz) || 1; gx /= gl; gy /= gl; gz /= gl;
       if (Math.abs(d) < h) { x -= gx * d; y -= gy * d; z -= gz * d }
-      if (it === 1) { N[v] = gx; N[v + 1] = gy; N[v + 2] = gz }
     }
-    P[v] = x; P[v + 1] = y; P[v + 2] = z;
+    P[v] = x; P[v + 1] = y; P[v + 2] = z; N[v] = gx; N[v + 1] = gy; N[v + 2] = gz;
+    let occ = 0;
+    for (const [s, w] of [[3, .15], [6, .28], [10, .25], [16, .18]]) occ += w * Math.max(0, s - sdf(x + gx * s, y + gy * s, z + gz * s)) / s;
+    const ao = Math.max(.42, 1 - occ * 1.15), p = [x, y, z];
+    const nailT = M.nails.reduce((m, n) => Math.max(m, ellipsoidF(x, y, z, { ...n, r: [n.r[0] * .98, n.r[1] * 1.02, n.r[2] + 1] }) < 0 ? 1 : 0), 0);
+    const red = Math.max(near(p, M.tips, 8), .55 * near(p, M.knuckles, 6));
+    if (nailT) { skinC[v] = 1.06 * ao; skinC[v + 1] = .98 * ao; skinC[v + 2] = .97 * ao }
+    else { skinC[v] = ao; skinC[v + 1] = ao * (1 - .1 * red); skinC[v + 2] = ao * (1 - .13 * red) }
+    const a2 = lerp(1, ao, .75); plainC[v] = plainC[v + 1] = plainC[v + 2] = a2;
   }
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.Float32BufferAttribute(P, 3));
   g.setAttribute('normal', new T.BufferAttribute(N, 3));
-  g.setIndex(I);
+  g.userData = { skin: new T.BufferAttribute(skinC, 3), plain: new T.BufferAttribute(plainC, 3) };
+  g.setAttribute('color', g.userData.skin);
   // make sure faces point outwards (compare the first triangle with the field normal)
   if (I.length) {
     const a = I[0] * 3, b = I[1] * 3, c = I[2] * 3;
     const u = sub([P[b], P[b + 1], P[b + 2]], [P[a], P[a + 1], P[a + 2]]), w = sub([P[c], P[c + 1], P[c + 2]], [P[a], P[a + 1], P[a + 2]]);
-    const cr = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-    if (dot(cr, [N[a], N[a + 1], N[a + 2]]) < 0) { for (let t = 0; t < I.length; t += 3) { const s = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = s } g.setIndex(I) }
+    if (dot(cross(u, w), [N[a], N[a + 1], N[a + 2]]) < 0) for (let t = 0; t < I.length; t += 3) { const s = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = s }
   }
+  g.setIndex(I);
   return g;
 }
-let handGeo = null;
-const getHand = () => handGeo || (handGeo = buildHandGeometry());
+// wrist circumference of a model at a given height, by casting rays outwards in the horizontal plane
+function girth(sdf, y) {
+  let per = 0, prev = null, first = null;
+  for (let i = 0; i <= 72; i++) {
+    const a = i / 72 * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a); let r = 5;
+    for (let it = 0; it < 60; it++) { const d = sdf(dx * r, y, dz * r); if (Math.abs(d) < .02) break; r += d }
+    const p = [dx * r, dz * r]; if (prev) per += Math.hypot(p[0] - prev[0], p[1] - prev[1]); prev = p; if (!first) first = p;
+  }
+  return per;
+}
+const MODELS = {};
+function getModel(g) {
+  if (!MODELS[g]) {
+    const M = buildModel(HANDS[g]); M.geo = buildGeometry(M); M.girth = girth(M.sdf, -20);
+    MODELS[g] = M;
+  }
+  return MODELS[g];
+}
 
 /* ---------------------------------------------------------------- viewer */
 const TONES = [
+  { k: 'light', c: '#efcfb5', rough: .5, coat: .06, sheen: .3, skin: true },
+  { k: 'medium', c: '#c99572', rough: .5, coat: .06, sheen: .3, skin: true },
+  { k: 'deep', c: '#7f5039', rough: .48, coat: .08, sheen: .3, skin: true },
   { k: 'ivory', c: '#efe7dc', rough: .32, coat: .5, sheen: 0 },
-  { k: 'light', c: '#ecc6a6', rough: .55, coat: .05, sheen: .35 },
-  { k: 'medium', c: '#c48b62', rough: .55, coat: .05, sheen: .35 },
-  { k: 'deep', c: '#7a4b31', rough: .55, coat: .05, sheen: .35 },
   { k: 'velvet', c: '#2b2528', rough: .9, coat: 0, sheen: 1 },
 ];
 const CSS = `
@@ -171,6 +271,11 @@ const CSS = `
 .h3-wrap canvas:active{cursor:grabbing}
 .h3-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 10px}
 .h3-top b{font-size:15px}
+.h3-seg{display:flex;background:rgba(36,17,63,.08);border-radius:999px;padding:3px;gap:2px}
+.h3-seg button{border:0;background:none;border-radius:999px;padding:8px 14px;font:700 14px/1 inherit;color:#24113f;cursor:pointer;min-height:36px}
+.h3-seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.h3-load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:15px;color:#24113f;pointer-events:none}
+.h3-load[hidden]{display:none}
 .h3-btn{border:0;border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;font:700 15px/1 inherit;background:rgba(36,17,63,.08);color:#24113f;cursor:pointer}
 .h3-btn.main{background:#24113f;color:#fff}
 .h3-bot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
@@ -201,9 +306,9 @@ export async function openHand3D(opts) {
   const tx = opts.txt;
   if (!document.getElementById('h3-css')) { const s = document.createElement('style'); s.id = 'h3-css'; s.textContent = CSS; document.head.append(s) }
   const wrap = document.createElement('div'); wrap.className = 'h3-wrap'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-label', tx.title);
-  wrap.innerHTML = `<div class="h3-top"><b>${tx.title}</b><button class="h3-btn" data-x>${tx.close}</button></div>
+  wrap.innerHTML = `<div class="h3-top"><b>${tx.title}</b><div class="h3-seg" data-gender><button data-g="f">${tx.female}</button><button data-g="m">${tx.male}</button></div><button class="h3-btn" data-x>${tx.close}</button></div><div class="h3-load">${tx.loading}</div>
     <div class="h3-bot"><span class="h3-fit" hidden></span><div class="h3-hint">${tx.drag}</div>
-    <div class="h3-row" data-tones>${TONES.map((t, i) => `<button class="h3-sw" style="background:${t.c}" data-tone="${i}" aria-label="${tx.tones[i]}" title="${tx.tones[i]}" aria-pressed="${i === 0}"></button>`).join('')}</div>
+    <div class="h3-row" data-tones>${TONES.map((t, i) => `<button class="h3-sw" style="background:${t.c}" data-tone="${i}" aria-label="${tx.tones[i]}" title="${tx.tones[i]}" aria-pressed="false"></button>`).join('')}</div>
     ${opts.fixedWrist ? '' : `<div class="h3-row"><label>${tx.wrist} <input type="range" min="10" max="22" step=".5" data-wr> <span data-wv></span></label></div>`}
     <div class="h3-row"><button class="h3-btn main" data-snap>${tx.snap}</button>${opts.onPhoto ? `<button class="h3-btn" data-photo>${tx.usePhoto}</button>` : ''}</div></div>`;
   document.body.append(wrap); document.documentElement.style.overflow = 'hidden';
@@ -225,13 +330,26 @@ export async function openHand3D(opts) {
 
   // hand + stand
   const world = new T.Group(); scene.add(world);
-  const skin = new T.MeshPhysicalMaterial({ color: TONES[0].c });
-  const setTone = i => { const t = TONES[i]; skin.color.set(t.c); skin.roughness = t.rough; skin.clearcoat = t.coat; skin.clearcoatRoughness = .35; skin.sheen = t.sheen; skin.sheenRoughness = .6; skin.sheenColor.set(t.c).offsetHSL(0, 0, .15); skin.needsUpdate = true };
-  setTone(0);
-  const hand = new T.Mesh(getHand(), skin); hand.castShadow = hand.receiveShadow = true; world.add(hand);
+  const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v) } catch (e) { } return v };
+  let gender = store('lumora-hand') === 'm' ? 'm' : 'f', toneI = Math.min(TONES.length - 1, +(store('lumora-tone') || 0) || 0);
+  const skin = new T.MeshPhysicalMaterial({ color: TONES[0].c, vertexColors: true, specularIntensity: .45 });
+  const hand = new T.Mesh(new T.BufferGeometry(), skin); hand.castShadow = hand.receiveShadow = true; world.add(hand);
+  let M = null;
+  const setTone = i => { const t = TONES[i]; toneI = i; skin.color.set(t.c); skin.roughness = t.rough; skin.clearcoat = t.coat; skin.clearcoatRoughness = .4; skin.sheen = t.sheen; skin.sheenRoughness = .55;
+    t.skin ? skin.sheenColor.set('#ffb8a2') : skin.sheenColor.set(t.c).offsetHSL(0, 0, .15); skin.needsUpdate = true;
+    if (M) hand.geometry.setAttribute('color', t.skin ? M.geo.userData.skin : M.geo.userData.plain);
+    wrap.querySelectorAll('[data-tone]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.tone === i)); store('lumora-tone', i); dirty = 2 };
+  const loadEl = wrap.querySelector('.h3-load');
+  async function setGender(g) {
+    gender = g; store('lumora-hand', g);
+    wrap.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x.dataset.g === g));
+    if (!MODELS[g]) { loadEl.hidden = false; await new Promise(r => setTimeout(r, 30)) }   // let the 'loading' text paint first
+    M = getModel(g); loadEl.hidden = true;
+    hand.geometry = M.geo; setTone(toneI); rest();
+  }
   const stand = new T.Mesh(new T.CylinderGeometry(58, 64, 16, 64), new T.MeshPhysicalMaterial({ color: '#cbb9a6', roughness: .45, clearcoat: .3 }));
-  stand.position.y = BASE_Y - 8; stand.castShadow = stand.receiveShadow = true; world.add(stand);
-  const floor = new T.Mesh(new T.CircleGeometry(400, 48), new T.ShadowMaterial({ opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.y = BASE_Y - 16; floor.receiveShadow = true; world.add(floor);
+  stand.position.y = -178; stand.castShadow = stand.receiveShadow = true; world.add(stand);
+  const floor = new T.Mesh(new T.CircleGeometry(400, 48), new T.ShadowMaterial({ opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -186; floor.receiveShadow = true; world.add(floor);
 
   // bracelet: camera-facing photo sprites, invisible spheres for the shadows, and the elastic cord
   const ring = new T.Group(); world.add(ring);
@@ -260,12 +378,13 @@ export async function openHand3D(opts) {
   const shownNote = wristCm !== userW ? tx.shownAt.replace('{u}', userW.toFixed(1)).replace('{w}', wristCm.toFixed(1)) : '';
   const tiltM = new T.Matrix4(), tmp = new T.Vector3(), camL = new T.Vector3();
   function rest() {
-    const s = wristCm / 16, P = 2 * Math.PI * (R - L / opts.beads.length / 2) / (wristCm * 10);  // inner length vs wrist
-    hand.scale.setScalar(s); stand.scale.set(s, 1, s); stand.position.y = BASE_Y * s - 8; floor.position.y = BASE_Y * s - 16;
+    if (!M) return;
+    const s = wristCm * 10 / M.girth, P = 2 * Math.PI * (R - L / opts.beads.length / 2) / (wristCm * 10);  // inner length vs wrist
+    hand.scale.setScalar(s); stand.scale.set(s * M.H.arm.a / 29.5, 1, s * M.H.arm.a / 29.5); stand.position.y = M.base * s - 8; floor.position.y = M.base * s - 16;
     const tilt = Math.min(.2, Math.max(.04, (P - 1) * .8));
     ring.rotation.set(tilt, 0, tilt * .35); ring.updateMatrix(); tiltM.makeRotationFromEuler(ring.rotation);
     // the beads keep turning, so test the whole circle with the largest bead
-    const hits = y => { for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2; tmp.set(Math.cos(a) * R, 0, Math.sin(a) * R).applyMatrix4(tiltM); if (handSDF(tmp.x / s, (tmp.y + y) / s, tmp.z / s) * s < maxR + .5) return true } return false };
+    const hits = y => { for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2; tmp.set(Math.cos(a) * R, 0, Math.sin(a) * R).applyMatrix4(tiltM); if (M.sdf(tmp.x / s, (tmp.y + y) / s, tmp.z / s) * s < maxR + .5) return true } return false };
     // start just below the wrist crease and let it slide down the forearm; the wrist bone stops it ~45 mm down
     let y = -14 * s; const low = -45 * s;
     while (y > low && !hits(y - 1)) y -= 1;
@@ -273,7 +392,7 @@ export async function openHand3D(opts) {
     const diff = fitOf(wristCm);
     fitEl.hidden = false; fitEl.textContent = diff < .3 ? tx.fitTight : diff > 1.6 ? tx.fitLoose : tx.fitGood;
     hintEl.textContent = shownNote && wristCm !== userW ? shownNote : tx.drag;
-    target.set(0, y + 45 * s, 0); O.dist = home.dist = baseDist * s; dirty = 2;
+    target.set(0, y + 45 * s, 0); O.dist = home.dist = baseDist * wristCm / 16; dirty = 2;
   }
 
   // orbit
@@ -317,8 +436,8 @@ export async function openHand3D(opts) {
   const wr = wrap.querySelector('[data-wr]'), wv = wrap.querySelector('[data-wv]');
   if (wr) { wr.value = wristCm; wv.textContent = wristCm.toFixed(1) + ' cm';
     wr.oninput = () => { wristCm = +wr.value; wv.textContent = wristCm.toFixed(1) + ' cm'; rest() } }
-  wrap.querySelector('[data-tones]').onclick = e => { const b = e.target.closest('[data-tone]'); if (!b) return; setTone(+b.dataset.tone);
-    wrap.querySelectorAll('[data-tone]').forEach(x => x.setAttribute('aria-pressed', x === b)); dirty = 2 };
+  wrap.querySelector('[data-tones]').onclick = e => { const b = e.target.closest('[data-tone]'); if (b) setTone(+b.dataset.tone) };
+  wrap.querySelector('[data-gender]').onclick = e => { const b = e.target.closest('[data-g]'); if (b && b.dataset.g !== gender) setGender(b.dataset.g) };
   const close = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); wrap.remove(); document.documentElement.style.overflow = ''; removeEventListener('keydown', onKey) };
   const onKey = e => { if (e.key === 'Escape') close() }; addEventListener('keydown', onKey);
   wrap.querySelector('[data-x]').onclick = close;
@@ -339,6 +458,6 @@ export async function openHand3D(opts) {
       box.querySelector('[data-back]').onclick = () => { box.remove(); URL.revokeObjectURL(url) };
     }, 'image/jpeg', .92);
   };
-  rest(); frame();
+  frame(); setGender(gender);
   return { close };
 }
