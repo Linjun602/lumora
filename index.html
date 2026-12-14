@@ -11,9 +11,9 @@
    IDEA the page is a run of coloured fields (amethyst, rose quartz, citrine, sea glass) that the whole screen shifts through as you scroll
    PICTURE the ceramic bead plate, huge and tilted in the hero; real bead photos drifting in bands and filling the category tiles
    COLOUR deep amethyst #24113f, rose quartz #f2b8c6, citrine #f4d35e, sea glass #a8ddd3; white glass cards; dark amethyst marker chips
-   TYPE Fredoka (round, bubbly) + ZCOOL KuaiLe for headlines, in normal case, Inter for text, Noto Sans SC for Chinese
+   TYPE Dancing Script (handwritten) for the logo and big titles, Fredoka (round, bubbly) for buttons and small heads, ZCOOL KuaiLe for Chinese, Inter for text, Noto Sans SC for Chinese
    LAYOUT floating menu button + glass slide-out menu, vertical side tab, language pill, back-to-top; full-bleed bands, 2x2 tiles; phone: design view is an app screen with a pull-up material drawer */
-:root{color-scheme:light;--bg:#24113f;--ink:#fbf6ff;--ac:#8a5cd6;--deep:#24113f;--price:#b0185a;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Fredoka","ZCOOL KuaiLe","Noto Sans SC",sans-serif}
+:root{color-scheme:light;--bg:#24113f;--ink:#fbf6ff;--ac:#8a5cd6;--deep:#24113f;--price:#b0185a;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Fredoka","ZCOOL KuaiLe","Noto Sans SC",sans-serif;--script:"Dancing Script","ZCOOL KuaiLe","Noto Sans SC",cursive}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip;transition:background-color .8s ease,color .5s ease}
@@ -25,12 +25,12 @@ a{color:inherit}
 section[hidden]{display:none!important}
 mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .glass{background:var(--glass);border:1px solid rgba(255,255,255,.5);border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 50px -32px rgba(20,8,40,.5)}
-.mega,.giant,.title span{font-family:var(--cond);font-weight:700;text-transform:none;letter-spacing:-.01em}
+.mega,.giant,.title span{font-family:var(--script);font-weight:700;text-transform:none;letter-spacing:0}
 :lang(zh) .mega,:lang(zh) .giant,:lang(zh) .title span,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-synthesis:none;letter-spacing:.02em}
-.mega{font-size:clamp(60px,12vw,190px);line-height:.88}
-.giant{font-size:clamp(50px,9.5vw,150px);line-height:.9}
+.mega{font-size:clamp(68px,14vw,220px);line-height:.95}
+.giant{font-size:clamp(56px,11vw,170px);line-height:.95}
 .title{margin-bottom:34px}
-.title span{display:block;font-size:clamp(40px,6.2vw,88px);line-height:.95}
+.title span{display:block;font-size:clamp(46px,7vw,100px);line-height:1.05}
 .title em{display:block;font:700 clamp(24px,3.4vw,46px)/1 var(--cond);font-style:normal;text-transform:none;color:#fff;margin:-.3em 0 0 min(28vw,360px);text-shadow:0 2px 20px rgba(0,0,0,.14)}
 .pill{border:0;border-radius:14px;background:var(--deep);color:#fff;padding:12px 22px;min-height:46px;font:700 18px/1 var(--cond);text-transform:none;letter-spacing:.04em;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .ghost{border:1px solid rgba(255,255,255,.6);border-radius:14px;background:var(--soft);backdrop-filter:blur(10px);padding:10px 16px;min-height:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
@@ -39,7 +39,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 .pill,.ghost,.ic,.chip,.fab{transition:transform .12s,background-color .7s}
 .pill:active,.ghost:active,.ic:active,.chip:active,.fab:active{transform:scale(.94)}
 /* floating chrome */
-.brandmark{position:fixed;left:20px;top:18px;z-index:40;font:800 26px/1 var(--cond);text-transform:none;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;transition:color .5s}
+.brandmark{position:fixed;left:20px;top:18px;z-index:40;font:700 30px/1 var(--script);text-transform:none;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;transition:color .5s}
 .brandmark i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d7c2f5 50%,#7b4fc4);box-shadow:0 4px 10px rgba(0,0,0,.2)}
 .fab{position:fixed;z-index:45;width:54px;height:54px;border-radius:15px;border:1px solid rgba(255,255,255,.4);background:var(--ac);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -12px rgba(0,0,0,.5);text-decoration:none;padding:0}
 .fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -58,7 +58,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 #scrim.on{opacity:1;pointer-events:auto}
 #menu{position:fixed;top:10px;right:10px;bottom:10px;width:min(390px,calc(100vw - 20px));z-index:50;border-radius:24px;background:rgba(30,12,52,.74);color:#fbf6ff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.18);padding:18px 22px 22px;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
 #menu.on{transform:none;visibility:visible}
-.mtop{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px;font:800 22px/1 var(--cond);text-transform:none}
+.mtop{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px;font:700 28px/1 var(--script);text-transform:none}
 .mtop i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d7c2f5 50%,#7b4fc4)}
 .mtop button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);font-size:20px}
 #menu nav a{display:flex;justify-content:space-between;align-items:center;font:700 clamp(30px,4vh,38px)/1.2 var(--cond);text-transform:none;text-decoration:none;padding:5px 0}
@@ -253,7 +253,7 @@ body.v-diy .sidetab,body.v-diy .langpill,body.v-diy #topBtn,body.v-diy footer{di
 .line{grid-template-columns:72px minmax(0,1fr)}.line svg{width:72px;height:72px}.line .acts{grid-column:1/-1;justify-content:space-between}
 .cat-body{grid-template-columns:96px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.item svg{width:60px;height:60px}
 .fab{width:46px;height:46px;border-radius:13px}#menuBtn{top:12px;right:12px}#cartBtn{top:12px;right:66px}
-.brandmark{font-size:21px;left:14px;top:22px}.brandmark i{width:22px;height:22px}
+.brandmark{font-size:25px;left:14px;top:22px}.brandmark i{width:22px;height:22px}
 .hero-fig{left:-18vw;bottom:auto;top:26vh;width:min(100vw,62vh)}
 .hero{padding-top:84px}
 .tile{aspect-ratio:1}
@@ -609,7 +609,7 @@ const CUR={en:{r:.14,free:49,fee:6.9},de:{r:.13,free:45,fee:5.9},zh:{r:1,free:99
 function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='de'?v.toFixed(2).replace('.',',')+' €':'¥'+(Math.round(v*10)/10)}
 function fmt(base){return fmtL(base*CUR[lang].r)}
 function cmS(v){return v.toFixed(1)+' cm'+(lang==='en'?' ('+(v/2.54).toFixed(1)+' in)':'')}
-const brandFont=px=>lang==='zh'?`600 ${px}px "Noto Serif SC",serif`:`800 ${px*1.15}px "Fredoka","ZCOOL KuaiLe",sans-serif`;
+const brandFont=px=>lang==='zh'?`${px*1.05}px "ZCOOL KuaiLe",sans-serif`:`700 ${px*1.4}px "Dancing Script",cursive`;
 /* catalogue: generated from catalog.csv by tools/build_catalog.ps1 — do not edit by hand */
 /*MATS*/const MATS=[
 ['wq','水晶','白水晶','白水晶','Clear quartz','Bergkristall','6/8/10/12','3/4/7/10','白','#ffffff #e4eaee #aab6bd','clear','','wq10'],
@@ -1029,7 +1029,7 @@ function bead(b,r,seed,th){
 function layout(s,R,km=6.4,rm=150){const L=sumD(s);let k=Math.min(km,2*Math.PI*rm/Math.max(L,1));const S=L*k;R=R??S/(2*Math.PI);let c=0;
   return {k,R,pos:s.map(id=>{const d=B[id].d*k,th=-Math.PI/2+(c+d/2)/R;c+=d;return{x:200+Math.cos(th)*R,y:200+Math.sin(th)*R,r:d/2,th}})}}
 function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="200" cy="210" r="193" fill="#000" opacity=".08"/><circle cx="200" cy="200" r="191" fill="url(#rimG)"/><circle cx="200" cy="200" r="172" fill="url(#plateG)"/><circle cx="200" cy="200" r="172" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="2"/><circle cx="200" cy="201" r="171" fill="none" stroke="#fff" stroke-opacity=".5"/>`;
-  if(o.mark!==false){const ff=lang==='zh'?'font-size="22" font-family="ZCOOL KuaiLe,sans-serif"':'font-size="22" font-weight="700" font-family="Fredoka,sans-serif"',bt=t('brand');h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
+  if(o.mark!==false){const ff=lang==='zh'?'font-size="22" font-family="ZCOOL KuaiLe,sans-serif"':'font-size="30" font-weight="700" font-family="Dancing Script,cursive"',bt=t('brand');h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
   if(!s.length)h+=`<text x="200" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${o.empty||''}</text>`;
   else if(o.closed!==false)h+=`<circle cx="200" cy="200" r="${f(lay.R)}" fill="none" stroke="#bfb8aa" stroke-width="1"/>`;
   lay.pos.forEach((p,i)=>{h+=`<g data-i="${i}" transform="translate(${f(p.x)},${f(p.y)})">${bead(B[s[i]],p.r,i+1,p.th)}${o.sel===i?`<circle r="${f(p.r+4)}" fill="none" stroke="var(--price)" stroke-width="2.5"/>`:''}</g>`});
@@ -1409,7 +1409,7 @@ async function runTry(s,mode,file){
 let h3Mod=null;
 async function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close();
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
-  try{h3Mod=h3Mod||await import('./hand3d.js?v=21')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
+  try{h3Mod=h3Mod||await import('./hand3d.js?v=22')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
   h3Mod.openHand3D({beads,wristCm:st.wrist||16,fixedWrist:!!st.wrist,brand:t('brand'),txt:tl('try3'),onPhoto:()=>runTry(s,'photo')})}
 $('tryBtn').onclick=()=>tryDlg(st.strand,null);
 function cartBadge(){const n=st.cart.reduce((a,c)=>a+c.q,0);document.querySelectorAll('[data-cartn]').forEach(x=>x.textContent=n||'')}

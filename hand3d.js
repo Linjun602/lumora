@@ -458,7 +458,7 @@ export async function openHand3D(opts) {
     const g = out.getContext('2d'), gr = g.createRadialGradient(cw / 2, ch * .35, 0, cw / 2, ch * .35, Math.max(cw, ch) * .8);
     gr.addColorStop(0, '#fbf6ef'); gr.addColorStop(.6, '#eadfd2'); gr.addColorStop(1, '#d9cabb'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch);
     g.drawImage(cv, 0, 0, cw, ch);
-    g.font = `700 ${Math.round(18 * dpr)}px sans-serif`; g.fillStyle = 'rgba(36,17,63,.7)'; g.textAlign = 'right'; g.fillText(opts.brand || '', cw - 16 * dpr, ch - 18 * dpr);
+    g.font = `700 ${Math.round(26 * dpr)}px "Dancing Script","ZCOOL KuaiLe",cursive`; g.fillStyle = 'rgba(36,17,63,.7)'; g.textAlign = 'right'; g.fillText(opts.brand || '', cw - 16 * dpr, ch - 18 * dpr);
     out.toBlob(blob => {
       if (!blob) return; const url = URL.createObjectURL(blob), box = document.createElement('div'); box.className = 'h3-shot';
       box.innerHTML = `<img alt="" src="${url}"><div class="h3-row"><button class="h3-btn main" data-share>${tx.share}</button><a class="h3-btn" style="display:inline-flex;align-items:center;text-decoration:none" download="${(opts.brand || 'bracelet').replace(/\W+/g, '') || 'bracelet'}-3d.jpg" href="${url}">${tx.save}</a><button class="h3-btn" data-back>${tx.back}</button></div>`;
