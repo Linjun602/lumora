@@ -262,12 +262,13 @@ export async function openHand3D(opts) {
   function rest() {
     const s = wristCm / 16, P = 2 * Math.PI * (R - L / opts.beads.length / 2) / (wristCm * 10);  // inner length vs wrist
     hand.scale.setScalar(s); stand.scale.set(s, 1, s); stand.position.y = BASE_Y * s - 8; floor.position.y = BASE_Y * s - 16;
-    const tilt = Math.min(.32, Math.max(.05, (P - 1) * 1.2));
+    const tilt = Math.min(.2, Math.max(.04, (P - 1) * .8));
     ring.rotation.set(tilt, 0, tilt * .35); ring.updateMatrix(); tiltM.makeRotationFromEuler(ring.rotation);
     // the beads keep turning, so test the whole circle with the largest bead
     const hits = y => { for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2; tmp.set(Math.cos(a) * R, 0, Math.sin(a) * R).applyMatrix4(tiltM); if (handSDF(tmp.x / s, (tmp.y + y) / s, tmp.z / s) * s < maxR + .5) return true } return false };
-    let y = 4 * s;
-    if (!hits(y)) { while (y > (BASE_Y + 12) * s && !hits(y - 1)) y -= 1 }
+    // start just below the wrist crease and let it slide down the forearm; the wrist bone stops it ~45 mm down
+    let y = -14 * s; const low = -45 * s;
+    while (y > low && !hits(y - 1)) y -= 1;
     ring.position.set(0, y, 0);
     const diff = fitOf(wristCm);
     fitEl.hidden = false; fitEl.textContent = diff < .3 ? tx.fitTight : diff > 1.6 ? tx.fitLoose : tx.fitGood;
