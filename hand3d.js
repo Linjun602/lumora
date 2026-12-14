@@ -41,10 +41,11 @@ function ellipsoid(px, py, pz, c, r) {
 // fingers relaxed and slightly curled towards the palm (-z). Wrist crease at y = 0, base at y = -170.
 const BASE_Y = -170;
 const FINGERS = [ // knuckle, spread (rad, + = towards pinky), curl per joint (deg), lengths, radii (base … tip)
-  { m: v3(-27, 86, 1), s: -.10, c: [6, 18, 27], l: [42, 25, 21], r: [9.6, 8.6, 7.8, 7.0] },
-  { m: v3(-9, 90, 1.5), s: -.02, c: [9, 24, 33], l: [47, 29, 22], r: [10, 9, 8.1, 7.2] },
-  { m: v3(9, 87, 1), s: .06, c: [11, 28, 38], l: [44, 28, 21], r: [9.4, 8.4, 7.6, 6.8] },
-  { m: v3(25, 79, 0), s: .17, c: [14, 34, 45], l: [34, 20, 18], r: [8.2, 7.3, 6.6, 6.0] },
+  // a woman's hand: slim, long, tapering fingers, the pinky a little lifted
+  { m: v3(-23, 83, .5), s: -.12, c: [4, 12, 18], l: [43, 27, 22], r: [8.1, 7.1, 6.2, 5.3] },
+  { m: v3(-7.5, 86.5, 1), s: -.03, c: [6, 16, 23], l: [48, 31, 23], r: [8.4, 7.4, 6.5, 5.5] },
+  { m: v3(7.5, 83.5, .5), s: .07, c: [8, 19, 27], l: [45, 30, 22], r: [7.9, 6.9, 6.1, 5.2] },
+  { m: v3(21.5, 75, 0), s: .21, c: [6, 15, 21], l: [35, 22, 19], r: [6.9, 6.0, 5.3, 4.6] },
 ];
 const fingerCones = FINGERS.map(f => {
   let p = f.m; const out = [];
@@ -55,7 +56,7 @@ const fingerCones = FINGERS.map(f => {
   }
   return out;
 });
-const thumbCones = [cone(v3(-24, 16, -6), v3(-50, 52, -15), 13, 11), cone(v3(-50, 52, -15), v3(-60, 80, -23), 11, 9.4), cone(v3(-60, 80, -23), v3(-62, 101, -27), 9.4, 7.9)];
+const thumbCones = [cone(v3(-21, 16, -6), v3(-44, 50, -13), 11.5, 9.4), cone(v3(-44, 50, -13), v3(-53, 77, -20), 9.4, 7.9), cone(v3(-53, 77, -20), v3(-56, 98, -24), 7.9, 6.3)];
 const inBox = (px, py, pz, c, m) => px > c.lo[0] - m && px < c.hi[0] + m && py > c.lo[1] - m && py < c.hi[1] + m && pz > c.lo[2] - m && pz < c.hi[2] + m;
 
 function chain(px, py, pz, cs, k) {
@@ -66,12 +67,12 @@ function chain(px, py, pz, cs, k) {
 function forearm(px, py, pz) {
   const t = Math.max(0, -py);
   const up = sstep(0, 70, py);                                   // above the wrist it tapers away inside the palm
-  const a = 30.5 + t * .06 - up * 24, b = 20 + t * .065 - up * 16;
+  const a = 29.5 + t * .045 - up * 23, b = 21 + t * .05 - up * 17;
   const k0 = Math.sqrt((px / a) ** 2 + (pz / b) ** 2);
   return Math.max((k0 - 1) * Math.min(a, b), py - 70, BASE_Y - py);
 }
 function palm(px, py, pz) {
-  const hx = lerp(30.5, 41, sstep(0, 62, py)), hz = lerp(20, 13.5, sstep(0, 80, py)), cy = 46, hy = 46, r = 13;
+  const hx = lerp(29.5, 35.5, sstep(0, 60, py)), hz = lerp(21, 12, sstep(0, 75, py)), cy = 43, hy = 43, r = 11.5;
   const qz = pz + .0035 * px * px - 1;                       // a slight cup towards the palm
   const qx = Math.abs(px - 1) - hx + r, qy = Math.abs(py - cy) - hy + r, q3 = Math.abs(qz) - hz + r;
   return len3(Math.max(qx, 0), Math.max(qy, 0), Math.max(q3, 0)) + Math.min(Math.max(qx, qy, q3), 0) - r;
@@ -79,8 +80,8 @@ function palm(px, py, pz) {
 export function handSDF(px, py, pz) {
   let d = smin(forearm(px, py, pz), palm(px, py, pz), 16);
   if (py > -25 && py < 95) {
-    d = smin(d, ellipsoid(px, py, pz, [-19, 24, -9], [15, 24, 12]), 10);  // thenar
-    d = smin(d, ellipsoid(px, py, pz, [23, 28, -7], [11, 25, 9]), 9);     // hypothenar
+    d = smin(d, ellipsoid(px, py, pz, [-17, 24, -8], [13, 22, 10.5]), 10);  // thenar
+    d = smin(d, ellipsoid(px, py, pz, [20, 28, -6], [9.5, 23, 8]), 9);     // hypothenar
   }
   if (px < 12 && py > -20) d = smin(d, chain(px, py, pz, thumbCones, 4), 10);
   if (py > 45) {
@@ -203,7 +204,7 @@ export async function openHand3D(opts) {
   wrap.innerHTML = `<div class="h3-top"><b>${tx.title}</b><button class="h3-btn" data-x>${tx.close}</button></div>
     <div class="h3-bot"><span class="h3-fit" hidden></span><div class="h3-hint">${tx.drag}</div>
     <div class="h3-row" data-tones>${TONES.map((t, i) => `<button class="h3-sw" style="background:${t.c}" data-tone="${i}" aria-label="${tx.tones[i]}" title="${tx.tones[i]}" aria-pressed="${i === 0}"></button>`).join('')}</div>
-    <div class="h3-row"><label>${tx.wrist} <input type="range" min="10" max="22" step=".5" data-wr> <span data-wv></span></label></div>
+    ${opts.fixedWrist ? '' : `<div class="h3-row"><label>${tx.wrist} <input type="range" min="10" max="22" step=".5" data-wr> <span data-wv></span></label></div>`}
     <div class="h3-row"><button class="h3-btn main" data-snap>${tx.snap}</button>${opts.onPhoto ? `<button class="h3-btn" data-photo>${tx.usePhoto}</button>` : ''}</div></div>`;
   document.body.append(wrap); document.documentElement.style.overflow = 'hidden';
   const fitEl = wrap.querySelector('.h3-fit'), hintEl = wrap.querySelector('.h3-hint');
@@ -234,6 +235,8 @@ export async function openHand3D(opts) {
 
   // bracelet: camera-facing photo sprites, invisible spheres for the shadows, and the elastic cord
   const ring = new T.Group(); world.add(ring);
+  const spin = new T.Group(); ring.add(spin); const SPIN = Math.PI * 2 / 24; let tPrev = performance.now();   // one turn every 24 s
+  const maxR = Math.max(...opts.beads.map(b => b.d / 2));
   const L = opts.beads.reduce((a, b) => a + b.d, 0), R = L / (2 * Math.PI), loader = new T.TextureLoader();
   const beadPos = []; let c = 0; const ghost = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const sph = new T.SphereGeometry(1, 16, 12); let pending = opts.beads.length;
@@ -242,8 +245,8 @@ export async function openHand3D(opts) {
     const tex = loader.load(b.src, () => { if (--pending <= 0) dirty = 2 }, undefined, () => { --pending }); tex.colorSpace = T.SRGBColorSpace;
     const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, alphaTest: .08, toneMapped: false }));
     const size = b.d * (b.h || 1), x = Math.cos(th) * R, z = Math.sin(th) * R;
-    sp.scale.set(size, size, 1); sp.position.set(x, 0, z); ring.add(sp);
-    const sh = new T.Mesh(sph, ghost); sh.scale.setScalar(b.d * .48); sh.position.set(x, 0, z); sh.castShadow = true; ring.add(sh);
+    sp.scale.set(size, size, 1); sp.position.set(x, 0, z); spin.add(sp);
+    const sh = new T.Mesh(sph, ghost); sh.scale.setScalar(b.d * .48); sh.position.set(x, 0, z); sh.castShadow = true; spin.add(sh);
     beadPos.push({ x, z, r: b.d / 2 });
   }
   const cord = new T.Mesh(new T.TorusGeometry(R, .45, 6, 96), new T.MeshStandardMaterial({ color: '#f2ede4', roughness: .6 }));
@@ -261,23 +264,24 @@ export async function openHand3D(opts) {
     hand.scale.setScalar(s); stand.scale.set(s, 1, s); stand.position.y = BASE_Y * s - 8; floor.position.y = BASE_Y * s - 16;
     const tilt = Math.min(.32, Math.max(.05, (P - 1) * 1.2));
     ring.rotation.set(tilt, 0, tilt * .35); ring.updateMatrix(); tiltM.makeRotationFromEuler(ring.rotation);
-    const hits = y => beadPos.some(b => { tmp.set(b.x, 0, b.z).applyMatrix4(tiltM); return handSDF(tmp.x / s, (tmp.y + y) / s, tmp.z / s) * s < b.r * .9 });
+    // the beads keep turning, so test the whole circle with the largest bead
+    const hits = y => { for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; tmp.set(Math.cos(a) * R, 0, Math.sin(a) * R).applyMatrix4(tiltM); if (handSDF(tmp.x / s, (tmp.y + y) / s, tmp.z / s) * s < maxR * .9) return true } return false };
     let y = 4 * s;
     if (!hits(y)) { while (y > (BASE_Y + 12) * s && !hits(y - 1)) y -= 1 }
     ring.position.set(0, y, 0);
     const diff = fitOf(wristCm);
     fitEl.hidden = false; fitEl.textContent = diff < .3 ? tx.fitTight : diff > 1.6 ? tx.fitLoose : tx.fitGood;
     hintEl.textContent = shownNote && wristCm !== userW ? shownNote : tx.drag;
-    target.set(0, y - 22 * s, 0); dirty = 2;
+    target.set(0, y + 45 * s, 0); O.dist = home.dist = baseDist * s; dirty = 2;
   }
 
   // orbit
   const target = new T.Vector3(0, 30, 0);
   const O = { yaw: -.45, pitch: .22, dist: 560, vy: 0, vp: 0 }, home = { ...O };
-  let W = 1, H = 1, dirty = 2, alive = true, raf = 0;
+  let W = 1, H = 1, dirty = 2, alive = true, raf = 0, baseDist = 620;
   function resize() {
     W = wrap.clientWidth; H = wrap.clientHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
-    home.dist = O.dist = Math.max(470, 125 / (Math.tan(cam.fov * Math.PI / 360) * cam.aspect)); dirty = 2;   // keep ~18 cm of width in view on narrow phones
+    baseDist = Math.max(620, 125 / (Math.tan(cam.fov * Math.PI / 360) * cam.aspect)); home.dist = O.dist = baseDist * wristCm / 16; dirty = 2;   // keep ~18 cm of width in view on narrow phones
   }
   const ro = new ResizeObserver(resize); ro.observe(wrap); resize();
   const ptr = new Map(); let pinch0 = 0, dist0 = 0, last = 0;
@@ -297,6 +301,7 @@ export async function openHand3D(opts) {
   function frame() {
     if (!alive) return; raf = requestAnimationFrame(frame);
     if (!ptr.size && (Math.abs(O.vy) > 1e-4 || Math.abs(O.vp) > 1e-4)) { O.yaw += O.vy; O.pitch += O.vp; O.vy *= .92; O.vp *= .92; dirty = 1 }
+    const now = performance.now(); spin.rotation.y += SPIN * Math.min(.05, (now - tPrev) / 1000); tPrev = now; dirty = Math.max(dirty, 1);   // beads orbit the wrist at a steady pace
     if (!dirty) return; dirty = Math.max(0, dirty - 1);
     O.pitch = Math.min(.9, Math.max(-.35, O.pitch)); O.dist = Math.min(1100, Math.max(200, O.dist));
     cam.position.set(target.x + Math.sin(O.yaw) * Math.cos(O.pitch) * O.dist, target.y + Math.sin(O.pitch) * O.dist, target.z + Math.cos(O.yaw) * Math.cos(O.pitch) * O.dist);
@@ -305,8 +310,8 @@ export async function openHand3D(opts) {
 
   // controls
   const wr = wrap.querySelector('[data-wr]'), wv = wrap.querySelector('[data-wv]');
-  wr.value = wristCm; wv.textContent = wristCm.toFixed(1) + ' cm';
-  wr.oninput = () => { wristCm = +wr.value; wv.textContent = wristCm.toFixed(1) + ' cm'; rest() };
+  if (wr) { wr.value = wristCm; wv.textContent = wristCm.toFixed(1) + ' cm';
+    wr.oninput = () => { wristCm = +wr.value; wv.textContent = wristCm.toFixed(1) + ' cm'; rest() } }
   wrap.querySelector('[data-tones]').onclick = e => { const b = e.target.closest('[data-tone]'); if (!b) return; setTone(+b.dataset.tone);
     wrap.querySelectorAll('[data-tone]').forEach(x => x.setAttribute('aria-pressed', x === b)); dirty = 2 };
   const close = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); wrap.remove(); document.documentElement.style.overflow = ''; removeEventListener('keydown', onKey) };
