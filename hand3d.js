@@ -51,28 +51,30 @@ const boxDist = (px, py, pz, lo, hi) => len3(Math.max(lo[0] - px, 0, px - hi[0])
 // A right hand standing upright, back of the hand towards +z (the viewer), thumb to -x, fingers relaxed
 // and gently curled towards the palm (-z). Wrist crease at y = 0.
 const HANDS = {
-  f: { base: -170, box: [[-80, -174, -50], [58, 198, 38]], size: [1, 1, 1], rad: 1,
+  f: { base: -170, box: [[-86, -174, -50], [62, 214, 64]], size: [1, 1, 1], rad: 1, bend: 13, nailExt: 10,
        arm: { a: 29.5, b: 20, ka: .045, kb: .05 },
        palm: { hx0: 29.5, hx1: 36, hz0: 20, hz1: 12, cy: 43, hy: 43, r: 11.5 },
        thenar: [[-17, 24, -8], [13, 22, 10.5]], hypo: [[20, 28, -6], [9.5, 23, 8]], styloid: [[24, -9, 6.5], 5],
        tendon: 1.3, knuckle: .62,
        fingers: [
-         { m: [-23, 83, .5], s: -.12, c: [5, 13, 19], l: [43, 27, 22], r: [8.1, 7.2, 6.3, 5.2] },
-         { m: [-7.5, 86.5, 1], s: -.03, c: [7, 17, 24], l: [48, 31, 23], r: [8.4, 7.5, 6.6, 5.4] },
-         { m: [7.5, 83.5, .5], s: .07, c: [9, 20, 28], l: [45, 30, 22], r: [7.9, 7.0, 6.2, 5.1] },
-         { m: [21.5, 75, 0], s: .21, c: [7, 16, 22], l: [35, 22, 19], r: [6.9, 6.1, 5.4, 4.5] }],
-       thumb: { j: [[-21, 16, -6], [-44, 50, -13], [-53, 77, -20], [-56, 98, -24]], r: [11.5, 9.4, 7.9, 6.2] } },
-  m: { base: -180, box: [[-92, -184, -58], [68, 216, 44]], size: [1.14, 1.08, 1.12], rad: 1.2,
+         // a jeweller's display hand: fingers long and relaxed, fanning out, the curl growing towards the pinky
+         { m: [-23, 83, .5], s: -.17, c: [2, 7, 10], l: [43, 27, 22], r: [8.0, 7.0, 6.1, 5.0] },
+         { m: [-7.5, 86.5, 1], s: -.05, c: [3, 10, 14], l: [48, 31, 23], r: [8.3, 7.3, 6.4, 5.2] },
+         { m: [7.5, 83.5, .5], s: .09, c: [5, 15, 19], l: [45, 30, 22], r: [7.8, 6.8, 6.0, 4.9] },
+         { m: [21.5, 75, 0], s: .27, c: [8, 20, 24], l: [35, 22, 19], r: [6.8, 6.0, 5.2, 4.4] }],
+       thumb: { j: [[-21, 16, -6], [-45, 47, -9], [-59, 70, -12], [-66, 89, -13]], r: [11.3, 9.2, 7.7, 6.0] } },
+  m: { base: -180, box: [[-92, -184, -58], [68, 216, 50]], size: [1.14, 1.08, 1.12], rad: 1.2, bend: 6, nailExt: 0,
        arm: { a: 33, b: 22.5, ka: .07, kb: .075 },
        palm: { hx0: 33, hx1: 42, hz0: 23, hz1: 14.5, cy: 47, hy: 47, r: 13 },
        thenar: [[-19, 26, -9], [15.5, 25, 12.5]], hypo: [[23, 30, -7], [11, 26, 9.5]], styloid: [[27.5, -9, 7.5], 6.2],
        tendon: 2, knuckle: .75,
        fingers: [
-         { m: [-27, 91, .5], s: -.1, c: [7, 17, 23], l: [46, 28, 23], r: [9.7, 8.7, 7.6, 6.4] },
-         { m: [-8.5, 95, 1], s: -.02, c: [9, 21, 28], l: [51, 32, 24], r: [10.1, 9.0, 7.9, 6.6] },
-         { m: [8.5, 91.5, .5], s: .07, c: [11, 24, 31], l: [48, 31, 23], r: [9.5, 8.5, 7.4, 6.2] },
-         { m: [24.5, 82, 0], s: .17, c: [10, 21, 27], l: [37, 23, 20], r: [8.3, 7.4, 6.5, 5.5] }],
-       thumb: { j: [[-23, 17, -7], [-49, 54, -15], [-59, 83, -22], [-62, 105, -27]], r: [13.8, 11.3, 9.5, 7.5] } },
+         // a silicone display hand: fingers almost straight and slightly spread, thumb out to the side
+         { m: [-27, 91, .5], s: -.13, c: [2, 5, 7], l: [46, 28, 23], r: [9.7, 8.7, 7.6, 6.4] },
+         { m: [-8.5, 95, 1], s: -.03, c: [2, 5, 7], l: [51, 32, 24], r: [10.1, 9.0, 7.9, 6.6] },
+         { m: [8.5, 91.5, .5], s: .08, c: [3, 6, 8], l: [48, 31, 23], r: [9.5, 8.5, 7.4, 6.2] },
+         { m: [24.5, 82, 0], s: .22, c: [4, 8, 10], l: [37, 23, 20], r: [8.3, 7.4, 6.5, 5.5] }],
+       thumb: { j: [[-23, 17, -7], [-50, 50, -10], [-65, 76, -12], [-72, 97, -13]], r: [13.6, 11.1, 9.3, 7.3] } },
 };
 
 function buildModel(H) {
@@ -89,7 +91,9 @@ function buildModel(H) {
     // nail plate on the last phalanx: a thin ellipsoid lying on the back of the finger
     const d = norm(sub(J[3], J[2])), w = norm(sub(dors[2], mul(d, dot(dors[2], d)))), u = cross(d, w), L = Math.hypot(...sub(J[3], J[2]));
     const nr = lerp(r[2], r[3], .6);
-    const nail = { c: add(add(J[2], mul(d, L * .64)), mul(w, nr * .62)), u, v: d, w, r: [nr * .8, L * .42, 2.2] };
+    // long almond nails reach past the fingertip (nailExt mm); short ones stay on the finger
+    const ext = H.nailExt || 0, n0 = L * .38, n1 = L + ext;
+    const nail = { c: add(add(J[2], mul(d, (n0 + n1) / 2)), mul(w, nr * .62)), u, v: d, w, r: [nr * .8, (n1 - n0) / 2, ext ? 1.9 : 2.2], tip: J[3], d };
     nails.push(nail); tips.push(J[3]);
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
     for (const c of cones) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], c.lo[k]); hi[k] = Math.max(hi[k], c.hi[k]) }
@@ -163,8 +167,11 @@ function buildModel(H) {
     if (px < 15 && py > -20) d = smin(d, digit(px, py, pz, digits[4], d), 9);
     return d;
   }
-  const sdf = sdf0;
-  return { sdf, H, tips, knuckles, nails, box: H.box, base: BASE };
+  // the hand tilts back a little at the wrist (like a display hand), bending smoothly above the crease
+  const th = (H.bend || 0) * Math.PI / 180;
+  const unbend = (y, z) => { const a = th * sstep(-6, 28, y), c = Math.cos(a), s = Math.sin(a); return [y * c + z * s, -y * s + z * c] };
+  const sdf = (x, y, z) => { if (y < -6) return sdf0(x, y, z); const [qy, qz] = unbend(y, z); return sdf0(x, qy, qz) };
+  return { sdf, H, tips, knuckles, nails, box: H.box, base: BASE, unbend };
 }
 
 /* ---------------------------------------------------------------- surface nets mesher */
@@ -217,10 +224,12 @@ function buildGeometry(M, h = 1.5) {
     P[v] = x; P[v + 1] = y; P[v + 2] = z; N[v] = gx; N[v + 1] = gy; N[v + 2] = gz;
     let occ = 0;
     for (const [s, w] of [[3, .15], [6, .28], [10, .25], [16, .18]]) occ += w * Math.max(0, s - sdf(x + gx * s, y + gy * s, z + gz * s)) / s;
-    const ao = Math.max(.42, 1 - occ * 1.15), p = [x, y, z];
-    const nailT = M.nails.reduce((m, n) => Math.max(m, ellipsoidF(x, y, z, { ...n, r: [n.r[0] * .98, n.r[1] * 1.02, n.r[2] + 1] }) < 0 ? 1 : 0), 0);
+    const [uy, uz] = y < -6 ? [y, z] : M.unbend(y, z), ao = Math.max(.42, 1 - occ * 1.15), p = [x, uy, uz];
+    let nailT = 0;
+    for (const n of M.nails) if (ellipsoidF(x, uy, uz, { ...n, r: [n.r[0] * .98, n.r[1] * 1.02, n.r[2] + 1] }) < 0) nailT = dot(sub(p, n.tip), n.d) > -1 && M.H.nailExt ? 2 : 1;
     const red = Math.max(near(p, M.tips, 8), .55 * near(p, M.knuckles, 6));
-    if (nailT) { skinC[v] = 1.06 * ao; skinC[v + 1] = .98 * ao; skinC[v + 2] = .97 * ao }
+    if (nailT === 2) { skinC[v] = 1.28 * ao; skinC[v + 1] = 1.3 * ao; skinC[v + 2] = 1.36 * ao }   // French tip
+    else if (nailT) { skinC[v] = 1.07 * ao; skinC[v + 1] = .97 * ao; skinC[v + 2] = .98 * ao }
     else { skinC[v] = ao; skinC[v + 1] = ao * (1 - .1 * red); skinC[v + 2] = ao * (1 - .13 * red) }
     const a2 = lerp(1, ao, .75); plainC[v] = plainC[v + 1] = plainC[v + 2] = a2;
   }
@@ -259,7 +268,7 @@ function getModel(g) {
 
 /* ---------------------------------------------------------------- viewer */
 const TONES = [
-  { k: 'light', c: '#efcfb5', rough: .5, coat: .06, sheen: .3, skin: true },
+  { k: 'light', c: '#f2cdb3', rough: .42, coat: .12, sheen: .35, skin: true },   // soft peach, like a silicone display hand
   { k: 'medium', c: '#c99572', rough: .5, coat: .06, sheen: .3, skin: true },
   { k: 'deep', c: '#7f5039', rough: .48, coat: .08, sheen: .3, skin: true },
   { k: 'ivory', c: '#efe7dc', rough: .32, coat: .5, sheen: 0 },
@@ -345,9 +354,10 @@ export async function openHand3D(opts) {
     wrap.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x.dataset.g === g));
     if (!MODELS[g]) { loadEl.hidden = false; await new Promise(r => setTimeout(r, 30)) }   // let the 'loading' text paint first
     M = getModel(g); loadEl.hidden = true;
+    home.yaw = O.yaw = g === 'm' ? Math.PI - .35 : -.45; O.pitch = home.pitch; O.vy = O.vp = 0;   // the man's hand is shown palm first, like the reference
     hand.geometry = M.geo; setTone(toneI); rest();
   }
-  const stand = new T.Mesh(new T.CylinderGeometry(58, 64, 16, 64), new T.MeshPhysicalMaterial({ color: '#cbb9a6', roughness: .45, clearcoat: .3 }));
+  const stand = new T.Mesh(new T.CylinderGeometry(62, 62, 14, 72), new T.MeshPhysicalMaterial({ color: '#fbfbf9', roughness: .12, clearcoat: 1, clearcoatRoughness: .05 }));   // white acrylic base
   stand.position.y = -178; stand.castShadow = stand.receiveShadow = true; world.add(stand);
   const floor = new T.Mesh(new T.CircleGeometry(400, 48), new T.ShadowMaterial({ opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -186; floor.receiveShadow = true; world.add(floor);
 

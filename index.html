@@ -1402,7 +1402,7 @@ async function runTry(s,mode,file){
 let h3Mod=null;
 async function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close();
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
-  try{h3Mod=h3Mod||await import('./hand3d.js?v=18')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
+  try{h3Mod=h3Mod||await import('./hand3d.js?v=20')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
   h3Mod.openHand3D({beads,wristCm:st.wrist||16,fixedWrist:!!st.wrist,brand:t('brand'),txt:tl('try3'),onPhoto:()=>runTry(s,'photo')})}
 $('tryBtn').onclick=()=>tryDlg(st.strand,null);
 function cartBadge(){const n=st.cart.reduce((a,c)=>a+c.q,0);document.querySelectorAll('[data-cartn]').forEach(x=>x.textContent=n||'')}
