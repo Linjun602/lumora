@@ -1360,7 +1360,9 @@ function reportDlg(d){$('dlgBody').innerHTML=`<h3>${t('repH')}</h3><p class="not
     st.reports.push({id:d.id,r,note,at:Date.now()});save();dlg.close();renderInspo();toast(t('repOk'))}};dlg.showModal()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-copy],[data-like],[data-rep],[data-try]');if(!el)return;const ds=el.dataset;
   if(ds.copy){const d=COMM.byId(ds.copy);if(d)copyDesign(d)}
-  else if(ds.try){const d=COMM.byId(ds.try);if(d)tryDlg(d.s,dName(d))}
+  else if(ds.try){const d=COMM.byId(ds.try);if(!d)return;const u=unitOf(d.s);let s=d.s;
+    if(u.length<d.s.length)s=fit(u,null,(st.wrist||16)*10+Math.PI*avgD(u)+6);   /* resized to the customer's wrist, like 一键同款 */
+    tryDlg(s,dName(d))}
   else if(ds.like){const id=ds.like;
     if(CLOUD.on){if(needLogin(t('loginWhyLike')))return;const on=CLOUD.liked.has(id);on?CLOUD.liked.delete(id):CLOUD.liked.add(id);CLOUD.counts[id]=Math.max(0,(CLOUD.counts[id]||0)+(on?-1:1));renderInspo();
       (on?CLOUD.sb.from('likes').delete().eq('design_id',id).eq('user_id',CLOUD.user.id):CLOUD.sb.from('likes').insert({design_id:id})).then(r=>{if(r.error&&r.error.code!=='23505'){toast(t('saveFail'));cloudLoad()}});return}
@@ -1400,7 +1402,7 @@ async function runTry(s,mode,file){
 let h3Mod=null;
 async function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close();
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
-  try{h3Mod=h3Mod||await import('./hand3d.js?v=11')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
+  try{h3Mod=h3Mod||await import('./hand3d.js?v=12')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
   h3Mod.openHand3D({beads,wristCm:st.wrist||16,fixedWrist:!!st.wrist,brand:t('brand'),txt:tl('try3'),onPhoto:()=>runTry(s,'photo')})}
 $('tryBtn').onclick=()=>tryDlg(st.strand,null);
 function cartBadge(){const n=st.cart.reduce((a,c)=>a+c.q,0);document.querySelectorAll('[data-cartn]').forEach(x=>x.textContent=n||'')}

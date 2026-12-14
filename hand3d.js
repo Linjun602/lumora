@@ -256,7 +256,7 @@ export async function openHand3D(opts) {
   // same sizing rule as the DIY page: inner length (centre line minus π·bead) vs wrist; 0.3–1.6 cm = good
   const netCm = (L - Math.PI * L / opts.beads.length) / 10, fitOf = w => netCm - w;
   const userW = Math.min(22, Math.max(10, opts.wristCm || 16));
-  let wristCm = fitOf(userW) < .3 ? Math.max(10, Math.round((netCm - .8) * 2) / 2) : userW;
+  let wristCm = userW;   // always the customer's own wrist (or the 16 cm default)
   const shownNote = wristCm !== userW ? tx.shownAt.replace('{u}', userW.toFixed(1)).replace('{w}', wristCm.toFixed(1)) : '';
   const tiltM = new T.Matrix4(), tmp = new T.Vector3(), camL = new T.Vector3();
   function rest() {
