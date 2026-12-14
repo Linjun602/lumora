@@ -1,0 +1,334 @@
+// 3D try-on: the bracelet on a display hand (like a jeweller's ceramic hand), drag to turn, pinch / wheel to zoom.
+// The hand is built from a signed distance field (forearm, palm, thumb, fingers blended together) and
+// meshed in the browser with surface nets, so it ships as code, not as a model file. Units: millimetres.
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+
+/* ---------------------------------------------------------------- signed distance field */
+const v3 = (x, y, z) => [x, y, z];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const len3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
+const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25 };
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) };
+
+// round cone between a (radius r1) and b (radius r2) – Inigo Quilez
+function roundCone(px, py, pz, c) {
+  const pax = px - c.a[0], pay = py - c.a[1], paz = pz - c.a[2];
+  const y = pax * c.ba[0] + pay * c.ba[1] + paz * c.ba[2], z = y - c.l2;
+  const xx = pax * c.l2 - c.ba[0] * y, xy = pay * c.l2 - c.ba[1] * y, xz = paz * c.l2 - c.ba[2] * y;
+  const x2 = xx * xx + xy * xy + xz * xz, y2 = y * y * c.l2, z2 = z * z * c.l2;
+  const k = Math.sign(c.rr) * c.rr * c.rr * x2;
+  if (Math.sign(z) * c.a2 * z2 > k) return Math.sqrt(x2 + z2) * c.il2 - c.r2;
+  if (Math.sign(y) * c.a2 * y2 < k) return Math.sqrt(x2 + y2) * c.il2 - c.r1;
+  return (Math.sqrt(x2 * c.a2 * c.il2) + y * c.rr) * c.il2 - c.r1;
+}
+function cone(a, b, r1, r2) {
+  const ba = sub(b, a), l2 = dot(ba, ba), rr = r1 - r2;
+  return { a, b, r1, r2, ba, l2, rr, a2: l2 - rr * rr, il2: 1 / l2,
+    lo: [Math.min(a[0] - r1, b[0] - r2), Math.min(a[1] - r1, b[1] - r2), Math.min(a[2] - r1, b[2] - r2)],
+    hi: [Math.max(a[0] + r1, b[0] + r2), Math.max(a[1] + r1, b[1] + r2), Math.max(a[2] + r1, b[2] + r2)] };
+}
+function ellipsoid(px, py, pz, c, r) {
+  const x = px - c[0], y = py - c[1], z = pz - c[2];
+  const k0 = len3(x / r[0], y / r[1], z / r[2]), k1 = len3(x / (r[0] * r[0]), y / (r[1] * r[1]), z / (r[2] * r[2]));
+  return k0 * (k0 - 1) / k1;
+}
+
+// The pose: a right hand standing upright, back of the hand towards +z (the viewer), thumb to -x,
+// fingers relaxed and slightly curled towards the palm (-z). Wrist crease at y = 0, base at y = -170.
+const BASE_Y = -170;
+const FINGERS = [ // knuckle, spread (rad, + = towards pinky), curl per joint (deg), lengths, radii (base … tip)
+  { m: v3(-27, 86, 1), s: -.10, c: [6, 18, 27], l: [42, 25, 21], r: [9.6, 8.6, 7.8, 7.0] },
+  { m: v3(-9, 90, 1.5), s: -.02, c: [9, 24, 33], l: [47, 29, 22], r: [10, 9, 8.1, 7.2] },
+  { m: v3(9, 87, 1), s: .06, c: [11, 28, 38], l: [44, 28, 21], r: [9.4, 8.4, 7.6, 6.8] },
+  { m: v3(25, 79, 0), s: .17, c: [14, 34, 45], l: [34, 20, 18], r: [8.2, 7.3, 6.6, 6.0] },
+];
+const fingerCones = FINGERS.map(f => {
+  let p = f.m; const out = [];
+  for (let j = 0; j < 3; j++) {
+    const phi = f.c[j] * Math.PI / 180;
+    const d = v3(Math.sin(f.s) * Math.cos(phi), Math.cos(f.s) * Math.cos(phi), -Math.sin(phi));
+    const q = add(p, mul(d, f.l[j])); out.push(cone(p, q, f.r[j], f.r[j + 1])); p = q;
+  }
+  return out;
+});
+const thumbCones = [cone(v3(-24, 16, -6), v3(-50, 52, -15), 13, 11), cone(v3(-50, 52, -15), v3(-60, 80, -23), 11, 9.4), cone(v3(-60, 80, -23), v3(-62, 101, -27), 9.4, 7.9)];
+const inBox = (px, py, pz, c, m) => px > c.lo[0] - m && px < c.hi[0] + m && py > c.lo[1] - m && py < c.hi[1] + m && pz > c.lo[2] - m && pz < c.hi[2] + m;
+
+function chain(px, py, pz, cs, k) {
+  let d = 1e9;
+  for (const c of cs) { if (!inBox(px, py, pz, c, (d < 1e8 ? d : 30) + k)) continue; const e = roundCone(px, py, pz, c); d = d > 1e8 ? e : smin(d, e, k) }
+  return d;
+}
+function forearm(px, py, pz) {
+  const t = Math.max(0, -py);
+  const up = sstep(0, 70, py);                                   // above the wrist it tapers away inside the palm
+  const a = 30.5 + t * .06 - up * 24, b = 20 + t * .065 - up * 16;
+  const k0 = Math.sqrt((px / a) ** 2 + (pz / b) ** 2);
+  return Math.max((k0 - 1) * Math.min(a, b), py - 70, BASE_Y - py);
+}
+function palm(px, py, pz) {
+  const hx = lerp(30.5, 41, sstep(0, 62, py)), hz = lerp(20, 13.5, sstep(0, 80, py)), cy = 46, hy = 46, r = 13;
+  const qz = pz + .0035 * px * px - 1;                       // a slight cup towards the palm
+  const qx = Math.abs(px - 1) - hx + r, qy = Math.abs(py - cy) - hy + r, q3 = Math.abs(qz) - hz + r;
+  return len3(Math.max(qx, 0), Math.max(qy, 0), Math.max(q3, 0)) + Math.min(Math.max(qx, qy, q3), 0) - r;
+}
+export function handSDF(px, py, pz) {
+  let d = smin(forearm(px, py, pz), palm(px, py, pz), 16);
+  if (py > -25 && py < 95) {
+    d = smin(d, ellipsoid(px, py, pz, [-19, 24, -9], [15, 24, 12]), 10);  // thenar
+    d = smin(d, ellipsoid(px, py, pz, [23, 28, -7], [11, 25, 9]), 9);     // hypothenar
+  }
+  if (px < 12 && py > -20) d = smin(d, chain(px, py, pz, thumbCones, 4), 10);
+  if (py > 45) {
+    let f = 1e9;
+    for (const fc of fingerCones) f = Math.min(f, chain(px, py, pz, fc, 3));
+    d = smin(d, f, 7);
+  }
+  return d;
+}
+
+/* ---------------------------------------------------------------- surface nets mesher */
+function buildHandGeometry(h = 1.8) {
+  const lo = [-82, BASE_Y - 4, -52], hi = [58, 196, 38];
+  const nx = Math.ceil((hi[0] - lo[0]) / h) + 1, ny = Math.ceil((hi[1] - lo[1]) / h) + 1, nz = Math.ceil((hi[2] - lo[2]) / h) + 1;
+  const F = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k);
+  const B = 4, far = B * h * .87 * 1.3 + 3 * h;
+  for (let bk = 0; bk < nz; bk += B) for (let bj = 0; bj < ny; bj += B) for (let bi = 0; bi < nx; bi += B) {
+    const dc = handSDF(lo[0] + (bi + B / 2) * h, lo[1] + (bj + B / 2) * h, lo[2] + (bk + B / 2) * h);
+    const ei = Math.min(nx, bi + B), ej = Math.min(ny, bj + B), ek = Math.min(nz, bk + B);
+    for (let k = bk; k < ek; k++) for (let j = bj; j < ej; j++) for (let i = bi; i < ei; i++)
+      F[id(i, j, k)] = Math.abs(dc) > far ? dc : handSDF(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h);
+  }
+  const C = new Int32Array(nx * ny * nz).fill(-1), P = [];
+  const E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  const cv = new Float32Array(8);
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    let m = 0;
+    for (let c = 0; c < 8; c++) { cv[c] = F[id(i + (c & 1), j + (c >> 1 & 1), k + (c >> 2 & 1))]; if (cv[c] < 0) m |= 1 << c }
+    if (m === 0 || m === 255) continue;
+    let sx = 0, sy = 0, sz = 0, n = 0;
+    for (const [a, b] of E) {
+      if ((cv[a] < 0) === (cv[b] < 0)) continue;
+      const t = cv[a] / (cv[a] - cv[b]);
+      sx += lerp(a & 1, b & 1, t); sy += lerp(a >> 1 & 1, b >> 1 & 1, t); sz += lerp(a >> 2 & 1, b >> 2 & 1, t); n++;
+    }
+    C[id(i, j, k)] = P.length / 3;
+    P.push(lo[0] + (i + sx / n) * h, lo[1] + (j + sy / n) * h, lo[2] + (k + sz / n) * h);
+  }
+  const I = [];
+  const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; flip ? I.push(a, c, b, a, d, c) : I.push(a, b, c, a, c, d) };
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+    const f0 = F[id(i, j, k)], in0 = f0 < 0;
+    if (in0 !== (F[id(i + 1, j, k)] < 0)) quad(C[id(i, j - 1, k - 1)], C[id(i, j, k - 1)], C[id(i, j, k)], C[id(i, j - 1, k)], !in0);
+    if (in0 !== (F[id(i, j + 1, k)] < 0)) quad(C[id(i - 1, j, k - 1)], C[id(i - 1, j, k)], C[id(i, j, k)], C[id(i, j, k - 1)], !in0);
+    if (in0 !== (F[id(i, j, k + 1)] < 0)) quad(C[id(i - 1, j - 1, k)], C[id(i, j - 1, k)], C[id(i, j, k)], C[id(i - 1, j, k)], !in0);
+  }
+  // pull every vertex onto the surface and take the normal from the field's gradient
+  const N = new Float32Array(P.length), e = .25;
+  for (let v = 0; v < P.length; v += 3) {
+    let x = P[v], y = P[v + 1], z = P[v + 2];
+    for (let it = 0; it < 2; it++) {
+      const d = handSDF(x, y, z);
+      let gx = handSDF(x + e, y, z) - handSDF(x - e, y, z), gy = handSDF(x, y + e, z) - handSDF(x, y - e, z), gz = handSDF(x, y, z + e) - handSDF(x, y, z - e);
+      const gl = len3(gx, gy, gz) || 1; gx /= gl; gy /= gl; gz /= gl;
+      if (Math.abs(d) < h) { x -= gx * d; y -= gy * d; z -= gz * d }
+      if (it === 1) { N[v] = gx; N[v + 1] = gy; N[v + 2] = gz }
+    }
+    P[v] = x; P[v + 1] = y; P[v + 2] = z;
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(P, 3));
+  g.setAttribute('normal', new T.BufferAttribute(N, 3));
+  g.setIndex(I);
+  // make sure faces point outwards (compare the first triangle with the field normal)
+  if (I.length) {
+    const a = I[0] * 3, b = I[1] * 3, c = I[2] * 3;
+    const u = sub([P[b], P[b + 1], P[b + 2]], [P[a], P[a + 1], P[a + 2]]), w = sub([P[c], P[c + 1], P[c + 2]], [P[a], P[a + 1], P[a + 2]]);
+    const cr = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    if (dot(cr, [N[a], N[a + 1], N[a + 2]]) < 0) { for (let t = 0; t < I.length; t += 3) { const s = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = s } g.setIndex(I) }
+  }
+  return g;
+}
+let handGeo = null;
+const getHand = () => handGeo || (handGeo = buildHandGeometry());
+
+/* ---------------------------------------------------------------- viewer */
+const TONES = [
+  { k: 'ivory', c: '#efe7dc', rough: .32, coat: .5, sheen: 0 },
+  { k: 'light', c: '#ecc6a6', rough: .55, coat: .05, sheen: .35 },
+  { k: 'medium', c: '#c48b62', rough: .55, coat: .05, sheen: .35 },
+  { k: 'deep', c: '#7a4b31', rough: .55, coat: .05, sheen: .35 },
+  { k: 'velvet', c: '#2b2528', rough: .9, coat: 0, sheen: 1 },
+];
+const CSS = `
+.h3-wrap{position:fixed;inset:0;z-index:1000;background:radial-gradient(120% 90% at 50% 35%,#fbf6ef 0%,#eadfd2 60%,#d9cabb 100%);color:#24113f;font-family:inherit;touch-action:none;user-select:none;-webkit-user-select:none}
+.h3-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.h3-wrap canvas:active{cursor:grabbing}
+.h3-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 10px}
+.h3-top b{font-size:15px}
+.h3-btn{border:0;border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;font:700 15px/1 inherit;background:rgba(36,17,63,.08);color:#24113f;cursor:pointer}
+.h3-btn.main{background:#24113f;color:#fff}
+.h3-bot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.h3-bot>*{pointer-events:auto}
+.h3-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.h3-hint{font-size:13px;opacity:.75;text-align:center}
+.h3-fit{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.7)}
+.h3-sw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(36,17,63,.15);cursor:pointer;padding:0}
+.h3-sw[aria-pressed=true]{outline:3px solid #24113f;outline-offset:2px}
+.h3-wrap label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.h3-wrap input[type=range]{width:150px;accent-color:#24113f}
+.h3-shot{position:absolute;inset:0;background:rgba(20,10,30,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;color:#fff}
+.h3-shot img{max-width:100%;max-height:70vh;border-radius:14px}
+.h3-shot .h3-btn{background:rgba(255,255,255,.18);color:#fff}
+.h3-shot .h3-btn.main{background:#f4d35e;color:#24113f}
+`;
+
+function studioEnv(renderer) {
+  const s = new T.Scene(), box = new T.BoxGeometry(1, 1, 1);
+  const room = new T.Mesh(box, new T.MeshBasicMaterial({ color: 0x8a8076, side: T.BackSide })); room.scale.set(20, 14, 20); room.position.y = 5; s.add(room);
+  const panel = (x, y, z, sx, sy, sz, v) => { const m = new T.Mesh(box, new T.MeshBasicMaterial({ color: new T.Color(v, v, v * .96) })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); s.add(m) };
+  panel(-6, 7, 4, .2, 6, 6, 6); panel(7, 5, 2, .2, 4, 8, 3); panel(0, 11.8, 0, 8, .2, 8, 4); panel(0, 4, -9.8, 10, 6, .2, 1.6);
+  const pm = new T.PMREMGenerator(renderer), rt = pm.fromScene(s, .04); pm.dispose(); return rt.texture;
+}
+
+/* opts: {beads:[{src,d,h}], wristCm, brand, txt:{...}, onPhoto()} */
+export async function openHand3D(opts) {
+  const tx = opts.txt;
+  if (!document.getElementById('h3-css')) { const s = document.createElement('style'); s.id = 'h3-css'; s.textContent = CSS; document.head.append(s) }
+  const wrap = document.createElement('div'); wrap.className = 'h3-wrap'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-label', tx.title);
+  wrap.innerHTML = `<div class="h3-top"><b>${tx.title}</b><button class="h3-btn" data-x>${tx.close}</button></div>
+    <div class="h3-bot"><span class="h3-fit" hidden></span><div class="h3-hint">${tx.drag}</div>
+    <div class="h3-row" data-tones>${TONES.map((t, i) => `<button class="h3-sw" style="background:${t.c}" data-tone="${i}" aria-label="${tx.tones[i]}" title="${tx.tones[i]}" aria-pressed="${i === 0}"></button>`).join('')}</div>
+    <div class="h3-row"><label>${tx.wrist} <input type="range" min="10" max="22" step=".5" data-wr> <span data-wv></span></label></div>
+    <div class="h3-row"><button class="h3-btn main" data-snap>${tx.snap}</button>${opts.onPhoto ? `<button class="h3-btn" data-photo>${tx.usePhoto}</button>` : ''}</div></div>`;
+  document.body.append(wrap); document.documentElement.style.overflow = 'hidden';
+  const fitEl = wrap.querySelector('.h3-fit'), hintEl = wrap.querySelector('.h3-hint');
+
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  wrap.prepend(renderer.domElement);
+  const scene = new T.Scene(); scene.environment = studioEnv(renderer); scene.environmentIntensity = .9;
+  const cam = new T.PerspectiveCamera(28, 1, 10, 5000);
+
+  scene.add(new T.HemisphereLight(0xfff6ec, 0x8c7a6a, .6));
+  const key = new T.DirectionalLight(0xfff1e2, 2.1); key.position.set(-180, 320, 260); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .6;
+  Object.assign(key.shadow.camera, { left: -150, right: 150, top: 220, bottom: -220, near: 50, far: 900 }); scene.add(key);
+  const rim = new T.DirectionalLight(0xe8eeff, .7); rim.position.set(220, 120, -200); scene.add(rim);
+
+  // hand + stand
+  const world = new T.Group(); scene.add(world);
+  const skin = new T.MeshPhysicalMaterial({ color: TONES[0].c });
+  const setTone = i => { const t = TONES[i]; skin.color.set(t.c); skin.roughness = t.rough; skin.clearcoat = t.coat; skin.clearcoatRoughness = .35; skin.sheen = t.sheen; skin.sheenRoughness = .6; skin.sheenColor.set(t.c).offsetHSL(0, 0, .15); skin.needsUpdate = true };
+  setTone(0);
+  const hand = new T.Mesh(getHand(), skin); hand.castShadow = hand.receiveShadow = true; world.add(hand);
+  const stand = new T.Mesh(new T.CylinderGeometry(58, 64, 16, 64), new T.MeshPhysicalMaterial({ color: '#cbb9a6', roughness: .45, clearcoat: .3 }));
+  stand.position.y = BASE_Y - 8; stand.castShadow = stand.receiveShadow = true; world.add(stand);
+  const floor = new T.Mesh(new T.CircleGeometry(400, 48), new T.ShadowMaterial({ opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.y = BASE_Y - 16; floor.receiveShadow = true; world.add(floor);
+
+  // bracelet: camera-facing photo sprites, invisible spheres for the shadows, and the elastic cord
+  const ring = new T.Group(); world.add(ring);
+  const L = opts.beads.reduce((a, b) => a + b.d, 0), R = L / (2 * Math.PI), loader = new T.TextureLoader();
+  const beadPos = []; let c = 0; const ghost = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  const sph = new T.SphereGeometry(1, 16, 12); let pending = opts.beads.length;
+  for (const b of opts.beads) {
+    const th = (c + b.d / 2) / L * Math.PI * 2; c += b.d;
+    const tex = loader.load(b.src, () => { if (--pending <= 0) dirty = 2 }, undefined, () => { --pending }); tex.colorSpace = T.SRGBColorSpace;
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, alphaTest: .08, toneMapped: false }));
+    const size = b.d * (b.h || 1), x = Math.cos(th) * R, z = Math.sin(th) * R;
+    sp.scale.set(size, size, 1); sp.position.set(x, 0, z); ring.add(sp);
+    const sh = new T.Mesh(sph, ghost); sh.scale.setScalar(b.d * .48); sh.position.set(x, 0, z); sh.castShadow = true; ring.add(sh);
+    beadPos.push({ x, z, r: b.d / 2 });
+  }
+  const cord = new T.Mesh(new T.TorusGeometry(R, .45, 6, 96), new T.MeshStandardMaterial({ color: '#f2ede4', roughness: .6 }));
+  cord.rotation.x = Math.PI / 2; ring.add(cord);
+
+  // let the bracelet slide down the arm until it rests (the forearm gets wider further down)
+  // same sizing rule as the DIY page: inner length (centre line minus π·bead) vs wrist; 0.3–1.6 cm = good
+  const netCm = (L - Math.PI * L / opts.beads.length) / 10, fitOf = w => netCm - w;
+  const userW = Math.min(22, Math.max(10, opts.wristCm || 16));
+  let wristCm = fitOf(userW) < .3 ? Math.max(10, Math.round((netCm - .8) * 2) / 2) : userW;
+  const shownNote = wristCm !== userW ? tx.shownAt.replace('{u}', userW.toFixed(1)).replace('{w}', wristCm.toFixed(1)) : '';
+  const tiltM = new T.Matrix4(), tmp = new T.Vector3();
+  function rest() {
+    const s = wristCm / 16, P = 2 * Math.PI * (R - L / opts.beads.length / 2) / (wristCm * 10);  // inner length vs wrist
+    hand.scale.setScalar(s); stand.scale.set(s, 1, s); stand.position.y = BASE_Y * s - 8; floor.position.y = BASE_Y * s - 16;
+    const tilt = Math.min(.32, Math.max(.05, (P - 1) * 1.2));
+    ring.rotation.set(tilt, 0, tilt * .35); ring.updateMatrix(); tiltM.makeRotationFromEuler(ring.rotation);
+    const hits = y => beadPos.some(b => { tmp.set(b.x, 0, b.z).applyMatrix4(tiltM); return handSDF(tmp.x / s, (tmp.y + y) / s, tmp.z / s) * s < b.r * .9 });
+    let y = 4 * s;
+    if (!hits(y)) { while (y > (BASE_Y + 12) * s && !hits(y - 1)) y -= 1 }
+    ring.position.set(0, y, 0);
+    const diff = fitOf(wristCm);
+    fitEl.hidden = false; fitEl.textContent = diff < .3 ? tx.fitTight : diff > 1.6 ? tx.fitLoose : tx.fitGood;
+    hintEl.textContent = shownNote && wristCm !== userW ? shownNote : tx.drag;
+    target.set(0, y - 22 * s, 0); dirty = 2;
+  }
+
+  // orbit
+  const target = new T.Vector3(0, 30, 0);
+  const O = { yaw: -.45, pitch: .22, dist: 560, vy: 0, vp: 0 }, home = { ...O };
+  let W = 1, H = 1, dirty = 2, alive = true, raf = 0;
+  function resize() {
+    W = wrap.clientWidth; H = wrap.clientHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+    home.dist = O.dist = Math.max(470, 125 / (Math.tan(cam.fov * Math.PI / 360) * cam.aspect)); dirty = 2;   // keep ~18 cm of width in view on narrow phones
+  }
+  const ro = new ResizeObserver(resize); ro.observe(wrap); resize();
+  const ptr = new Map(); let pinch0 = 0, dist0 = 0, last = 0;
+  const cv = renderer.domElement;
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); O.vy = O.vp = 0;
+    if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = O.dist }
+    const now = performance.now(); if (now - last < 300 && ptr.size === 1) Object.assign(O, home, { dist: home.dist }); last = now; dirty = 2 });
+  cv.addEventListener('pointermove', e => { const p = ptr.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptr.size === 1) { O.vy = -dx * .008; O.vp = dy * .006; O.yaw += O.vy; O.pitch += O.vp }
+    else if (ptr.size === 2) { const [a, b] = [...ptr.values()]; O.dist = dist0 * pinch0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) }
+    dirty = 2 });
+  const up = e => { ptr.delete(e.pointerId) };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { e.preventDefault(); O.dist *= Math.exp(e.deltaY * .0012); dirty = 2 }, { passive: false });
+
+  function frame() {
+    if (!alive) return; raf = requestAnimationFrame(frame);
+    if (!ptr.size && (Math.abs(O.vy) > 1e-4 || Math.abs(O.vp) > 1e-4)) { O.yaw += O.vy; O.pitch += O.vp; O.vy *= .92; O.vp *= .92; dirty = 1 }
+    if (!dirty) return; dirty = Math.max(0, dirty - 1);
+    O.pitch = Math.min(.9, Math.max(-.35, O.pitch)); O.dist = Math.min(1100, Math.max(200, O.dist));
+    cam.position.set(target.x + Math.sin(O.yaw) * Math.cos(O.pitch) * O.dist, target.y + Math.sin(O.pitch) * O.dist, target.z + Math.cos(O.yaw) * Math.cos(O.pitch) * O.dist);
+    cam.lookAt(target); renderer.render(scene, cam);
+  }
+
+  // controls
+  const wr = wrap.querySelector('[data-wr]'), wv = wrap.querySelector('[data-wv]');
+  wr.value = wristCm; wv.textContent = wristCm.toFixed(1) + ' cm';
+  wr.oninput = () => { wristCm = +wr.value; wv.textContent = wristCm.toFixed(1) + ' cm'; rest() };
+  wrap.querySelector('[data-tones]').onclick = e => { const b = e.target.closest('[data-tone]'); if (!b) return; setTone(+b.dataset.tone);
+    wrap.querySelectorAll('[data-tone]').forEach(x => x.setAttribute('aria-pressed', x === b)); dirty = 2 };
+  const close = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); wrap.remove(); document.documentElement.style.overflow = ''; removeEventListener('keydown', onKey) };
+  const onKey = e => { if (e.key === 'Escape') close() }; addEventListener('keydown', onKey);
+  wrap.querySelector('[data-x]').onclick = close;
+  const ph = wrap.querySelector('[data-photo]'); if (ph) ph.onclick = () => { close(); opts.onPhoto() };
+  wrap.querySelector('[data-snap]').onclick = () => {
+    renderer.render(scene, cam);
+    const dpr = renderer.getPixelRatio(), cw = Math.round(W * dpr), ch = Math.round(H * dpr), out = document.createElement('canvas'); out.width = cw; out.height = ch;
+    const g = out.getContext('2d'), gr = g.createRadialGradient(cw / 2, ch * .35, 0, cw / 2, ch * .35, Math.max(cw, ch) * .8);
+    gr.addColorStop(0, '#fbf6ef'); gr.addColorStop(.6, '#eadfd2'); gr.addColorStop(1, '#d9cabb'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch);
+    g.drawImage(cv, 0, 0, cw, ch);
+    g.font = `700 ${Math.round(18 * dpr)}px sans-serif`; g.fillStyle = 'rgba(36,17,63,.7)'; g.textAlign = 'right'; g.fillText(opts.brand || '', cw - 16 * dpr, ch - 18 * dpr);
+    out.toBlob(blob => {
+      if (!blob) return; const url = URL.createObjectURL(blob), box = document.createElement('div'); box.className = 'h3-shot';
+      box.innerHTML = `<img alt="" src="${url}"><div class="h3-row"><button class="h3-btn main" data-share>${tx.share}</button><a class="h3-btn" style="display:inline-flex;align-items:center;text-decoration:none" download="${(opts.brand || 'bracelet').replace(/\W+/g, '') || 'bracelet'}-3d.jpg" href="${url}">${tx.save}</a><button class="h3-btn" data-back>${tx.back}</button></div>`;
+      wrap.append(box);
+      const file = new File([blob], 'bracelet.jpg', { type: 'image/jpeg' }), sh = box.querySelector('[data-share]');
+      if (!(navigator.canShare && navigator.canShare({ files: [file] }))) sh.remove(); else sh.onclick = () => navigator.share({ files: [file], title: opts.brand }).catch(() => { });
+      box.querySelector('[data-back]').onclick = () => { box.remove(); URL.revokeObjectURL(url) };
+    }, 'image/jpeg', .92);
+  };
+  rest(); frame();
+  return { close };
+}

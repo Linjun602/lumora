@@ -519,14 +519,17 @@ if(!I18N[lang])lang='en';
 function t(k,o){let s=I18N[lang][k]??I18N.en[k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s}
 function tl(k){return I18N[lang][k]||I18N.en[k]}
 /* try-on strings */
+Object.assign(I18N.en,{try3:{title:'3D try-on',close:'Close',drag:'Drag to turn · pinch or scroll to zoom · double-tap to reset',wrist:'Wrist',snap:'Save picture',usePhoto:'Try on my own wrist photo',share:'Share',save:'Save',back:'Back',tones:['Ivory','Light','Medium','Deep','Black velvet'],fitTight:'Snug fit – may be too tight',fitGood:'Good fit',fitLoose:'Loose fit – it will slide',shownAt:'Too small for your {u} cm wrist – shown on a {w} cm wrist'}});
 Object.assign(I18N.en,{tryD:'Try on',tryH:'Try it on your wrist',tryNeed8:'String at least 8 beads first, then try it on',tryScan:'Scan with your phone',tryScanP:'Opens this exact bracelet on your phone, ready to try on with the camera.',
 tryPriv:'We use the camera only to find your wrist. Everything is processed on your device – no image is uploaded or stored.',tryCam:'Open camera',tryDesk:'Use this computer’s camera',tryPhoto:'Use a wrist photo',tryCopy:'Copy link',tryCopied:'Link copied',tryQrFail:'QR code unavailable – copy the link instead',tryLoadFail:'Try-on could not load. Check your connection.',
 tryTx:{title:'Virtual try-on',close:'Close',starting:'Starting camera…',loadingAi:'Loading wrist detection…',aiFail:'Wrist detection could not load. Try a photo instead.',showWrist:'Show your wrist to the camera, palm side or back',camFail:'The camera isn’t available here. Use a wrist photo instead.',camDenied:'Camera access was declined. You can allow it in your browser settings, or use a photo.',
 usePhoto:'Use a photo',snap:'Take picture',flip:'Switch camera',share:'Share',save:'Save',back:'Back',placing:'Drag to move · pinch or scroll to resize',placedAuto:'Placed on your wrist – fine-tune if needed',size:'Size',angle:'Angle',tilt:'Tilt',photoFail:'Could not open that photo'}});
+Object.assign(I18N.de,{try3:{title:'3D-Anprobe',close:'Schließen',drag:'Ziehen zum Drehen · Zoomen mit zwei Fingern oder Mausrad · Doppeltippen setzt zurück',wrist:'Handgelenk',snap:'Bild speichern',usePhoto:'Mit eigenem Handgelenk-Foto',share:'Teilen',save:'Speichern',back:'Zurück',tones:['Elfenbein','Hell','Mittel','Dunkel','Schwarzer Samt'],fitTight:'Eng – evtl. zu klein',fitGood:'Passt gut',fitLoose:'Locker – rutscht etwas',shownAt:'Für dein Handgelenk ({u} cm) zu klein – hier an {w} cm gezeigt'}});
 Object.assign(I18N.de,{tryD:'Anprobieren',tryH:'Am Handgelenk anprobieren',tryNeed8:'Fädle zuerst mindestens 8 Perlen auf, dann anprobieren',tryScan:'Mit dem Handy scannen',tryScanP:'Öffnet genau dieses Armband auf deinem Handy – zum Anprobieren mit der Kamera.',
 tryPriv:'Die Kamera wird nur genutzt, um dein Handgelenk zu finden. Alles wird auf deinem Gerät verarbeitet – kein Bild wird hochgeladen oder gespeichert.',tryCam:'Kamera öffnen',tryDesk:'Kamera dieses Computers nutzen',tryPhoto:'Foto vom Handgelenk nutzen',tryCopy:'Link kopieren',tryCopied:'Link kopiert',tryQrFail:'QR-Code nicht verfügbar – kopiere stattdessen den Link',tryLoadFail:'Anprobe konnte nicht geladen werden. Prüfe deine Verbindung.',
 tryTx:{title:'Virtuelle Anprobe',close:'Schließen',starting:'Kamera startet…',loadingAi:'Handgelenk-Erkennung lädt…',aiFail:'Die Erkennung konnte nicht laden. Nimm stattdessen ein Foto.',showWrist:'Halte dein Handgelenk in die Kamera',camFail:'Die Kamera ist hier nicht verfügbar. Nimm stattdessen ein Foto.',camDenied:'Kamerazugriff abgelehnt. Du kannst ihn in den Browser-Einstellungen erlauben oder ein Foto nehmen.',
 usePhoto:'Foto nutzen',snap:'Foto aufnehmen',flip:'Kamera wechseln',share:'Teilen',save:'Speichern',back:'Zurück',placing:'Ziehen zum Verschieben · Zoomen zum Skalieren',placedAuto:'Am Handgelenk platziert – bei Bedarf anpassen',size:'Größe',angle:'Winkel',tilt:'Neigung',photoFail:'Foto konnte nicht geöffnet werden'}});
+Object.assign(I18N.zh,{try3:{title:'3D 试戴',close:'关闭',drag:'拖动旋转 · 双指或滚轮缩放 · 双击复位',wrist:'手围',snap:'保存图片',usePhoto:'用自己的手腕照片试戴',share:'分享',save:'保存',back:'返回',tones:['象牙白','浅肤色','中肤色','深肤色','黑丝绒'],fitTight:'偏紧，可能戴不上',fitGood:'大小合适',fitLoose:'偏松，会往下滑',shownAt:'按你的手围 {u} cm 偏小，这里按 {w} cm 手围展示'}});
 Object.assign(I18N.zh,{tryD:'试戴',tryH:'戴在手上看看',tryNeed8:'先串好至少 8 颗珠子再试戴',tryScan:'用手机扫码试戴',tryScanP:'手机上会直接打开这一串，用相机就能试戴。',
 tryPriv:'相机只用来识别你的手腕，画面全部在你的设备上处理，不会上传，也不会保存。',tryCam:'打开相机试戴',tryDesk:'用电脑摄像头试戴',tryPhoto:'用手腕照片试戴',tryCopy:'复制链接',tryCopied:'链接已复制',tryQrFail:'二维码加载失败，可以复制链接发到手机',tryLoadFail:'试戴功能加载失败，请检查网络',
 tryTx:{title:'虚拟试戴',close:'关闭',starting:'正在打开相机…',loadingAi:'正在加载手腕识别…',aiFail:'手腕识别加载失败，可以改用照片试戴',showWrist:'把手腕放进画面里，手心手背都可以',camFail:'这里用不了相机，可以改用手腕照片试戴',camDenied:'没有获得相机权限。可以在浏览器设置里允许，或者改用照片。',
@@ -1389,33 +1392,16 @@ $('pubBtn').onclick=()=>{if(!st.closed||st.strand.length<8)return toast(t('pubNe
    The design travels in the link itself (#try=…), so no account or server is needed. */
 const enc=s=>{const o=[];for(let i=0;i<s.length;){let j=i;while(j<s.length&&s[j]===s[i])j++;o.push(j-i>1?s[i]+'*'+(j-i):s[i]);i=j}return o.join('.')};
 const dec=c=>{const o=[];for(const p of String(c).split('.')){const [id,n]=p.split('*');if(!B[id])return null;for(let i=0;i<Math.min(+n||1,60);i++)o.push(id)}return o.length>=4&&o.length<=120?o:null};
-/* where a phone should open the design. Inside the Claude preview the page runs in a sandboxed frame,
-   so point at the public link; on the shop's own domain this is simply the current page. */
-const PUBLIC_URL='https://claude.ai/artifact/GyBP2edeZhfqeucg5rB8G9';
-const framed=(()=>{try{return window.top!==window}catch(e){return true}})();
-const tryLink=s=>(framed?PUBLIC_URL:location.href.split('#')[0])+'#try='+enc(s);
-const isPhone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820;
-let qrLib=null;
-const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';sc.onload=()=>ok(window.qrcode);sc.onerror=()=>{qrLib=null;no()};document.head.append(sc)}));
 let tryMod=null;
 async function runTry(s,mode,file){
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
   try{tryMod=tryMod||await import('./tryon.js?v=1')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}
   tryMod.openTryOn({beads,wristMm:(st.wrist||16)*10,mode,file,brand:t('brand'),txt:tl('tryTx')})}
-function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close();
-  const phone=isPhone(),link=tryLink(s);
-  $('dlgBody').innerHTML=`<h3>${t('tryH')}</h3>${name?`<p class="note" style="margin:0 0 6px">${esc(name)}</p>`:''}
-    ${phone?'':`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:10px 0"><div id="qrBox" style="width:164px;height:164px;background:#fff;border-radius:12px;display:grid;place-items:center" aria-label="QR"></div><div><b>${t('tryScan')}</b><p class="note" style="margin:6px 0 0">${t('tryScanP')}</p></div></div>`}
-    <p class="note">${t('tryPriv')}</p>
-    <div class="dlgacts"><button class="pill" data-cam>${phone?t('tryCam'):t('tryDesk')}</button><button class="ghost" data-ph>${t('tryPhoto')}</button></div>
-    <div class="dlgacts" style="margin-top:8px"><button class="ghost" data-link>${t('tryCopy')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
-  $('dlgBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    if('x'in b.dataset)dlg.close();
-    if('cam'in b.dataset){dlg.close();runTry(s,'camera')}
-    if('ph'in b.dataset){dlg.close();runTry(s,'photo')}
-    if('link'in b.dataset){(navigator.clipboard?.writeText(link)||Promise.reject()).then(()=>toast(t('tryCopied')),()=>prompt(t('tryCopy'),link))}};
-  dlg.showModal();
-  if(!phone)loadQR().then(q=>{const g=q(0,'M');g.addData(link);g.make();const box=$('qrBox');if(box)box.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true})}).catch(()=>{const box=$('qrBox');if(box)box.textContent=t('tryQrFail')})}
+let h3Mod=null;
+async function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close();
+  const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
+  try{h3Mod=h3Mod||await import('./hand3d.js?v=8')}catch(e){h3Mod=null;return toast(t('tryLoadFail'))}
+  h3Mod.openHand3D({beads,wristCm:st.wrist||16,brand:t('brand'),txt:tl('try3'),onPhoto:()=>runTry(s,'photo')})}
 $('tryBtn').onclick=()=>tryDlg(st.strand,null);
 function cartBadge(){const n=st.cart.reduce((a,c)=>a+c.q,0);document.querySelectorAll('[data-cartn]').forEach(x=>x.textContent=n||'')}
 const itemName=c=>!c.n||c.n==='自定义手串'?t('custom'):esc(c.n);
