@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="diyH">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -296,73 +296,44 @@ body.v-diy .brandmark{display:none}
 /* the design view background sits in fixed layers behind the page (photo set by the Stone Lab look below) */
 #v-diy{isolation:isolate}
 #v-diy::before,#v-diy::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+/* design page: clean and young – warm white, two soft colour blobs from the home palette, white cards, rounded pills and a highlighter mark */
+#v-diy{--ac:#7b4fc4;--price:#24113f;--deep:#24113f}
+#v-diy::before{background:radial-gradient(42vmax 34vmax at 4% 6%,rgba(201,176,255,.38),transparent 70%),radial-gradient(40vmax 32vmax at 100% 100%,rgba(255,226,130,.42),transparent 70%),radial-gradient(28vmax 22vmax at 96% 4%,rgba(168,221,211,.3),transparent 70%),#fbfaf7}
+#v-diy::after{content:none}
+body.v-diy .brandmark{color:#24113f}
+#v-diy .diy{color:#24113f}
+#v-diy .stat{background:#fff;border:1px solid #eeeaf3;border-radius:18px;padding:8px 16px;box-shadow:0 8px 24px -16px rgba(36,17,63,.35);flex-wrap:nowrap;align-items:center}
+#v-diy .stat .net{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#v-diy .stat .price{font-size:30px;color:#24113f}
+#v-diy .stat .note,#v-diy .net,#v-diy .link{color:#8a8196}
+#v-diy .fitmsg{width:fit-content;max-width:100%;margin-top:8px;padding:4px 12px;border-radius:999px;background:#ffe3ea;color:#b8456c;font-weight:600;font-size:13px}
+#v-diy .fitmsg.ok{background:#dcf4ec;color:#1f6b57}
+#v-diy .fitmsg:empty{display:none}
+#tray{filter:drop-shadow(0 26px 30px rgba(36,17,63,.16))}
+#v-diy .ic,#v-diy .chip{background:#fff;border:1px solid #eeeaf3;border-radius:14px;color:#24113f;box-shadow:0 6px 16px -10px rgba(36,17,63,.35)}
+#v-diy .chip{border-radius:999px;font-weight:600}
+#v-diy .pill{background:#24113f;color:#fff;border-radius:999px;box-shadow:0 10px 20px -10px rgba(36,17,63,.6)}
+#v-diy .tools .pill{background:#7b4fc4}
+#v-diy .panel{background:#fff;border:1px solid #eeeaf3;border-radius:24px;box-shadow:0 24px 60px -34px rgba(36,17,63,.45);backdrop-filter:none;-webkit-backdrop-filter:none}
+#v-diy .search input{border-radius:999px;border-color:#ebe6f2;background:#f7f5fa}
+#v-diy .cats{border-color:#f0ecf5}
+#v-diy .cats button{color:#a39cae;border-color:transparent}
+#v-diy .cats button.on{color:#24113f;background:linear-gradient(transparent 58%,#ffe58a 58%,#ffe58a 90%,transparent 90%)}
+#v-diy .tones{border-color:#f0ecf5}
+#v-diy .tones button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #24113f}
+#v-diy .subs{background:#faf9fc;border-right:1px solid #f0ecf5}
+#v-diy .subs button{color:#8a8196}
+#v-diy .subs button.on{background:#fff;color:#24113f;border-color:#7b4fc4;font-weight:700}
+#v-diy .item{border:1px solid #f0ecf5;border-radius:18px;background:#fff}
+#v-diy .item.used{border-color:#c9b0ff;background:#faf7ff;box-shadow:0 0 0 2px #efe6ff}
+#v-diy .item small{color:#8a8196}#v-diy .item .use{color:#7b4fc4}
+#v-diy .item .sz button{border-color:#e6e0ee;color:#6a5a7c}
+#v-diy .item .sz button.on{background:#24113f;border-color:#24113f;color:#fff}
+#v-diy .item .pm,#v-diy .item .pm button+button{border-color:#f0ecf5}
+@media(max-width:900px){#v-diy::before{background:radial-gradient(60vmax 40vmax at 0% 0%,rgba(201,176,255,.4),transparent 70%),radial-gradient(50vmax 36vmax at 100% 60%,rgba(255,226,130,.4),transparent 70%),#fbfaf7}#v-diy .stat{margin-right:104px;padding:6px 12px}#v-diy .stat .price{font-size:25px}#v-diy .panel{border-radius:24px 24px 0 0;border-width:1px 0 0;background:#fff}}
 
 
 
-/* look H site-wide (Stone Lab): home, inspiration, cart, account, footer – same layout, fonts and bead motion; moss rock photo and dark glass */
-html.diyH{--plate1:#414744;--plate2:#232826;--glass:rgba(255,255,255,.07);--soft:rgba(255,255,255,.1);--deep:#f2f5f2;--card:rgba(255,255,255,.08)}
-html.diyH .brandmark i{background:radial-gradient(circle at 35% 30%,#fff,#d4e3cc 42%,#7f9c80 72%,#3e5443);box-shadow:0 4px 12px rgba(0,0,0,.45)}
-html.diyH .glass{border-color:rgba(255,255,255,.14);box-shadow:0 24px 50px -30px rgba(0,0,0,.8)}
-html.diyH .pill{background:#f6f4ef;color:#111}
-html.diyH .ghost{border-color:rgba(255,255,255,.3);color:#fff}
-html.diyH .seg button{border-color:rgba(255,255,255,.18);color:#eef2ee}html.diyH .seg button.on{background:#f6f4ef;color:#111;border-color:#f6f4ef}
-html.diyH .hero::before{background:linear-gradient(180deg,rgba(8,12,10,.5),rgba(8,12,10,.15) 35%,rgba(8,12,10,.35) 75%,#0d1210),url(bg/rock-wide.jpg?v=1) center/cover no-repeat}
-html.diyH .strips{background:repeating-linear-gradient(118deg,transparent 0 7%,rgba(255,255,255,.05) 7% 8.4%,transparent 8.4% 15%,rgba(207,224,200,.06) 15% 15.8%,transparent 15.8% 24%)}
-html.diyH .hero-fig{filter:drop-shadow(0 50px 60px rgba(0,0,0,.7))}
-html.diyH .hero-sub{background:rgba(14,19,17,.5);border-color:rgba(255,255,255,.18)}
-html.diyH .hero-sub p{color:rgba(255,255,255,.78)}
-html.diyH .hero .pill{background:#f6f4ef;color:#111}html.diyH .hero .ghost{background:rgba(255,255,255,.1)}
-html.diyH .about .card p{color:rgba(238,242,238,.82)}
-html.diyH .photo{background:linear-gradient(160deg,#2c322f,#111513)}
-html.diyH .marq img{filter:drop-shadow(0 18px 20px rgba(0,0,0,.55))}
-html.diyH .rotw{text-shadow:0 4px 30px rgba(0,0,0,.5)}
-html.diyH .tile[data-cat=crystal]{--tc:#3b3a4a!important}html.diyH .tile[data-cat=stone]{--tc:#1d3a3a!important}html.diyH .tile[data-cat=acc]{--tc:#4d4530!important}html.diyH .tile[data-cat=wood]{--tc:#3d2d24!important}
-html.diyH .empty,html.diyH .line .note,html.diyH .sum .note,html.diyH .box .note{color:rgba(238,242,238,.62)}html.diyH .line,html.diyH .sum,html.diyH .box{color:#eef2ee}html.diyH .qty{border-color:rgba(255,255,255,.2)}html.diyH .qty button{color:#eef2ee}
-html.diyH #menu{background:rgba(14,19,17,.78);border-color:rgba(255,255,255,.14)}html.diyH #menu .on{color:#cfe0c8}
-html.diyH dialog{background:#f4f5f1;color:#16201c}html.diyH dialog .pill{background:#1b211e;color:#fff}html.diyH dialog .ghost{color:#16201c;border-color:#d3d8d0;background:#fff}html.diyH dialog::backdrop{background:rgba(5,10,8,.55)}
-html.diyH mark{color:#111}html.diyH .title em[style]{color:#cfe0c8!important}html.diyH{--price:#e3c79a}
-html.diyH .step,html.diyH .steps .title span{color:#e8f2ef}html.diyH .step .note{color:rgba(232,242,239,.65)}
-html.diyH .work .by{color:rgba(238,242,238,.6)}html.diyH .heart{color:#eef2ee}
-html.diyH .badge{background:#f6f4ef;color:#111}html.diyH .badge.cert{background:#4f8f80;color:#fff}html.diyH .badge.off{background:#8e3b3b;color:#fff}html.diyH .badge.draft{background:transparent;color:#eef2ee;border-color:#eef2ee}
-html.diyH #menuBtn{background:rgba(255,255,255,.92);color:#111}html.diyH #cartBtn,html.diyH #musicBtn,html.diyH #topBtn{background:rgba(16,22,20,.55);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
-@media(max-width:900px){html.diyH .hero::before{background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.1) 35%,rgba(8,12,10,.4) 75%,#0d1210),url(bg/rock-tall.jpg?v=1) center/cover no-repeat}}
-/* look H – Stone Lab: realistic wet moss rock and stream photo, dark frosted glass, white type */
-html.diyH #v-diy{--ac:#e9efe9;--price:#fff;--deep:#fff;--gl:rgba(16,22,20,.55);--gb:rgba(255,255,255,.16)}
-html.diyH #v-diy::before{content:"";animation:none;background:linear-gradient(180deg,rgba(8,12,10,.35),rgba(8,12,10,0) 30%,rgba(8,12,10,.25)),url(bg/rock-wide.jpg?v=1) center/cover no-repeat,#0f1412}
-html.diyH #v-diy::after{content:none}
-html.diyH #v-diy .diy{color:#f2f5f2}
-html.diyH #v-diy .stat{background:var(--gl);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--gb);border-radius:14px;padding:8px 14px;box-shadow:0 14px 34px -18px rgba(0,0,0,.8)}
-html.diyH #v-diy .stat .price{font-weight:700;font-size:30px;line-height:1;color:#fff;letter-spacing:.01em}
-html.diyH #v-diy .stat .note,html.diyH #v-diy .link,html.diyH #v-diy .net{color:rgba(255,255,255,.72)}
-html.diyH #v-diy .fitmsg,html.diyH #v-diy .fitmsg.ok{width:fit-content;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-top:8px}
-html.diyH #tray{filter:drop-shadow(0 34px 34px rgba(0,0,0,.55))}
-html.diyH #v-diy .ic,html.diyH #v-diy .chip{background:var(--gl);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--gb);border-radius:14px;color:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.7)}
-html.diyH #v-diy .chip{border-radius:999px}
-html.diyH #v-diy .pill{background:#f6f4ef;color:#111;border-radius:12px;font-weight:700;font-size:15px;letter-spacing:.04em;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
-html.diyH #v-diy .panel{background:rgba(14,19,17,.62);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border:1px solid var(--gb);border-radius:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.9);color:#f2f5f2}
-html.diyH #v-diy .search input{border-radius:12px;border:1px solid var(--gb);background:rgba(255,255,255,.08);color:#fff}
-html.diyH #v-diy .search input::placeholder{color:rgba(255,255,255,.5)}
-html.diyH #v-diy .cats{border-color:rgba(255,255,255,.12)}
-html.diyH #v-diy .cats button{color:rgba(255,255,255,.5);font-weight:700}
-html.diyH #v-diy .cats button.on{color:#fff;border-color:#fff}
-html.diyH #v-diy .tones{border-color:rgba(255,255,255,.1)}
-html.diyH #v-diy .tones,html.diyH #v-diy .tones span{color:rgba(255,255,255,.7)}
-html.diyH #v-diy .tones button.on{box-shadow:0 0 0 2px #151b18,0 0 0 3px #fff}
-html.diyH #v-diy .subs{background:rgba(0,0,0,.22);border-right:1px solid rgba(255,255,255,.08)}
-html.diyH #v-diy .subs button{color:rgba(255,255,255,.62);background:transparent}
-html.diyH #v-diy .subs button.on{background:rgba(255,255,255,.1);color:#fff;border-color:#fff;font-weight:700}
-html.diyH #v-diy .item{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.06);color:#fff}
-html.diyH #v-diy .item.used{background:rgba(255,255,255,.14);outline:1.5px solid rgba(255,255,255,.75);outline-offset:-1px}
-html.diyH #v-diy .item b{color:#fff;font-weight:700}
-html.diyH #v-diy .item small,html.diyH #v-diy .item .use{color:rgba(255,255,255,.6)}
-html.diyH #v-diy .item .sz button{border-color:rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.8)}
-html.diyH #v-diy .item .sz button.on{background:#fff;border-color:#fff;color:#111}
-html.diyH #v-diy .item .pm,html.diyH #v-diy .item .pm button+button{border-color:rgba(255,255,255,.1)}
-html.diyH #v-diy .item .pm button{color:#fff;background:transparent}
-html.diyH body.v-diy .brandmark{color:#fff!important;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-html.diyH body.v-diy #menuBtn{background:rgba(255,255,255,.92);color:#111}html.diyH body.v-diy #cartBtn,html.diyH body.v-diy #musicBtn{background:rgba(16,22,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
-@media(max-width:900px){html.diyH #v-diy::before{background:linear-gradient(180deg,rgba(8,12,10,.3),rgba(8,12,10,0) 25%),url(bg/rock-tall.jpg?v=1) center/cover no-repeat,#0f1412}html.diyH #v-diy .stat{margin-right:104px;padding:6px 12px}html.diyH #v-diy .stat .price{font-size:25px}html.diyH #v-diy .panel{border-radius:20px 20px 0 0;border-width:1px 0 0}}
-html.diyH #v-diy .stat{flex-wrap:nowrap;align-items:center}html.diyH #v-diy .stat .net{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* background music: a fab next to the cart and a switch in the menu; off until the visitor turns it on */
 #musicBtn{top:16px;right:144px;background:color-mix(in srgb,var(--ac) 60%,rgba(255,255,255,.3));backdrop-filter:blur(10px)}
 .fab .eq,.mmusic .eq{display:none;gap:3px;align-items:flex-end;height:18px}
