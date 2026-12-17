@@ -204,7 +204,8 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#fbf6ff}
 .item .pic{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 .pic:hover svg{transform:translateY(-2px);transition:transform .15s}
 .item svg{width:72px;height:72px;display:block;margin:0 auto 6px}
-.item b{font-size:14px;font-weight:600;line-height:1.25;hyphens:auto;overflow-wrap:anywhere}
+.item b{font-size:14px;font-weight:600;line-height:1.25;hyphens:manual;overflow-wrap:anywhere}
+.item small .nw{white-space:nowrap;display:block}.item small{font-size:12px;line-height:1.35}.item small .ip{font-weight:700;color:#24113f;font-size:13px}
 .item small{display:block;color:#6a5a7c;font-size:13px;white-space:nowrap}
 .item .use{color:var(--price);font-size:13px;min-height:18px}
 .item .sz{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:4px 0 2px}
@@ -664,7 +665,7 @@ const L3=(m,zh)=>lang==='zh'||!m?zh:m[lang==='en'?0:1];
 const nm=b=>lang==='zh'?b.n:lang==='en'?b.en:b.de,subN=s=>L3(SUBN[s],s),toneN=s=>L3(TONEN[s],s),dN=s=>L3(DN[s],s);
 const tagN=s=>s==='设计师款'?t('tagD'):t('tagC');
 const CUR={en:{r:.14,free:49,fee:6.9},de:{r:.13,free:45,fee:5.9},zh:{r:1,free:99,fee:8}};
-function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='de'?v.toFixed(2).replace('.',',')+' €':'¥'+(Math.round(v*10)/10)}
+function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='de'?v.toFixed(2).replace('.',',')+'\u00a0€':'¥'+(Math.round(v*10)/10)}
 function fmt(base){return fmtL(base*CUR[lang].r)}
 /* saved designs keep a number and a timestamp, and are named and dated in the language shown now */
 function savedName(d){if(d.k)return t('myDesign',{n:d.k});const m=/^(?:My design|Mein Design|我的设计) (\d+)$/.exec(d.n||'');return m?t('myDesign',{n:m[1]}):(d.n||'')}
@@ -1284,7 +1285,7 @@ function renderGrid(){let items;
   else items=MLIST.filter(m=>m.cat===cat&&(!sub||m.sub===sub)).map(m=>B[m.cur]);
   if(tone)items=items.filter(b=>b.tone===tone);
   $('grid').innerHTML=items.length?items.map(b=>{const n=st.strand.filter(x=>x===b.id).length,vs=MAT[b.m].vs;
-    const N=hyDe(nm(b));return `<div class="item${n?' used':''}" data-id="${b.id}"><button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small>${b.d} mm · ${fmt(b.p)}</small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`}
+    const N=hyDe(nm(b));return `<div class="item${n?' used':''}" data-id="${b.id}"><button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small><span class="nw">${b.d}&nbsp;mm</span><span class="nw ip">${fmt(b.p)}</span></small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`}
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;sub='';q='';$('q').value='';renderCats();renderGrid()};
 $('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;renderCats();renderGrid()};
 $('tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t===tone?'':b.dataset.t;renderCats();renderGrid()};
