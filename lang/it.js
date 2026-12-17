@@ -6,7 +6,7 @@ ui:{
 "nav_home":"Home","nav_inspo":"Community","nav_diy":"Crea il tuo","nav_cart":"Carrello","nav_me":"Account",
 "heroH":"Infila la tua luce.","heroP":"Scegli cristalli e pietre naturali su un vero piatto in ceramica. Lanciali, falli rotolare, infilali – su misura al millimetro per il tuo polso.","ctaDiy":"Inizia a creare","ctaInspo":"Scopri la community",
 "aboutW":"Infiliamo","aboutH":"ogni perla a mano.","aboutP1":"Scegli tra <mark>oltre 60 cristalli e pietre</mark>, ognuno misurato <mark>al millimetro</mark>.","aboutP2":"Inserisci una volta la misura del polso e il piatto ti dice <mark>quante perle ti mancano</mark> – stretto, largo o perfetto.","aboutP3":"Le pietre naturali non sono mai identiche. <mark>Il tuo bracciale è unico.</mark>","weString":"Infiliamo.",
-"rot.0":"Cristalli","rot.1":"Perle","rot.2":"Charm","rot.3":"Legno",
+"rot.0":"Cristalli","rot.1":"Pietre","rot.2":"Legno",
 "cat_crystal":"Cristallo","cat_stone":"Pietra","cat_acc":"Charm","cat_free":"Grezzo","cat_wood":"Legno",
 "howT":"Come funziona","howS":"in quattro passi","stepN":"Passo {n}",
 "steps.0.0":"Scegli una pietra principale","steps.0.1":"Cristalli e pietre naturali in primo piano","steps.1.0":"Mescola i colori","steps.1.1":"Filtra per colore e misura e crea la tua palette","steps.2.0":"Imposta la misura","steps.2.1":"Inserisci il polso – contiamo noi le perle","steps.3.0":"Infila e ordina","steps.3.1":"Chiudi il filo, aggiungi al carrello",

@@ -71,7 +71,7 @@ export async function openTryOn(opts) {
     const th = (c + b.d / 2) / L * Math.PI * 2; c += b.d;
     const tex = loader.load(b.src); tex.colorSpace = T.SRGBColorSpace;
     const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, depthTest: true, depthWrite: true, alphaTest: .08 }));
-    const size = b.d * (b.h || 1); sp.scale.set(size, size, 1); sp.position.set(Math.cos(th) * R, Math.sin(th) * R, 0); sp.renderOrder = 1;
+    const size = b.d * (b.h || 1); sp.scale.set(size, size, 1); sp.position.set(Math.cos(th) * R, Math.sin(th) * R, 0); sp.renderOrder = 1; sp.userData.th = th;
     ring.add(sp); sprites.push(sp);
   }
   // wrist occluder: elliptic cylinder along the ring axis, writes depth only
@@ -157,11 +157,22 @@ export async function openTryOn(opts) {
       stage.after(arm);
     }
     armOn = true; layoutArm(); say(tx.frameHint);
-    const loop = () => { if (!alive || bgEl !== v) return; raf = requestAnimationFrame(loop); renderer.render(scene, cam) };
+    // the strand turns slowly round the wrist so every bead comes to the front; drag sideways to turn it by hand
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ph = 0, tp = performance.now(), drag = null, idle = 0;
+    stage.onpointerdown = e => { stage.setPointerCapture(e.pointerId); drag = e.clientX };
+    stage.onpointermove = e => { if (drag === null) return; ph += (e.clientX - drag) / (R * S.k); drag = e.clientX };
+    stage.onpointerup = stage.onpointercancel = () => { drag = null; idle = performance.now() + 1500 };
+    const loop = () => {
+      if (!alive || bgEl !== v) return; raf = requestAnimationFrame(loop);
+      const now = performance.now(); if (!still && drag === null && now > idle) ph += (now - tp) / 1000 * .5; tp = now;
+      spinTo(ph); renderer.render(scene, cam);
+    };
     loop();
   }
   /* outline in design units: wrist centre (55,120), 52 units across; the forearm runs off the bottom of the screen */
   const ARM_D = 'M25 600L27 165C28 145 29 132 29 120C27 100 22 86 22 70C22 32 34 12 55 12C76 12 88 32 88 70C88 86 83 100 81 120C81 132 82 145 83 165L85 600Z';
+  function spinTo(p) { for (const sp of sprites) { const a = sp.userData.th + p; sp.position.set(Math.cos(a) * R, Math.sin(a) * R, 0) } }
   function layoutArm() {
     const a = wrap.querySelector('.to-arm'); if (!armOn || !a) return;
     const u = Math.min(W * .36 / 52, H * .4 / 108, 4.6), cx = W / 2, cy = H * .5;
@@ -176,7 +187,7 @@ export async function openTryOn(opts) {
   /* ---------- photo mode ---------- */
   async function startPhoto(file) {
     stream && stream.getTracks().forEach(t => t.stop()); stream = null; cancelAnimationFrame(raf);
-    stage.querySelector('video')?.remove(); wrap.querySelector('.to-arm')?.remove(); armOn = false; mirror = false; stage.classList.remove('mirror');
+    stage.querySelector('video')?.remove(); spinTo(0); wrap.querySelector('.to-arm')?.remove(); armOn = false; mirror = false; stage.classList.remove('mirror');
     const img = document.createElement('img'); img.className = 'bg'; img.alt = '';
     img.src = URL.createObjectURL(file); await img.decode(); stage.querySelector('img.bg')?.remove(); stage.prepend(img);
     bgEl = img; srcW = img.naturalWidth; srcH = img.naturalHeight; resize();

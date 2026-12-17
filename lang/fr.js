@@ -6,7 +6,7 @@ ui:{
 "nav_home":"Accueil","nav_inspo":"Communauté","nav_diy":"Crée le tien","nav_cart":"Panier","nav_me":"Compte",
 "heroH":"Enfile ta propre lumière.","heroP":"Choisis cristaux et pierres naturelles sur une vraie assiette en céramique. Lance-les, fais-les rouler, enfile-les – au millimètre près pour ton poignet.","ctaDiy":"Commencer","ctaInspo":"Voir la communauté",
 "aboutW":"Nous enfilons","aboutH":"chaque perle à la main.","aboutP1":"Choisis parmi <mark>plus de 60 cristaux et pierres</mark>, chacun mesuré <mark>au millimètre</mark>.","aboutP2":"Indique ton tour de poignet une fois et l’assiette te dit <mark>combien de perles il te manque</mark> – trop serré, trop lâche ou parfait.","aboutP3":"Les pierres naturelles ne sont jamais identiques. <mark>Ton bracelet est unique.</mark>","weString":"Nous enfilons.",
-"rot.0":"Cristaux","rot.1":"Perles","rot.2":"Breloques","rot.3":"Bois",
+"rot.0":"Cristaux","rot.1":"Pierres","rot.2":"Bois",
 "cat_crystal":"Cristal","cat_stone":"Pierre","cat_acc":"Breloques","cat_free":"Brut","cat_wood":"Bois",
 "howT":"Comment ça marche","howS":"en quatre étapes","stepN":"Étape {n}",
 "steps.0.0":"Choisis une pierre principale","steps.0.1":"Cristaux et pierres naturelles en vedette","steps.1.0":"Mélange les couleurs","steps.1.1":"Filtre par couleur et taille pour composer ta palette","steps.2.0":"Règle la taille","steps.2.1":"Indique ton poignet – on compte les perles","steps.3.0":"Enfile et commande","steps.3.1":"Ferme le bracelet, ajoute-le au panier",

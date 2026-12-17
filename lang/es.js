@@ -6,7 +6,7 @@ ui:{
 "nav_home":"Inicio","nav_inspo":"Comunidad","nav_diy":"Diseña la tuya","nav_cart":"Carrito","nav_me":"Cuenta",
 "heroH":"Ensarta tu propia luz.","heroP":"Elige cristales y piedras naturales sobre un plato de cerámica de verdad. Lánzalos, hazlos rodar, ensártalos – a medida, al milímetro, para tu muñeca.","ctaDiy":"Empezar a diseñar","ctaInspo":"Ver la comunidad",
 "aboutW":"Ensartamos","aboutH":"cada cuenta a mano.","aboutP1":"Elige entre <mark>más de 60 cristales y piedras</mark>, cada uno medido <mark>al milímetro</mark>.","aboutP2":"Indica tu talla de muñeca una vez y el plato te dice <mark>cuántas cuentas te faltan</mark> – apretada, holgada o perfecta.","aboutP3":"Las piedras naturales nunca son idénticas. <mark>Tu pulsera es única.</mark>","weString":"Ensartamos.",
-"rot.0":"Cristales","rot.1":"Perlas","rot.2":"Charms","rot.3":"Madera",
+"rot.0":"Cristales","rot.1":"Piedras","rot.2":"Madera",
 "cat_crystal":"Cristal","cat_stone":"Piedra","cat_acc":"Charms","cat_free":"En bruto","cat_wood":"Madera",
 "howT":"Cómo funciona","howS":"en cuatro pasos","stepN":"Paso {n}",
 "steps.0.0":"Elige una piedra principal","steps.0.1":"Cristales y piedras naturales como protagonistas","steps.1.0":"Mezcla colores","steps.1.1":"Filtra por color y tamaño y arma tu paleta","steps.2.0":"Ajusta la talla","steps.2.1":"Indica tu muñeca – contamos las cuentas","steps.3.0":"Ensarta y pide","steps.3.1":"Cierra la pulsera, añádela al carrito",

@@ -559,7 +559,7 @@ en:{docTitle:'OMGem! – design your bracelet',brand:'OMGem!',brandMega:'OMGem!'
 nav_home:'Home',nav_inspo:'Inspiration',nav_diy:'Design yours',nav_cart:'Cart',nav_me:'Account',
 heroH:'String your own light.',heroP:'Pick crystals and natural stones on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
 aboutW:'We string',aboutH:'every bead by hand.',aboutP1:'Choose from <mark>over 60 crystals and stones</mark>, each one measured <mark>to the millimetre</mark>.',aboutP2:'Set your wrist size once and the plate tells you <mark>how many beads you still need</mark> – tight, loose or just right.',aboutP3:'Natural stones are never identical. <mark>Your bracelet is one of a kind.</mark>',
-weString:'We string.',rot:['Crystals','Pearls','Charms','Wood'],
+weString:'We string.',rot:['Crystals','Stones','Wood'],
 cat_crystal:'Crystal',cat_stone:'Stone',cat_acc:'Charms',cat_free:'Raw',cat_wood:'Wood',
 howT:'How it works',howS:'in four steps',stepN:'Step {n}',steps:[['Pick a main stone','Crystals and natural stones lead'],['Mix colours','Filter by colour and size to build your palette'],['Set the size','Enter your wrist – we count the beads'],['String & order','Close the strand, add to cart']],
 galT:'This week',galS:'hand-picked designs',inspoT:'Inspiration',inspoS:'string it, wear it',tagD:'Designer picks',tagC:'From customers',all:'All',sampleNote:'Designs and prices are sample data.',useDesign:'Start from this design',beadsN:'{n} beads',
@@ -582,7 +582,7 @@ de:{docTitle:'OMGem! – gestalte dein Armband',brand:'OMGem!',brandMega:'OMGem!
 nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
 heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle und Natursteine auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
 aboutW:'Wir fädeln',aboutH:'jede Perle von Hand.',aboutP1:'Wähle aus <mark>über 60 Kristallen und Steinen</mark> – jede Perle <mark>millimetergenau</mark> vermessen.',aboutP2:'Gib einmal deinen Handgelenkumfang ein, und der Teller sagt dir, <mark>wie viele Perlen noch fehlen</mark> – eng, locker oder genau richtig.',aboutP3:'Natursteine gleichen sich nie. <mark>Dein Armband ist ein Unikat.</mark>',
-weString:'Wir fädeln',rot:['Kristalle','Perlen','Anhänger','Holz'],
+weString:'Wir fädeln',rot:['Kristalle','Steine','Holz'],
 cat_crystal:'Kristall',cat_stone:'Naturstein',cat_acc:'Anhänger',cat_free:'Rohform',cat_wood:'Holz',
 howT:'So geht’s',howS:'in vier Schritten',stepN:'Schritt {n}',steps:[['Hauptstein wählen','Kristalle und Natursteine spielen die Hauptrolle'],['Farben mischen','Nach Farbe und Größe filtern, eigene Palette bauen'],['Größe festlegen','Handgelenk eingeben – wir zählen die Perlen'],['Fädeln & bestellen','Strang schließen, in den Warenkorb']],
 galT:'Diese Woche',galS:'ausgewählte Designs',inspoT:'Inspiration',inspoS:'fädeln und tragen',tagD:'Designer-Auswahl',tagC:'Von Kund:innen',all:'Alle',sampleNote:'Designs und Preise sind Beispieldaten.',useDesign:'Mit diesem Design starten',beadsN:'{n} Perlen',
@@ -605,7 +605,7 @@ zh:{docTitle:'噢！我的水晶！ · 水晶手串定制',brand:'噢！我的�
 nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
 heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶和天然石，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
 aboutW:'我们',aboutH:'亲手串起每一颗。',aboutP1:'从 <mark>60 多种水晶和天然石</mark> 里挑选，每颗珠子都 <mark>精确到毫米</mark>。',aboutP2:'设好一次手围，托盘就会告诉你 <mark>还差几颗</mark>——偏紧、偏松还是刚好。',aboutP3:'天然石没有两颗一样。<mark>你的手串独一无二。</mark>',
-weString:'我们串起',rot:['水晶','珍珠','配饰','木珠'],
+weString:'我们串起',rot:['水晶','天然石','木珠'],
 cat_crystal:'水晶',cat_stone:'天然石',cat_acc:'配饰',cat_free:'随型',cat_wood:'文玩',
 howT:'怎么定制',howS:'四步完成',stepN:'第 {n} 步',steps:[['挑选主石','从水晶、天然石里选定主角'],['搭配颜色','用色卡和尺寸筛选，混搭出你的配色'],['调整尺寸','设好手围，自动算还差几颗'],['保存下单','收拢成串，加入购物车']],
 galT:'本周灵感',galS:'精选设计',inspoT:'灵感广场',inspoS:'串起来，戴上它',tagD:'设计师款',tagC:'客订灵感',all:'全部',sampleNote:'以上方案、价格均为示例数据。',useDesign:'用这款开始定制',beadsN:'{n} 颗',
@@ -1494,7 +1494,7 @@ const dec=c=>{const o=[];for(const p of String(c).split('.')){const [id0,n]=p.sp
 let tryMod=null;
 async function runTry(s,mode,file){
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
-  try{tryMod=tryMod||await import('./tryon.js?v=3')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}
+  try{tryMod=tryMod||await import('./tryon.js?v=4')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}
   tryMod.openTryOn({beads,wristMm:(st.wrist||16)*10,mode,file,brand:t('brand'),txt:tl('tryTx')})}
 /* entry: on a computer show a QR code for the phone, or use this computer's camera; a wrist photo also works */
 const tryLink=s=>location.href.split('#')[0].split('?')[0]+'#try='+enc(s);
@@ -1578,8 +1578,8 @@ const imgs=a=>a.map(src=>`<img src="${src}" alt="" loading="lazy">`).join('');
 /* only the first-version studio photos, never the mini-program screenshots */
 const ORIG=new Set('ag8 am10 am8 aq8 bd10 ct8 ga6 gp8 gr8 lb8 lp8 lv8 ms8 nu1 nu2 nu3 nu4 ny8 ob10 ob8 pl8 pq10 pq8 pr8 sb8 sd8 sm8 sp4g sp4s te8 tq8 wa14 wq10 wq8'.split(' '));
 const isOrig=src=>ORIG.has(String(src).replace(/^.*\//,'').replace(/\.png.*$/,''));
-function renderShowcase(){const PHOTO=[...new Set(LIST.filter(b=>b.img&&!VEC(b)&&!SOON.has(b.cat)&&b.fx!=='nugget'&&isOrig(b.img)).map(b=>b.img))];
-  const a=PHOTO.filter((_,i)=>i%2===0),b=PHOTO.filter((_,i)=>i%2);$('marq1').innerHTML=imgs(a.concat(a));$('marq2').innerHTML=imgs(b.concat(b));
+function renderShowcase(){const PHOTO=[...new Set(MLIST.filter(m=>!SOON.has(m.cat)).map(m=>B[m.cur]).filter(b=>b.img&&!VEC(b)&&b.fx!=='nugget').map(b=>b.img))];/* every bead in stock, one picture per material */
+  const a=PHOTO.filter((_,i)=>i%2===0),b=PHOTO.filter((_,i)=>i%2);$('marq1').innerHTML=imgs(a.concat(a));$('marq2').innerHTML=imgs(b.concat(b));/* same drift speed whatever the count */$('marq1').style.animationDuration=a.length*7.7+'s';$('marq2').style.animationDuration=b.length*9.3+'s';
   document.querySelectorAll('.tile').forEach((el,ti)=>{const R=rnd(ti*31+7),pick=f=>[...new Set(LIST.filter(b=>b.cat===el.dataset.cat&&b.img&&!VEC(b)&&f(b.img)).map(b=>b.img))];let ids=pick(isOrig);if(!ids.length)ids=pick(()=>true);if(!ids.length){el.querySelector('.tb').innerHTML='';return}
     el.querySelector('.tb').innerHTML=Array.from({length:6},(_,i)=>{const id=ids[i%ids.length],w=18+R()*16;return `<img src="${id}" alt="" style="width:${w}%;left:${(i%3)*33+R()*12-6}%;top:${(i>2?52:-4)+R()*20}%">`}).join('')})}
 renderShowcase();
@@ -1629,7 +1629,7 @@ function applyI18n(){document.documentElement.lang=lang==='zh'?'zh-CN':lang;docu
   document.querySelectorAll('[data-ip]').forEach(el=>el.placeholder=t(el.dataset.ip));
   document.querySelectorAll('[data-ia]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ia));el.title=t(el.dataset.ia)});
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  $('rotw').replaceChildren(Object.assign(document.createElement('span'),{textContent:tl('rot')[rotI%4]}));
+  $('rotw').replaceChildren(Object.assign(document.createElement('span'),{textContent:tl('rot')[rotI%tl('rot').length]}));
   PLATE=null;renderCats();renderGrid();renderInspo();renderHome();stats();kick();cartBadge();setSheet(sheet.classList.contains('open'));
   const v=document.body.className;if(v==='v-cart')renderCart();if(v==='v-me')renderMe();musicUI()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('bead-lang',lang)}catch(x){}applyI18n();toast(b.textContent)});
