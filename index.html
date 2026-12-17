@@ -183,7 +183,7 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#fbf6ff}
 .link{border:0;background:none;color:#5a4a6c;font-size:14px;min-height:36px;padding:0}
 .qm{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;font-size:11px;font-weight:700}
 .panel{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);border-radius:26px;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#24113f}
-.search{display:flex;gap:8px;padding:14px}
+.search{display:flex;gap:8px;padding:14px}.catrow{display:flex;align-items:stretch}.catrow .cats{flex:1;min-width:0}.qbtn,.cartAdd{display:none}
 .search input{flex:1;font:inherit;font-size:16px;border:1px solid #ddd2ea;border-radius:13px;padding:10px 16px;background:#fff;color:#24113f}
 .cats{display:flex;gap:4px;padding:0 10px;border-bottom:1px solid #e3d9ee;overflow-x:auto}
 .cats button{border:0;background:none;padding:10px 12px;min-height:44px;color:#6a5a7c;border-bottom:3px solid transparent;white-space:nowrap;font:700 18px/1 var(--cond);text-transform:none}
@@ -320,7 +320,17 @@ body.v-diy .brandmark{display:none}
 #v-diy .panel{position:absolute;left:0;right:0;bottom:0;height:var(--sheet);display:flex;flex-direction:column;border-radius:24px 24px 0 0;border-bottom:0;background:rgba(255,255,255,.82);box-shadow:0 -10px 30px rgba(40,20,60,.12);transition:height .32s cubic-bezier(.2,.8,.2,1);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
 #v-diy .panel.open{height:74%}
 #v-diy .handle{display:flex}
-#v-diy .search{padding:4px 10px 8px}
+.catrow{display:flex;align-items:stretch}.catrow .cats{flex:1;min-width:0}.qbtn,.cartAdd{display:none}
+#v-diy .catrow{border-bottom:1px solid #f0ecf5}#v-diy .catrow .cats{border-bottom:0}
+#v-diy .qbtn{display:grid;place-items:center;flex:none;width:44px;border:0;border-left:1px solid #f0ecf5;background:#fff;color:#24113f}
+#v-diy .qbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#v-diy .qbtn.on{color:#7b4fc4}
+#v-diy .search{display:none;padding:2px 10px 8px}#v-diy .panel.qon .search{display:flex}
+#v-diy .search .pill{display:none}
+#v-diy .cartAdd{display:grid;place-items:center;flex:none;width:42px;height:42px;margin-left:auto;border:0;border-radius:14px;background:#24113f;color:#fff;box-shadow:0 10px 20px -10px rgba(36,17,63,.6)}
+#v-diy .cartAdd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#v-diy .stat #guideBtn{position:absolute;right:12px;top:68px;z-index:3}
+#v-diy .fitmsg{max-width:calc(100% - 46px)}
 #v-diy .search input{padding:8px 14px}
 #v-diy .search .pill{min-height:40px;padding:8px 14px;font-size:16px}
 #v-diy .cats button{padding:6px 10px;min-height:38px;font-size:17px}
@@ -477,7 +487,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <section id="v-diy" data-bg="#fbf3fb" data-ink="#24113f" data-ac="#7b4fc4" hidden>
   <div class="wrap diy">
     <div class="trayside">
-      <div class="stat"><div><span class="price" id="sPrice">$0</span><span class="note" id="sCount" style="border-left:1px solid #cdbfdd;margin-left:8px;padding-left:8px">0</span></div><div class="net" id="sNet"></div><button class="link" id="guideBtn"><span data-i="guide">Guide</span> <span class="qm">?</span></button></div>
+      <div class="stat"><div><span class="price" id="sPrice">$0</span><span class="note" id="sCount" style="border-left:1px solid #cdbfdd;margin-left:8px;padding-left:8px">0</span></div><div class="net" id="sNet"></div><button class="cartAdd" id="addCart2" data-ia="addCart" aria-label="Add to cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 11v6M9 14h6"/></svg></button><button class="link" id="guideBtn"><span data-i="guide">Guide</span> <span class="qm">?</span></button></div>
       <div class="fitmsg" id="fitMsg"></div>
       <div class="traybox">
         <canvas id="tray" role="img" data-ia="trayAria" aria-label="Bead plate"></canvas>
@@ -497,7 +507,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
     <div class="panel" id="sheet">
       <button class="handle" id="handle" data-ia="sheetAria" aria-label="Open or close materials"><i></i><span id="handleTxt"></span></button>
       <div class="search"><input id="q" type="search" data-ip="searchPh" placeholder="Moonstone / Rose quartz…" autocomplete="off"><button class="pill" id="addCart" data-i="addCart">Add to cart</button></div>
-      <div class="cats" id="cats"></div>
+      <div class="catrow"><div class="cats" id="cats"></div><button class="qbtn" id="qBtn" data-ia="searchA" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div>
       <div class="tones" id="tones"></div><div class="tones sizes" id="sizes"></div>
       <div class="cat-body"><div class="subs" id="subs"></div><div class="grid" id="grid"></div></div>
     </div>
@@ -566,7 +576,7 @@ galT:'This week',galS:'hand-picked designs',inspoT:'Inspiration',inspoS:'string 
 netPending:'Suggested inner size: –',net:'Suggested inner size: {v}',guide:'Guide',wristUnset:'Set wrist size',wrist:'Wrist {v}',
 fitNeed:'Set your wrist size and we’ll tell you how many beads you need',fitTight:'A bit tight – add about {n} more',fitLoose:'A bit loose – remove about {n}',fitOk:'Perfect fit – one finger of ease',
 selected:'Selected: {n}',mvL:'← Earlier',mvR:'Later →',remove:'Remove',cancel:'Cancel',strIt:'String it',scatter:'Scatter',blind:'Surprise mix',undo:'Undo',clear:'Clear',saveD:'Save design',
-sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone, agate…',wristShort:'Size',addCart:'Add to cart',soonTag:'Coming soon',soonH:'Charms and raw shapes are coming soon',soonP:'We are sourcing them right now – here is a preview of what is on the way.',tones:'Colour',sizeF:'Size mm',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
+sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone, agate…',searchA:'Search',wristShort:'Size',addCart:'Add to cart',soonTag:'Coming soon',soonH:'Charms and raw shapes are coming soon',soonP:'We are sourcing them right now – here is a preview of what is on the way.',tones:'Colour',sizeF:'Size mm',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
 emptyUse:'No beads on the plate yet',emptyFind:'Nothing found',trayEmpty:'Add your first bead',trayAria:'Bead plate – drag, throw and string beads',
 removed:'Bead removed',noUndo:'Nothing to undo',cleared:'Cleared – tap undo to restore',need8:'Add a few more – at least 8 beads to string',emptyTray:'The plate is empty',saved:'Saved to your account',myDesign:'My design {n}',blindGot:'Surprise mix: {t} tones',order8:'At least 8 beads to order',addedCart:'Added to cart',custom:'Custom bracelet',loaded:'Loaded “{n}” – keep editing',
 wristT:'Wrist size',wristP:'Wrap a soft tape just below the wrist bone. The reading is your wrist size – no need to add ease.',ok:'Confirm',clrSet:'Clear',
@@ -589,7 +599,7 @@ galT:'Diese Woche',galS:'ausgewählte Designs',inspoT:'Inspiration',inspoS:'fäd
 netPending:'Empfohlene Innenweite: –',net:'Empfohlene Innenweite: {v}',guide:'Anleitung',wristUnset:'Handgelenk festlegen',wrist:'Handgelenk {v}',
 fitNeed:'Lege dein Handgelenk fest – wir sagen dir, wie viele Perlen fehlen',fitTight:'Etwas eng – noch etwa {n} hinzufügen',fitLoose:'Etwas locker – etwa {n} entfernen',fitOk:'Passt perfekt – ein Finger Spielraum',
 selected:'Ausgewählt: {n}',mvL:'← Nach vorn',mvR:'Nach hinten →',remove:'Entfernen',cancel:'Abbrechen',strIt:'Auffädeln',scatter:'Verstreuen',blind:'Überraschungsmix',undo:'Rückgängig',clear:'Leeren',saveD:'Design speichern',
-sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Achat, Jade…',wristShort:'Größe',addCart:'In den Warenkorb',soonTag:'Bald da',soonH:'Anhänger und Rohformen kommen bald',soonP:'Wir wählen gerade die Lieferanten aus – hier schon eine Vorschau.',tones:'Farbe',sizeF:'Größe mm',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
+sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Achat, Jade…',searchA:'Suchen',wristShort:'Größe',addCart:'In den Warenkorb',soonTag:'Bald da',soonH:'Anhänger und Rohformen kommen bald',soonP:'Wir wählen gerade die Lieferanten aus – hier schon eine Vorschau.',tones:'Farbe',sizeF:'Größe mm',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
 emptyUse:'Noch keine Perlen auf dem Teller',emptyFind:'Nichts gefunden',trayEmpty:'Füge deine erste Perle hinzu',trayAria:'Perlenteller – Perlen ziehen, werfen und auffädeln',
 removed:'Perle entfernt',noUndo:'Nichts zum Rückgängigmachen',cleared:'Geleert – mit Rückgängig wiederherstellen',need8:'Noch ein paar mehr – mindestens 8 Perlen zum Auffädeln',emptyTray:'Der Teller ist leer',saved:'In deinem Konto gespeichert',myDesign:'Mein Design {n}',blindGot:'Überraschungsmix: {t}',order8:'Mindestens 8 Perlen zum Bestellen',addedCart:'In den Warenkorb gelegt',custom:'Individuelles Armband',loaded:'„{n}“ geladen – weiter bearbeiten',
 wristT:'Handgelenkumfang',wristP:'Lege ein weiches Maßband direkt unter dem Handgelenkknochen an. Der Wert ist dein Umfang – ohne Zugabe.',ok:'Bestätigen',clrSet:'Zurücksetzen',
@@ -612,7 +622,7 @@ galT:'本周灵感',galS:'精选设计',inspoT:'灵感广场',inspoS:'串起来�
 netPending:'建议净手围：待生成',net:'建议净手围：{v}',guide:'指南',wristUnset:'未设置手围',wrist:'腕 {v}',
 fitNeed:'先设置手围，系统会告诉你还差几颗',fitTight:'比你的手围偏紧，约再加 {n} 颗',fitLoose:'偏松，约减 {n} 颗更合适',fitOk:'尺寸合适，戴上刚好留一指松量',
 selected:'已选：{n}',mvL:'← 前移',mvR:'后移 →',remove:'删除',cancel:'取消',strIt:'收拢成串',scatter:'散开',blind:'盲盒灵感',undo:'撤销',clear:'清空',saveD:'保存设计',
-sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红 / 草莓晶…',wristShort:'手围',addCart:'加入购物车',soonTag:'即将上架',soonH:'配饰和随型即将上架',soonP:'我们正在为这两类挑选货源，很快就能用上。下面先看看会有哪些。',tones:'色卡',sizeF:'尺寸 mm',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
+sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红 / 草莓晶…',searchA:'搜索',wristShort:'手围',addCart:'加入购物车',soonTag:'即将上架',soonH:'配饰和随型即将上架',soonP:'我们正在为这两类挑选货源，很快就能用上。下面先看看会有哪些。',tones:'色卡',sizeF:'尺寸 mm',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
 emptyUse:'托盘上还没有珠子',emptyFind:'没有找到符合的材料',trayEmpty:'从材料栏添加第一颗珠子',trayAria:'串珠托盘：可拖动、抛掷珠子',
 removed:'已移除一颗',noUndo:'没有可撤销的操作',cleared:'已清空，可点撤销恢复',need8:'再添点珠子吧，至少 8 颗才能成串',emptyTray:'托盘还是空的',saved:'已保存到「我的」',myDesign:'我的设计 {n}',blindGot:'盲盒抽到：{t}色系',order8:'至少 8 颗珠子才能下单',addedCart:'已加入购物车',custom:'自定义手串',loaded:'已载入「{n}」，可继续修改',
 wristT:'设置手围',wristP:'用软尺贴着手腕骨下方绕一圈，读数就是手围，不用额外加松量。',ok:'确认',clrSet:'清除设置',
@@ -1245,6 +1255,8 @@ $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.data
 $('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;renderCats();renderGrid()};
 $('sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=+b.dataset.z;size=z===size?0:z;renderCats();renderGrid()};
 $('tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t===tone?'':b.dataset.t;renderCats();renderGrid()};
+$('addCart2').onclick=()=>$('addCart').click();
+$('qBtn').onclick=()=>{const s=$('sheet'),on=!s.classList.contains('qon');s.classList.toggle('qon',on);$('qBtn').classList.toggle('on',on);if(on){$('q').focus()}else if(q){q='';$('q').value='';renderCats();renderGrid()}};
 $('q').oninput=e=>{q=e.target.value.trim();renderCats();renderGrid()};
 let noClick=false;
 $('grid').onclick=e=>{if(noClick){noClick=false;return}const z=e.target.closest('[data-sz]');if(z){MAT[B[z.dataset.sz].m].cur=z.dataset.sz;renderGrid();return}const a=e.target.closest('[data-add]'),m=e.target.closest('[data-minus]');
