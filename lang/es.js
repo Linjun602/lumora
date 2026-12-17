@@ -5,7 +5,7 @@ ui:{
 "docTitle":"OMGem! – diseña tu pulsera","side":"Diseñar","menu":"Menú","close":"Cerrar","top":"Volver arriba","musicOn":"Poner música","musicOff":"Silenciar música","musicLab":"Música de fondo","langLab":"Idioma",
 "nav_home":"Inicio","nav_inspo":"Comunidad","nav_diy":"Diseña la tuya","nav_cart":"Carrito","nav_me":"Cuenta",
 "heroH":"Ensarta tu propia luz.","heroP":"Elige cristales, piedras naturales y charms sobre un plato de cerámica de verdad. Lánzalos, hazlos rodar, ensártalos – a medida, al milímetro, para tu muñeca.","ctaDiy":"Empezar a diseñar","ctaInspo":"Ver la comunidad",
-"aboutW":"Ensartamos","aboutH":"cada cuenta a mano.","aboutP1":"Elige entre <mark>más de 330 cristales, piedras y charms</mark>, cada uno medido <mark>al milímetro</mark>.","aboutP2":"Indica tu talla de muñeca una vez y el plato te dice <mark>cuántas cuentas te faltan</mark> – apretada, holgada o perfecta.","aboutP3":"Las piedras naturales nunca son idénticas. <mark>Tu pulsera es única.</mark>","weString":"Ensartamos.",
+"aboutW":"Ensartamos","aboutH":"cada cuenta a mano.","aboutP1":"Elige entre <mark>más de 300 cristales, piedras y charms</mark>, cada uno medido <mark>al milímetro</mark>.","aboutP2":"Indica tu talla de muñeca una vez y el plato te dice <mark>cuántas cuentas te faltan</mark> – apretada, holgada o perfecta.","aboutP3":"Las piedras naturales nunca son idénticas. <mark>Tu pulsera es única.</mark>","weString":"Ensartamos.",
 "rot.0":"Cristales","rot.1":"Perlas","rot.2":"Charms","rot.3":"Madera",
 "cat_crystal":"Cristal","cat_stone":"Piedra","cat_acc":"Charms","cat_free":"En bruto","cat_wood":"Madera",
 "howT":"Cómo funciona","howS":"en cuatro pasos","stepN":"Paso {n}",
