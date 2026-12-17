@@ -1580,7 +1580,9 @@ const ORIG=new Set('ag8 am10 am8 aq8 bd10 ct8 ga6 gp8 gr8 lb8 lp8 lv8 ms8 nu1 nu
 const isOrig=src=>ORIG.has(String(src).replace(/^.*\//,'').replace(/\.png.*$/,''));
 function renderShowcase(){const PHOTO=[...new Set(MLIST.filter(m=>!SOON.has(m.cat)).map(m=>B[m.cur]).filter(b=>b.img&&!VEC(b)&&b.fx!=='nugget').map(b=>b.img))];/* every bead in stock, one picture per material */
   const a=PHOTO.filter((_,i)=>i%2===0),b=PHOTO.filter((_,i)=>i%2);$('marq1').innerHTML=imgs(a.concat(a));$('marq2').innerHTML=imgs(b.concat(b));/* same drift speed whatever the count */$('marq1').style.animationDuration=a.length*7.7+'s';$('marq2').style.animationDuration=b.length*9.3+'s';
-  document.querySelectorAll('.tile').forEach((el,ti)=>{const R=rnd(ti*31+7),pick=f=>[...new Set(LIST.filter(b=>b.cat===el.dataset.cat&&b.img&&!VEC(b)&&f(b.img)).map(b=>b.img))];let ids=pick(isOrig);if(!ids.length)ids=pick(()=>true);if(!ids.length){el.querySelector('.tb').innerHTML='';return}
+  /* decoration only: the first shop photos of wood and charms, kept for the home tiles even where we don't sell them */
+  const DECO={wood:['sd8','ag8','bd10'],acc:['pl8','sp4g','sp4s']};
+  document.querySelectorAll('.tile').forEach((el,ti)=>{const R=rnd(ti*31+7),pick=f=>[...new Set(LIST.filter(b=>b.cat===el.dataset.cat&&b.img&&!VEC(b)&&f(b.img)).map(b=>b.img))];let ids=DECO[el.dataset.cat]?DECO[el.dataset.cat].map(n=>'deco/'+n+'.png'):pick(isOrig);if(!ids.length)ids=pick(()=>true);if(!ids.length){el.querySelector('.tb').innerHTML='';return}
     el.querySelector('.tb').innerHTML=Array.from({length:6},(_,i)=>{const id=ids[i%ids.length],w=18+R()*16;return `<img src="${id}" alt="" style="width:${w}%;left:${(i%3)*33+R()*12-6}%;top:${(i>2?52:-4)+R()*20}%">`}).join('')})}
 renderShowcase();
 document.querySelectorAll('.tile').forEach(el=>{el.onclick=()=>{cat=el.dataset.cat;sub='';q='';$('q').value='';renderCats();renderGrid()}});
