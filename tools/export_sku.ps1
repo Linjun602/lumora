@@ -60,6 +60,7 @@ foreach ($r in $rows) {
       $src = if ($srcName[$r.photo]) { $srcName[$r.photo] } else { 'AI效果图' }
     } else { New-Swatch $cols[$r.id] $tpath; $src = '示意色块' }
     $note = if ($r.note -and $r.note -notmatch 'mini-program') { $r.note } else { '' }
+    if ($r.category -in '配饰', '随型') { $note = ('暂不采购（网站显示即将上架） ' + $note).Trim() }
     $data.Add([pscustomobject]@{ No = $n; Sku = $sku; Cat = $r.category; Sub = $r.subcategory; Name = $r.name_zh; Size = $s; Tone = $r.tone; Src = $src; Note = $note; En = $r.name_en; Thumb = $tpath; First = ($s -eq $sizes[0]) })
   }
 }
@@ -110,6 +111,7 @@ try {
     '',
     '请供应商填写右侧蓝色表头的四列：报价（元/颗）、起订量、货期、备注（如有替代品、等级、产地请写在备注里）。',
     '尺寸指珠子直径（毫米）；配饰、随型、雕件为大约尺寸，以实物为准，请注明实际规格。',
+    '配饰和随型目前暂不采购（网站上显示为即将上架），备注列已标出，可先不报价。',
     '',
     ('图片来源（' + ($srcCnt -join '，') + '）：'),
     '　实拍图 / 参考截图：可直接作为找货参考。',

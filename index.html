@@ -198,6 +198,10 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#fbf6ff}
 .subs button{border:0;background:none;text-align:left;padding:10px 10px 10px 12px;font-size:13px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto;color:#6a5a7c;border-left:3px solid transparent;min-height:44px}
 .subs button.on{background:#fff;color:#24113f;font-weight:600;border-color:var(--ac)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;align-content:start}
+.grid.soon .item{opacity:.42;filter:grayscale(.35);pointer-events:none}.grid.soon .item .pm{visibility:hidden}
+.soonbox{grid-column:1/-1;display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:#fff6d8;border:1px solid #f1d98a;color:#4a3a12;font-size:13px;line-height:1.45}.soonbox b{font-size:15px;color:#24113f}
+.cats .soonc{display:inline-block;margin-left:4px;padding:2px 5px;border-radius:6px;background:#f6c34a;color:#24113f;font:700 10px/1 system-ui,sans-serif;vertical-align:3px}
+.tile .soontag{position:absolute;top:10px;right:10px;padding:4px 8px;border-radius:8px;background:#f6c34a;color:#24113f;font:700 12px/1 system-ui,sans-serif;font-style:normal;z-index:2}
 .item{border:1px solid #ebe3f3;border-radius:16px;padding:12px 6px 0;text-align:center;display:flex;flex-direction:column;background:#fff;transition:transform .18s,border-color .2s}
 .item:active{transform:scale(.96)}
 .item.used{border-color:color-mix(in srgb,var(--price) 45%,#ebe3f3)}
@@ -420,7 +424,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
   <div class="tiles" data-bg="#f4d35e" data-ink="#24113f" data-ac="#b8860b">
     <a class="tile" href="#diy" data-cat="crystal" style="--tc:#6b3fa8"><div class="tb"></div><span data-i="cat_crystal">Crystal</span></a>
     <a class="tile" href="#diy" data-cat="stone" style="--tc:#1f6f78"><div class="tb"></div><span data-i="cat_stone">Stone</span></a>
-    <a class="tile" href="#diy" data-cat="acc" style="--tc:#c08f1e"><div class="tb"></div><span data-i="cat_acc">Charms</span></a>
+    <a class="tile" href="#diy" data-cat="acc" style="--tc:#c08f1e"><div class="tb"></div><span data-i="cat_acc">Charms</span><em class="soontag" data-i="soonTag">Coming soon</em></a>
     <a class="tile" href="#diy" data-cat="wood" style="--tc:#7a4a2e"><div class="tb"></div><span data-i="cat_wood">Wood</span></a>
   </div>
   <div class="sec steps" data-bg="#a8ddd3" data-ink="#13302b" data-ac="#2f8f80">
@@ -533,16 +537,16 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 const I18N={
 en:{docTitle:'OMGem! – design your bracelet',brand:'OMGem!',brandMega:'OMGem!',side:'Design',menu:'Menu',close:'Close',top:'Back to top',musicOn:'Play music',musicOff:'Mute music',musicLab:'Background music',langLab:'Language',
 nav_home:'Home',nav_inspo:'Inspiration',nav_diy:'Design yours',nav_cart:'Cart',nav_me:'Account',
-heroH:'String your own light.',heroP:'Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
-aboutW:'We string',aboutH:'every bead by hand.',aboutP1:'Choose from <mark>over 200 crystals, stones and charms</mark>, each one measured <mark>to the millimetre</mark>.',aboutP2:'Set your wrist size once and the plate tells you <mark>how many beads you still need</mark> – tight, loose or just right.',aboutP3:'Natural stones are never identical. <mark>Your bracelet is one of a kind.</mark>',
+heroH:'String your own light.',heroP:'Pick crystals and natural stones on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
+aboutW:'We string',aboutH:'every bead by hand.',aboutP1:'Choose from <mark>over 60 crystals and stones</mark>, each one measured <mark>to the millimetre</mark>.',aboutP2:'Set your wrist size once and the plate tells you <mark>how many beads you still need</mark> – tight, loose or just right.',aboutP3:'Natural stones are never identical. <mark>Your bracelet is one of a kind.</mark>',
 weString:'We string.',rot:['Crystals','Pearls','Charms','Wood'],
 cat_crystal:'Crystal',cat_stone:'Stone',cat_acc:'Charms',cat_free:'Raw',cat_wood:'Wood',
-howT:'How it works',howS:'in four steps',stepN:'Step {n}',steps:[['Pick a main stone','Crystals and natural stones lead'],['Add accents','Spacers, charms, a bow'],['Set the size','Enter your wrist – we count the beads'],['String & order','Close the strand, add to cart']],
+howT:'How it works',howS:'in four steps',stepN:'Step {n}',steps:[['Pick a main stone','Crystals and natural stones lead'],['Mix colours','Filter by colour and size to build your palette'],['Set the size','Enter your wrist – we count the beads'],['String & order','Close the strand, add to cart']],
 galT:'This week',galS:'hand-picked designs',inspoT:'Inspiration',inspoS:'string it, wear it',tagD:'Designer picks',tagC:'From customers',all:'All',sampleNote:'Designs and prices are sample data.',useDesign:'Start from this design',beadsN:'{n} beads',
 netPending:'Suggested inner size: –',net:'Suggested inner size: {v}',guide:'Guide',wristUnset:'Set wrist size',wrist:'Wrist {v}',
 fitNeed:'Set your wrist size and we’ll tell you how many beads you need',fitTight:'A bit tight – add about {n} more',fitLoose:'A bit loose – remove about {n}',fitOk:'Perfect fit – one finger of ease',
 selected:'Selected: {n}',mvL:'← Earlier',mvR:'Later →',remove:'Remove',cancel:'Cancel',strIt:'String it',scatter:'Scatter',blind:'Surprise mix',undo:'Undo',clear:'Clear',saveD:'Save design',
-sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone, agate…',wristShort:'Size',addCart:'Add to cart',tones:'Colour',sizeF:'Size mm',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
+sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone, agate…',wristShort:'Size',addCart:'Add to cart',soonTag:'Coming soon',soonH:'Charms and raw shapes are coming soon',soonP:'We are sourcing them right now – here is a preview of what is on the way.',tones:'Colour',sizeF:'Size mm',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
 emptyUse:'No beads on the plate yet',emptyFind:'Nothing found',trayEmpty:'Add your first bead',trayAria:'Bead plate – drag, throw and string beads',
 removed:'Bead removed',noUndo:'Nothing to undo',cleared:'Cleared – tap undo to restore',need8:'Add a few more – at least 8 beads to string',emptyTray:'The plate is empty',saved:'Saved to your account',myDesign:'My design {n}',blindGot:'Surprise mix: {t} tones',order8:'At least 8 beads to order',addedCart:'Added to cart',custom:'Custom bracelet',loaded:'Loaded “{n}” – keep editing',
 wristT:'Wrist size',wristP:'Wrap a soft tape just below the wrist bone. The reading is your wrist size – no need to add ease.',ok:'Confirm',clrSet:'Clear',
@@ -552,16 +556,16 @@ meT:'Account',meS:'your designs',savedT:'My saved designs',myWrist:'My wrist siz
 contactT:'Contact',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',ships:'Ships worldwide from our studio',footNote:'Natural stones vary – each piece is unique.'},
 de:{docTitle:'OMGem! – gestalte dein Armband',brand:'OMGem!',brandMega:'OMGem!',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',musicOn:'Musik abspielen',musicOff:'Musik stummschalten',musicLab:'Hintergrundmusik',langLab:'Sprache',
 nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
-heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle, Natursteine und Anhänger auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
-aboutW:'Wir fädeln',aboutH:'jede Perle von Hand.',aboutP1:'Wähle aus <mark>über 200 Kristallen, Steinen und Anhängern</mark> – jede Perle <mark>millimetergenau</mark> vermessen.',aboutP2:'Gib einmal deinen Handgelenkumfang ein, und der Teller sagt dir, <mark>wie viele Perlen noch fehlen</mark> – eng, locker oder genau richtig.',aboutP3:'Natursteine gleichen sich nie. <mark>Dein Armband ist ein Unikat.</mark>',
+heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle und Natursteine auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
+aboutW:'Wir fädeln',aboutH:'jede Perle von Hand.',aboutP1:'Wähle aus <mark>über 60 Kristallen und Steinen</mark> – jede Perle <mark>millimetergenau</mark> vermessen.',aboutP2:'Gib einmal deinen Handgelenkumfang ein, und der Teller sagt dir, <mark>wie viele Perlen noch fehlen</mark> – eng, locker oder genau richtig.',aboutP3:'Natursteine gleichen sich nie. <mark>Dein Armband ist ein Unikat.</mark>',
 weString:'Wir fädeln',rot:['Kristalle','Perlen','Anhänger','Holz'],
 cat_crystal:'Kristall',cat_stone:'Naturstein',cat_acc:'Anhänger',cat_free:'Rohform',cat_wood:'Holz',
-howT:'So geht’s',howS:'in vier Schritten',stepN:'Schritt {n}',steps:[['Hauptstein wählen','Kristalle und Natursteine spielen die Hauptrolle'],['Akzente setzen','Zwischenperlen, Anhänger, eine Schleife'],['Größe festlegen','Handgelenk eingeben – wir zählen die Perlen'],['Fädeln & bestellen','Strang schließen, in den Warenkorb']],
+howT:'So geht’s',howS:'in vier Schritten',stepN:'Schritt {n}',steps:[['Hauptstein wählen','Kristalle und Natursteine spielen die Hauptrolle'],['Farben mischen','Nach Farbe und Größe filtern, eigene Palette bauen'],['Größe festlegen','Handgelenk eingeben – wir zählen die Perlen'],['Fädeln & bestellen','Strang schließen, in den Warenkorb']],
 galT:'Diese Woche',galS:'ausgewählte Designs',inspoT:'Inspiration',inspoS:'fädeln und tragen',tagD:'Designer-Auswahl',tagC:'Von Kund:innen',all:'Alle',sampleNote:'Designs und Preise sind Beispieldaten.',useDesign:'Mit diesem Design starten',beadsN:'{n} Perlen',
 netPending:'Empfohlene Innenweite: –',net:'Empfohlene Innenweite: {v}',guide:'Anleitung',wristUnset:'Handgelenk festlegen',wrist:'Handgelenk {v}',
 fitNeed:'Lege dein Handgelenk fest – wir sagen dir, wie viele Perlen fehlen',fitTight:'Etwas eng – noch etwa {n} hinzufügen',fitLoose:'Etwas locker – etwa {n} entfernen',fitOk:'Passt perfekt – ein Finger Spielraum',
 selected:'Ausgewählt: {n}',mvL:'← Nach vorn',mvR:'Nach hinten →',remove:'Entfernen',cancel:'Abbrechen',strIt:'Auffädeln',scatter:'Verstreuen',blind:'Überraschungsmix',undo:'Rückgängig',clear:'Leeren',saveD:'Design speichern',
-sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Achat, Jade…',wristShort:'Größe',addCart:'In den Warenkorb',tones:'Farbe',sizeF:'Größe mm',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
+sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Achat, Jade…',wristShort:'Größe',addCart:'In den Warenkorb',soonTag:'Bald da',soonH:'Anhänger und Rohformen kommen bald',soonP:'Wir wählen gerade die Lieferanten aus – hier schon eine Vorschau.',tones:'Farbe',sizeF:'Größe mm',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
 emptyUse:'Noch keine Perlen auf dem Teller',emptyFind:'Nichts gefunden',trayEmpty:'Füge deine erste Perle hinzu',trayAria:'Perlenteller – Perlen ziehen, werfen und auffädeln',
 removed:'Perle entfernt',noUndo:'Nichts zum Rückgängigmachen',cleared:'Geleert – mit Rückgängig wiederherstellen',need8:'Noch ein paar mehr – mindestens 8 Perlen zum Auffädeln',emptyTray:'Der Teller ist leer',saved:'In deinem Konto gespeichert',myDesign:'Mein Design {n}',blindGot:'Überraschungsmix: {t}',order8:'Mindestens 8 Perlen zum Bestellen',addedCart:'In den Warenkorb gelegt',custom:'Individuelles Armband',loaded:'„{n}“ geladen – weiter bearbeiten',
 wristT:'Handgelenkumfang',wristP:'Lege ein weiches Maßband direkt unter dem Handgelenkknochen an. Der Wert ist dein Umfang – ohne Zugabe.',ok:'Bestätigen',clrSet:'Zurücksetzen',
@@ -571,16 +575,16 @@ meT:'Mein Konto',meS:'deine Designs',savedT:'Meine gespeicherten Designs',myWris
 contactT:'Kontakt',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',ships:'Weltweiter Versand aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
 zh:{docTitle:'噢！我的水晶！ · 水晶手串定制',brand:'噢！我的水晶！',brandMega:'噢！\n我的水晶！',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',musicOn:'播放音乐',musicOff:'关闭音乐',musicLab:'背景音乐',langLab:'语言',
 nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
-heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶、天然石和配饰，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
-aboutW:'我们',aboutH:'亲手串起每一颗。',aboutP1:'从 <mark>200 多种水晶、天然石和配饰</mark> 里挑选，每颗珠子都 <mark>精确到毫米</mark>。',aboutP2:'设好一次手围，托盘就会告诉你 <mark>还差几颗</mark>——偏紧、偏松还是刚好。',aboutP3:'天然石没有两颗一样。<mark>你的手串独一无二。</mark>',
+heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶和天然石，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
+aboutW:'我们',aboutH:'亲手串起每一颗。',aboutP1:'从 <mark>60 多种水晶和天然石</mark> 里挑选，每颗珠子都 <mark>精确到毫米</mark>。',aboutP2:'设好一次手围，托盘就会告诉你 <mark>还差几颗</mark>——偏紧、偏松还是刚好。',aboutP3:'天然石没有两颗一样。<mark>你的手串独一无二。</mark>',
 weString:'我们串起',rot:['水晶','珍珠','配饰','木珠'],
 cat_crystal:'水晶',cat_stone:'天然石',cat_acc:'配饰',cat_free:'随型',cat_wood:'文玩',
-howT:'怎么定制',howS:'四步完成',stepN:'第 {n} 步',steps:[['挑选主石','从水晶、天然石里选定主角'],['选择配饰','隔珠、吊坠、蝴蝶结点缀'],['调整尺寸','设好手围，自动算还差几颗'],['保存下单','收拢成串，加入购物车']],
+howT:'怎么定制',howS:'四步完成',stepN:'第 {n} 步',steps:[['挑选主石','从水晶、天然石里选定主角'],['搭配颜色','用色卡和尺寸筛选，混搭出你的配色'],['调整尺寸','设好手围，自动算还差几颗'],['保存下单','收拢成串，加入购物车']],
 galT:'本周灵感',galS:'精选设计',inspoT:'灵感广场',inspoS:'串起来，戴上它',tagD:'设计师款',tagC:'客订灵感',all:'全部',sampleNote:'以上方案、价格均为示例数据。',useDesign:'用这款开始定制',beadsN:'{n} 颗',
 netPending:'建议净手围：待生成',net:'建议净手围：{v}',guide:'指南',wristUnset:'未设置手围',wrist:'腕 {v}',
 fitNeed:'先设置手围，系统会告诉你还差几颗',fitTight:'比你的手围偏紧，约再加 {n} 颗',fitLoose:'偏松，约减 {n} 颗更合适',fitOk:'尺寸合适，戴上刚好留一指松量',
 selected:'已选：{n}',mvL:'← 前移',mvR:'后移 →',remove:'删除',cancel:'取消',strIt:'收拢成串',scatter:'散开',blind:'盲盒灵感',undo:'撤销',clear:'清空',saveD:'保存设计',
-sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红 / 草莓晶…',wristShort:'手围',addCart:'加入购物车',tones:'色卡',sizeF:'尺寸 mm',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
+sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红 / 草莓晶…',wristShort:'手围',addCart:'加入购物车',soonTag:'即将上架',soonH:'配饰和随型即将上架',soonP:'我们正在为这两类挑选货源，很快就能用上。下面先看看会有哪些。',tones:'色卡',sizeF:'尺寸 mm',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
 emptyUse:'托盘上还没有珠子',emptyFind:'没有找到符合的材料',trayEmpty:'从材料栏添加第一颗珠子',trayAria:'串珠托盘：可拖动、抛掷珠子',
 removed:'已移除一颗',noUndo:'没有可撤销的操作',cleared:'已清空，可点撤销恢复',need8:'再添点珠子吧，至少 8 颗才能成串',emptyTray:'托盘还是空的',saved:'已保存到「我的」',myDesign:'我的设计 {n}',blindGot:'盲盒抽到：{t}色系',order8:'至少 8 颗珠子才能下单',addedCart:'已加入购物车',custom:'自定义手串',loaded:'已载入「{n}」，可继续修改',
 wristT:'设置手围',wristP:'用软尺贴着手腕骨下方绕一圈，读数就是手围，不用额外加松量。',ok:'确认',clrSet:'清除设置',
@@ -915,10 +919,11 @@ const DESIGNS=[
 {n:'金发晶招财',t:'设计师款',p:['gr8','ct8','sp4g','sm8','sp4g','ct8']},
 {n:'海盐蓝调',t:'客订灵感',p:['aq8','wq8','aq8','sp4s','lp8','sp4s']},
 {n:'檀香禅意',t:'客订灵感',p:['sd8','sd8','ag8','sp4g']},
-{n:'草莓甜心',t:'客订灵感',p:['sb8','pq8','sp4s'],x:'pd2'},
-{n:'随型冰川',t:'客订灵感',p:['nu1','wq8','sp4s','wq8','nu2','wq8','sp4s','wq8']}];
+{n:'草莓甜心',t:'客订灵感',p:['sb8','pq8','sp4s'],x:'pd2'}];
 const AL={sd:'lw01',ag:'lw01',nan:'lw01',vgs:'lw01',san:'lw01',s925:'sp4s',sgf:'sp4g',srh:'sp4s',cap:'sp4g',la21:'la18',la25:'la23',plb:'pl',pls:'pl',shp:'pl',mop:'pl',la24:'la81',la26:'la81',la84:'la81',la29:'la22',la55:'la22',la92:'la22',la99:'la22',la94:'la95',nu1:'lf19',nu2:'lf18',nu3:'lf03',nu4:'lf16',nu5:'lf21',nu6:'lf43',nu7:'ms',nu8:'gms',nu9:'lf46',cfl:'lf62',fam:'lf18',fwq:'lf63',fpq:'lf03',rms:'ms',pms:'sun',lb:'gms',ob:'ln07',rob:'ln07',ony:'ln07',hem:'ln07',aq:'lx09',lp:'ln03',sod:'ln03',apa:'tq',lar:'tq',tqs:'tq',ga:'ny',car:'ny',rho:'lx02',rhq:'lx15',smt:'te',nep:'ln01',mal:'ln09',ave:'ln11',flu:'ln04',gtm:'ln09',rtm:'ln10',how:'wq',wch:'lx21',wqc:'wa',pqm:'lx01',pqs:'pq',am:'lx06',ame:'lx05',ct:'lx10',ti:'lx28',bkr:'lx29',gru:'lx33',gp:'lx19',fsp:'lx20',gdq:'lx13'};/* crystals no longer sold -> closest 灵感石 bead */
-function fixId(id){if(B[id])return id;if(AL[id]&&MAT[AL[id]])return MAT[AL[id]].cur;const m=/^([a-z]+?)_?(\d+)?$/.exec(String(id));if(!m)return null;let b=m[1];if(!MAT[b]&&AL[b])b=AL[b];return MAT[b]?MAT[b].cur:null}
+const SOON=new Set(['acc','free']);/* not stocked yet: shown as coming soon */
+function fixId(id){const r=fixId0(id);return r&&B[r]&&!SOON.has(B[r].cat)?r:null}
+function fixId0(id){if(B[id])return id;if(AL[id]&&MAT[AL[id]])return MAT[AL[id]].cur;const m=/^([a-z]+?)_?(\d+)?$/.exec(String(id));if(!m)return null;let b=m[1];if(!MAT[b]&&AL[b])b=AL[b];return MAT[b]?MAT[b].cur:null}
 const fixS=a=>(a||[]).map(fixId).filter(Boolean);
 DESIGNS.forEach(d=>{d.p=fixS(d.p);if(d.x)d.x=fixId(d.x)});
 const sumD=s=>s.reduce((a,id)=>a+B[id].L,0), sumP=s=>s.reduce((a,id)=>a+B[id].p,0);
@@ -1170,7 +1175,7 @@ function stats(){const s=st.strand;tweenPrice(sumP(s));$('sCount').innerHTML=t('
 function refresh(){stats();sync();updCounts();save()}
 function ins(i,id,from){const k=newKey();st.strand.splice(i,0,id);keys.splice(i,0,k);if(from)spawn.set(k,from)}
 function rm(i){st.strand.splice(i,1);keys.splice(i,1);if(st.strand.length<8)st.closed=false}
-function add(id,fromEl,at){push();const i=at??(sel!=null?sel+1:st.strand.length);let from=null;
+function add(id,fromEl,at){if(B[id]&&SOON.has(B[id].cat))return;push();const i=at??(sel!=null?sel+1:st.strand.length);let from=null;
   if(fromEl){const r=fromEl.getBoundingClientRect();from=toSvg(r.left+r.width/2,r.top+r.height/2);from.toss=true}
   audioInit();ins(i,id,from);if(sel!=null&&at==null)sel=i;buzz();refresh()}
 function minus(id){const i=st.strand.lastIndexOf(id);if(i<0)return;push();rm(i);sel=null;refresh()}
@@ -1182,18 +1187,19 @@ function slotAt(x,y,skip){const a=(Math.atan2(y-200,x-200)+Math.PI/2+Math.PI*4)%
 /* the category tabs shrink their text until every tab fits on one row (long German words) */
 function fitCats(){const c=$('cats');if(!c||!c.offsetWidth||!c.firstElementChild)return;const bs=[...c.children];bs.forEach(b=>b.style.fontSize='');let f=parseFloat(getComputedStyle(bs[0]).fontSize)||18,i=0;while(c.scrollWidth>c.clientWidth+1&&f>12&&i++<12){f-=1;bs.forEach(b=>b.style.fontSize=f+'px')}}
 addEventListener('resize',()=>requestAnimationFrame(fitCats));addEventListener('hashchange',()=>setTimeout(fitCats,60));document.fonts&&document.fonts.ready.then(()=>fitCats());
-function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat&&!q?'on':''}">${t('cat_'+c[0])}</button>`).join('');requestAnimationFrame(fitCats);
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat&&!q?'on':''}">${t('cat_'+c[0])}${SOON.has(c[0])?`<small class="soonc">${t('soonTag')}</small>`:''}</button>`).join('');requestAnimationFrame(fitCats);
   $('tones').innerHTML=`<span class="note">${t('tones')}</span>`+TONES.map(x=>`<button data-t="${x[0]}" title="${toneN(x[0])}" aria-label="${toneN(x[0])}" class="${x[0]===tone?'on':''}" style="background:${x[1]}"></button>`).join('')+(tone?`<button data-t="" class="ghost" style="width:auto;height:30px;min-height:0;padding:0 10px;box-shadow:none;font-size:13px">${t('clearF')}</button>`:'');
   const SZ=[...new Set((q?MLIST:MLIST.filter(m=>m.cat===cat)).flatMap(m=>m.vs.map(v=>B[v].d)))].sort((a,b)=>a-b);if(size&&!SZ.includes(size))size=0;$('sizes').innerHTML=`<span class="note">${t('sizeF')}</span>`+SZ.map(d=>`<button data-z="${d}" class="${d===size?'on':''}" aria-pressed="${d===size}">${COMMA()?String(d).replace('.',','):d}</button>`).join('')+(size?`<button data-z="0" class="ghost">${t('clearF')}</button>`:'');
   const c=CATS.find(x=>x[0]===cat);$('subs').innerHTML=[['__use',t('inUse')],['',t('all')],...c[2].map(x=>[x,subN(x)])].map(x=>`<button data-s="${x[0]}" class="${x[0]===sub?'on':''}">${x[1]}</button>`).join('')}
 function renderGrid(){let items;
-  if(q){const k=q.toLowerCase();items=MLIST.filter(m=>[m.n,m.en,m.de,nm(m),m.sub,subN(m.sub)].some(s=>s.toLowerCase().includes(k))).map(m=>B[m.cur])}
+  if(q){const k=q.toLowerCase();items=MLIST.filter(m=>!SOON.has(m.cat)&&[m.n,m.en,m.de,nm(m),m.sub,subN(m.sub)].some(s=>s.toLowerCase().includes(k))).map(m=>B[m.cur])}
   else if(sub==='__use')items=LIST.filter(b=>st.strand.includes(b.id));
   else items=MLIST.filter(m=>m.cat===cat&&(!sub||m.sub===sub)).map(m=>B[m.cur]);
   if(tone)items=items.filter(b=>b.tone===tone);
   if(size)items=items.map(b=>{if(b.d===size)return b;const v=MAT[b.m].vs.find(v=>B[v].d===size);return v?B[v]:null}).filter(Boolean);
   $('grid').innerHTML=items.length?items.map(b=>{const n=st.strand.filter(x=>x===b.id).length,vs=MAT[b.m].vs;
-    const N=hyDe(nm(b));return `<div class="item${n?' used':''}" data-id="${b.id}"><button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small><span class="nw">${b.d}&nbsp;mm</span><span class="nw ip">${fmt(b.p)}</span></small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`}
+    const N=hyDe(nm(b));return `<div class="item${n?' used':''}" data-id="${b.id}"><button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small><span class="nw">${b.d}&nbsp;mm</span><span class="nw ip">${fmt(b.p)}</span></small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`;
+  {const g=$('grid'),s=!q&&sub!=='__use'&&SOON.has(cat);g.classList.toggle('soon',s);if(s)g.insertAdjacentHTML('afterbegin',`<div class="soonbox"><b>${t('soonH')}</b><span>${t('soonP')}</span></div>`)}}
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;sub='';q='';$('q').value='';renderCats();renderGrid()};
 $('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;renderCats();renderGrid()};
 $('sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=+b.dataset.z;size=z===size?0:z;renderCats();renderGrid()};
@@ -1486,7 +1492,7 @@ $('savedList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.del){st.saved.splice(+b.dataset.del,1)}save();renderMe()};
 
 /* home */
-const ICONS=[['am10'],['sp4g','pl8','sp4g'],['pq8','pq8','pq8'],['ms8']].map(fixS);
+const ICONS=[['am10'],['lv8','pq10','lv8'],['pq8','pq8','pq8'],['ms8']].map(fixS);
 function renderHome(){$('heroFig').innerHTML=svgOf(DESIGNS[0].s);$('aboutFig').innerHTML=svgOf(DESIGNS[3].s,{mark:false});
   $('steps').innerHTML=tl('steps').map((s,i)=>`<div class="step glass rv u" style="transition-delay:${i*.08}s"><svg viewBox="-28 -28 56 56">${ICONS[i].map((id,j,a)=>`<g transform="translate(${(j-(a.length-1)/2)*17},0)">${bead(B[id],a.length>1?8:16,j+2,Math.PI/2)}</g>`).join('')}</svg><span class="note">${t('stepN',{n:i+1})}</span><b>${s[0]}</b><span class="note">${s[1]}</span></div>`).join('');
   watchReveal()}
@@ -1495,7 +1501,7 @@ const imgs=a=>a.map(src=>`<img src="${src}" alt="" loading="lazy">`).join('');
 /* only the first-version studio photos, never the mini-program screenshots */
 const ORIG=new Set('ag8 am10 am8 aq8 bd10 ct8 ga6 gp8 gr8 lb8 lp8 lv8 ms8 nu1 nu2 nu3 nu4 ny8 ob10 ob8 pl8 pq10 pq8 pr8 sb8 sd8 sm8 sp4g sp4s te8 tq8 wa14 wq10 wq8'.split(' '));
 const isOrig=src=>ORIG.has(String(src).replace(/^.*\//,'').replace(/\.png.*$/,''));
-function renderShowcase(){const PHOTO=[...new Set(LIST.filter(b=>b.img&&!VEC(b)&&b.fx!=='nugget'&&isOrig(b.img)).map(b=>b.img))];
+function renderShowcase(){const PHOTO=[...new Set(LIST.filter(b=>b.img&&!VEC(b)&&!SOON.has(b.cat)&&b.fx!=='nugget'&&isOrig(b.img)).map(b=>b.img))];
   const a=PHOTO.filter((_,i)=>i%2===0),b=PHOTO.filter((_,i)=>i%2);$('marq1').innerHTML=imgs(a.concat(a));$('marq2').innerHTML=imgs(b.concat(b));
   document.querySelectorAll('.tile').forEach((el,ti)=>{const R=rnd(ti*31+7),pick=f=>[...new Set(LIST.filter(b=>b.cat===el.dataset.cat&&b.img&&!VEC(b)&&f(b.img)).map(b=>b.img))];let ids=pick(isOrig);if(!ids.length)ids=pick(()=>true);if(!ids.length){el.querySelector('.tb').innerHTML='';return}
     el.querySelector('.tb').innerHTML=Array.from({length:6},(_,i)=>{const id=ids[i%ids.length],w=18+R()*16;return `<img src="${id}" alt="" style="width:${w}%;left:${(i%3)*33+R()*12-6}%;top:${(i>2?52:-4)+R()*20}%">`}).join('')})}
