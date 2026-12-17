@@ -434,6 +434,33 @@ html.diyF body.v-diy .brandmark{color:#111}
 @media(max-width:900px){html.diyF #v-diy .panel{border-width:1px 0 0}}
 
 /* style G "Pop comic": yellow halftone, comic bursts, a speech-bubble price, red and blue with thick black outlines */
+/* look H site-wide (Stone Lab): home, inspiration, cart, account, footer – same layout, fonts and bead motion; moss rock photo and dark glass */
+html.diyH{--plate1:#414744;--plate2:#232826;--glass:rgba(255,255,255,.07);--soft:rgba(255,255,255,.1);--deep:#f2f5f2;--card:rgba(255,255,255,.08)}
+html.diyH .brandmark i{background:radial-gradient(circle at 35% 30%,#fff,#d4e3cc 42%,#7f9c80 72%,#3e5443);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+html.diyH .glass{border-color:rgba(255,255,255,.14);box-shadow:0 24px 50px -30px rgba(0,0,0,.8)}
+html.diyH .pill{background:#f6f4ef;color:#111}
+html.diyH .ghost{border-color:rgba(255,255,255,.3);color:#fff}
+html.diyH .seg button{border-color:rgba(255,255,255,.18);color:#eef2ee}html.diyH .seg button.on{background:#f6f4ef;color:#111;border-color:#f6f4ef}
+html.diyH .hero::before{background:linear-gradient(180deg,rgba(8,12,10,.5),rgba(8,12,10,.15) 35%,rgba(8,12,10,.35) 75%,#0d1210),url(bg/rock-wide.jpg?v=1) center/cover no-repeat}
+html.diyH .strips{background:repeating-linear-gradient(118deg,transparent 0 7%,rgba(255,255,255,.05) 7% 8.4%,transparent 8.4% 15%,rgba(207,224,200,.06) 15% 15.8%,transparent 15.8% 24%)}
+html.diyH .hero-fig{filter:drop-shadow(0 50px 60px rgba(0,0,0,.7))}
+html.diyH .hero-sub{background:rgba(14,19,17,.5);border-color:rgba(255,255,255,.18)}
+html.diyH .hero-sub p{color:rgba(255,255,255,.78)}
+html.diyH .hero .pill{background:#f6f4ef;color:#111}html.diyH .hero .ghost{background:rgba(255,255,255,.1)}
+html.diyH .about .card p{color:rgba(238,242,238,.82)}
+html.diyH .photo{background:linear-gradient(160deg,#2c322f,#111513)}
+html.diyH .marq img{filter:drop-shadow(0 18px 20px rgba(0,0,0,.55))}
+html.diyH .rotw{text-shadow:0 4px 30px rgba(0,0,0,.5)}
+html.diyH .tile[data-cat=crystal]{--tc:#3b3a4a!important}html.diyH .tile[data-cat=stone]{--tc:#1d3a3a!important}html.diyH .tile[data-cat=acc]{--tc:#4d4530!important}html.diyH .tile[data-cat=wood]{--tc:#3d2d24!important}
+html.diyH .empty,html.diyH .line .note,html.diyH .sum .note,html.diyH .box .note{color:rgba(238,242,238,.62)}html.diyH .line,html.diyH .sum,html.diyH .box{color:#eef2ee}html.diyH .qty{border-color:rgba(255,255,255,.2)}html.diyH .qty button{color:#eef2ee}
+html.diyH #menu{background:rgba(14,19,17,.78);border-color:rgba(255,255,255,.14)}html.diyH #menu .on{color:#cfe0c8}
+html.diyH dialog{background:#f4f5f1;color:#16201c}html.diyH dialog .pill{background:#1b211e;color:#fff}html.diyH dialog .ghost{color:#16201c;border-color:#d3d8d0;background:#fff}html.diyH dialog::backdrop{background:rgba(5,10,8,.55)}
+html.diyH mark{color:#111}html.diyH .title em[style]{color:#cfe0c8!important}html.diyH{--price:#e3c79a}
+html.diyH .step,html.diyH .steps .title span{color:#e8f2ef}html.diyH .step .note{color:rgba(232,242,239,.65)}
+html.diyH .work .by{color:rgba(238,242,238,.6)}html.diyH .heart{color:#eef2ee}
+html.diyH .badge{background:#f6f4ef;color:#111}html.diyH .badge.cert{background:#4f8f80;color:#fff}html.diyH .badge.off{background:#8e3b3b;color:#fff}html.diyH .badge.draft{background:transparent;color:#eef2ee;border-color:#eef2ee}
+html.diyH #menuBtn{background:rgba(255,255,255,.92);color:#111}html.diyH #cartBtn,html.diyH #musicBtn,html.diyH #topBtn{background:rgba(16,22,20,.55);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
+@media(max-width:900px){html.diyH .hero::before{background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.1) 35%,rgba(8,12,10,.4) 75%,#0d1210),url(bg/rock-tall.jpg?v=1) center/cover no-repeat}}
 /* look H – Stone Lab: realistic wet moss rock and stream photo, dark frosted glass, white type */
 html.diyH #v-diy{--ac:#e9efe9;--price:#fff;--deep:#fff;--gl:rgba(16,22,20,.55);--gb:rgba(255,255,255,.16)}
 html.diyH #v-diy::before{content:"";animation:none;background:linear-gradient(180deg,rgba(8,12,10,.35),rgba(8,12,10,0) 30%,rgba(8,12,10,.25)),url(bg/rock-wide.jpg?v=1) center/cover no-repeat,#0f1412}
@@ -772,7 +799,7 @@ pubDup:'This is exactly the same as “{n}”, so it can’t be published again.
 certH:'Get the real-photo badge',certP:'Verified designs earn crystal coins when other people buy them.',certL:['Order this design','Receive it','Upload a photo of it on your wrist'],
 orderMine:'Order this design',upPhoto:'Upload real photo',certOk:'Verified – it now earns coins',delPub:'Delete',delQ:'Delete “{n}” from the community?',
 repH:'Report this design',repR:['Copies someone else’s design with tiny changes','Photo doesn’t match the beads','Inappropriate content','Other'],repNote:'Details (optional)',repGo:'Send report',repOk:'Thanks – our team will review it',
-coinsBal:'{n} coins available',coinsPend:'{n} pending',coinRule:'When someone buys your verified design and the return window has passed, you receive coins (1 coin = ¥1, rate to be announced). Use them at checkout, or cash out from ¥100 after ID verification. Orders from your own account, device, address or payment method don’t count.',
+walletT:'Crystal coins',coinsBal:'{n} coins available',coinsPend:'{n} pending',coinRule:'When someone buys your verified design and the return window has passed, you receive coins (1 coin = ¥1, rate to be announced). Use them at checkout, or cash out from ¥100 after ID verification. Orders from your own account, device, address or payment method don’t count.',
 checkoutGo:'Place order (demo)',orderOk:'Order placed – prototype, no payment taken',ordN:'Order {n}',ordPaid:'On its way',ordRecv:'Received',ordConfirm:'Confirm receipt (demo)',noOrders:'No orders yet.',photoBig:'Could not read that image'});
 Object.assign(I18N.de,{nav_inspo:'Community',inspoT:'Community',inspoS:'von Träger:innen gestaltet',ctaInspo:'Zur Community',galS:'aus der Community',
 fOff:'Offiziell',fCert:'Verifiziert',fDraft:'Entwürfe',fMine:'Meine',sHot:'Beliebt',sNew:'Neueste',
@@ -785,7 +812,7 @@ pubDup:'Das ist genau dasselbe wie „{n}“ und kann nicht erneut veröffentlic
 certH:'Echtes-Foto-Abzeichen holen',certP:'Verifizierte Designs bringen dir Kristallmünzen, wenn andere sie kaufen.',certL:['Dieses Design bestellen','Erhalten','Ein Foto am Handgelenk hochladen'],
 orderMine:'Dieses Design bestellen',upPhoto:'Echtes Foto hochladen',certOk:'Verifiziert – bringt jetzt Münzen',delPub:'Löschen',delQ:'„{n}“ aus der Community löschen?',
 repH:'Design melden',repR:['Kopiert ein fremdes Design mit minimalen Änderungen','Foto passt nicht zu den Perlen','Unangemessener Inhalt','Sonstiges'],repNote:'Details (optional)',repGo:'Meldung senden',repOk:'Danke – unser Team prüft das',
-coinsBal:'{n} Münzen verfügbar',coinsPend:'{n} ausstehend',coinRule:'Kauft jemand dein verifiziertes Design und ist die Rückgabefrist vorbei, erhältst du Münzen (1 Münze = 1 ¥, Satz folgt). Einlösbar an der Kasse oder ab 100 ¥ nach Identitätsprüfung auszahlbar. Bestellungen von deinem Konto, Gerät, deiner Adresse oder Zahlungsart zählen nicht.',
+walletT:'Kristallmünzen',coinsBal:'{n} Münzen verfügbar',coinsPend:'{n} ausstehend',coinRule:'Kauft jemand dein verifiziertes Design und ist die Rückgabefrist vorbei, erhältst du Münzen (1 Münze = 1 ¥, Satz folgt). Einlösbar an der Kasse oder ab 100 ¥ nach Identitätsprüfung auszahlbar. Bestellungen von deinem Konto, Gerät, deiner Adresse oder Zahlungsart zählen nicht.',
 checkoutGo:'Bestellen (Demo)',orderOk:'Bestellt – Prototyp, keine Zahlung',ordN:'Bestellung {n}',ordPaid:'Unterwegs',ordRecv:'Erhalten',ordConfirm:'Erhalt bestätigen (Demo)',noOrders:'Noch keine Bestellungen.',photoBig:'Bild konnte nicht gelesen werden'});
 Object.assign(I18N.zh,{nav_inspo:'社区',inspoT:'灵感社区',inspoS:'由戴它的人设计',ctaInspo:'逛逛社区',galS:'来自社区',
 fOff:'官方',fCert:'实拍认证',fDraft:'设计稿',fMine:'我的',sHot:'最受欢迎',sNew:'最新',
@@ -798,7 +825,7 @@ pubDup:'和「{n}」完全一样，不能重复发布。换几颗珠子做出你
 certH:'升级为实拍认证设计',certP:'认证后，别人购买这款时你可以获得晶币。',certL:['下单这款','确认收货','上传上手实拍图'],
 orderMine:'下单这款',upPhoto:'上传实拍图',certOk:'已认证，开始获得分成',delPub:'删除',delQ:'确定从社区删除「{n}」？',
 repH:'举报这款设计',repR:['抄袭或只微改他人设计','图片与实物不符','不当内容','其他'],repNote:'补充说明（选填）',repGo:'提交举报',repOk:'已提交，我们会人工审核',
-coinsBal:'可用 {n} 晶币',coinsPend:'待入账 {n}',coinRule:'你的认证设计被别人购买，对方确认收货且退款期结束后，晶币入账（1 晶币 = ¥1，分成比例待公布）。可直接抵扣下单，满 ¥100 并实名认证后可提现。本人账号、同设备、同地址或同支付账户的订单不计分成。',
+walletT:'我的晶币',coinsBal:'可用 {n} 晶币',coinsPend:'待入账 {n}',coinRule:'你的认证设计被别人购买，对方确认收货且退款期结束后，晶币入账（1 晶币 = ¥1，分成比例待公布）。可直接抵扣下单，满 ¥100 并实名认证后可提现。本人账号、同设备、同地址或同支付账户的订单不计分成。',
 checkoutGo:'模拟下单',orderOk:'下单成功（原型：未真实扣款）',ordN:'订单 {n}',ordPaid:'待收货',ordRecv:'已签收',ordConfirm:'确认收货（模拟）',noOrders:'还没有订单。',photoBig:'图片读取失败'});
 Object.assign(I18N.en,{loginH:'Sign in',loginP:'Enter your email and we’ll send you a sign-in link – no password needed. Open the link in this browser.',email:'Email',loginCode:'Code from the email (if there is one)',loginSend:'Send link',loginVerify:'Sign in with code',loginSent:'Check your inbox',loginOk:'Signed in',loginFail:'Could not send the email – please try again',codeBad:'That code didn’t work',emailBad:'Please enter a valid email address',tooMany:'Too many attempts – please wait a minute',cloudWait:'Connecting… try again in a moment',
 loginPriv:'We store your email to run your account. See our <a href="datenschutz.html">privacy policy</a>.',loginWhyPub:'Sign in to publish your design to the community.',loginWhyLike:'Sign in to like designs.',loginWhyRep:'Sign in to report a design.',
@@ -1709,11 +1736,13 @@ function watchReveal(){document.querySelectorAll('.rv:not(.in)').forEach(el=>red
 
 /* colour of the whole screen follows the section in view */
 let mRaf=0,curBg='';
+/* look H (Stone Lab) keeps the same scroll colour changes, in moss, stone and stream tones */
+const HPAL={'#24113f':['#0d1210','#eef2ee','#cfe0c8'],'#f2b8c6':['#151d19','#eef2ee','#b9d3ae'],'#f4d35e':['#1e2320','#eef2ee','#d8c9a0'],'#a8ddd3':['#10262a','#e8f2ef','#8fc7bb'],'#f6efe6':['#181d1b','#eef2ee','#cfe0c8']};
 function morph(){mRaf=0;const v=$('v-'+(document.body.className.slice(2)||'home'));if(!v)return;
   let pick=v;const cand=[...v.querySelectorAll('[data-bg]'),document.querySelector('footer')];const lim=innerHeight*.55;
   for(const el of cand){if(!el.getClientRects().length)continue;if(el.getBoundingClientRect().top<lim)pick=el}
   const ft=document.querySelector('footer');if(scrollY+innerHeight>=document.documentElement.scrollHeight-8||ft.getBoundingClientRect().top<innerHeight*.7)pick=ft;
-  const bs=document.body.style;if(curBg!==pick.dataset.bg){curBg=pick.dataset.bg;bs.setProperty('--bg',pick.dataset.bg);bs.setProperty('--ink',pick.dataset.ink);bs.setProperty('--ac',pick.dataset.ac)}
+  const bs=document.body.style,hs=document.documentElement.classList.contains('diyH'),key=pick.dataset.bg+hs;if(curBg!==key){curBg=key;const c=(hs&&HPAL[pick.dataset.bg])||[pick.dataset.bg,pick.dataset.ink,pick.dataset.ac];bs.setProperty('--bg',c[0]);bs.setProperty('--ink',c[1]);bs.setProperty('--ac',c[2])}
   $('topBtn').classList.toggle('on',scrollY>500)}
 addEventListener('scroll',()=>{if(!mRaf)mRaf=requestAnimationFrame(morph)},{passive:true});
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
@@ -1750,8 +1779,8 @@ function applyI18n(){document.documentElement.lang={en:'en',de:'de',zh:'zh-CN'}[
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('bead-lang',lang)}catch(x){}applyI18n();toast(b.textContent)});
 document.fonts&&document.fonts.ready.then(()=>{PLATE=null;kick()});
 /* design page look: A = pastel gem field, B = sunset pop, C = neon night, D = doodle notebook, E = holo Y2K, F = gallery, G = pop comic (temporary switch while choosing) */
-{const q=new URLSearchParams(location.search).get('style');let s=q||(()=>{try{return localStorage.getItem('hs-diy-style')}catch(e){}})()||'a';
- const set=v=>{s=v&&v.length===1&&'abcdefgh'.includes(v)?v:'a';for(const k of 'BCDEFGH')document.documentElement.classList.toggle('diy'+k,s===k.toLowerCase());document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===s));try{localStorage.setItem('hs-diy-style',s)}catch(e){};try{PLATE=null;kick()}catch(e){}};
+{const q=new URLSearchParams(location.search).get('style');let s=q||(()=>{try{return localStorage.getItem('hs-diy-style2')}catch(e){}})()||'h';
+ const set=v=>{s=v&&v.length===1&&'abcdefgh'.includes(v)?v:'a';for(const k of 'BCDEFGH')document.documentElement.classList.toggle('diy'+k,s===k.toLowerCase());document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===s));try{localStorage.setItem('hs-diy-style2',s)}catch(e){};try{PLATE=null;kick()}catch(e){};try{curBg='';morph()}catch(e){}};
  document.querySelector('.stylesw').onclick=e=>{const b=e.target.closest('[data-sty]');if(!b)return;const L='abcdefgh';set(b.dataset.sty===s&&matchMedia('(max-width:900px)').matches?L[(L.indexOf(s)+1)%L.length]:b.dataset.sty)};   /* on phones only the current letter shows: tap it for the next look */set(s)}
 
 /* router */
