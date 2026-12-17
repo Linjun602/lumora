@@ -240,6 +240,15 @@ dialog::backdrop{background:rgba(20,8,40,.45);backdrop-filter:blur(4px)}
 dialog h3{font-size:32px;font-weight:800;text-transform:none;margin-bottom:10px}
 dialog .note{color:#5a4a6c}
 dialog .ghost{border-color:#d8cde6;background:#fff}
+.wshort{display:none}
+@media(max-width:900px){#v-diy .smm{display:none}html body #v-diy .tools{gap:5px}html body #v-diy .tools .ic{width:38px;height:38px}html body #v-diy .tools .chip{flex:none;padding:8px 9px}html body #v-diy .tools .pill{padding:10px 11px;font-size:15px}}
+@media(max-width:370px){html body #v-diy .tools .ic{width:34px;height:34px}html body #v-diy .tools .pill{font-size:14px;padding:9px 9px}html body #v-diy .tools .chip{font-size:12px;padding:7px 7px}}
+.work .row .price{white-space:nowrap;flex:none}
+.cats button{flex:none}
+.item small{white-space:normal;line-height:1.35}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:900px){#v-diy .wfull{display:none}#v-diy .wshort{display:inline}#v-diy #guideBtn span[data-i]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#v-diy #guideBtn .qm{width:22px;height:22px;font-size:13px}.tile span{font-size:clamp(26px,8vw,116px)}}
+dialog .pill,dialog .ghost{white-space:normal;text-align:center;line-height:1.2;height:auto;padding:10px 14px;overflow-wrap:anywhere;hyphens:auto}
 .wr{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0}
 .wr output{font:800 56px/1 var(--cond);min-width:2.6em;text-align:center}
 input[type=range]{width:100%;accent-color:#24113f;height:32px}
@@ -524,7 +533,7 @@ galT:'This week',galS:'hand-picked designs',inspoT:'Inspiration',inspoS:'string 
 netPending:'Suggested inner size: –',net:'Suggested inner size: {v}',guide:'Guide',wristUnset:'Set wrist size',wrist:'Wrist {v}',
 fitNeed:'Set your wrist size and we’ll tell you how many beads you need',fitTight:'A bit tight – add about {n} more',fitLoose:'A bit loose – remove about {n}',fitOk:'Perfect fit – one finger of ease',
 selected:'Selected: {n}',mvL:'← Earlier',mvR:'Later →',remove:'Remove',cancel:'Cancel',strIt:'String it',scatter:'Scatter',blind:'Surprise mix',undo:'Undo',clear:'Clear',saveD:'Save design',
-sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone / Rose quartz / Agate…',addCart:'Add to cart',tones:'Colour',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
+sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone, agate…',wristShort:'Size',addCart:'Add to cart',tones:'Colour',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
 emptyUse:'No beads on the plate yet',emptyFind:'Nothing found',trayEmpty:'Add your first bead',trayAria:'Bead plate – drag, throw and string beads',
 removed:'Bead removed',noUndo:'Nothing to undo',cleared:'Cleared – tap undo to restore',need8:'Add a few more – at least 8 beads to string',emptyTray:'The plate is empty',saved:'Saved to your account',myDesign:'My design {n}',blindGot:'Surprise mix: {t} tones',order8:'At least 8 beads to order',addedCart:'Added to cart',custom:'Custom bracelet',loaded:'Loaded “{n}” – keep editing',
 wristT:'Wrist size',wristP:'Wrap a soft tape just below the wrist bone. The reading is your wrist size – no need to add ease.',ok:'Confirm',clrSet:'Clear',
@@ -543,7 +552,7 @@ galT:'Diese Woche',galS:'ausgewählte Designs',inspoT:'Inspiration',inspoS:'fäd
 netPending:'Empfohlene Innenweite: –',net:'Empfohlene Innenweite: {v}',guide:'Anleitung',wristUnset:'Handgelenk festlegen',wrist:'Handgelenk {v}',
 fitNeed:'Lege dein Handgelenk fest – wir sagen dir, wie viele Perlen fehlen',fitTight:'Etwas eng – noch etwa {n} hinzufügen',fitLoose:'Etwas locker – etwa {n} entfernen',fitOk:'Passt perfekt – ein Finger Spielraum',
 selected:'Ausgewählt: {n}',mvL:'← Nach vorn',mvR:'Nach hinten →',remove:'Entfernen',cancel:'Abbrechen',strIt:'Auffädeln',scatter:'Verstreuen',blind:'Überraschungsmix',undo:'Rückgängig',clear:'Leeren',saveD:'Design speichern',
-sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Mondstein / Rosenquarz / Achat…',addCart:'In den Warenkorb',tones:'Farbe',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
+sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Achat, Jade…',wristShort:'Größe',addCart:'In den Warenkorb',tones:'Farbe',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
 emptyUse:'Noch keine Perlen auf dem Teller',emptyFind:'Nichts gefunden',trayEmpty:'Füge deine erste Perle hinzu',trayAria:'Perlenteller – Perlen ziehen, werfen und auffädeln',
 removed:'Perle entfernt',noUndo:'Nichts zum Rückgängigmachen',cleared:'Geleert – mit Rückgängig wiederherstellen',need8:'Noch ein paar mehr – mindestens 8 Perlen zum Auffädeln',emptyTray:'Der Teller ist leer',saved:'In deinem Konto gespeichert',myDesign:'Mein Design {n}',blindGot:'Überraschungsmix: {t}',order8:'Mindestens 8 Perlen zum Bestellen',addedCart:'In den Warenkorb gelegt',custom:'Individuelles Armband',loaded:'„{n}“ geladen – weiter bearbeiten',
 wristT:'Handgelenkumfang',wristP:'Lege ein weiches Maßband direkt unter dem Handgelenkknochen an. Der Wert ist dein Umfang – ohne Zugabe.',ok:'Bestätigen',clrSet:'Zurücksetzen',
@@ -562,7 +571,7 @@ galT:'本周灵感',galS:'精选设计',inspoT:'灵感广场',inspoS:'串起来�
 netPending:'建议净手围：待生成',net:'建议净手围：{v}',guide:'指南',wristUnset:'未设置手围',wrist:'腕 {v}',
 fitNeed:'先设置手围，系统会告诉你还差几颗',fitTight:'比你的手围偏紧，约再加 {n} 颗',fitLoose:'偏松，约减 {n} 颗更合适',fitOk:'尺寸合适，戴上刚好留一指松量',
 selected:'已选：{n}',mvL:'← 前移',mvR:'后移 →',remove:'删除',cancel:'取消',strIt:'收拢成串',scatter:'散开',blind:'盲盒灵感',undo:'撤销',clear:'清空',saveD:'保存设计',
-sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红玛瑙 / 草莓晶…',addCart:'加入购物车',tones:'色卡',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
+sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红 / 草莓晶…',wristShort:'手围',addCart:'加入购物车',tones:'色卡',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
 emptyUse:'托盘上还没有珠子',emptyFind:'没有找到符合的材料',trayEmpty:'从材料栏添加第一颗珠子',trayAria:'串珠托盘：可拖动、抛掷珠子',
 removed:'已移除一颗',noUndo:'没有可撤销的操作',cleared:'已清空，可点撤销恢复',need8:'再添点珠子吧，至少 8 颗才能成串',emptyTray:'托盘还是空的',saved:'已保存到「我的」',myDesign:'我的设计 {n}',blindGot:'盲盒抽到：{t}色系',order8:'至少 8 颗珠子才能下单',addedCart:'已加入购物车',custom:'自定义手串',loaded:'已载入「{n}」，可继续修改',
 wristT:'设置手围',wristP:'用软尺贴着手腕骨下方绕一圈，读数就是手围，不用额外加松量。',ok:'确认',clrSet:'清除设置',
@@ -657,7 +666,12 @@ const tagN=s=>s==='设计师款'?t('tagD'):t('tagC');
 const CUR={en:{r:.14,free:49,fee:6.9},de:{r:.13,free:45,fee:5.9},zh:{r:1,free:99,fee:8}};
 function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='de'?v.toFixed(2).replace('.',',')+' €':'¥'+(Math.round(v*10)/10)}
 function fmt(base){return fmtL(base*CUR[lang].r)}
-function cmS(v){return v.toFixed(1)+' cm'+(lang==='en'?' ('+(v/2.54).toFixed(1)+' in)':'')}
+/* saved designs keep a number and a timestamp, and are named and dated in the language shown now */
+function savedName(d){if(d.k)return t('myDesign',{n:d.k});const m=/^(?:My design|Mein Design|我的设计) (\d+)$/.exec(d.n||'');return m?t('myDesign',{n:m[1]}):(d.n||'')}
+function savedDate(d){return d.at?new Date(d.at).toLocaleDateString({en:'en-US',de:'de-DE',zh:'zh-CN'}[lang]):(d.t||'')}
+/* German stone names are long compounds: give the browser a proper break point (Phantom-quarz, not Phantomqua-rz) */
+const HYRE=/([a-zäöüß]{3,})(quarz|stein|kristall|rutil|achat|jaspis|turmalin|perlmutt|perle|opal|granat|holz|anhänger|glas|auge|jade|obsidian|fluorit|amethyst|citrin|calcit|kugel|labradorit|aventurin|silber|gold|phantom|flocken|bogen|zeiten)/gi;const hyDe=s=>lang==='de'?s.replace(HYRE,'$1\u00ad$2').replace(HYRE,'$1\u00ad$2').replace(/ianisch/g,'ia\u00adnisch'):s;/* twice: a compound can hold two break points */
+function cmS(v){const d=x=>lang==='de'?x.toFixed(1).replace('.',','):x.toFixed(1);return d(v)+' cm'+(lang==='en'?' ('+d(v/2.54)+' in)':'')}
 const brandFont=px=>lang==='zh'?`${px*1.05}px "ZCOOL KuaiLe",sans-serif`:`700 ${px*1.4}px "Dancing Script",cursive`;
 /* catalogue: generated from catalog.csv by tools/build_catalog.ps1 — do not edit by hand */
 /*MATS*/const MATS=[
@@ -1042,7 +1056,8 @@ document.getElementById('defs').innerHTML=LIST.map(b=>`<radialGradient id="g_${b
 /* real photos: drop beads/<id>.png or .jpg next to index.html */
 
 const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
-const f=n=>n.toFixed(1);
+const f=n=>n.toFixed(1);/* f is also used for SVG coordinates; fL is for text people read (German uses a decimal comma) */
+const fL=n=>lang==='de'?f(n).replace('.',','):f(n);
 const VEC=b=>['tassel','heart','bow','charm'].includes(b.fx);
 const CHARM={moon:'<path d="M3,-8 A8,8 0 1 0 3,8 A6.2,6.2 0 1 1 3,-8Z"/>',star:'<path d="M0,-8 L2.4,-2.5 8,-2.5 3.6,1 5.2,7 0,3.6 -5.2,7 -3.6,1 -8,-2.5 -2.4,-2.5Z"/>',
   clover:'<circle cx="0" cy="-3.6" r="3.6"/><circle cx="3.6" cy="0" r="3.6"/><circle cx="0" cy="3.6" r="3.6"/><circle cx="-3.6" cy="0" r="3.6"/><circle r="1.6" fill="#ffffff"/>',
@@ -1154,13 +1169,17 @@ function brandCols(){const k=st.strand.join(',');if(BRC.k===k)return BRC.cols;
     const mix=(q,tr,tg,tb)=>{r+=(tr-r)*q;g+=(tg-g)*q;b+=(tb-b)*q};if(L>.72)mix((L-.72)/.28*.75,150,145,160);else if(L<.22)mix(.25,120,110,130);return 'rgb('+(r|0)+','+(g|0)+','+(b|0)+')'};
   BRC={k,cols:order.map(fix)};return BRC.cols}
 function drawBrand(c){const cols=brandCols(),bt=t('brand'),sub=lang==='zh'?'Hello Stone':'';/* English and German plates show no Chinese */
-  c.save();c.textAlign='center';c.textBaseline='middle';c.font=brandFont(24);const w=Math.max(60,c.measureText(bt).width);
+  c.save();c.textAlign='center';c.textBaseline='middle';c.font=brandFont(24);let w=Math.max(60,c.measureText(bt).width);
+  /* when the beads are strung, keep the name inside the ring's free space */
+  let sc=1;if(st.closed&&st.strand.length){const md=Math.max(...st.strand.map(id=>B[id]?B[id].d:0)),inner=thrR-md/2*kCur-6;sc=Math.max(.35,Math.min(1,inner*1.7/w,inner/22))}
+  if(sc<1){c.font=brandFont(24*sc);w=Math.max(30,c.measureText(bt).width)}
+  const y1=200-5*sc,y2=200+15*sc;
   let fill='rgba(160,150,170,.55)';
   if(cols.length){const gr=c.createLinearGradient(200-w/2,0,200+w/2,0);if(cols.length===1){gr.addColorStop(0,cols[0]);gr.addColorStop(1,cols[0])}else cols.forEach((col,i)=>gr.addColorStop(i/(cols.length-1),col));fill=gr}
   /* engraved look: a white highlight a step down-right, then the colour */
-  c.fillStyle='rgba(255,255,255,.85)';c.fillText(bt,200.8,195.8);c.globalAlpha=cols.length?.8:1;c.fillStyle=fill;c.fillText(bt,200,195);
-  c.font=lang==='zh'?'italic 700 10px "Dancing Script",Inter,sans-serif':'9px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';
-  if(sub){c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.85)';c.fillText(sub,200.6,215.6);c.globalAlpha=cols.length?.72:1;c.fillStyle=fill;c.fillText(sub,200,215)}c.restore()}
+  c.fillStyle='rgba(255,255,255,.85)';c.fillText(bt,200.8,y1+.8);c.globalAlpha=cols.length?.8:1;c.fillStyle=fill;c.fillText(bt,200,y1);
+  c.font='italic 700 '+(10*sc).toFixed(1)+'px "Dancing Script",Inter,sans-serif';
+  if(sub){c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.85)';c.fillText(sub,200.6,y2+.6);c.globalAlpha=cols.length?.72:1;c.fillStyle=fill;c.fillText(sub,200,y2)}c.restore()}
 function sprite(id){const b=B[id],key=b.img||'svg';let s=SPR[id];if(s&&s.key===key)return s;const im=new Image();
   if(b.img&&!VEC(b)){im.src=b.img;s={key,im,h:1,photo:b.fx!=='nugget'&&!b.r3&&b.cat!=='acc'&&b.cat!=='free',flat:b.cat==='acc'||b.cat==='free'}}
   else{const H=['tassel','heart','charm'].includes(b.fx)?10:b.fx==='bow'?1.7:1.15,R=20,px=Math.round(H*R*8);
@@ -1230,9 +1249,9 @@ const animTo=sync;
 let shownP=0,pRaf=0;
 function tweenPrice(to){const from=shownP,t0=performance.now();cancelAnimationFrame(pRaf);const step=t=>{const u=reduce?1:Math.min(1,(t-t0)/380);shownP=from+(to-from)*(1-(1-u)**3);$('sPrice').textContent=fmt(shownP);if(u<1)pRaf=requestAnimationFrame(step)};pRaf=requestAnimationFrame(step)}
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}};
-function stats(){const s=st.strand;tweenPrice(sumP(s));$('sCount').textContent=t('beadsN',{n:s.length})+' · '+sumD(s)+' mm';
-  $('sNet').textContent=st.closed&&s.length?t('net',{v:f(netCm(s))+' cm'}):t('netPending');
-  $('wristBtn').textContent=st.wrist?t('wrist',{v:f(st.wrist)+' cm'}):t('wristUnset');
+function stats(){const s=st.strand;tweenPrice(sumP(s));$('sCount').innerHTML=t('beadsN',{n:s.length})+'<span class="smm"> · '+sumD(s)+' mm</span>';
+  $('sNet').textContent=st.closed&&s.length?t('net',{v:fL(netCm(s))+' cm'}):t('netPending');
+  {const v=st.wrist?fL(st.wrist)+' cm':'',full=st.wrist?t('wrist',{v}):t('wristUnset'),b=$('wristBtn');b.innerHTML='<span class="wfull">'+full+'</span><span class="wshort">'+(v||t('wristShort'))+'</span>';b.setAttribute('aria-label',full)}
   const m=$('fitMsg');m.className='fitmsg';
   if(!st.wrist||!s.length){m.textContent=st.wrist?'':t('fitNeed');}
   else{const diff=netCm(s)-st.wrist,d=avgD(s)/10;
@@ -1253,7 +1272,10 @@ function slotAt(x,y,skip){const a=(Math.atan2(y-200,x-200)+Math.PI/2+Math.PI*4)%
   keys.forEach((k,i)=>{if(i===skip)return;const n=bodies.get(k);if(!n||n.th==null)return;const b=(n.th+Math.PI/2+Math.PI*4)%(Math.PI*2);if(b<a)j++});return j}
 
 /* catalogue */
-function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat&&!q?'on':''}">${t('cat_'+c[0])}</button>`).join('');
+/* the category tabs shrink their text until every tab fits on one row (long German words) */
+function fitCats(){const c=$('cats');if(!c||!c.offsetWidth||!c.firstElementChild)return;const bs=[...c.children];bs.forEach(b=>b.style.fontSize='');let f=parseFloat(getComputedStyle(bs[0]).fontSize)||18,i=0;while(c.scrollWidth>c.clientWidth+1&&f>12&&i++<12){f-=1;bs.forEach(b=>b.style.fontSize=f+'px')}}
+addEventListener('resize',()=>requestAnimationFrame(fitCats));addEventListener('hashchange',()=>setTimeout(fitCats,60));document.fonts&&document.fonts.ready.then(()=>fitCats());
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat&&!q?'on':''}">${t('cat_'+c[0])}</button>`).join('');requestAnimationFrame(fitCats);
   $('tones').innerHTML=`<span class="note">${t('tones')}</span>`+TONES.map(x=>`<button data-t="${x[0]}" title="${toneN(x[0])}" aria-label="${toneN(x[0])}" class="${x[0]===tone?'on':''}" style="background:${x[1]}"></button>`).join('')+(tone?`<button data-t="" class="ghost" style="width:auto;height:30px;min-height:0;padding:0 10px;box-shadow:none;font-size:13px">${t('clearF')}</button>`:'');
   const c=CATS.find(x=>x[0]===cat);$('subs').innerHTML=[['__use',t('inUse')],['',t('all')],...c[2].map(x=>[x,subN(x)])].map(x=>`<button data-s="${x[0]}" class="${x[0]===sub?'on':''}">${x[1]}</button>`).join('')}
 function renderGrid(){let items;
@@ -1262,7 +1284,7 @@ function renderGrid(){let items;
   else items=MLIST.filter(m=>m.cat===cat&&(!sub||m.sub===sub)).map(m=>B[m.cur]);
   if(tone)items=items.filter(b=>b.tone===tone);
   $('grid').innerHTML=items.length?items.map(b=>{const n=st.strand.filter(x=>x===b.id).length,vs=MAT[b.m].vs;
-    const N=nm(b);return `<div class="item${n?' used':''}" data-id="${b.id}"><button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small>${b.d} mm · ${fmt(b.p)}</small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`}
+    const N=hyDe(nm(b));return `<div class="item${n?' used':''}" data-id="${b.id}"><button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small>${b.d} mm · ${fmt(b.p)}</small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`}
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;sub='';q='';$('q').value='';renderCats();renderGrid()};
 $('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;renderCats();renderGrid()};
 $('tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t===tone?'':b.dataset.t;renderCats();renderGrid()};
@@ -1313,7 +1335,7 @@ addEventListener('keydown',e=>{if(location.hash!=='#diy'||e.target.closest('inpu
 $('undoBtn').onclick=()=>{if(!hist.length)return toast(t('noUndo'));setStrand(JSON.parse(hist.pop()));sel=null;if(st.strand.length<8)st.closed=false;refresh()};
 $('clearBtn').onclick=()=>{if(!st.strand.length)return;push();setStrand([]);st.closed=false;sel=null;refresh();toast(t('cleared'))};
 $('closeBtn').onclick=()=>{if(!st.closed&&st.strand.length<8)return toast(t('need8'));st.closed=!st.closed;sel=null;buzz();audioInit();refresh();if(!st.closed)scatter()};
-$('saveBtn').onclick=()=>{if(!st.strand.length)return toast(t('emptyTray'));st.saved.unshift({n:t('myDesign',{n:st.saved.length+1}),s:st.strand.slice(),t:new Date().toLocaleDateString({en:'en-US',de:'de-DE',zh:'zh-CN'}[lang])});save();toast(t('saved'))};
+$('saveBtn').onclick=()=>{if(!st.strand.length)return toast(t('emptyTray'));st.saved.unshift({k:st.saved.length+1,s:st.strand.slice(),at:Date.now()});save();toast(t('saved'))};
 $('boxBtn').onclick=()=>{const tn=TONES[Math.random()*TONES.length|0][0];let pool=LIST.filter(b=>b.def&&b.tone===tn&&!['acc','free'].includes(b.cat));if(pool.length<2)pool=LIST.filter(b=>b.def&&b.cat==='crystal');
   const a=pool[Math.random()*pool.length|0].id,b=pool[Math.random()*pool.length|0].id,sp=Math.random()<.5?'sp4s':'sp4g';
   push();setStrand([]);sync();setStrand(fit([a,a,b,sp],null,(st.wrist||16)*10+Math.PI*8+6));keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=true;sel=null;refresh();toast(t('blindGot',{t:toneN(tn)}))};
@@ -1323,8 +1345,8 @@ $('addCart').onclick=()=>{if(st.strand.length<8)return toast(t('order8'));const 
 
 /* dialogs */
 const dlg=$('dlg');
-function wristDlg(){let v=st.wrist||16;$('dlgBody').innerHTML=`<h3>${t('wristT')}</h3><p class="note" style="margin:0">${t('wristP')}</p><div class="wr"><button class="ic" data-w="-.5" aria-label="−">−</button><output id="wv">${f(v)}</output><button class="ic" data-w=".5" aria-label="+">+</button></div><p class="note" id="wvi" style="text-align:center;margin:-6px 0 8px">${cmS(v)}</p><input type="range" id="wrng" min="12" max="22" step=".5" value="${v}" aria-label="${t('wristT')}"><div style="display:flex;gap:8px;margin-top:16px"><button class="pill" data-ok style="flex:1">${t('ok')}</button><button class="ghost" data-clr>${t('clrSet')}</button></div>`;
-  const set=x=>{v=Math.min(22,Math.max(12,x));$('wv').textContent=f(v);$('wvi').textContent=cmS(v);$('wrng').value=v};
+function wristDlg(){let v=st.wrist||16;$('dlgBody').innerHTML=`<h3>${t('wristT')}</h3><p class="note" style="margin:0">${t('wristP')}</p><div class="wr"><button class="ic" data-w="-.5" aria-label="−">−</button><output id="wv">${fL(v)}</output><button class="ic" data-w=".5" aria-label="+">+</button></div><p class="note" id="wvi" style="text-align:center;margin:-6px 0 8px">${cmS(v)}</p><input type="range" id="wrng" min="12" max="22" step=".5" value="${v}" aria-label="${t('wristT')}"><div style="display:flex;gap:8px;margin-top:16px"><button class="pill" data-ok style="flex:1">${t('ok')}</button><button class="ghost" data-clr>${t('clrSet')}</button></div>`;
+  const set=x=>{v=Math.min(22,Math.max(12,x));$('wv').textContent=fL(v);$('wvi').textContent=cmS(v);$('wrng').value=v};
   $('dlgBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)set(v+ +b.dataset.w);if('ok'in b.dataset){st.wrist=v;dlg.close();refresh();renderMe()}if('clr'in b.dataset){st.wrist=null;dlg.close();refresh();renderMe()}};
   $('wrng').oninput=e=>set(+e.target.value);dlg.showModal()}
 $('wristBtn').onclick=wristDlg;$('meWristBtn').onclick=wristDlg;
@@ -1413,7 +1435,7 @@ const badge=d=>d.st==='off'?`<span class="badge off">${t('bOff')}</span>`:d.st==
 function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.reported.has(d.id):st.reports.some(r=>r.id===d.id);
   return `<div class="work glass"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
-  <div class="by"><span>${d.by==='studio'?esc(t('brand'))+' · '+t('byStudio'):d.by==='me'?t('byMe'):esc(d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${f(netCm(d.s))} cm</span></div>
+  <div class="by"><span>${d.by==='studio'?esc(t('brand'))+' · '+t('byStudio'):d.by==='me'?t('byMe'):esc(d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
   ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note" style="margin:0">${esc(d.story)}</p>`:''}
   <div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div>
   ${d.by==='me'||d.st==='off'?'':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}</div>`}
@@ -1501,7 +1523,7 @@ const itemName=c=>!c.n||c.n==='自定义手串'?t('custom'):esc(c.n);
 function renderCart(){const L=$('cartList');
   if(!st.cart.length){L.innerHTML=`<div class="box glass" style="text-align:center;padding:44px"><p class="note">${t('cartEmpty')}</p><a class="pill" href="#diy">${t('goDesign')}</a></div>`;$('cartSum').hidden=true;return}
   $('cartSum').hidden=false;
-  L.innerHTML=st.cart.map((c,i)=>`<div class="line glass">${svgOf(c.s)}<div><h3>${itemName(c)}</h3><div class="note">${t('beadsN',{n:c.s.length})} · ${t('innerApprox',{v:f(netCm(c.s))+' cm'})}</div><div class="note">${[...new Set(c.s)].map(id=>nm(B[id])).join(' / ')}</div></div><div class="acts"><span class="price">${fmt(sumP(c.s)*c.q)}</span><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div><button class="ghost" data-edit="${i}">${t('edit')}</button><button class="ghost" data-rm="${i}">${t('remove')}</button></div></div>`).join('');
+  L.innerHTML=st.cart.map((c,i)=>`<div class="line glass">${svgOf(c.s)}<div><h3>${itemName(c)}</h3><div class="note">${t('beadsN',{n:c.s.length})} · ${t('innerApprox',{v:fL(netCm(c.s))+' cm'})}</div><div class="note">${[...new Set(c.s)].map(id=>nm(B[id])).join(' / ')}</div></div><div class="acts"><span class="price">${fmt(sumP(c.s)*c.q)}</span><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div><button class="ghost" data-edit="${i}">${t('edit')}</button><button class="ghost" data-rm="${i}">${t('remove')}</button></div></div>`).join('');
   const C=CUR[lang],tot=st.cart.reduce((a,c)=>a+sumP(c.s)*c.q,0)*C.r,ship=tot>=C.free?0:C.fee;
   $('cartSum').innerHTML=`<div><div class="note">${t('sub',{a:fmtL(tot),s:ship?fmtL(ship):t('freeShip')})} ${t('freeOver',{x:fmtL(C.free)})}</div><span class="price">${t('total',{x:fmtL(tot+ship)})}</span></div><button class="pill" id="payBtn">${t('checkout')}</button>`;
   $('payBtn').onclick=()=>{$('dlgBody').innerHTML=`<h3>${t('checkout')}</h3><p>${t('checkoutP')}</p><div class="dlgacts"><button class="pill" data-go>${t('checkoutGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
@@ -1521,7 +1543,7 @@ function renderMe(){renderAcct();renderPub();
   $('wallet').innerHTML=`<div class="coin">${st.coins.bal}</div><p style="margin:4px 0 10px">${t('coinsBal',{n:st.coins.bal})} · ${t('coinsPend',{n:st.coins.pend})}</p><p class="note" style="margin:0">${t('coinRule')}</p>`;
   $('orderList').innerHTML=st.orders.length?st.orders.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:o.id})}</b> · <span class="note">${new Date(o.at).toLocaleDateString()} · ${o.status==='recv'?t('ordRecv'):t('ordPaid')}</span><div class="note">${o.items.map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.status==='paid'?`<button class="ghost" style="margin-top:8px" data-recv="${i}">${t('ordConfirm')}</button>`:''}</div>`).join(''):`<p class="note" style="margin:0">${t('noOrders')}</p>`;
   $('meWrist').textContent=st.wrist?cmS(st.wrist):t('notSet');const L=$('savedList');
-  L.innerHTML=st.saved.length?st.saved.map((d,i)=>`<div class="line glass">${svgOf(d.s)}<div><h3>${d.n}</h3><div class="note">${d.t} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))}</div></div><div class="acts"><button class="ghost" data-load="${i}">${t('load')}</button><button class="ghost" data-del="${i}">${t('remove')}</button></div></div>`).join(''):`<div class="box glass note">${t('noSaved')}</div>`}
+  L.innerHTML=st.saved.length?st.saved.map((d,i)=>`<div class="line glass">${svgOf(d.s)}<div><h3>${esc(savedName(d))}</h3><div class="note">${savedDate(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))}</div></div><div class="acts"><button class="ghost" data-load="${i}">${t('load')}</button><button class="ghost" data-del="${i}">${t('remove')}</button></div></div>`).join(''):`<div class="box glass note">${t('noSaved')}</div>`}
 function renderPub(){const L=$('pubList'),M=COMM.mine();
   if(CLOUD.on&&!CLOUD.user){L.innerHTML=`<div class="box glass note">${t('pubLogin')}</div>`;return}
   L.innerHTML=M.length?M.map(d=>{const ordered=st.orders.some(o=>o.items.some(it=>it.ref===d.id)),recv=CLOUD.on?st.recv.includes(d.id):!!d.recv,done=[ordered,recv,d.st==='cert'];
