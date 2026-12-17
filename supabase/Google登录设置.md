@@ -25,7 +25,7 @@
    - **App home page：** `https://linjun602.github.io/lumora/`
    - **Privacy policy：** `https://linjun602.github.io/lumora/datenschutz.html`
    - **Terms of service：** 暂时留空。网站还没有 AGB（条款）页面，以后开始卖货时要补一个。
-   - **Authorized domains：** 添加 `supabase.co`（Google 只接受顶级域名，github.io 不用加）
+   - **Authorized domains：** 添加这两条：`fxspzkpexdqffalmslof.supabase.co` 和 `linjun602.github.io`
 4. **Data access / Scopes：** 只要默认的三项：`email`、`profile`、`openid`，不要加别的。
 5. **Audience：** 点 **Publish app（发布）**，让所有人都能登录。
    - 只用这三项基本权限，一般不需要 Google 审核，发布后马上生效。
