@@ -40,6 +40,7 @@ const CSS = `
 .to-snap{width:68px;height:68px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.35);cursor:pointer}
 .to-wrap label{display:flex;align-items:center;gap:8px;font-size:13px}
 .to-wrap input[type=range]{width:140px;accent-color:#f4d35e}
+.to-arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .to-frame{position:absolute;left:50%;top:45%;width:min(82vw,560px);height:min(34vh,300px);transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.9);border-radius:30px;box-shadow:0 0 0 200vmax rgba(0,0,0,.38);pointer-events:none;transition:border-color .25s,box-shadow .25s}
 .to-frame.ok{border:3px solid #7ee8c7;box-shadow:0 0 0 200vmax rgba(0,0,0,.12),0 0 26px rgba(126,232,199,.65)}
 .to-frame span{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.5)}
@@ -80,12 +81,12 @@ export async function openTryOn(opts) {
   // soft contact shadow under the front beads
   stage.append(renderer.domElement);
 
-  let W = 1, H = 1, srcW = 1, srcH = 1, mirror = false, bgEl = null, alive = true, raf = 0, stream = null;
+  let W = 1, H = 1, srcW = 1, srcH = 1, mirror = false, bgEl = null, alive = true, raf = 0, stream = null, armOn = false;
   const fitCover = () => { const s = Math.max(W / srcW, H / srcH); return { s, ox: (W - srcW * s) / 2, oy: (H - srcH * s) / 2 } };
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; renderer.setSize(W, H, false);
     cam.left = 0; cam.right = W; cam.top = 0; cam.bottom = -H; cam.updateProjectionMatrix();
-    renderer.render(scene, cam);
+    renderer.render(scene, cam); layoutArm();
   }
   const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 
@@ -147,34 +148,35 @@ export async function openTryOn(opts) {
     let v = stage.querySelector('video'); if (!v) { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); stage.prepend(v) }
     v.srcObject = stream; await v.play(); bgEl = v; srcW = v.videoWidth; srcH = v.videoHeight;
     mirror = facing === 'user'; stage.classList.toggle('mirror', mirror);
-    say(tx.loadingAi);
-    let det; try { det = await detector('VIDEO') } catch (e) { say(tx.aiFail); return }
-    // the bracelet is only worn while the wrist is inside the centre frame
-    let frame = wrap.querySelector('.to-frame');
-    if (!frame) { frame = document.createElement('div'); frame.className = 'to-frame'; frame.innerHTML = '<span></span>'; stage.after(frame) }
-    const lab = frame.firstChild; let inF = false;
-    const setF = ok => { inF = ok; frame.classList.toggle('ok', ok); lab.textContent = ok ? tx.frameOk : tx.frameHint; ring.visible = ok && S.ok };
-    const inside = (x, y, pad) => { const f = frame.getBoundingClientRect(), s = stage.getBoundingClientRect(), fx = f.left - s.left, fy = f.top - s.top; return x > fx - pad && x < fx + f.width + pad && y > fy - pad && y < fy + f.height + pad };
-    setF(false); say('');
-    let last = -1, lost = 0;
-    const loop = () => {
-      if (!alive || bgEl !== v) return;
-      raf = requestAnimationFrame(loop);
-      if (v.readyState >= 2 && v.currentTime !== last) {
-        last = v.currentTime; srcW = v.videoWidth; srcH = v.videoHeight;
-        const r = det.detectForVideo(v, performance.now());
-        if (r.landmarks && r.landmarks.length) { fromHand(r.landmarks[0], true); lost = 0; setF(inside(S.c.x, -S.c.y, inF ? 14 : -4)) }
-        else if (++lost > 12) { S.ok = false; setF(false) }
-      }
-      renderer.render(scene, cam);
-    };
+    // no tracking: an upright arm outline, the bracelet fixed on its wrist and drawn at the viewer's wrist size.
+    // Moving the phone nearer or further makes the real wrist fill the outline, so thick and thin wrists both fit.
+    let arm = wrap.querySelector('.to-arm');
+    if (!arm) {
+      arm = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arm.setAttribute('class', 'to-arm'); arm.setAttribute('aria-hidden', 'true');
+      arm.innerHTML = `<defs><mask id="to-armM"><rect x="-1e4" y="-1e4" width="3e4" height="3e4" fill="#fff"/><path class="to-armP" d="${ARM_D}" fill="#000"/></mask></defs><rect x="-1e4" y="-1e4" width="3e4" height="3e4" fill="rgba(0,0,0,.42)" mask="url(#to-armM)"/><path class="to-armP" d="${ARM_D}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 7" vector-effect="non-scaling-stroke"/>`;
+      stage.after(arm);
+    }
+    armOn = true; layoutArm(); say(tx.frameHint);
+    const loop = () => { if (!alive || bgEl !== v) return; raf = requestAnimationFrame(loop); renderer.render(scene, cam) };
     loop();
+  }
+  /* outline in design units: wrist centre (55,120), 52 units across; the forearm runs off the bottom of the screen */
+  const ARM_D = 'M25 600L27 165C28 145 29 132 29 120C27 100 22 86 22 70C22 32 34 12 55 12C76 12 88 32 88 70C88 86 83 100 81 120C81 132 82 145 83 165L85 600Z';
+  function layoutArm() {
+    const a = wrap.querySelector('.to-arm'); if (!armOn || !a) return;
+    const u = Math.min(W * .36 / 52, H * .4 / 108, 4.6), cx = W / 2, cy = H * .5;
+    a.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    a.querySelectorAll('.to-armP').forEach(p => p.setAttribute('transform', `translate(${cx - 55 * u} ${cy - 120 * u}) scale(${u})`));
+    // the occluder (the wrist inside the strand) is exactly as wide as the outline's wrist
+    const tilt = .3, n = new T.Vector3(0, -Math.cos(tilt), Math.sin(tilt));
+    S.c.set(cx, -(cy + 6 * u), 0); S.n.copy(n); S.u.copy(new T.Vector3().crossVectors(n, new T.Vector3(0, 0, 1)).normalize());
+    S.k = 52 * u / (2 * occ.scale.x); S.ok = true; apply(S); renderer.render(scene, cam);
   }
 
   /* ---------- photo mode ---------- */
   async function startPhoto(file) {
     stream && stream.getTracks().forEach(t => t.stop()); stream = null; cancelAnimationFrame(raf);
-    stage.querySelector('video')?.remove(); wrap.querySelector('.to-frame')?.remove(); mirror = false; stage.classList.remove('mirror');
+    stage.querySelector('video')?.remove(); wrap.querySelector('.to-arm')?.remove(); armOn = false; mirror = false; stage.classList.remove('mirror');
     const img = document.createElement('img'); img.className = 'bg'; img.alt = '';
     img.src = URL.createObjectURL(file); await img.decode(); stage.querySelector('img.bg')?.remove(); stage.prepend(img);
     bgEl = img; srcW = img.naturalWidth; srcH = img.naturalHeight; resize();
