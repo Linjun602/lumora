@@ -1,4 +1,4 @@
-# Hello Stone · 你好石头
+# OMGem! · 噢！我的水晶！
 
 Crystal bead bracelet shop: design on a physics bead plate, community designs and AR try-on, in EN / DE / ZH.
 

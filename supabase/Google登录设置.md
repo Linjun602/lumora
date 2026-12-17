@@ -10,14 +10,14 @@
 
 1. 打开 https://console.cloud.google.com ，用你的 Google 账号登录。
 2. 点顶部的项目选择框，再点 **New project（新建项目）**。
-   - 名称填 `Hello Stone`，点 **Create**。
+   - 名称填 `OMGem!`，点 **Create**。
 3. 确认顶部已经切换到这个新项目。
 
-## 2. 设置同意页面（用户看到的「Hello Stone 想访问你的账号」）
+## 2. 设置同意页面（用户看到的「OMGem! 想访问你的账号」）
 
 1. 左侧菜单：**APIs & Services → OAuth consent screen**（新版界面叫 **Google Auth Platform → Branding**）。
 2. 按下面填写：
-   - **App name：** `Hello Stone`
+   - **App name：** `OMGem!`
    - **User support email：** 选你的邮箱
    - **Audience / User type：** 选 **External（外部）**
    - **Developer contact：** 你的邮箱
@@ -35,7 +35,7 @@
 
 1. 左侧菜单：**APIs & Services → Credentials**（新版叫 **Clients**），点 **Create credentials → OAuth client ID**。
 2. **Application type：** 选 **Web application**。
-3. **Name：** `Hello Stone website`
+3. **Name：** `OMGem! website`
 4. **Authorized JavaScript origins**，点 Add URI 添加：
    - `https://linjun602.github.io`
    - `http://localhost:8765`（本地测试用）

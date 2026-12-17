@@ -1,6 +1,6 @@
 ﻿# Build the supplier SKU sheet (Excel with a picture in every row) from catalog.csv and beads/.
 #   powershell -ExecutionPolicy Bypass -File .\tools\export_sku.ps1
-# Output: 采购\HelloStone_材料SKU表_<date>.xlsx  (the 采购 folder is git-ignored: internal, never published)
+# Output: 采购\OMGem_材料SKU表_<date>.xlsx  (the 采购 folder is git-ignored: internal, never published)
 param([int]$Thumb = 120)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -104,7 +104,7 @@ try {
   $cnt = $data | Group-Object Cat | ForEach-Object { "$($_.Name) $($_.Count) 个" }
   $srcCnt = $data | Group-Object Src | ForEach-Object { "$($_.Name) $($_.Count)" }
   $lines = @(
-    'Hello Stone / 你好石头 · 手串 DIY 材料 SKU 表',
+    'OMGem! / 噢！我的水晶！ · 手串 DIY 材料 SKU 表',
     ('生成日期：' + (Get-Date -Format 'yyyy-MM-dd') + '　材料 ' + $rows.Count + ' 种，SKU ' + $data.Count + ' 个（同一材料不同尺寸各算一个 SKU）'),
     ('分类：' + ($cnt -join '，')),
     '',
@@ -124,7 +124,7 @@ try {
   $ns.Columns(1).ColumnWidth = 110; $ns.Range('A:A').Font.Name = 'Microsoft YaHei'; $ns.Range('A:A').Font.Size = 11
   $ns.Cells(1, 1).Font.Size = 16; $ns.Cells(1, 1).Font.Bold = $true; $ns.Cells(13, 1).Font.Bold = $true
   $ws.Activate()
-  $out = Join-Path $outDir ('HelloStone_材料SKU表_' + (Get-Date -Format 'yyyyMMdd') + '.xlsx')
+  $out = Join-Path $outDir ('OMGem_材料SKU表_' + (Get-Date -Format 'yyyyMMdd') + '.xlsx')
   if (Test-Path $out) { Remove-Item $out }
   $wb.SaveAs($out, 51); $wb.Close($false)
   "saved $out ({0:N1} MB)" -f ((Get-Item $out).Length / 1MB)

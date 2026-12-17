@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hello Stone – design your bracelet</title>
+<title>OMGem! – design your bracelet</title>
 <meta name="claude:search" content="A crystal bead bracelet shop prototype in English, German and Chinese. Visitors toss and roll real-looking crystal, stone and charm beads on a ceramic plate with physics, string them into a bracelet sized to their wrist, save designs and add them to a cart. Bold condensed headlines, colour that shifts while scrolling, glass cards and category tiles. A bead designer, bracelet configurator or jewellery customiser.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -24,10 +24,11 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 section[hidden]{display:none!important}
 mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aboutgrid .card p{padding-right:.45em}/* room for a highlight that ends a line */
 .glass{background:var(--glass);border:1px solid rgba(255,255,255,.5);border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 50px -32px rgba(20,8,40,.5)}
 .mega,.giant,.title span{font-family:var(--script);font-weight:700;text-transform:none;letter-spacing:0}
 :lang(zh) .mega,:lang(zh) .giant,:lang(zh) .title span,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-synthesis:none;letter-spacing:.02em}
-.mega{font-size:clamp(68px,14vw,220px);line-height:.95}
+.mega{font-size:clamp(68px,14vw,220px);line-height:.95;white-space:pre-line}
 .giant{font-size:clamp(56px,11vw,170px);line-height:.95}
 .title{margin-bottom:34px}
 .title span{display:block;font-size:clamp(46px,7vw,100px);line-height:1.05}
@@ -52,7 +53,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 .badge:empty{display:none}
 .sidetab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:35;writing-mode:vertical-rl;text-orientation:upright;font:800 16px/1 var(--cond);letter-spacing:.12em;text-transform:none;padding:18px 12px;border-radius:0 16px 16px 0;background:var(--glass);border:1px solid rgba(255,255,255,.5);border-left:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-decoration:none;color:var(--ink)}
 .langpill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;gap:4px;padding:5px;border-radius:14px;background:var(--glass);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.langpill button,.langs button{border:0;background:none;min-width:44px;min-height:38px;border-radius:10px;font:700 16px/1 var(--cond)}
+.langpill button,.langs button{border:0;background:none;min-width:40px;min-height:38px;border-radius:10px;font:700 16px/1 var(--cond)}
 .langpill button.on{background:var(--ac);color:#fff}
 #scrim{position:fixed;inset:0;z-index:48;background:rgba(15,6,30,.2);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .35s}
 #scrim.on{opacity:1;pointer-events:auto}
@@ -65,7 +66,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 #menu nav a.on{color:#f4d35e}
 #menu nav a::after{content:"→";font-size:22px;opacity:.45}
 #menu .mlab{margin:auto 0 8px;font-size:13px;opacity:.7}
-.langs{display:flex;gap:6px}.langs button{background:rgba(255,255,255,.1);flex:1;color:#fbf6ff}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.langs button{background:rgba(255,255,255,.1);flex:1;color:#fbf6ff}
 .langs button.on{background:#fbf6ff;color:#24113f}
 /* reveal */
 .rv{opacity:0;transform:translateX(-70px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -363,16 +364,16 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 </style>
 </head>
 <body>
-<a class="brandmark" href="#home"><i></i><span data-i="brand">Hello Stone</span></a>
+<a class="brandmark" href="#home"><i></i><span data-i="brand">OMGem!</span></a>
 <a class="fab" id="cartBtn" href="#cart" data-ia="nav_cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><span class="badge" data-cartn></span></a>
 <button class="fab" id="musicBtn" data-music aria-pressed="false" aria-label="Play music"><svg class="nt" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <button class="fab" id="menuBtn" data-ia="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
 <a class="sidetab" href="#diy" data-i="side">Design</a>
-<div class="langpill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="zh">中</button></div>
+<div class="langpill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="zh">中</button><button data-lang="fr">FR</button><button data-lang="it">IT</button><button data-lang="es">ES</button></div>
 <button class="fab" id="topBtn" data-ia="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="scrim"></div>
 <aside id="menu" aria-label="Menu">
-  <div class="mtop"><i></i><span data-i="brand">Hello Stone</span><button id="menuX" data-ia="close" aria-label="Close">×</button></div>
+  <div class="mtop"><i></i><span data-i="brand">OMGem!</span><button id="menuX" data-ia="close" aria-label="Close">×</button></div>
   <nav>
     <a href="#home" data-v="home" data-i="nav_home">Home</a>
     <a href="#inspo" data-v="inspo" data-i="nav_inspo">Inspiration</a>
@@ -383,7 +384,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
   <div class="mlab" data-i="musicLab">Background music</div>
   <button class="mmusic" data-music aria-pressed="false"><svg class="nt" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>Play music</span></button>
   <div class="mlab" data-i="langLab" style="margin-top:14px">Language</div>
-  <div class="langs"><button data-lang="en">English</button><button data-lang="de">Deutsch</button><button data-lang="zh">中文</button></div>
+  <div class="langs"><button data-lang="en">English</button><button data-lang="de">Deutsch</button><button data-lang="zh">中文</button><button data-lang="fr">Français</button><button data-lang="it">Italiano</button><button data-lang="es">Español</button></div>
 </aside>
 
 <main>
@@ -391,7 +392,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
   <div class="hero" data-bg="#24113f" data-ink="#fbf6ff" data-ac="#8a5cd6">
     <div class="strips"></div>
     <div class="hero-fig" id="heroFig"></div>
-    <h1 class="mega rv r" data-i="brandMega">Hello Stone</h1>
+    <h1 class="mega rv r" data-i="brandMega">OMGem!</h1>
     <div class="hero-sub glass rv u">
       <h2 data-i="heroH">String your own light.</h2>
       <p data-i="heroP">Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.</p>
@@ -515,7 +516,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
       <div class="fline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="ships">Ships worldwide from our studio</span></div>
     </div>
   </div>
-  <div class="fnote"><span data-i="footNote">Natural stones vary – each piece is unique.</span><span>© Hello Stone</span></div>
+  <div class="fnote"><span data-i="footNote">Natural stones vary – each piece is unique.</span><span>© OMGem!</span></div>
 </div></footer>
 
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
@@ -524,11 +525,12 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <script src="config.js"></script>
+<script src="lang/fr.js"></script><script src="lang/it.js"></script><script src="lang/es.js"></script>
 <script>
 {
 /* ---- i18n ---- */
 const I18N={
-en:{docTitle:'Hello Stone – design your bracelet',brand:'Hello Stone',brandMega:'Hello Stone',side:'Design',menu:'Menu',close:'Close',top:'Back to top',musicOn:'Play music',musicOff:'Mute music',musicLab:'Background music',langLab:'Language',
+en:{docTitle:'OMGem! – design your bracelet',brand:'OMGem!',brandMega:'OMGem!',side:'Design',menu:'Menu',close:'Close',top:'Back to top',musicOn:'Play music',musicOff:'Mute music',musicLab:'Background music',langLab:'Language',
 nav_home:'Home',nav_inspo:'Inspiration',nav_diy:'Design yours',nav_cart:'Cart',nav_me:'Account',
 heroH:'String your own light.',heroP:'Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
 aboutW:'We string',aboutH:'every bead by hand.',aboutP1:'Choose from <mark>over 350 crystals, stones and charms</mark>, each one measured <mark>to the millimetre</mark>.',aboutP2:'Set your wrist size once and the plate tells you <mark>how many beads you still need</mark> – tight, loose or just right.',aboutP3:'Natural stones are never identical. <mark>Your bracelet is one of a kind.</mark>',
@@ -547,7 +549,7 @@ guideT:'How to design',guideL:['Set your wrist size – the plate tells you how 
 cartT:'Cart',cartS:'almost yours',cartEmpty:'Your cart is empty',goDesign:'Design one',innerApprox:'inner ≈ {v}',edit:'Edit',sub:'Items {a} · Shipping {s}',freeShip:'free',freeOver:'(free over {x})',total:'Total {x}',checkout:'Checkout',checkoutP:'This is a prototype – checkout and payment are not connected yet. At launch this can run on Shopify or Stripe.',okay:'OK',
 meT:'Account',meS:'your designs',savedT:'My saved designs',myWrist:'My wrist size',changeWrist:'Change',notSet:'Not set yet',ordersT:'My orders',ordersP:'No orders yet. Tracking appears here once payment is connected.',helpT:'Need help?',helpP:'Unsure about the size? Send us a screenshot of your design and we’ll check it.',load:'Load',noSaved:'No saved designs yet. Tap the save icon on the design page.',
 contactT:'Contact',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',ships:'Ships worldwide from our studio',footNote:'Natural stones vary – each piece is unique.'},
-de:{docTitle:'Hello Stone – gestalte dein Armband',brand:'Hello Stone',brandMega:'Hello Stone',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',musicOn:'Musik abspielen',musicOff:'Musik stummschalten',musicLab:'Hintergrundmusik',langLab:'Sprache',
+de:{docTitle:'OMGem! – gestalte dein Armband',brand:'OMGem!',brandMega:'OMGem!',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',musicOn:'Musik abspielen',musicOff:'Musik stummschalten',musicLab:'Hintergrundmusik',langLab:'Sprache',
 nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
 heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle, Natursteine und Anhänger auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
 aboutW:'Wir fädeln',aboutH:'jede Perle von Hand.',aboutP1:'Wähle aus <mark>über 350 Kristallen, Steinen und Anhängern</mark> – jede Perle <mark>millimetergenau</mark> vermessen.',aboutP2:'Gib einmal deinen Handgelenkumfang ein, und der Teller sagt dir, <mark>wie viele Perlen noch fehlen</mark> – eng, locker oder genau richtig.',aboutP3:'Natursteine gleichen sich nie. <mark>Dein Armband ist ein Unikat.</mark>',
@@ -566,7 +568,7 @@ guideT:'So gestaltest du',guideL:['Lege deinen Handgelenkumfang fest – der Tel
 cartT:'Warenkorb',cartS:'fast deins',cartEmpty:'Dein Warenkorb ist leer',goDesign:'Jetzt eins gestalten',innerApprox:'Innenweite ≈ {v}',edit:'Bearbeiten',sub:'Artikel {a} · Versand {s}',freeShip:'kostenlos',freeOver:'(kostenlos ab {x})',total:'Gesamt {x}',checkout:'Zur Kasse',checkoutP:'Dies ist ein Prototyp – Kasse und Zahlung sind noch nicht angebunden. Zum Start z. B. über Shopify oder Stripe.',okay:'OK',
 meT:'Mein Konto',meS:'deine Designs',savedT:'Meine gespeicherten Designs',myWrist:'Mein Handgelenk',changeWrist:'Ändern',notSet:'Noch nicht festgelegt',ordersT:'Meine Bestellungen',ordersP:'Noch keine Bestellungen. Die Sendungsverfolgung erscheint hier, sobald die Zahlung angebunden ist.',helpT:'Hilfe?',helpP:'Unsicher mit der Größe? Schick uns einen Screenshot deines Designs – wir prüfen es.',load:'Laden',noSaved:'Noch keine Designs gespeichert. Tippe auf der Gestalten-Seite auf Speichern.',
 contactT:'Kontakt',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',ships:'Weltweiter Versand aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
-zh:{docTitle:'你好石头 · 水晶手串定制',brand:'你好石头',brandMega:'你好石头',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',musicOn:'播放音乐',musicOff:'关闭音乐',musicLab:'背景音乐',langLab:'语言',
+zh:{docTitle:'噢！我的水晶！ · 水晶手串定制',brand:'噢！我的水晶！',brandMega:'噢！\n我的水晶！',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',musicOn:'播放音乐',musicOff:'关闭音乐',musicLab:'背景音乐',langLab:'语言',
 nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
 heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶、天然石和配饰，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
 aboutW:'我们',aboutH:'亲手串起每一颗。',aboutP1:'从 <mark>350 多种水晶、天然石和配饰</mark> 里挑选，每颗珠子都 <mark>精确到毫米</mark>。',aboutP2:'设好一次手围，托盘就会告诉你 <mark>还差几颗</mark>——偏紧、偏松还是刚好。',aboutP3:'天然石没有两颗一样。<mark>你的手串独一无二。</mark>',
@@ -585,7 +587,8 @@ guideT:'定制指南',guideL:['先设置手围，系统会提示还差几颗。'
 cartT:'购物车',cartS:'差一步就是你的',cartEmpty:'购物车是空的',goDesign:'去定制一条',innerApprox:'净手围约 {v}',edit:'再编辑',sub:'商品 {a} · 运费 {s}',freeShip:'包邮',freeOver:'（满 {x} 包邮）',total:'合计 {x}',checkout:'去结算',checkoutP:'这是独立站雏形，下单和支付流程还没有接入。正式上线时可以接 Shopify 或 Stripe。',okay:'好的',
 meT:'我的',meS:'你的设计',savedT:'我保存的设计',myWrist:'我的手围',changeWrist:'修改手围',notSet:'还没有设置',ordersT:'我的订单',ordersP:'还没有订单。接入支付后在这里查看物流。',helpT:'联系客服',helpP:'尺寸不确定？先把设计截图发给客服确认。',load:'载入编辑',noSaved:'还没有保存的设计。在 DIY 页点保存按钮即可存到这里。',
 contactT:'联系我们',shipping:'配送',returns:'退换',privacy:'隐私',imprint:'公司信息',ships:'工作室发货，全球配送',footNote:'天然石材每颗纹理不同，每一串都独一无二。'}};
-let lang='en';try{const s=localStorage.getItem('bead-lang'),n=(navigator.language||'').toLowerCase();lang=s||(n.startsWith('de')?'de':n.startsWith('zh')?'zh':'en')}catch(e){}
+let lang='en';try{const s=localStorage.getItem('bead-lang'),n=(navigator.language||'').toLowerCase();lang=s||(['de','zh','fr','it','es'].find(x=>n.startsWith(x))||'en')}catch(e){}
+const XL=window.OMG_LANG||{};for(const k in XL)I18N[k]={};/* filled below, once English is complete */
 if(!I18N[lang])lang='en';
 function t(k,o){let s=I18N[lang][k]??I18N.en[k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s}
 function tl(k){return I18N[lang][k]||I18N.en[k]}
@@ -663,21 +666,24 @@ acctT:'我的账号',acctP:'登录后可以发布设计、在所有设备上同�
 saved:'已保存',saveFail:'出错了，请重试',migrated:'已把本浏览器里的 {n} 个设计移到你的账号',anonUser:'社区用户',needName:'请先起个昵称',
 pubDupAny:'社区里已经有完全相同的设计。换几颗珠子，做出你自己的版本吧。',pubLogin:'登录后可以查看和发布你的设计。',photoPending:'实拍图审核中',photoRejected:'实拍图未通过审核，请重新上传。',photoSent:'实拍图已提交，我们会尽快审核',hiddenNote:'已被管理员隐藏',
 commLive:'设计和点赞对所有人可见。订单和晶币仍为预览。'});
+for(const k in XL){const o=structuredClone(I18N.en),u=XL[k].ui||{};for(const key in u){const ps=key.split('.');let c=o;for(let i=0;i<ps.length-1;i++)c=c[ps[i]];c[ps[ps.length-1]]=u[key]}Object.assign(I18N[k],o)}
 const SUBN={'白水晶':['Clear quartz','Bergkristall'],'粉水晶':['Rose quartz','Rosenquarz'],'紫水晶':['Amethyst','Amethyst'],'黄水晶':['Citrine','Citrin'],'茶水晶':['Smoky quartz','Rauchquarz'],'发晶':['Rutilated','Rutilquarz'],'幽灵':['Phantom','Phantom'],'月光石':['Moonstone','Mondstein'],'黑色系':['Black stones','Schwarze Steine'],'蓝色系':['Blue stones','Blaue Steine'],'红色系':['Red stones','Rote Steine'],'棕色系':['Brown stones','Braune Steine'],'绿色系':['Green stones','Grüne Steine'],'碧玺':['Tourmaline','Turmalin'],'白色系':['White stones','Weiße Steine'],'隔珠':['Spacers','Zwischenperlen'],'吊坠挂件':['Charms','Anhänger'],'珍珠':['Pearls','Perlen'],'随型':['Raw','Rohform'],'雕刻':['Carved','Geschnitzt'],'切面':['Faceted','Facettiert'],'木珠':['Wood beads','Holzperlen'],'菩提':['Bodhi','Bodhi'],'海蓝宝':['Aquamarine','Aquamarin'],'胶花':['Garden quartz','Gartenquarz'],'超七':['Super seven','Super Seven'],'其他':['More','Weitere'],'黄色系':['Yellow stones','Gelbe Steine'],'紫色系':['Purple stones','Violette Steine'],'隔环':['Spacer rings','Zwischenringe'],'隔片':['Spacer discs','Scheiben']};
 const TONEN={'白':['White','Weiß'],'粉':['Pink','Rosa'],'紫':['Purple','Lila'],'黄':['Yellow','Gelb'],'绿':['Green','Grün'],'蓝':['Blue','Blau'],'红':['Red','Rot'],'棕':['Brown','Braun'],'黑':['Black','Schwarz']};
 const DN={'薰衣草晨雾':['Lavender Mist','Lavendelnebel'],'粉晶月光':['Rose Moonlight','Rosen-Mondlicht'],'黑曜守护':['Midnight Obsidian','Mitternachts-Obsidian'],'金发晶招财':['Golden Hour','Goldene Stunde'],'海盐蓝调':['Sea Salt Blues','Meersalz-Blau'],'檀香禅意':['Sandalwood Calm','Sandelholz-Ruhe'],'草莓甜心':['Strawberry Sweetheart','Erdbeer-Herz'],'随型冰川':['Raw Glacier','Roher Gletscher']};
-const L3=(m,zh)=>lang==='zh'||!m?zh:m[lang==='en'?0:1];
-const nm=b=>lang==='zh'?b.n:lang==='en'?b.en:b.de,subN=s=>L3(SUBN[s],s),toneN=s=>L3(TONEN[s],s),dN=s=>L3(DN[s],s);
+const XM=k=>XL[lang]&&XL[lang][k]||{};
+const L3=(m,zh,x)=>lang==='zh'||!m?zh:lang==='en'?m[0]:lang==='de'?m[1]:(XM(x)[zh]||m[0]);
+const nm=b=>lang==='zh'?b.n:lang==='en'?b.en:lang==='de'?b.de:(XM('mat')[b.m||b.id]||b.en),subN=s=>L3(SUBN[s],s,'subn'),toneN=s=>L3(TONEN[s],s,'tone'),dN=s=>L3(DN[s],s,'dn');
+const COMMA=()=>lang!=='en'&&lang!=='zh';/* de, fr, it, es write 1,5 */
 const tagN=s=>s==='设计师款'?t('tagD'):t('tagC');
-const CUR={en:{r:.14,free:49,fee:6.9},de:{r:.13,free:45,fee:5.9},zh:{r:1,free:99,fee:8}};
-function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='de'?v.toFixed(2).replace('.',',')+'\u00a0€':'¥'+(Math.round(v*10)/10)}
+const CUR={en:{r:.14,free:49,fee:6.9},de:{r:.13,free:45,fee:5.9},zh:{r:1,free:99,fee:8}};for(const k in XL)CUR[k]=CUR.de;/* fr/it/es pay in euro like de */
+function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='zh'?'¥'+(Math.round(v*10)/10):v.toFixed(2).replace('.',',')+'\u00a0€'}
 function fmt(base){return fmtL(base*CUR[lang].r)}
 /* saved designs keep a number and a timestamp, and are named and dated in the language shown now */
 function savedName(d){if(d.k)return t('myDesign',{n:d.k});const m=/^(?:My design|Mein Design|我的设计) (\d+)$/.exec(d.n||'');return m?t('myDesign',{n:m[1]}):(d.n||'')}
-function savedDate(d){return d.at?new Date(d.at).toLocaleDateString({en:'en-US',de:'de-DE',zh:'zh-CN'}[lang]):(d.t||'')}
+function savedDate(d){return d.at?new Date(d.at).toLocaleDateString({en:'en-US',de:'de-DE',zh:'zh-CN'}[lang]||XL[lang].loc):(d.t||'')}
 /* German stone names are long compounds: give the browser a proper break point (Phantom-quarz, not Phantomqua-rz) */
 const HYRE=/([a-zäöüß]{3,})(quarz|stein|kristall|rutil|achat|jaspis|turmalin|perlmutt|perle|opal|granat|holz|anhänger|glas|auge|jade|obsidian|fluorit|amethyst|citrin|calcit|kugel|labradorit|aventurin|silber|gold|phantom|flocken|bogen|zeiten)/gi;const hyDe=s=>lang==='de'?s.replace(HYRE,'$1\u00ad$2').replace(HYRE,'$1\u00ad$2').replace(/ianisch/g,'ia\u00adnisch'):s;/* twice: a compound can hold two break points */
-function cmS(v){const d=x=>lang==='de'?x.toFixed(1).replace('.',','):x.toFixed(1);return d(v)+' cm'+(lang==='en'?' ('+d(v/2.54)+' in)':'')}
+function cmS(v){const d=x=>COMMA()?x.toFixed(1).replace('.',','):x.toFixed(1);return d(v)+' cm'+(lang==='en'?' ('+d(v/2.54)+' in)':'')}
 const brandFont=px=>lang==='zh'?`${px*1.05}px "ZCOOL KuaiLe",sans-serif`:`700 ${px*1.4}px "Dancing Script",cursive`;
 /* catalogue: generated from catalog.csv by tools/build_catalog.ps1 — do not edit by hand */
 /*MATS*/const MATS=[
@@ -1063,7 +1069,7 @@ document.getElementById('defs').innerHTML=LIST.map(b=>`<radialGradient id="g_${b
 
 const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
 const f=n=>n.toFixed(1);/* f is also used for SVG coordinates; fL is for text people read (German uses a decimal comma) */
-const fL=n=>lang==='de'?f(n).replace('.',','):f(n);
+const fL=n=>COMMA()?f(n).replace('.',','):f(n);
 const VEC=b=>['tassel','heart','bow','charm'].includes(b.fx);
 const CHARM={moon:'<path d="M3,-8 A8,8 0 1 0 3,8 A6.2,6.2 0 1 1 3,-8Z"/>',star:'<path d="M0,-8 L2.4,-2.5 8,-2.5 3.6,1 5.2,7 0,3.6 -5.2,7 -3.6,1 -8,-2.5 -2.4,-2.5Z"/>',
   clover:'<circle cx="0" cy="-3.6" r="3.6"/><circle cx="3.6" cy="0" r="3.6"/><circle cx="0" cy="3.6" r="3.6"/><circle cx="-3.6" cy="0" r="3.6"/><circle r="1.6" fill="#ffffff"/>',
@@ -1195,7 +1201,7 @@ function brandCols(){const k=st.strand.join(',');if(BRC.k===k)return BRC.cols;
   const fix=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h);if(!m)return h;const n=parseInt(m[1],16);let r=n>>16,g=n>>8&255,b=n&255;const L=(.299*r+.587*g+.114*b)/255;
     const mix=(q,tr,tg,tb)=>{r+=(tr-r)*q;g+=(tg-g)*q;b+=(tb-b)*q};if(L>.72)mix((L-.72)/.28*.75,150,145,160);else if(L<.22)mix(.25,120,110,130);return 'rgb('+(r|0)+','+(g|0)+','+(b|0)+')'};
   BRC={k,cols:order.map(fix)};return BRC.cols}
-function drawBrand(c){const cols=brandCols(),bt=t('brand'),sub=lang==='zh'?'Hello Stone':'';/* English and German plates show no Chinese */
+function drawBrand(c){const cols=brandCols(),bt=t('brand'),sub=lang==='zh'?'OMGem!':'';/* English and German plates show no Chinese */
   c.save();c.textAlign='center';c.textBaseline='middle';c.font=brandFont(24);let w=Math.max(60,c.measureText(bt).width);
   /* when the beads are strung, keep the name inside the ring's free space */
   let sc=1;if(st.closed&&st.strand.length){const md=Math.max(...st.strand.map(id=>B[id]?B[id].d:0)),inner=thrR-md/2*kCur-6;sc=Math.max(.35,Math.min(1,inner*1.7/w,inner/22))}
@@ -1318,7 +1324,7 @@ function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" 
   $('tones').innerHTML=`<span class="note">${t('tones')}</span>`+TONES.map(x=>`<button data-t="${x[0]}" title="${toneN(x[0])}" aria-label="${toneN(x[0])}" class="${x[0]===tone?'on':''}" style="background:${x[1]}"></button>`).join('')+(tone?`<button data-t="" class="ghost" style="width:auto;height:30px;min-height:0;padding:0 10px;box-shadow:none;font-size:13px">${t('clearF')}</button>`:'');
   const c=CATS.find(x=>x[0]===cat);$('subs').innerHTML=[['__use',t('inUse')],['',t('all')],...c[2].map(x=>[x,subN(x)])].map(x=>`<button data-s="${x[0]}" class="${x[0]===sub?'on':''}">${x[1]}</button>`).join('')}
 function renderGrid(){let items;
-  if(q){const k=q.toLowerCase();items=MLIST.filter(m=>[m.n,m.en,m.de,m.sub,subN(m.sub)].some(s=>s.toLowerCase().includes(k))).map(m=>B[m.cur])}
+  if(q){const k=q.toLowerCase();items=MLIST.filter(m=>[m.n,m.en,m.de,nm(m),m.sub,subN(m.sub)].some(s=>s.toLowerCase().includes(k))).map(m=>B[m.cur])}
   else if(sub==='__use')items=LIST.filter(b=>st.strand.includes(b.id));
   else items=MLIST.filter(m=>m.cat===cat&&(!sub||m.sub===sub)).map(m=>B[m.cur]);
   if(tone)items=items.filter(b=>b.tone===tone);
@@ -1669,7 +1675,7 @@ async function setMusic(on){
   else{bgmOn=false;musicUI();if(bgm)bgmVol(0,500,()=>{if(!bgmOn)bgm.pause()})}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-music]'))setMusic(!bgmOn)});
 document.addEventListener('visibilitychange',()=>{if(!bgm||!bgmOn)return;if(document.hidden)bgm.pause();else bgm.play().catch(()=>{})});/* language */
-function applyI18n(){document.documentElement.lang={en:'en',de:'de',zh:'zh-CN'}[lang];document.title=t('docTitle');
+function applyI18n(){document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=t('docTitle');
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   document.querySelectorAll('[data-ih]').forEach(el=>el.innerHTML=t(el.dataset.ih));
   document.querySelectorAll('[data-ip]').forEach(el=>el.placeholder=t(el.dataset.ip));
