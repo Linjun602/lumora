@@ -434,41 +434,42 @@ html.diyF body.v-diy .brandmark{color:#111}
 @media(max-width:900px){html.diyF #v-diy .panel{border-width:1px 0 0}}
 
 /* style G "Pop comic": yellow halftone, comic bursts, a speech-bubble price, red and blue with thick black outlines */
-/* look H – Black Forest: misty fir hills, a farmhouse by the lake; fir green, wood, cherry red, European serif type */
-html.diyH #v-diy{--ac:#2f4a3a;--price:#22302a;--deep:#22302a;--bf:Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif}
-html.diyH #v-diy::before{content:"";animation:none;background:url(bg/forest-wide.jpg?v=1) center/cover no-repeat,#e9e6da}
-html.diyH #v-diy::after{content:"";opacity:1!important;inset:-10% -10% 0;background:radial-gradient(40vmax 8vmax at 30% 58%,rgba(250,248,240,.55),transparent 70%),radial-gradient(48vmax 9vmax at 74% 50%,rgba(250,248,240,.45),transparent 70%);animation:zenmist 40s ease-in-out infinite alternate}
-@keyframes zenmist{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
-html.diyH #v-diy .diy{color:#22302a}
-html.diyH #v-diy .stat{background:rgba(250,248,240,.86);border:1px solid rgba(74,54,36,.28);border-radius:10px;padding:8px 14px;box-shadow:0 10px 30px -18px rgba(20,35,28,.55)}
-html.diyH #v-diy .stat .price{font:700 30px/1 var(--bf);letter-spacing:.01em;color:#22302a}
-html.diyH #v-diy .stat .note,html.diyH #v-diy .link,html.diyH #v-diy .net{color:#5d665f}
-html.diyH #v-diy .fitmsg,html.diyH #v-diy .fitmsg.ok{width:fit-content;color:#fff;background:#2f4a3a;font:italic 600 13px/1.3 var(--bf);padding:3px 10px;border-radius:999px;margin-top:8px}
-html.diyH #tray{filter:drop-shadow(0 30px 30px rgba(20,35,28,.3))}
-html.diyH #v-diy .ic,html.diyH #v-diy .chip{background:rgba(250,248,240,.9);border:1px solid rgba(74,54,36,.35);border-radius:12px;color:#22302a;box-shadow:0 4px 12px -6px rgba(20,35,28,.4)}
+/* look H – Stone Lab: realistic wet moss rock and stream photo, dark frosted glass, white type */
+html.diyH #v-diy{--ac:#e9efe9;--price:#fff;--deep:#fff;--gl:rgba(16,22,20,.55);--gb:rgba(255,255,255,.16)}
+html.diyH #v-diy::before{content:"";animation:none;background:linear-gradient(180deg,rgba(8,12,10,.35),rgba(8,12,10,0) 30%,rgba(8,12,10,.25)),url(bg/rock-wide.jpg?v=1) center/cover no-repeat,#0f1412}
+html.diyH #v-diy::after{content:none}
+html.diyH #v-diy .diy{color:#f2f5f2}
+html.diyH #v-diy .stat{background:var(--gl);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--gb);border-radius:14px;padding:8px 14px;box-shadow:0 14px 34px -18px rgba(0,0,0,.8)}
+html.diyH #v-diy .stat .price{font-weight:700;font-size:30px;line-height:1;color:#fff;letter-spacing:.01em}
+html.diyH #v-diy .stat .note,html.diyH #v-diy .link,html.diyH #v-diy .net{color:rgba(255,255,255,.72)}
+html.diyH #v-diy .fitmsg,html.diyH #v-diy .fitmsg.ok{width:fit-content;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-top:8px}
+html.diyH #tray{filter:drop-shadow(0 34px 34px rgba(0,0,0,.55))}
+html.diyH #v-diy .ic,html.diyH #v-diy .chip{background:var(--gl);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--gb);border-radius:14px;color:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.7)}
 html.diyH #v-diy .chip{border-radius:999px}
-html.diyH #v-diy .pill{background:#2f4a3a;color:#f7f3e8;border-radius:999px;font:700 15px/1 var(--bf);letter-spacing:.02em;box-shadow:0 8px 18px -10px rgba(20,35,28,.7)}
-html.diyH #v-diy .tools .pill{background:#8e2b2b}
-html.diyH #v-diy .panel{background:rgba(250,248,240,.94);border:1px solid rgba(74,54,36,.2);border-radius:14px;box-shadow:0 24px 60px -30px rgba(20,35,28,.6)}
-html.diyH #v-diy .search input{border-radius:999px;border:1px solid rgba(74,54,36,.28);background:#fff}
-html.diyH #v-diy .cats{border-color:rgba(74,54,36,.2)}
-html.diyH #v-diy .cats button{font:700 15px/1 var(--bf);color:#8a8f86}
-html.diyH #v-diy .cats button.on{color:#22302a;border-color:#2f4a3a}
-html.diyH #v-diy .tones{border-color:rgba(74,54,36,.12)}
-html.diyH #v-diy .tones button.on{box-shadow:0 0 0 2px #faf8f0,0 0 0 3px #2f4a3a}
-html.diyH #v-diy .subs{background:rgba(233,230,218,.6);border-right:1px solid rgba(74,54,36,.12)}
-html.diyH #v-diy .subs button{color:#5d665f}
-html.diyH #v-diy .subs button.on{background:#faf8f0;color:#22302a;border-color:#2f4a3a;font-weight:700}
-html.diyH #v-diy .item{border:1px solid rgba(74,54,36,.14);border-radius:12px;background:#fffdf7}
-html.diyH #v-diy .item.used{background:#eef2ea;outline:1.5px solid #2f4a3a;outline-offset:-1px}
-html.diyH #v-diy .item b{font-family:var(--bf);font-weight:700}
-html.diyH #v-diy .item small,html.diyH #v-diy .item .use{color:#6c7269}
-html.diyH #v-diy .item .sz button{border-color:rgba(74,54,36,.3)}
-html.diyH #v-diy .item .sz button.on{background:#2f4a3a;border-color:#2f4a3a;color:#fff}
-html.diyH #v-diy .item .pm,html.diyH #v-diy .item .pm button+button{border-color:rgba(74,54,36,.15)}
-html.diyH body.v-diy .brandmark{color:#fff;text-shadow:0 1px 10px rgba(20,35,28,.6)}
-html.diyH body.v-diy #menuBtn{background:#2f4a3a}html.diyH body.v-diy #cartBtn,html.diyH body.v-diy #musicBtn{background:rgba(47,74,58,.6)}
-@media(max-width:900px){html.diyH #v-diy::before{background:url(bg/forest-tall.jpg?v=1) center top/cover no-repeat,#e9e6da}html.diyH #v-diy .stat{margin-right:104px;padding:6px 12px}html.diyH #v-diy .stat .price{font-size:25px}html.diyH #v-diy .panel{border-radius:18px 18px 0 0;border-width:1px 0 0}}
+html.diyH #v-diy .pill{background:#f6f4ef;color:#111;border-radius:12px;font-weight:700;font-size:15px;letter-spacing:.04em;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+html.diyH #v-diy .panel{background:rgba(14,19,17,.62);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border:1px solid var(--gb);border-radius:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.9);color:#f2f5f2}
+html.diyH #v-diy .search input{border-radius:12px;border:1px solid var(--gb);background:rgba(255,255,255,.08);color:#fff}
+html.diyH #v-diy .search input::placeholder{color:rgba(255,255,255,.5)}
+html.diyH #v-diy .cats{border-color:rgba(255,255,255,.12)}
+html.diyH #v-diy .cats button{color:rgba(255,255,255,.5);font-weight:700}
+html.diyH #v-diy .cats button.on{color:#fff;border-color:#fff}
+html.diyH #v-diy .tones{border-color:rgba(255,255,255,.1)}
+html.diyH #v-diy .tones,html.diyH #v-diy .tones span{color:rgba(255,255,255,.7)}
+html.diyH #v-diy .tones button.on{box-shadow:0 0 0 2px #151b18,0 0 0 3px #fff}
+html.diyH #v-diy .subs{background:rgba(0,0,0,.22);border-right:1px solid rgba(255,255,255,.08)}
+html.diyH #v-diy .subs button{color:rgba(255,255,255,.62);background:transparent}
+html.diyH #v-diy .subs button.on{background:rgba(255,255,255,.1);color:#fff;border-color:#fff;font-weight:700}
+html.diyH #v-diy .item{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.06);color:#fff}
+html.diyH #v-diy .item.used{background:rgba(255,255,255,.14);outline:1.5px solid rgba(255,255,255,.75);outline-offset:-1px}
+html.diyH #v-diy .item b{color:#fff;font-weight:700}
+html.diyH #v-diy .item small,html.diyH #v-diy .item .use{color:rgba(255,255,255,.6)}
+html.diyH #v-diy .item .sz button{border-color:rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.8)}
+html.diyH #v-diy .item .sz button.on{background:#fff;border-color:#fff;color:#111}
+html.diyH #v-diy .item .pm,html.diyH #v-diy .item .pm button+button{border-color:rgba(255,255,255,.1)}
+html.diyH #v-diy .item .pm button{color:#fff;background:transparent}
+html.diyH body.v-diy .brandmark{color:#fff!important;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+html.diyH body.v-diy #menuBtn{background:rgba(255,255,255,.92);color:#111}html.diyH body.v-diy #cartBtn,html.diyH body.v-diy #musicBtn{background:rgba(16,22,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
+@media(max-width:900px){html.diyH #v-diy::before{background:linear-gradient(180deg,rgba(8,12,10,.3),rgba(8,12,10,0) 25%),url(bg/rock-tall.jpg?v=1) center/cover no-repeat,#0f1412}html.diyH #v-diy .stat{margin-right:104px;padding:6px 12px}html.diyH #v-diy .stat .price{font-size:25px}html.diyH #v-diy .panel{border-radius:20px 20px 0 0;border-width:1px 0 0}}
 html.diyH #v-diy .stat{flex-wrap:nowrap;align-items:center}html.diyH #v-diy .stat .net{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}html.diyG #v-diy{--ac:#e0262b;--deep:#111}
 html.diyG #v-diy::before{content:"";animation:none;background:radial-gradient(rgba(224,38,43,.3) 26%,transparent 28%) 0 0/16px 16px,radial-gradient(70vmax 55vmax at 40% 45%,#fff27a,#ffd92e 75%)}
 html.diyG #v-diy::after{opacity:1!important;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='1069.3,265 1003.4,278 1048,328.2 983,311.5 1001.3,376 950.1,332.7 938.6,398.8 911.2,337.6 872.2,392.2 874.1,325.1 815.2,357.4 846.1,297.7 779,301.3 832.7,260.9 770.7,235 836.6,222 792,171.8 857,188.5 838.7,124 889.9,167.3 901.4,101.2 928.8,162.4 967.8,107.8 965.9,174.9 1024.8,142.6 993.9,202.3 1061,198.7 1007.3,239.1' fill='%232f6bff' stroke='%23111' stroke-width='8' stroke-linejoin='round'/%3E%3Ctext x='920' y='272' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='64' fill='%23ffe14d' stroke='%23111' stroke-width='5' paint-order='stroke' transform='rotate(-10 920 250)'%3EWOW!%3C/text%3E%3Cpolygon points='233.3,944.3 165.4,945.4 196.3,1005.8 135.7,975.2 134.9,1043.1 95.5,987.8 63.3,1047.6 54.1,980.3 -2.3,1018.3 20.8,954.4 -46.7,961.8 3.5,916 -59.7,891.3 5.9,874 -38.5,822.7 27.6,837.9 12.1,771.8 63.6,816 80.6,750.3 105.7,813.4 151.3,763.1 144.1,830.6 207.9,807.2 170.2,863.7 237.5,872.7 177.9,905.1' fill='%23e0262b' stroke='%23111' stroke-width='8' stroke-linejoin='round'/%3E%3Ctext x='90' y='922' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='62' fill='%23fff' stroke='%23111' stroke-width='5' paint-order='stroke' transform='rotate(8 90 900)'%3EPOP!%3C/text%3E%3Cpolygon points='980,900 949.9,913 966.6,941.1 934.7,934 931.6,966.6 910,942 888.4,966.6 885.3,934 853.4,941.1 870.1,913 840,900 870.1,887 853.4,858.9 885.3,866 888.4,833.4 910,858 931.6,833.4 934.7,866 966.6,858.9 949.9,887' fill='%23fff' stroke='%23111' stroke-width='7' stroke-linejoin='round'/%3E%3Cpolygon points='123.9,440.9 98.1,447.2 104.3,473 80.5,461.3 68.6,485 57.9,460.7 33.6,471.2 41,445.8 15.6,438.2 37.7,423.4 23.1,401.3 49.4,404.2 52.5,377.9 70.8,397 90.1,378.8 91.8,405.3 118.3,403.7 102.6,425.1' fill='%23ff7ac8' stroke='%23111' stroke-width='7' stroke-linejoin='round'/%3E%3Cg stroke='%23111' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M760 160l-40 50M800 190l-30 40'/%3E%3Cpath d='M360 960l50-70M300 930l40-55M410 985l45-60'/%3E%3C/g%3E%3C/svg%3E") 50% 50%/cover no-repeat;-webkit-mask:none;mask:none}
@@ -1285,30 +1286,32 @@ const circ=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2)};
 const SHADOW=mkC(64,(g,w)=>{const r=g.createRadialGradient(32,32,6,32,32,32);r.addColorStop(0,'rgba(70,52,34,.42)');r.addColorStop(1,'rgba(70,52,34,0)');g.fillStyle=r;g.fillRect(0,0,w,w)});
 const SHADE=mkC(128,g=>{let r=g.createRadialGradient(64,64,42,64,64,64);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(20,10,0,.17)');g.fillStyle=r;circ(g,64,64,64);g.fill();
   r=g.createRadialGradient(44,38,0,44,38,30);r.addColorStop(0,'rgba(255,255,255,.42)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;circ(g,64,64,64);g.fill()});
-function buildPlate(px){PLATE=mkC(px,g=>{g.scale(px/400,px/400);
+function buildPlate(px){const dk=document.documentElement.classList.contains('diyH');/* look H: dark slate plate */
+  const P=dk?{sh:'20,24,22',base:'#2a2f2d',lip:['#6a706c','#3a403d','#151917'],wall:['#121514','#262b29','#4a504c'],fl:['#343a37','#2a2f2c','#1c201e'],sp:[150,155,150],gl:.28,hi:.35,br:['rgba(0,0,0,.35)','rgba(255,255,255,.16)']}:{sh:'40,26,14',base:'#e9e3d8',lip:['#fffefb','#f0ebe3','#c9c0b1'],wall:['#bdb3a3','#ddd6ca','#fbf8f3'],fl:['#f8f5f0','#efe9e0','#ddd5c8'],sp:[110,90,70],gl:.85,hi:.95,br:['rgba(255,255,255,.8)','rgba(165,150,130,.32)']};
+  PLATE=mkC(px,g=>{g.scale(px/400,px/400);
   /* light comes from the top-left. Layers: cast shadow → outer lip (bevel) → sloped inner wall → floor with rim shadow */
   const OR=197,WR=PR+9;
   /* cast shadow on the table, offset down-right, plus a tight contact shadow */
-  let r=g.createRadialGradient(209,214,170,209,214,203);r.addColorStop(0,'rgba(40,26,14,.42)');r.addColorStop(1,'rgba(40,26,14,0)');g.fillStyle=r;g.fillRect(0,0,400,400);
-  g.save();g.shadowColor='rgba(40,26,14,.35)';g.shadowBlur=6;g.shadowOffsetX=2;g.shadowOffsetY=4;g.fillStyle='#e9e3d8';circ(g,200,200,OR);g.fill();g.restore();
+  let r=g.createRadialGradient(209,214,170,209,214,203);r.addColorStop(0,'rgba('+P.sh+',.42)');r.addColorStop(1,'rgba('+P.sh+',0)');g.fillStyle=r;g.fillRect(0,0,400,400);
+  g.save();g.shadowColor='rgba('+P.sh+',.35)';g.shadowBlur=6;g.shadowOffsetX=2;g.shadowOffsetY=4;g.fillStyle=P.base;circ(g,200,200,OR);g.fill();g.restore();
   /* outer lip: bright top-left, darker bottom-right */
-  r=g.createLinearGradient(60,50,340,360);r.addColorStop(0,'#fffefb');r.addColorStop(.45,'#f0ebe3');r.addColorStop(1,'#c9c0b1');g.fillStyle=r;circ(g,200,200,OR);g.fill();
+  r=g.createLinearGradient(60,50,340,360);r.addColorStop(0,P.lip[0]);r.addColorStop(.45,P.lip[1]);r.addColorStop(1,P.lip[2]);g.fillStyle=r;circ(g,200,200,OR);g.fill();
   /* inner wall sloping down to the floor: in shadow at top-left, lit at bottom-right (we look into a bowl) */
-  r=g.createLinearGradient(70,60,330,340);r.addColorStop(0,'#bdb3a3');r.addColorStop(.5,'#ddd6ca');r.addColorStop(1,'#fbf8f3');g.fillStyle=r;circ(g,200,200,WR);g.fill();
+  r=g.createLinearGradient(70,60,330,340);r.addColorStop(0,P.wall[0]);r.addColorStop(.5,P.wall[1]);r.addColorStop(1,P.wall[2]);g.fillStyle=r;circ(g,200,200,WR);g.fill();
   /* floor */
-  r=g.createRadialGradient(188,184,10,200,200,PR);r.addColorStop(0,'#f8f5f0');r.addColorStop(.7,'#efe9e0');r.addColorStop(1,'#ddd5c8');g.fillStyle=r;circ(g,200,200,PR);g.fill();
+  r=g.createRadialGradient(188,184,10,200,200,PR);r.addColorStop(0,P.fl[0]);r.addColorStop(.7,P.fl[1]);r.addColorStop(1,P.fl[2]);g.fillStyle=r;circ(g,200,200,PR);g.fill();
   /* rim casts a soft shadow onto the top-left of the floor */
   g.save();circ(g,200,200,PR);g.clip();g.shadowColor='rgba(55,38,22,.42)';g.shadowBlur=26;g.shadowOffsetX=9;g.shadowOffsetY=13;g.strokeStyle='#000';g.lineWidth=44;circ(g,200,200,PR+22);g.stroke();g.restore();
   /* ceramic speckle */
-  const R=rnd(77);for(let i=0;i<760;i++){const a=R()*6.283,q=Math.sqrt(R())*OR;g.fillStyle=`rgba(${110+R()*40|0},${90+R()*30|0},${70+R()*20|0},${.08+R()*.22})`;circ(g,200+Math.cos(a)*q,200+Math.sin(a)*q,.25+R()*.7);g.fill()}
+  const R=rnd(77);for(let i=0;i<760;i++){const a=R()*6.283,q=Math.sqrt(R())*OR;g.fillStyle=`rgba(${P.sp[0]+R()*40|0},${P.sp[1]+R()*30|0},${P.sp[2]+R()*20|0},${.08+R()*.22})`;circ(g,200+Math.cos(a)*q,200+Math.sin(a)*q,.25+R()*.7);g.fill()}
   /* glaze gloss on the lip */
-  g.save();circ(g,200,200,OR);circ(g,200,200,WR);g.clip('evenodd');r=g.createRadialGradient(100,85,0,100,85,180);r.addColorStop(0,'rgba(255,255,255,.85)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,400,400);g.restore();
+  g.save();circ(g,200,200,OR);circ(g,200,200,WR);g.clip('evenodd');r=g.createRadialGradient(100,85,0,100,85,180);r.addColorStop(0,'rgba(255,255,255,'+P.gl+')');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,400,400);g.restore();
   /* bevel lines: lip edge highlight top-left, shade bottom-right; crisp edge where wall meets floor */
   const arc=(rad,a0,a1,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.arc(200,200,rad,a0,a1);g.stroke()};
-  arc(OR-1,Math.PI*.75,Math.PI*1.75,'rgba(255,255,255,.95)',1.6);arc(OR-.5,-Math.PI*.25,Math.PI*.75,'rgba(110,92,70,.35)',1.2);
+  arc(OR-1,Math.PI*.75,Math.PI*1.75,'rgba(255,255,255,'+P.hi+')',1.6);arc(OR-.5,-Math.PI*.25,Math.PI*.75,'rgba(110,92,70,.35)',1.2);
   arc(WR+.6,-Math.PI*.25,Math.PI*.75,'rgba(255,255,255,.9)',1.4);arc(WR+.6,Math.PI*.75,Math.PI*1.75,'rgba(120,100,78,.35)',1.2);
   arc(PR,0,Math.PI*2,'rgba(120,102,80,.22)',1);
-  const bt=t('brand');g.font=brandFont(24);g.textAlign='center';g.fillStyle='rgba(255,255,255,.8)';g.fillText(bt,200.8,238.8);g.fillStyle='rgba(165,150,130,.32)';g.fillText(bt,200,238)})}
+  const bt=t('brand');g.font=brandFont(24);g.textAlign='center';g.fillStyle=P.br[0];g.fillText(bt,200.8,238.8);g.fillStyle=P.br[1];g.fillText(bt,200,238)})}
 function sprite(id){const b=B[id],key=b.img||'svg';let s=SPR[id];if(s&&s.key===key)return s;const im=new Image();
   if(b.img&&!VEC(b)){im.src=b.img;s={key,im,h:1,photo:b.fx!=='nugget'&&!b.r3&&b.cat!=='acc'&&b.cat!=='free',flat:b.cat==='acc'||b.cat==='free'}}
   else{const H=['tassel','heart','charm'].includes(b.fx)?10:b.fx==='bow'?1.7:1.15,R=20,px=Math.round(H*R*8);
@@ -1748,7 +1751,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 document.fonts&&document.fonts.ready.then(()=>{PLATE=null;kick()});
 /* design page look: A = pastel gem field, B = sunset pop, C = neon night, D = doodle notebook, E = holo Y2K, F = gallery, G = pop comic (temporary switch while choosing) */
 {const q=new URLSearchParams(location.search).get('style');let s=q||(()=>{try{return localStorage.getItem('hs-diy-style')}catch(e){}})()||'a';
- const set=v=>{s=v&&v.length===1&&'abcdefgh'.includes(v)?v:'a';for(const k of 'BCDEFGH')document.documentElement.classList.toggle('diy'+k,s===k.toLowerCase());document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===s));try{localStorage.setItem('hs-diy-style',s)}catch(e){}};
+ const set=v=>{s=v&&v.length===1&&'abcdefgh'.includes(v)?v:'a';for(const k of 'BCDEFGH')document.documentElement.classList.toggle('diy'+k,s===k.toLowerCase());document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===s));try{localStorage.setItem('hs-diy-style',s)}catch(e){};try{PLATE=null;kick()}catch(e){}};
  document.querySelector('.stylesw').onclick=e=>{const b=e.target.closest('[data-sty]');if(!b)return;const L='abcdefgh';set(b.dataset.sty===s&&matchMedia('(max-width:900px)').matches?L[(L.indexOf(s)+1)%L.length]:b.dataset.sty)};   /* on phones only the current letter shows: tap it for the next look */set(s)}
 
 /* router */
