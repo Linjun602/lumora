@@ -41,7 +41,7 @@ function New-Swatch([string]$colours, [string]$dst) {
 }
 
 $code = @{ '水晶' = 'CR'; '天然石' = 'ST'; '配饰' = 'AC'; '随型' = 'FR'; '文玩' = 'WD' }
-$srcName = @{ '有' = '实拍图'; 'mp' = '参考截图'; '矢量' = '示意图' }
+$srcName = @{ '有' = '实拍图'; 'mp' = '参考截图'; 'lgs' = '灵感石同款渲染'; '矢量' = '示意图' }
 $data = New-Object System.Collections.Generic.List[object]
 $n = 0
 foreach ($r in $rows) {
@@ -49,7 +49,7 @@ foreach ($r in $rows) {
   foreach ($s in $sizes) {
     $n++
     $sz = if ($s -match '^\d+$') { '{0:00}' -f [int]$s } else { $s.Replace('.', 'P') }
-    $sku = 'HS-{0}-{1}-{2}' -f $code[$r.category], $r.id.ToUpper(), $sz
+    $sku = 'OMG-{0}-{1}-{2}' -f $code[$r.category], $r.id.ToUpper(), $sz
     # same picture rule as the site: a size-specific photo first, then the material's own
     $pic = @("$($r.id)$s", "$($r.id)_$s", $r.id) | Where-Object { $files -contains $_ } | Select-Object -First 1
     if (-not $pic) { $pic = $files | Where-Object { $_ -match ('^' + [regex]::Escape($r.id) + '(_?\d+)$') } | Select-Object -First 1 }
@@ -113,6 +113,7 @@ try {
     '',
     ('图片来源（' + ($srcCnt -join '，') + '）：'),
     '　实拍图 / 参考截图：可直接作为找货参考。',
+    '　灵感石同款渲染：按灵感石小程序商品图 1:1 重新渲染的高清图，品名和价格与灵感石一致，可按灵感石货号配货。',
     '　AI效果图：电脑生成的外观示意，颜色和纹理仅供参考，请按品名和描述找货。',
     '　示意色块：暂无图片，只表示大致颜色。',
     '',
