@@ -40,6 +40,10 @@ const CSS = `
 .to-snap{width:68px;height:68px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.35);cursor:pointer}
 .to-wrap label{display:flex;align-items:center;gap:8px;font-size:13px}
 .to-wrap input[type=range]{width:140px;accent-color:#f4d35e}
+.to-frame{position:absolute;left:50%;top:45%;width:min(82vw,560px);height:min(34vh,300px);transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.9);border-radius:30px;box-shadow:0 0 0 200vmax rgba(0,0,0,.38);pointer-events:none;transition:border-color .25s,box-shadow .25s}
+.to-frame.ok{border:3px solid #7ee8c7;box-shadow:0 0 0 200vmax rgba(0,0,0,.12),0 0 26px rgba(126,232,199,.65)}
+.to-frame span{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.5)}
+.to-frame.ok span{background:#7ee8c7;color:#0d3b30}
 .to-shot{position:absolute;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .to-shot img{max-width:100%;max-height:70vh;border-radius:14px}
 `;
@@ -145,7 +149,13 @@ export async function openTryOn(opts) {
     mirror = facing === 'user'; stage.classList.toggle('mirror', mirror);
     say(tx.loadingAi);
     let det; try { det = await detector('VIDEO') } catch (e) { say(tx.aiFail); return }
-    say(tx.showWrist);
+    // the bracelet is only worn while the wrist is inside the centre frame
+    let frame = wrap.querySelector('.to-frame');
+    if (!frame) { frame = document.createElement('div'); frame.className = 'to-frame'; frame.innerHTML = '<span></span>'; stage.after(frame) }
+    const lab = frame.firstChild; let inF = false;
+    const setF = ok => { inF = ok; frame.classList.toggle('ok', ok); lab.textContent = ok ? tx.frameOk : tx.frameHint; ring.visible = ok && S.ok };
+    const inside = (x, y, pad) => { const f = frame.getBoundingClientRect(), s = stage.getBoundingClientRect(), fx = f.left - s.left, fy = f.top - s.top; return x > fx - pad && x < fx + f.width + pad && y > fy - pad && y < fy + f.height + pad };
+    setF(false); say('');
     let last = -1, lost = 0;
     const loop = () => {
       if (!alive || bgEl !== v) return;
@@ -153,8 +163,8 @@ export async function openTryOn(opts) {
       if (v.readyState >= 2 && v.currentTime !== last) {
         last = v.currentTime; srcW = v.videoWidth; srcH = v.videoHeight;
         const r = det.detectForVideo(v, performance.now());
-        if (r.landmarks && r.landmarks.length) { fromHand(r.landmarks[0], true); lost = 0; say('') }
-        else if (++lost > 12) { ring.visible = false; S.ok = false; say(tx.showWrist) }
+        if (r.landmarks && r.landmarks.length) { fromHand(r.landmarks[0], true); lost = 0; setF(inside(S.c.x, -S.c.y, inF ? 14 : -4)) }
+        else if (++lost > 12) { S.ok = false; setF(false) }
       }
       renderer.render(scene, cam);
     };
@@ -164,7 +174,7 @@ export async function openTryOn(opts) {
   /* ---------- photo mode ---------- */
   async function startPhoto(file) {
     stream && stream.getTracks().forEach(t => t.stop()); stream = null; cancelAnimationFrame(raf);
-    stage.querySelector('video')?.remove(); mirror = false; stage.classList.remove('mirror');
+    stage.querySelector('video')?.remove(); wrap.querySelector('.to-frame')?.remove(); mirror = false; stage.classList.remove('mirror');
     const img = document.createElement('img'); img.className = 'bg'; img.alt = '';
     img.src = URL.createObjectURL(file); await img.decode(); stage.querySelector('img.bg')?.remove(); stage.prepend(img);
     bgEl = img; srcW = img.naturalWidth; srcH = img.naturalHeight; resize();
