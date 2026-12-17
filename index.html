@@ -191,6 +191,7 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#fbf6ff}
 .tones{display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #e3d9ee}
 .tones button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d8cde6;padding:0}
 .tones button.on{box-shadow:0 0 0 2px #24113f}
+.tones.sizes button{width:auto;min-width:38px;height:28px;border-radius:14px;padding:0 9px;font:600 12px/1 inherit;background:#fff;color:#24113f;box-shadow:0 0 0 1px #d8cde6;white-space:nowrap}.tones.sizes button.on{background:#24113f;color:#fff;box-shadow:none}#v-diy .tones.sizes button{width:auto;height:26px}#v-diy .tones.sizes button.on{box-shadow:none}#v-diy .tones.sizes{border-top:0;padding-top:0}
 .tones .note{margin-right:4px}
 .cat-body{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:420px}
 .subs{background:rgba(255,255,255,.35);display:flex;flex-direction:column}
@@ -473,7 +474,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
       <button class="handle" id="handle" data-ia="sheetAria" aria-label="Open or close materials"><i></i><span id="handleTxt"></span></button>
       <div class="search"><input id="q" type="search" data-ip="searchPh" placeholder="Moonstone / Rose quartz…" autocomplete="off"><button class="pill" id="addCart" data-i="addCart">Add to cart</button></div>
       <div class="cats" id="cats"></div>
-      <div class="tones" id="tones"></div>
+      <div class="tones" id="tones"></div><div class="tones sizes" id="sizes"></div>
       <div class="cat-body"><div class="subs" id="subs"></div><div class="grid" id="grid"></div></div>
     </div>
   </div>
@@ -541,7 +542,7 @@ galT:'This week',galS:'hand-picked designs',inspoT:'Inspiration',inspoS:'string 
 netPending:'Suggested inner size: –',net:'Suggested inner size: {v}',guide:'Guide',wristUnset:'Set wrist size',wrist:'Wrist {v}',
 fitNeed:'Set your wrist size and we’ll tell you how many beads you need',fitTight:'A bit tight – add about {n} more',fitLoose:'A bit loose – remove about {n}',fitOk:'Perfect fit – one finger of ease',
 selected:'Selected: {n}',mvL:'← Earlier',mvR:'Later →',remove:'Remove',cancel:'Cancel',strIt:'String it',scatter:'Scatter',blind:'Surprise mix',undo:'Undo',clear:'Clear',saveD:'Save design',
-sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone, agate…',wristShort:'Size',addCart:'Add to cart',tones:'Colour',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
+sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone, agate…',wristShort:'Size',addCart:'Add to cart',tones:'Colour',sizeF:'Size mm',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
 emptyUse:'No beads on the plate yet',emptyFind:'Nothing found',trayEmpty:'Add your first bead',trayAria:'Bead plate – drag, throw and string beads',
 removed:'Bead removed',noUndo:'Nothing to undo',cleared:'Cleared – tap undo to restore',need8:'Add a few more – at least 8 beads to string',emptyTray:'The plate is empty',saved:'Saved to your account',myDesign:'My design {n}',blindGot:'Surprise mix: {t} tones',order8:'At least 8 beads to order',addedCart:'Added to cart',custom:'Custom bracelet',loaded:'Loaded “{n}” – keep editing',
 wristT:'Wrist size',wristP:'Wrap a soft tape just below the wrist bone. The reading is your wrist size – no need to add ease.',ok:'Confirm',clrSet:'Clear',
@@ -560,7 +561,7 @@ galT:'Diese Woche',galS:'ausgewählte Designs',inspoT:'Inspiration',inspoS:'fäd
 netPending:'Empfohlene Innenweite: –',net:'Empfohlene Innenweite: {v}',guide:'Anleitung',wristUnset:'Handgelenk festlegen',wrist:'Handgelenk {v}',
 fitNeed:'Lege dein Handgelenk fest – wir sagen dir, wie viele Perlen fehlen',fitTight:'Etwas eng – noch etwa {n} hinzufügen',fitLoose:'Etwas locker – etwa {n} entfernen',fitOk:'Passt perfekt – ein Finger Spielraum',
 selected:'Ausgewählt: {n}',mvL:'← Nach vorn',mvR:'Nach hinten →',remove:'Entfernen',cancel:'Abbrechen',strIt:'Auffädeln',scatter:'Verstreuen',blind:'Überraschungsmix',undo:'Rückgängig',clear:'Leeren',saveD:'Design speichern',
-sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Achat, Jade…',wristShort:'Größe',addCart:'In den Warenkorb',tones:'Farbe',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
+sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Achat, Jade…',wristShort:'Größe',addCart:'In den Warenkorb',tones:'Farbe',sizeF:'Größe mm',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
 emptyUse:'Noch keine Perlen auf dem Teller',emptyFind:'Nichts gefunden',trayEmpty:'Füge deine erste Perle hinzu',trayAria:'Perlenteller – Perlen ziehen, werfen und auffädeln',
 removed:'Perle entfernt',noUndo:'Nichts zum Rückgängigmachen',cleared:'Geleert – mit Rückgängig wiederherstellen',need8:'Noch ein paar mehr – mindestens 8 Perlen zum Auffädeln',emptyTray:'Der Teller ist leer',saved:'In deinem Konto gespeichert',myDesign:'Mein Design {n}',blindGot:'Überraschungsmix: {t}',order8:'Mindestens 8 Perlen zum Bestellen',addedCart:'In den Warenkorb gelegt',custom:'Individuelles Armband',loaded:'„{n}“ geladen – weiter bearbeiten',
 wristT:'Handgelenkumfang',wristP:'Lege ein weiches Maßband direkt unter dem Handgelenkknochen an. Der Wert ist dein Umfang – ohne Zugabe.',ok:'Bestätigen',clrSet:'Zurücksetzen',
@@ -579,7 +580,7 @@ galT:'本周灵感',galS:'精选设计',inspoT:'灵感广场',inspoS:'串起来�
 netPending:'建议净手围：待生成',net:'建议净手围：{v}',guide:'指南',wristUnset:'未设置手围',wrist:'腕 {v}',
 fitNeed:'先设置手围，系统会告诉你还差几颗',fitTight:'比你的手围偏紧，约再加 {n} 颗',fitLoose:'偏松，约减 {n} 颗更合适',fitOk:'尺寸合适，戴上刚好留一指松量',
 selected:'已选：{n}',mvL:'← 前移',mvR:'后移 →',remove:'删除',cancel:'取消',strIt:'收拢成串',scatter:'散开',blind:'盲盒灵感',undo:'撤销',clear:'清空',saveD:'保存设计',
-sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红 / 草莓晶…',wristShort:'手围',addCart:'加入购物车',tones:'色卡',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
+sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红 / 草莓晶…',wristShort:'手围',addCart:'加入购物车',tones:'色卡',sizeF:'尺寸 mm',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
 emptyUse:'托盘上还没有珠子',emptyFind:'没有找到符合的材料',trayEmpty:'从材料栏添加第一颗珠子',trayAria:'串珠托盘：可拖动、抛掷珠子',
 removed:'已移除一颗',noUndo:'没有可撤销的操作',cleared:'已清空，可点撤销恢复',need8:'再添点珠子吧，至少 8 颗才能成串',emptyTray:'托盘还是空的',saved:'已保存到「我的」',myDesign:'我的设计 {n}',blindGot:'盲盒抽到：{t}色系',order8:'至少 8 颗珠子才能下单',addedCart:'已加入购物车',custom:'自定义手串',loaded:'已载入「{n}」，可继续修改',
 wristT:'设置手围',wristP:'用软尺贴着手腕骨下方绕一圈，读数就是手围，不用额外加松量。',ok:'确认',clrSet:'清除设置',
@@ -981,7 +982,7 @@ for(const k of ['mine','likes','reports','orders','recv'])if(!Array.isArray(st[k
 if(!st.coins)st.coins={bal:0,pend:0};
 st.mine=st.mine.filter(d=>d&&Array.isArray(d.s)&&d.s.every(id=>B[id]));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const hist=[];let sel=null,cat='crystal',sub='',tone='',q='';
+const hist=[];let sel=null,cat='crystal',sub='',tone='',size=0,q='';
 const $=id=>document.getElementById(id);
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)};
 const push=()=>{hist.push(JSON.stringify(st.strand));if(hist.length>60)hist.shift()};
@@ -1183,16 +1184,19 @@ function fitCats(){const c=$('cats');if(!c||!c.offsetWidth||!c.firstElementChild
 addEventListener('resize',()=>requestAnimationFrame(fitCats));addEventListener('hashchange',()=>setTimeout(fitCats,60));document.fonts&&document.fonts.ready.then(()=>fitCats());
 function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat&&!q?'on':''}">${t('cat_'+c[0])}</button>`).join('');requestAnimationFrame(fitCats);
   $('tones').innerHTML=`<span class="note">${t('tones')}</span>`+TONES.map(x=>`<button data-t="${x[0]}" title="${toneN(x[0])}" aria-label="${toneN(x[0])}" class="${x[0]===tone?'on':''}" style="background:${x[1]}"></button>`).join('')+(tone?`<button data-t="" class="ghost" style="width:auto;height:30px;min-height:0;padding:0 10px;box-shadow:none;font-size:13px">${t('clearF')}</button>`:'');
+  const SZ=[...new Set((q?MLIST:MLIST.filter(m=>m.cat===cat)).flatMap(m=>m.vs.map(v=>B[v].d)))].sort((a,b)=>a-b);if(size&&!SZ.includes(size))size=0;$('sizes').innerHTML=`<span class="note">${t('sizeF')}</span>`+SZ.map(d=>`<button data-z="${d}" class="${d===size?'on':''}" aria-pressed="${d===size}">${COMMA()?String(d).replace('.',','):d}</button>`).join('')+(size?`<button data-z="0" class="ghost">${t('clearF')}</button>`:'');
   const c=CATS.find(x=>x[0]===cat);$('subs').innerHTML=[['__use',t('inUse')],['',t('all')],...c[2].map(x=>[x,subN(x)])].map(x=>`<button data-s="${x[0]}" class="${x[0]===sub?'on':''}">${x[1]}</button>`).join('')}
 function renderGrid(){let items;
   if(q){const k=q.toLowerCase();items=MLIST.filter(m=>[m.n,m.en,m.de,nm(m),m.sub,subN(m.sub)].some(s=>s.toLowerCase().includes(k))).map(m=>B[m.cur])}
   else if(sub==='__use')items=LIST.filter(b=>st.strand.includes(b.id));
   else items=MLIST.filter(m=>m.cat===cat&&(!sub||m.sub===sub)).map(m=>B[m.cur]);
   if(tone)items=items.filter(b=>b.tone===tone);
+  if(size)items=items.map(b=>{if(b.d===size)return b;const v=MAT[b.m].vs.find(v=>B[v].d===size);return v?B[v]:null}).filter(Boolean);
   $('grid').innerHTML=items.length?items.map(b=>{const n=st.strand.filter(x=>x===b.id).length,vs=MAT[b.m].vs;
     const N=hyDe(nm(b));return `<div class="item${n?' used':''}" data-id="${b.id}"><button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small><span class="nw">${b.d}&nbsp;mm</span><span class="nw ip">${fmt(b.p)}</span></small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`}
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;sub='';q='';$('q').value='';renderCats();renderGrid()};
 $('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;renderCats();renderGrid()};
+$('sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=+b.dataset.z;size=z===size?0:z;renderCats();renderGrid()};
 $('tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t===tone?'':b.dataset.t;renderCats();renderGrid()};
 $('q').oninput=e=>{q=e.target.value.trim();renderCats();renderGrid()};
 let noClick=false;
