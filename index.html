@@ -434,7 +434,42 @@ html.diyF body.v-diy .brandmark{color:#111}
 @media(max-width:900px){html.diyF #v-diy .panel{border-width:1px 0 0}}
 
 /* style G "Pop comic": yellow halftone, comic bursts, a speech-bubble price, red and blue with thick black outlines */
-html.diyG #v-diy{--ac:#e0262b;--deep:#111}
+/* look H – ink-wash landscape: rice paper, misty peaks, cinnabar seal red, ink lines */
+html.diyH #v-diy{--ac:#a8382a;--price:#2b2b2b;--deep:#2b2b2b;--zen:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif}
+html.diyH #v-diy::before{content:"";animation:none;background:url(bg/zen.svg?v=1) center bottom/cover no-repeat,radial-gradient(80vmax 60vmax at 40% 25%,#fbf8f1,#ece6d8 82%)}
+html.diyH #v-diy::after{content:"";opacity:1!important;inset:-10% -10% 0;background:radial-gradient(38vmax 7vmax at 28% 72%,rgba(251,248,241,.75),transparent 70%),radial-gradient(46vmax 8vmax at 76% 64%,rgba(251,248,241,.65),transparent 70%);animation:zenmist 36s ease-in-out infinite alternate}
+@keyframes zenmist{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+html.diyH #v-diy .diy{color:#2b2b2b}
+html.diyH #v-diy .stat{background:rgba(251,248,241,.82);border:1px solid rgba(43,43,43,.25);border-radius:4px;padding:8px 14px;box-shadow:none}
+html.diyH #v-diy .stat .price{font:600 30px/1 var(--zen);letter-spacing:.04em}
+html.diyH #v-diy .stat .note,html.diyH #v-diy .link,html.diyH #v-diy .net{color:#6b6b63}
+html.diyH #v-diy .fitmsg,html.diyH #v-diy .fitmsg.ok{width:fit-content;color:#fff;background:#a8382a;font:600 13px/1.3 var(--zen);padding:3px 10px;border-radius:3px;margin-top:8px;letter-spacing:.06em}
+html.diyH #tray{filter:drop-shadow(0 30px 30px rgba(43,54,49,.22))}
+html.diyH #v-diy .ic,html.diyH #v-diy .chip{background:rgba(251,248,241,.85);border:1px solid rgba(43,43,43,.35);border-radius:50%;color:#2b2b2b;box-shadow:none}
+html.diyH #v-diy .chip{border-radius:999px}
+html.diyH #v-diy .pill{background:#2b2b2b;color:#fbf8f1;border-radius:4px;font:600 15px/1 var(--zen);letter-spacing:.12em;box-shadow:none}
+html.diyH #v-diy .tools .pill{background:#a8382a}
+html.diyH #v-diy .panel{background:rgba(251,248,241,.93);border:1px solid rgba(43,43,43,.18);border-radius:6px;box-shadow:0 20px 50px -30px rgba(43,54,49,.5)}
+html.diyH #v-diy .search input{border-radius:4px;border:1px solid rgba(43,43,43,.25);background:#fff}
+html.diyH #v-diy .cats{border-color:rgba(43,43,43,.2)}
+html.diyH #v-diy .cats button{font:600 15px/1 var(--zen);letter-spacing:.08em;color:#8a8a80}
+html.diyH #v-diy .cats button.on{color:#2b2b2b;border-color:#a8382a}
+html.diyH #v-diy .tones{border-color:rgba(43,43,43,.12)}
+html.diyH #v-diy .tones button.on{box-shadow:0 0 0 2px #fbf8f1,0 0 0 3px #2b2b2b}
+html.diyH #v-diy .subs{background:rgba(236,230,216,.55);border-right:1px solid rgba(43,43,43,.12)}
+html.diyH #v-diy .subs button{color:#6b6b63;font-family:var(--zen)}
+html.diyH #v-diy .subs button.on{background:#fbf8f1;color:#2b2b2b;border-color:#a8382a;font-weight:600}
+html.diyH #v-diy .item{border:1px solid rgba(43,43,43,.12);border-radius:6px;background:#fffdf8}
+html.diyH #v-diy .item.used{background:#f6efe2;outline:1px solid #a8382a;outline-offset:-1px}
+html.diyH #v-diy .item b{font-family:var(--zen);font-weight:600}
+html.diyH #v-diy .item small,html.diyH #v-diy .item .use{color:#7a7a70}
+html.diyH #v-diy .item .sz button{border-radius:50%;border-color:rgba(43,43,43,.3)}
+html.diyH #v-diy .item .sz button.on{background:#a8382a;border-color:#a8382a;color:#fff}
+html.diyH #v-diy .item .pm,html.diyH #v-diy .item .pm button+button{border-color:rgba(43,43,43,.15)}
+html.diyH body.v-diy .brandmark{color:#2b2b2b}
+html.diyH body.v-diy #menuBtn{background:#2b2b2b}html.diyH body.v-diy #cartBtn,html.diyH body.v-diy #musicBtn{background:rgba(43,43,43,.55)}
+@media(max-width:900px){html.diyH #v-diy::before{background:url(bg/zen.svg?v=1) 50% 36vh/150% auto no-repeat,radial-gradient(80vmax 60vmax at 40% 25%,#fbf8f1,#ece6d8 82%)}html.diyH #v-diy .stat{margin-right:104px;padding:6px 12px}html.diyH #v-diy .stat .price{font-size:25px}html.diyH #v-diy .panel{border-radius:14px 14px 0 0;border-width:1px 0 0}}
+html.diyH #v-diy .stat{flex-wrap:nowrap;align-items:center}html.diyH #v-diy .stat .net{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}html.diyG #v-diy{--ac:#e0262b;--deep:#111}
 html.diyG #v-diy::before{content:"";animation:none;background:radial-gradient(rgba(224,38,43,.3) 26%,transparent 28%) 0 0/16px 16px,radial-gradient(70vmax 55vmax at 40% 45%,#fff27a,#ffd92e 75%)}
 html.diyG #v-diy::after{opacity:1!important;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cpolygon points='1069.3,265 1003.4,278 1048,328.2 983,311.5 1001.3,376 950.1,332.7 938.6,398.8 911.2,337.6 872.2,392.2 874.1,325.1 815.2,357.4 846.1,297.7 779,301.3 832.7,260.9 770.7,235 836.6,222 792,171.8 857,188.5 838.7,124 889.9,167.3 901.4,101.2 928.8,162.4 967.8,107.8 965.9,174.9 1024.8,142.6 993.9,202.3 1061,198.7 1007.3,239.1' fill='%232f6bff' stroke='%23111' stroke-width='8' stroke-linejoin='round'/%3E%3Ctext x='920' y='272' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='64' fill='%23ffe14d' stroke='%23111' stroke-width='5' paint-order='stroke' transform='rotate(-10 920 250)'%3EWOW!%3C/text%3E%3Cpolygon points='233.3,944.3 165.4,945.4 196.3,1005.8 135.7,975.2 134.9,1043.1 95.5,987.8 63.3,1047.6 54.1,980.3 -2.3,1018.3 20.8,954.4 -46.7,961.8 3.5,916 -59.7,891.3 5.9,874 -38.5,822.7 27.6,837.9 12.1,771.8 63.6,816 80.6,750.3 105.7,813.4 151.3,763.1 144.1,830.6 207.9,807.2 170.2,863.7 237.5,872.7 177.9,905.1' fill='%23e0262b' stroke='%23111' stroke-width='8' stroke-linejoin='round'/%3E%3Ctext x='90' y='922' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='62' fill='%23fff' stroke='%23111' stroke-width='5' paint-order='stroke' transform='rotate(8 90 900)'%3EPOP!%3C/text%3E%3Cpolygon points='980,900 949.9,913 966.6,941.1 934.7,934 931.6,966.6 910,942 888.4,966.6 885.3,934 853.4,941.1 870.1,913 840,900 870.1,887 853.4,858.9 885.3,866 888.4,833.4 910,858 931.6,833.4 934.7,866 966.6,858.9 949.9,887' fill='%23fff' stroke='%23111' stroke-width='7' stroke-linejoin='round'/%3E%3Cpolygon points='123.9,440.9 98.1,447.2 104.3,473 80.5,461.3 68.6,485 57.9,460.7 33.6,471.2 41,445.8 15.6,438.2 37.7,423.4 23.1,401.3 49.4,404.2 52.5,377.9 70.8,397 90.1,378.8 91.8,405.3 118.3,403.7 102.6,425.1' fill='%23ff7ac8' stroke='%23111' stroke-width='7' stroke-linejoin='round'/%3E%3Cg stroke='%23111' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M760 160l-40 50M800 190l-30 40'/%3E%3Cpath d='M360 960l50-70M300 930l40-55M410 985l45-60'/%3E%3C/g%3E%3C/svg%3E") 50% 50%/cover no-repeat;-webkit-mask:none;mask:none}
 html.diyG #v-diy .diy{color:#111}
@@ -567,7 +602,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 </section>
 
 <section id="v-diy" data-bg="#fbf3fb" data-ink="#24113f" data-ac="#7b4fc4" hidden>
-  <div class="stylesw" role="group" aria-label="Page style"><button data-sty="a">A</button><button data-sty="b">B</button><button data-sty="c">C</button><button data-sty="d">D</button><button data-sty="e">E</button><button data-sty="f">F</button><button data-sty="g">G</button></div>
+  <div class="stylesw" role="group" aria-label="Page style"><button data-sty="a">A</button><button data-sty="b">B</button><button data-sty="c">C</button><button data-sty="d">D</button><button data-sty="e">E</button><button data-sty="f">F</button><button data-sty="g">G</button><button data-sty="h">H</button></div>
   <div class="wrap diy">
     <div class="trayside">
       <div class="stat"><div><span class="price" id="sPrice">$0</span><span class="note" id="sCount" style="border-left:1px solid #cdbfdd;margin-left:8px;padding-left:8px">0</span></div><div class="net" id="sNet"></div><button class="link" id="guideBtn"><span data-i="guide">Guide</span> <span class="qm">?</span></button></div>
@@ -1713,8 +1748,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 document.fonts&&document.fonts.ready.then(()=>{PLATE=null;kick()});
 /* design page look: A = pastel gem field, B = sunset pop, C = neon night, D = doodle notebook, E = holo Y2K, F = gallery, G = pop comic (temporary switch while choosing) */
 {const q=new URLSearchParams(location.search).get('style');let s=q||(()=>{try{return localStorage.getItem('hs-diy-style')}catch(e){}})()||'a';
- const set=v=>{s=v&&v.length===1&&'abcdefg'.includes(v)?v:'a';for(const k of 'BCDEFG')document.documentElement.classList.toggle('diy'+k,s===k.toLowerCase());document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===s));try{localStorage.setItem('hs-diy-style',s)}catch(e){}};
- document.querySelector('.stylesw').onclick=e=>{const b=e.target.closest('[data-sty]');if(!b)return;const L='abcdefg';set(b.dataset.sty===s&&matchMedia('(max-width:900px)').matches?L[(L.indexOf(s)+1)%L.length]:b.dataset.sty)};   /* on phones only the current letter shows: tap it for the next look */set(s)}
+ const set=v=>{s=v&&v.length===1&&'abcdefgh'.includes(v)?v:'a';for(const k of 'BCDEFGH')document.documentElement.classList.toggle('diy'+k,s===k.toLowerCase());document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===s));try{localStorage.setItem('hs-diy-style',s)}catch(e){}};
+ document.querySelector('.stylesw').onclick=e=>{const b=e.target.closest('[data-sty]');if(!b)return;const L='abcdefgh';set(b.dataset.sty===s&&matchMedia('(max-width:900px)').matches?L[(L.indexOf(s)+1)%L.length]:b.dataset.sty)};   /* on phones only the current letter shows: tap it for the next look */set(s)}
 
 /* router */
 const VIEWS=['home','inspo','diy','cart','me'];
