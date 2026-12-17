@@ -912,7 +912,7 @@ MATS.forEach(r=>{const [id,cz,sb,zh,en,de,sz,pr,tone,col,fx,k,ph]=r,cat=CK[cz],s
   let di=0;sizes.forEach((s,i)=>{if(Math.abs(s-8)<Math.abs(sizes[di]-8))di=i});
   const m={id,n:zh,en,de,cat,sub:sb,tone,vs:[]};
   sizes.forEach((s,i)=>{const vid=/\d/.test(id)?(i===di?id:id+'_'+s):id+s,img=PHOTOS.has(vid)?vid:ph;
-    const o={id:vid,m:id,n:zh,en,de,cat,sub:sb,d:s,p:prices[i]??prices[prices.length-1],c:col.split(' '),fx,k,tone,def:i===di};
+    const o={id:vid,m:id,n:zh,en,de,cat,sub:sb,d:s,L:['lf06','lf08','lf09','lf15'].includes(id)?s*.375:s,p:prices[i]??prices[prices.length-1],c:col.split(' '),fx,k,tone,def:i===di};
     if(img)o.img='beads/'+img+'.png';B[vid]=o;LIST.push(o);m.vs.push(vid)});
   m.cur=m.vs[di];MAT[id]=m;MLIST.push(m)});
 const TONES=[['白','#eef0f2'],['粉','#f4b6c6'],['紫','#a57ad6'],['黄','#f0cc66'],['绿','#86c8b8'],['蓝','#4f74c8'],['红','#cf4a2b'],['棕','#8a5a3a'],['黑','#1d1e23']];
@@ -929,7 +929,7 @@ const AL={s925:'sp4s',sgf:'sp4g',srh:'sp4s',cap:'sp4g',la21:'la18',la25:'la23',p
 function fixId(id){if(B[id])return id;if(AL[id]&&MAT[AL[id]])return MAT[AL[id]].cur;const m=/^([a-z]+?)_?(\d+)?$/.exec(String(id));if(!m)return null;let b=m[1];if(!MAT[b]&&AL[b])b=AL[b];return MAT[b]?MAT[b].cur:null}
 const fixS=a=>(a||[]).map(fixId).filter(Boolean);
 DESIGNS.forEach(d=>{d.p=fixS(d.p);if(d.x)d.x=fixId(d.x)});
-const sumD=s=>s.reduce((a,id)=>a+B[id].d,0), sumP=s=>s.reduce((a,id)=>a+B[id].p,0);
+const sumD=s=>s.reduce((a,id)=>a+B[id].L,0), sumP=s=>s.reduce((a,id)=>a+B[id].p,0);
 const fit=(p,x,t=162)=>{const o=[];let i=0;while(sumD(o)<t-2&&o.length<90){o.push(p[i%p.length]);i++}if(x)o.splice(o.length>>1,0,x);return o};
 DESIGNS.forEach(d=>d.s=fit(d.p,d.x));
 
@@ -973,7 +973,7 @@ function bead(b,r,seed,th){
   s+=`<ellipse cx="${f(-r*.34)}" cy="${f(-r*.38)}" rx="${f(r*.3)}" ry="${f(r*.17)}" transform="rotate(-32 ${f(-r*.34)} ${f(-r*.38)})" fill="#fff" opacity="${hi}"/>`;
   return s}
 function layout(s,R,km=6.4,rm=150){const L=sumD(s);let k=Math.min(km,2*Math.PI*rm/Math.max(L,1));const S=L*k;R=R??S/(2*Math.PI);let c=0;
-  return {k,R,pos:s.map(id=>{const d=B[id].d*k,th=-Math.PI/2+(c+d/2)/R;c+=d;return{x:200+Math.cos(th)*R,y:200+Math.sin(th)*R,r:d/2,th}})}}
+  return {k,R,pos:s.map(id=>{const d=B[id].d*k,l=B[id].L*k,th=-Math.PI/2+(c+l/2)/R;c+=l;return{x:200+Math.cos(th)*R,y:200+Math.sin(th)*R,r:d/2,th}})}}
 function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="200" cy="210" r="193" fill="#000" opacity=".08"/><circle cx="200" cy="200" r="191" fill="url(#rimG)"/><circle cx="200" cy="200" r="172" fill="url(#plateG)"/><circle cx="200" cy="200" r="172" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="2"/><circle cx="200" cy="201" r="171" fill="none" stroke="#fff" stroke-opacity=".5"/>`;
   if(o.mark!==false){const ff=lang==='zh'?'font-size="22" font-family="ZCOOL KuaiLe,sans-serif"':'font-size="30" font-weight="700" font-family="Dancing Script,cursive"',bt=t('brand');h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
   if(!s.length)h+=`<text x="200" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${o.empty||''}</text>`;
