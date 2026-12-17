@@ -681,7 +681,7 @@ const nm=b=>lang==='zh'?b.n:lang==='en'?b.en:lang==='de'?b.de:(XM('mat')[b.m||b.
 const COMMA=()=>lang!=='en'&&lang!=='zh';/* de, fr, it, es write 1,5 */
 const tagN=s=>s==='设计师款'?t('tagD'):t('tagC');
 /* k: which bead price to use; craft: stringing + gift packaging per bracelet; free: free-shipping threshold (Etsy US: $35) */
-const CUR={en:{r:.14,free:35,fee:6.9,craft:5.9,k:'pu'},de:{r:.13,free:32,fee:5.9,craft:5.5,k:'pe'},zh:{r:1,free:99,fee:8,craft:0,k:'p'}};for(const k in XL)CUR[k]=CUR.de;/* fr/it/es pay in euro like de */
+const CUR={en:{r:.14,free:35,fee:6.9,craft:7.9,k:'pu'},de:{r:.13,free:32,fee:5.9,craft:7.5,k:'pe'},zh:{r:1,free:99,fee:8,craft:0,k:'p'}};for(const k in XL)CUR[k]=CUR.de;/* fr/it/es pay in euro like de */
 function fmtL(v){return lang==='en'?'$'+v.toFixed(2):lang==='zh'?'¥'+(Math.round(v*10)/10):v.toFixed(2).replace('.',',')+'\u00a0€'}
 function fmt(v){return fmtL(v)}/* prices are already in the shop currency, see beadP */
 function beadP(b){return b[CUR[lang].k]}
@@ -912,7 +912,7 @@ MATS.forEach(r=>{const [id,cz,sb,zh,en,de,sz,pr,tone,col,fx,k,ph]=r,cat=CK[cz],s
   sizes.forEach((s,i)=>{const vid=/\d/.test(id)?(i===di?id:id+'_'+s):id+s,img=PHOTOS.has(vid)?vid:ph;
     const o={id:vid,m:id,n:zh,en,de,cat,sub:sb,d:s,L:['lf06','lf08','lf09','lf15'].includes(id)?s*.375:s,p:prices[i]??prices[prices.length-1],c:col.split(' '),fx,k,tone,def:i===di};
     /* Western retail per bead: Etsy-style market curve on the 灵感石 yuan price (cheap stones marked up more, premium less) */
-    o.pu=Math.max(.5,Math.round(.32*o.p**.68*20)/20);o.pe=Math.max(.5,Math.round(.3*o.p**.68*20)/20);
+    o.pu=Math.max(.75,Math.round(.4*o.p**.68*20)/20);o.pe=Math.max(.7,Math.round(.375*o.p**.68*20)/20);
     if(img)o.img='beads/'+img+'.png';B[vid]=o;LIST.push(o);m.vs.push(vid)});
   m.cur=m.vs[di];MAT[id]=m;MLIST.push(m)});
 const TONES=[['白','#eef0f2'],['粉','#f4b6c6'],['紫','#a57ad6'],['黄','#f0cc66'],['绿','#86c8b8'],['蓝','#4f74c8'],['红','#cf4a2b'],['棕','#8a5a3a'],['黑','#1d1e23']];
