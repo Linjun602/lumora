@@ -467,12 +467,23 @@ html.diyG body.v-diy .brandmark{color:#111}
 .stylesw{position:fixed;right:0;top:30%;z-index:60;display:flex;flex-direction:column;background:#24113f;border-radius:14px 0 0 14px;padding:4px;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .stylesw button{border:0;border-radius:10px;width:36px;height:36px;font:700 15px/1 var(--cond);background:transparent;color:#fff}
 .stylesw button[aria-pressed=true]{background:#fff;color:#24113f}
-body:not(.v-diy) .stylesw{display:none}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+body:not(.v-diy) .stylesw{display:none}/* background music: a fab next to the cart and a switch in the menu; off until the visitor turns it on */
+#musicBtn{top:16px;right:144px;background:color-mix(in srgb,var(--ac) 60%,rgba(255,255,255,.3));backdrop-filter:blur(10px)}
+.fab .eq,.mmusic .eq{display:none;gap:3px;align-items:flex-end;height:18px}
+html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,html.bgm-on .mmusic .nt{display:none}
+.eq i{width:3px;height:10px;background:currentColor;border-radius:2px;animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.27s}.eq i:nth-child(3){animation-delay:-.53s}
+@keyframes eq{from{height:4px}to{height:18px}}
+.mmusic{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fbf6ff;min-height:44px;padding:0 14px;font:600 15px/1 inherit;margin-bottom:6px}
+.mmusic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mmusic[aria-pressed=true]{background:#fbf6ff;color:#24113f}
+@media(max-width:900px){#musicBtn{top:12px;right:120px}body.v-diy #musicBtn{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <a class="brandmark" href="#home"><i></i><span data-i="brand">Hello Stone</span></a>
 <a class="fab" id="cartBtn" href="#cart" data-ia="nav_cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><span class="badge" data-cartn></span></a>
+<button class="fab" id="musicBtn" data-music aria-pressed="false" aria-label="Play music"><svg class="nt" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <button class="fab" id="menuBtn" data-ia="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
 <a class="sidetab" href="#diy" data-i="side">Design</a>
 <div class="langpill" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="zh">中</button></div>
@@ -487,7 +498,9 @@ body:not(.v-diy) .stylesw{display:none}@media(prefers-reduced-motion:reduce){*{t
     <a href="#cart" data-v="cart" data-i="nav_cart">Cart</a>
     <a href="#me" data-v="me" data-i="nav_me">Account</a>
   </nav>
-  <div class="mlab" data-i="langLab">Language</div>
+  <div class="mlab" data-i="musicLab">Background music</div>
+  <button class="mmusic" data-music aria-pressed="false"><svg class="nt" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>Play music</span></button>
+  <div class="mlab" data-i="langLab" style="margin-top:14px">Language</div>
   <div class="langs"><button data-lang="en">English</button><button data-lang="de">Deutsch</button><button data-lang="zh">中文</button></div>
 </aside>
 
@@ -634,7 +647,7 @@ body:not(.v-diy) .stylesw{display:none}@media(prefers-reduced-motion:reduce){*{t
 {
 /* ---- i18n ---- */
 const I18N={
-en:{docTitle:'Hello Stone – design your bracelet',brand:'Hello Stone',brandMega:'Hello Stone',side:'Design',menu:'Menu',close:'Close',top:'Back to top',langLab:'Language',
+en:{docTitle:'Hello Stone – design your bracelet',brand:'Hello Stone',brandMega:'Hello Stone',side:'Design',menu:'Menu',close:'Close',top:'Back to top',musicOn:'Play music',musicOff:'Mute music',musicLab:'Background music',langLab:'Language',
 nav_home:'Home',nav_inspo:'Inspiration',nav_diy:'Design yours',nav_cart:'Cart',nav_me:'Account',
 heroH:'String your own light.',heroP:'Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
 aboutW:'We string',aboutH:'every bead by hand.',aboutP1:'Choose from <mark>over 350 crystals, stones and charms</mark>, each one measured <mark>to the millimetre</mark>.',aboutP2:'Set your wrist size once and the plate tells you <mark>how many beads you still need</mark> – tight, loose or just right.',aboutP3:'Natural stones are never identical. <mark>Your bracelet is one of a kind.</mark>',
@@ -653,7 +666,7 @@ guideT:'How to design',guideL:['Set your wrist size – the plate tells you how 
 cartT:'Cart',cartS:'almost yours',cartEmpty:'Your cart is empty',goDesign:'Design one',innerApprox:'inner ≈ {v}',edit:'Edit',sub:'Items {a} · Shipping {s}',freeShip:'free',freeOver:'(free over {x})',total:'Total {x}',checkout:'Checkout',checkoutP:'This is a prototype – checkout and payment are not connected yet. At launch this can run on Shopify or Stripe.',okay:'OK',
 meT:'Account',meS:'your designs',savedT:'My saved designs',myWrist:'My wrist size',changeWrist:'Change',notSet:'Not set yet',ordersT:'My orders',ordersP:'No orders yet. Tracking appears here once payment is connected.',helpT:'Need help?',helpP:'Unsure about the size? Send us a screenshot of your design and we’ll check it.',load:'Load',noSaved:'No saved designs yet. Tap the save icon on the design page.',
 contactT:'Contact',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',ships:'Ships worldwide from our studio',footNote:'Natural stones vary – each piece is unique.'},
-de:{docTitle:'Hello Stone – gestalte dein Armband',brand:'Hello Stone',brandMega:'Hello Stone',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',langLab:'Sprache',
+de:{docTitle:'Hello Stone – gestalte dein Armband',brand:'Hello Stone',brandMega:'Hello Stone',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',musicOn:'Musik abspielen',musicOff:'Musik stummschalten',musicLab:'Hintergrundmusik',langLab:'Sprache',
 nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
 heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle, Natursteine und Anhänger auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
 aboutW:'Wir fädeln',aboutH:'jede Perle von Hand.',aboutP1:'Wähle aus <mark>über 350 Kristallen, Steinen und Anhängern</mark> – jede Perle <mark>millimetergenau</mark> vermessen.',aboutP2:'Gib einmal deinen Handgelenkumfang ein, und der Teller sagt dir, <mark>wie viele Perlen noch fehlen</mark> – eng, locker oder genau richtig.',aboutP3:'Natursteine gleichen sich nie. <mark>Dein Armband ist ein Unikat.</mark>',
@@ -672,7 +685,7 @@ guideT:'So gestaltest du',guideL:['Lege deinen Handgelenkumfang fest – der Tel
 cartT:'Warenkorb',cartS:'fast deins',cartEmpty:'Dein Warenkorb ist leer',goDesign:'Jetzt eins gestalten',innerApprox:'Innenweite ≈ {v}',edit:'Bearbeiten',sub:'Artikel {a} · Versand {s}',freeShip:'kostenlos',freeOver:'(kostenlos ab {x})',total:'Gesamt {x}',checkout:'Zur Kasse',checkoutP:'Dies ist ein Prototyp – Kasse und Zahlung sind noch nicht angebunden. Zum Start z. B. über Shopify oder Stripe.',okay:'OK',
 meT:'Mein Konto',meS:'deine Designs',savedT:'Meine gespeicherten Designs',myWrist:'Mein Handgelenk',changeWrist:'Ändern',notSet:'Noch nicht festgelegt',ordersT:'Meine Bestellungen',ordersP:'Noch keine Bestellungen. Die Sendungsverfolgung erscheint hier, sobald die Zahlung angebunden ist.',helpT:'Hilfe?',helpP:'Unsicher mit der Größe? Schick uns einen Screenshot deines Designs – wir prüfen es.',load:'Laden',noSaved:'Noch keine Designs gespeichert. Tippe auf der Gestalten-Seite auf Speichern.',
 contactT:'Kontakt',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',ships:'Weltweiter Versand aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
-zh:{docTitle:'你好石头 · 水晶手串定制',brand:'你好石头',brandMega:'你好石头',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',langLab:'语言',
+zh:{docTitle:'你好石头 · 水晶手串定制',brand:'你好石头',brandMega:'你好石头',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',musicOn:'播放音乐',musicOff:'关闭音乐',musicLab:'背景音乐',langLab:'语言',
 nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
 heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶、天然石和配饰，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
 aboutW:'我们',aboutH:'亲手串起每一颗。',aboutP1:'从 <mark>350 多种水晶、天然石和配饰</mark> 里挑选，每颗珠子都 <mark>精确到毫米</mark>。',aboutP2:'设好一次手围，托盘就会告诉你 <mark>还差几颗</mark>——偏紧、偏松还是刚好。',aboutP3:'天然石没有两颗一样。<mark>你的手串独一无二。</mark>',
@@ -1674,7 +1687,19 @@ $('menuBtn').onclick=()=>setMenu(!menu.classList.contains('on'));$('menuX').oncl
 menu.querySelector('nav').onclick=e=>{if(e.target.closest('a'))setMenu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))setMenu(false)});
 
-/* language */
+/* background music (Happy Lofi by The_Mountain, Pixabay Content License): always starts muted;
+   the file is only fetched on the first tap, fades in and out, and pauses while the tab is hidden */
+let bgm=null,bgmOn=false,bgmFade=0;
+function musicUI(){const l=t(bgmOn?'musicOff':'musicOn');document.documentElement.classList.toggle('bgm-on',bgmOn);
+  document.querySelectorAll('[data-music]').forEach(b=>{b.setAttribute('aria-pressed',bgmOn);b.setAttribute('aria-label',l);b.title=l;const s=b.querySelector('span:not(.eq)');if(s)s.textContent=l})}
+function bgmVol(to,ms,done){cancelAnimationFrame(bgmFade);const from=bgm.volume,t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/ms);bgm.volume=from+(to-from)*k;if(k<1)bgmFade=requestAnimationFrame(step);else if(done)done()};bgmFade=requestAnimationFrame(step)}
+async function setMusic(on){
+  if(on){if(!bgm){bgm=new Audio('audio/happy-lofi.mp3');bgm.loop=true}bgm.volume=0;bgmOn=true;musicUI();
+    try{await bgm.play();bgmVol(.35,900)}catch(e){bgmOn=false;musicUI()}}
+  else{bgmOn=false;musicUI();if(bgm)bgmVol(0,500,()=>{if(!bgmOn)bgm.pause()})}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-music]'))setMusic(!bgmOn)});
+document.addEventListener('visibilitychange',()=>{if(!bgm||!bgmOn)return;if(document.hidden)bgm.pause();else bgm.play().catch(()=>{})});/* language */
 function applyI18n(){document.documentElement.lang={en:'en',de:'de',zh:'zh-CN'}[lang];document.title=t('docTitle');
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   document.querySelectorAll('[data-ih]').forEach(el=>el.innerHTML=t(el.dataset.ih));
@@ -1683,7 +1708,7 @@ function applyI18n(){document.documentElement.lang={en:'en',de:'de',zh:'zh-CN'}[
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   $('rotw').replaceChildren(Object.assign(document.createElement('span'),{textContent:tl('rot')[rotI%4]}));
   PLATE=null;renderCats();renderGrid();renderInspo();renderHome();stats();kick();cartBadge();setSheet(sheet.classList.contains('open'));
-  const v=document.body.className;if(v==='v-cart')renderCart();if(v==='v-me')renderMe()}
+  const v=document.body.className;if(v==='v-cart')renderCart();if(v==='v-me')renderMe();musicUI()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('bead-lang',lang)}catch(x){}applyI18n();toast(b.textContent)});
 document.fonts&&document.fonts.ready.then(()=>{PLATE=null;kick()});
 /* design page look: A = pastel gem field, B = sunset pop, C = neon night, D = doodle notebook, E = holo Y2K, F = gallery, G = pop comic (temporary switch while choosing) */
