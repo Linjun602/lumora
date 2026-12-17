@@ -1153,14 +1153,14 @@ function brandCols(){const k=st.strand.join(',');if(BRC.k===k)return BRC.cols;
   const fix=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h);if(!m)return h;const n=parseInt(m[1],16);let r=n>>16,g=n>>8&255,b=n&255;const L=(.299*r+.587*g+.114*b)/255;
     const mix=(q,tr,tg,tb)=>{r+=(tr-r)*q;g+=(tg-g)*q;b+=(tb-b)*q};if(L>.72)mix((L-.72)/.28*.75,150,145,160);else if(L<.22)mix(.25,120,110,130);return 'rgb('+(r|0)+','+(g|0)+','+(b|0)+')'};
   BRC={k,cols:order.map(fix)};return BRC.cols}
-function drawBrand(c){const cols=brandCols(),bt=t('brand'),sub=lang==='zh'?'Hello Stone':'你好石头';
+function drawBrand(c){const cols=brandCols(),bt=t('brand'),sub=lang==='zh'?'Hello Stone':'';/* English and German plates show no Chinese */
   c.save();c.textAlign='center';c.textBaseline='middle';c.font=brandFont(24);const w=Math.max(60,c.measureText(bt).width);
   let fill='rgba(160,150,170,.55)';
   if(cols.length){const gr=c.createLinearGradient(200-w/2,0,200+w/2,0);if(cols.length===1){gr.addColorStop(0,cols[0]);gr.addColorStop(1,cols[0])}else cols.forEach((col,i)=>gr.addColorStop(i/(cols.length-1),col));fill=gr}
   /* engraved look: a white highlight a step down-right, then the colour */
   c.fillStyle='rgba(255,255,255,.85)';c.fillText(bt,200.8,195.8);c.globalAlpha=cols.length?.8:1;c.fillStyle=fill;c.fillText(bt,200,195);
   c.font=lang==='zh'?'italic 700 10px "Dancing Script",Inter,sans-serif':'9px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';
-  c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.85)';c.fillText(sub,200.6,215.6);c.globalAlpha=cols.length?.72:1;c.fillStyle=fill;c.fillText(sub,200,215);c.restore()}
+  if(sub){c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.85)';c.fillText(sub,200.6,215.6);c.globalAlpha=cols.length?.72:1;c.fillStyle=fill;c.fillText(sub,200,215)}c.restore()}
 function sprite(id){const b=B[id],key=b.img||'svg';let s=SPR[id];if(s&&s.key===key)return s;const im=new Image();
   if(b.img&&!VEC(b)){im.src=b.img;s={key,im,h:1,photo:b.fx!=='nugget'&&!b.r3&&b.cat!=='acc'&&b.cat!=='free',flat:b.cat==='acc'||b.cat==='free'}}
   else{const H=['tassel','heart','charm'].includes(b.fx)?10:b.fx==='bow'?1.7:1.15,R=20,px=Math.round(H*R*8);
