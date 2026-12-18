@@ -2,7 +2,7 @@
 (window.OMG_LANG=window.OMG_LANG||{}).fr={
 label:"FR",name:"Français",loc:"fr-FR",
 ui:{
-"docTitle":"OMGem! – crée ton bracelet","side":"Créer","menu":"Menu","close":"Fermer","top":"Haut de page","musicOn":"Lancer la musique","musicOff":"Couper la musique","musicLab":"Musique de fond","langLab":"Langue",
+"docTitle":"OMGem! – crée ton bracelet","metaDesc":"Crée ton propre bracelet en perles de cristal et pierres naturelles – à la taille de ton poignet, enfilé à la main et livré dans toute l’UE.","side":"Créer","menu":"Menu","close":"Fermer","top":"Haut de page","musicOn":"Lancer la musique","musicOff":"Couper la musique","musicLab":"Musique de fond","langLab":"Langue",
 "nav_home":"Accueil","nav_inspo":"Communauté","nav_diy":"Crée le tien","nav_cart":"Panier","nav_me":"Compte",
 "heroH":"Enfile ta propre lumière.","heroP":"Choisis cristaux et pierres naturelles sur une vraie assiette en céramique. Lance-les, fais-les rouler, enfile-les – au millimètre près pour ton poignet.","ctaDiy":"Commencer","ctaInspo":"Voir la communauté",
 "aboutW":"Nous enfilons","aboutH":"chaque perle à la main.","aboutP1":"Choisis parmi <mark>plus de 60 cristaux et pierres</mark>, chacun mesuré <mark>au millimètre</mark>.","aboutP2":"Indique ton tour de poignet une fois et l’assiette te dit <mark>combien de perles il te manque</mark> – trop serré, trop lâche ou parfait.","aboutP3":"Les pierres naturelles ne sont jamais identiques. <mark>Ton bracelet est unique.</mark>","weString":"Nous enfilons.",

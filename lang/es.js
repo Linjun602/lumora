@@ -2,7 +2,7 @@
 (window.OMG_LANG=window.OMG_LANG||{}).es={
 label:"ES",name:"Español",loc:"es-ES",
 ui:{
-"docTitle":"OMGem! – diseña tu pulsera","side":"Diseñar","menu":"Menú","close":"Cerrar","top":"Volver arriba","musicOn":"Poner música","musicOff":"Silenciar música","musicLab":"Música de fondo","langLab":"Idioma",
+"docTitle":"OMGem! – diseña tu pulsera","metaDesc":"Diseña tu propia pulsera de cuentas de cristal y piedras naturales – a la medida de tu muñeca, ensartada a mano y enviada a toda la UE.","side":"Diseñar","menu":"Menú","close":"Cerrar","top":"Volver arriba","musicOn":"Poner música","musicOff":"Silenciar música","musicLab":"Música de fondo","langLab":"Idioma",
 "nav_home":"Inicio","nav_inspo":"Comunidad","nav_diy":"Diseña la tuya","nav_cart":"Carrito","nav_me":"Cuenta",
 "heroH":"Ensarta tu propia luz.","heroP":"Elige cristales y piedras naturales sobre un plato de cerámica de verdad. Lánzalos, hazlos rodar, ensártalos – a medida, al milímetro, para tu muñeca.","ctaDiy":"Empezar a diseñar","ctaInspo":"Ver la comunidad",
 "aboutW":"Ensartamos","aboutH":"cada cuenta a mano.","aboutP1":"Elige entre <mark>más de 60 cristales y piedras</mark>, cada uno medido <mark>al milímetro</mark>.","aboutP2":"Indica tu talla de muñeca una vez y el plato te dice <mark>cuántas cuentas te faltan</mark> – apretada, holgada o perfecta.","aboutP3":"Las piedras naturales nunca son idénticas. <mark>Tu pulsera es única.</mark>","weString":"Ensartamos.",

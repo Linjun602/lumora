@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /supabase/
+Disallow: /tools/
+
+Sitemap: https://omgemshop.com/sitemap.xml

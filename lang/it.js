@@ -2,7 +2,7 @@
 (window.OMG_LANG=window.OMG_LANG||{}).it={
 label:"IT",name:"Italiano",loc:"it-IT",
 ui:{
-"docTitle":"OMGem! – crea il tuo bracciale","side":"Crea","menu":"Menu","close":"Chiudi","top":"Torna su","musicOn":"Avvia musica","musicOff":"Disattiva musica","musicLab":"Musica di sottofondo","langLab":"Lingua",
+"docTitle":"OMGem! – crea il tuo bracciale","metaDesc":"Crea il tuo bracciale di perle di cristallo e pietre naturali – su misura per il tuo polso, infilato a mano e spedito in tutta l’UE.","side":"Crea","menu":"Menu","close":"Chiudi","top":"Torna su","musicOn":"Avvia musica","musicOff":"Disattiva musica","musicLab":"Musica di sottofondo","langLab":"Lingua",
 "nav_home":"Home","nav_inspo":"Community","nav_diy":"Crea il tuo","nav_cart":"Carrello","nav_me":"Account",
 "heroH":"Infila la tua luce.","heroP":"Scegli cristalli e pietre naturali su un vero piatto in ceramica. Lanciali, falli rotolare, infilali – su misura al millimetro per il tuo polso.","ctaDiy":"Inizia a creare","ctaInspo":"Scopri la community",
 "aboutW":"Infiliamo","aboutH":"ogni perla a mano.","aboutP1":"Scegli tra <mark>oltre 60 cristalli e pietre</mark>, ognuno misurato <mark>al millimetro</mark>.","aboutP2":"Inserisci una volta la misura del polso e il piatto ti dice <mark>quante perle ti mancano</mark> – stretto, largo o perfetto.","aboutP3":"Le pietre naturali non sono mai identiche. <mark>Il tuo bracciale è unico.</mark>","weString":"Infiliamo.",
