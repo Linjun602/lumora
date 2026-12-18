@@ -16,7 +16,7 @@ const WHSEC = Deno.env.get('STRIPE_WEBHOOK_SECRET') || '';
 const RESEND = Deno.env.get('RESEND_API_KEY') || '';
 const SITE = (Deno.env.get('SHOP_URL') || 'https://omgemshop.com').replace(/\/$/, '');
 const FROM = Deno.env.get('SHOP_FROM') || 'OMGem! <noreply@omgemshop.com>';
-const REPLY = Deno.env.get('SHOP_REPLY_TO') || 'lj.sunny98@gmail.com';
+const REPLY = Deno.env.get('SHOP_REPLY_TO') || 'hello@omgemshop.com';
 const ORIGINS = [SITE, 'https://www.omgemshop.com', 'http://localhost:8765', 'http://127.0.0.1:8765'];
 const EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','HU'];
 const LANGS = ['de','en','zh','fr','it','es'];
@@ -305,7 +305,7 @@ const addrHtml = (o: any) => {
   const a = o.address || {};
   return [o.name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.state, a.country].filter(Boolean).map(esc).join('<br>');
 };
-const SELLER = 'Linjun Sun · OMGem! · Köllnische Str. 63 · 12439 Berlin · Deutschland · lj.sunny98@gmail.com';
+const SELLER = 'Linjun Sun · OMGem! · Köllnische Str. 63 · 12439 Berlin · Deutschland · hello@omgemshop.com';
 
 async function mailPaid(o: any) {
   if (!o.email) return;
@@ -342,7 +342,7 @@ async function mailShip(o: any) {
 
 // The legally binding withdrawal notice (German), sent with every confirmation as a durable copy.
 const WIDERRUF = `<b>Widerrufsbelehrung</b><br>
-<b>Widerrufsrecht.</b> Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen hast bzw. hat. Um dein Widerrufsrecht auszuüben, musst du uns (Linjun Sun, OMGem!, Köllnische Str. 63, 12439 Berlin, Deutschland, E-Mail: lj.sunny98@gmail.com) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das Muster-Widerrufsformular unter ${SITE}/widerruf.html verwenden, das jedoch nicht vorgeschrieben ist. Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.<br>
+<b>Widerrufsrecht.</b> Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen hast bzw. hat. Um dein Widerrufsrecht auszuüben, musst du uns (Linjun Sun, OMGem!, Köllnische Str. 63, 12439 Berlin, Deutschland, E-Mail: hello@omgemshop.com) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das Muster-Widerrufsformular unter ${SITE}/widerruf.html verwenden, das jedoch nicht vorgeschrieben ist. Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.<br>
 <b>Folgen des Widerrufs.</b> Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass du eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt hast), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast, es sei denn, mit dir wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden dir wegen dieser Rückzahlung Entgelte berechnet. Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis du den Nachweis erbracht hast, dass du die Waren zurückgesandt hast, je nachdem, welches der frühere Zeitpunkt ist. Du hast die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem du uns über den Widerruf dieses Vertrags unterrichtest, an uns zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn du die Waren vor Ablauf der Frist von vierzehn Tagen absendest. Wir tragen die Kosten der Rücksendung der Waren. Du musst für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.<br>
 <b>Ausschluss.</b> Das Widerrufsrecht besteht nicht bei Verträgen zur Lieferung von Waren, die nicht vorgefertigt sind und für deren Herstellung eine individuelle Auswahl oder Bestimmung durch den Verbraucher maßgeblich ist (§ 312g Abs. 2 Nr. 1 BGB), also bei Armbändern nach deinem eigenen oder einem von dir veränderten Entwurf.`;
 
