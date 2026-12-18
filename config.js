@@ -5,5 +5,5 @@ window.LUMORA_CFG = {
   url: 'https://fxspzkpexdqffalmslof.supabase.co',
   key: 'sb_publishable_XguDMdazkuKVw4l-I5fglQ_nxcV-Q-x',
   // true once Stripe and the shop Edge Function are set up (supabase/支付设置.md); false keeps the demo checkout
-  pay: false
+  pay: true
 };
