@@ -9,11 +9,28 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="legal.css">
 <style>
-.care{font-size:14px;opacity:.85;margin-top:-4px}
-.care b{font-weight:600}
-.note{background:rgba(160,140,200,.12);border-radius:12px;padding:12px 16px;font-size:14px}
-.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:14px 0 6px}
-.cta{display:inline-block;margin-top:30px;padding:10px 20px;border-radius:999px;background:var(--deep,#4b3a6e);color:#fff!important;text-decoration:none}
+.wrap{max-width:980px}
+html{scroll-behavior:smooth}
+article>p:first-of-type{font-size:18px;color:var(--mute);max-width:640px}
+.note{background:#fff;border-left:4px solid var(--ac);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--mute);max-width:720px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:26px 0 10px}
+.toc a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;background:#fff;border-radius:16px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;text-align:center;line-height:1.25;transition:transform .18s,box-shadow .18s}
+.toc a:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(36,17,63,.1)}
+.ix{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(36,17,63,.18))}
+.care-ix{display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--ac)}
+.stone{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;background:#fff;border-radius:22px;padding:22px 26px;margin:18px 0;scroll-margin-top:16px;transition:box-shadow .3s}
+.stone:not(:has(.hero)){grid-template-columns:1fr}
+.stone.hi{box-shadow:0 0 0 3px var(--ac),0 12px 30px rgba(138,92,214,.18)}
+.stone .hero{background:radial-gradient(circle at 50% 40%,#fbf7ff,#efe6fa);border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.big{width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(36,17,63,.22))}
+.stone h2{margin:2px 0 8px;font:800 28px/1.1 "Barlow Condensed","Noto Sans SC",sans-serif;text-transform:uppercase;letter-spacing:.2px}
+.stone p{margin:0 0 10px}
+.care{font-size:14px;background:#f6efe6;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.care b{color:var(--deep)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sm{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(36,17,63,.18))}
+.cta{display:inline-block;margin-top:30px;padding:12px 24px;border-radius:999px;background:var(--deep);color:#fff!important;text-decoration:none;font-weight:700}
+@media(max-width:600px){.stone{grid-template-columns:84px 1fr;gap:14px;padding:16px}.stone h2{font-size:22px}.toc{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
 </style>
 </head>
 <body data-title-de="Kristall-Lexikon · OMGem!" data-title-en="Crystal guide · OMGem!" data-title-zh="水晶百科 · 噢！我的水晶！">
@@ -365,6 +382,7 @@
 
 <nav class="legal"><a href="versand.html"></a><a href="widerruf.html"></a><a href="agb.html"></a><a href="datenschutz.html"></a><a href="impressum.html"></a></nav>
 </div>
+<script src="guide.js"></script>
 <script src="legal.js"></script>
 </body>
 </html>
