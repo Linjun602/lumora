@@ -45,6 +45,7 @@ input{font:inherit;padding:8px 10px;border:1px solid #d8cde6;border-radius:10px;
     <button data-t="photos">实拍图审核</button>
     <button data-t="reports">举报</button>
     <button data-t="designs">全部设计</button>
+    <button data-t="payouts">晶币提现</button>
     <button data-t="messages">留言</button>
     <button data-t="users">用户</button>
     <button id="out" style="margin-left:auto">退出</button>
@@ -163,6 +164,18 @@ async function show() {
       <td>${d.photo_path ? `<a href="${esc(photo(d.photo_path))}" target="_blank" rel="noopener">${d.photo_status}</a>` : '—'}</td><td class="mute">${when(d.created_at)}</td>
       <td>${d.status === 'hidden' ? `<button class="btn" data-show="${d.id}" data-was="${d.photo_status === 'ok' ? 'cert' : 'draft'}">恢复</button>` : `<button class="btn bad" data-hide="${d.id}">下架</button>`}</td></tr>`).join('')}</table>`;
   }
+  if (tab === 'payouts') {
+    const r = await sb.from('payouts').select('*').order('created_at', { ascending: false }).limit(200);
+    const PST = { requested: '待处理', paid: '已付款', rejected: '已拒绝' };
+    V.innerHTML = (r.error ? `<p class="mute">读取失败：${esc(r.error.message)}（先在 SQL Editor 运行 supabase/payouts.sql）</p>` : '') +
+      `<p class="mute">流程：① 给申请人发邮件，请对方回复证件照片核验身份（姓名要和收款账户一致）② 核验通过后用 PayPal 或银行转账付款，然后删掉证件照片 ③ 点「已付款」。拒绝会把晶币退回给用户。</p>` +
+      ((r.data || []).length ? `<table><tr><th>申请人</th><th>晶币</th><th>收款</th><th>状态</th><th>时间</th><th></th></tr>${r.data.map(p => `<tr style="${p.status === 'requested' ? '' : 'opacity:.55'}">
+      <td>${esc(p.name)}<br><a href="mailto:${esc(p.email)}?subject=${encodeURIComponent('OMGem! 晶币提现 / Auszahlung #' + p.id)}">${esc(p.email)}</a></td>
+      <td><b>${p.amount}</b><br><span class="mute">${eur(p.amount)}</span></td>
+      <td>${p.method === 'paypal' ? 'PayPal' : '银行转账'}<br><code>${esc(p.account)}</code></td>
+      <td><span class="pill2">${PST[p.status]}</span>${p.note ? `<br><span class="mute">${esc(p.note)}</span>` : ''}</td><td class="mute">${when(p.created_at)}</td>
+      <td>${p.status === 'requested' ? `<div class="row"><button class="btn go" data-pay="${p.id}" data-to="paid">已付款</button><button class="btn bad" data-pay="${p.id}" data-to="rejected">拒绝</button></div>` : ''}</td></tr>`).join('')}</table>` : '<p class="mute">还没有提现申请。</p>');
+  }
   if (tab === 'messages') {
     const r = await sb.from('messages').select('*').order('created_at', { ascending: false }).limit(200);
     V.innerHTML = r.data?.length ? `<table><tr><th>来自</th><th>内容</th><th>时间</th><th></th></tr>${r.data.map(m => `<tr style="${m.done ? 'opacity:.5' : ''}">
@@ -200,6 +213,11 @@ $('view').onclick = async e => {
   if (d.ban) { if (!confirm(d.to === 'false' ? '解除封禁？' : '封禁这个用户？他的所有设计都会下架。')) { b.disabled = false; return; }
     r = await sb.rpc('admin_ban', { p_user: d.ban, p_banned: d.to !== 'false' }); if (!r.error && d.rep) r = await sb.rpc('admin_report', { p_id: +d.rep, p_status: 'actioned' }); }
   if (d.msg) r = await sb.rpc('admin_message', { p_id: +d.msg, p_done: d.done === 'true' });
+  if (d.pay) {
+    const note = prompt(d.to === 'paid' ? '付款备注（比如 PayPal 交易号，可留空）：' : '拒绝原因（会保存在记录里）：', '');
+    if (note === null) { b.disabled = false; return; }
+    r = await sb.rpc('admin_payout', { p_id: +d.pay, p_status: d.to, p_note: note });
+  }
   if (r?.error) { alert('操作失败：' + r.error.message); b.disabled = false; return; }
   show();
 };
