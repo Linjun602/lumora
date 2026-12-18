@@ -183,7 +183,7 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#fbf6ff}
 .link{border:0;background:none;color:#5a4a6c;font-size:14px;min-height:36px;padding:0}
 .qm{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;font-size:11px;font-weight:700}
 .panel{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);border-radius:26px;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#24113f}
-.search{display:flex;gap:8px;padding:14px}.catrow{display:flex;align-items:stretch}.catrow .cats{flex:1;min-width:0}.qbtn,.cartAdd{display:none}
+.search{display:flex;gap:8px;padding:14px}.paysum{margin:8px 0 12px}.paysum>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.paysum .tot{font-weight:700;border-top:1px solid rgba(0,0,0,.12);margin-top:4px;padding-top:8px}.catrow{display:flex;align-items:stretch}.catrow .cats{flex:1;min-width:0}.qbtn,.cartAdd{display:none}
 .search input{flex:1;font:inherit;font-size:16px;border:1px solid #ddd2ea;border-radius:13px;padding:10px 16px;background:#fff;color:#24113f}
 .cats{display:flex;gap:4px;padding:0 10px;border-bottom:1px solid #e3d9ee;overflow-x:auto}
 .cats button{border:0;background:none;padding:10px 12px;min-height:44px;color:#6a5a7c;border-bottom:3px solid transparent;white-space:nowrap;font:700 18px/1 var(--cond);text-transform:none}
@@ -544,11 +544,11 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 
 <footer data-bg="#24113f" data-ink="#fbf6ff" data-ac="#8a5cd6"><div class="wrap">
   <div class="foot">
-    <div class="flinks rv"><a href="versand.html#versand" data-i="shipping">Shipping</a><a href="versand.html#rueckgabe" data-i="returns">Returns</a><a href="datenschutz.html" data-i="privacy">Privacy</a><a href="impressum.html" data-i="imprint">Imprint</a></div>
+    <div class="flinks rv"><a href="versand.html#versand" data-i="shipping">Shipping</a><a href="versand.html#rueckgabe" data-i="returns">Returns</a><a href="widerruf.html" data-i="withdrawal">Withdrawal</a><a href="agb.html" data-i="terms">Terms</a><a href="datenschutz.html" data-i="privacy">Privacy</a><a href="impressum.html" data-i="imprint">Imprint</a></div>
     <div class="fcon rv r">
       <div class="giant" data-i="contactT">Contact</div>
       <div class="fline"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg><a href="mailto:lj.sunny98@gmail.com" style="color:inherit">lj.sunny98@gmail.com</a></div>
-      <div class="fline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="ships">Ships worldwide from our studio</span></div>
+      <div class="fline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="ships">Ships across the EU from our studio</span></div>
     </div>
   </div>
   <div class="fnote"><span data-i="footNote">Natural stones vary – each piece is unique.</span><span>© OMGem!</span></div>
@@ -587,7 +587,7 @@ gd:[[['Set your wrist','Tap the wrist size at the top and enter your measurement
 [['On the wrist','The same wrist wearing 8, 10 and 12 mm beads, drawn to scale. 8 mm is delicate, 10 mm the most popular, 12 mm makes a statement.'],['Actual size','The same bead in different diameters, drawn to scale against each other.'],['Beads per bracelet','A rough count by wrist size – the plate tells you the exact number. Bigger beads mean fewer of them and a bolder look.']]],
 cartT:'Cart',cartS:'almost yours',cartEmpty:'Your cart is empty',goDesign:'Design one',innerApprox:'inner ≈ {v}',edit:'Edit',sub:'Items {a} · Shipping {s}',freeShip:'free',freeOver:'(free over {x})',craftN:'Includes stringing and gift box ({x})',total:'Total {x}',checkout:'Checkout',checkoutP:'This is a prototype – checkout and payment are not connected yet. At launch this can run on Shopify or Stripe.',okay:'OK',
 meT:'Account',meS:'your designs',savedT:'My saved designs',myWrist:'My wrist size',changeWrist:'Change',notSet:'Not set yet',ordersT:'My orders',ordersP:'No orders yet. Tracking appears here once payment is connected.',helpT:'Need help?',helpP:'Unsure about the size? Send us a screenshot of your design and we’ll check it.',load:'Load',noSaved:'No saved designs yet. Tap the save icon on the design page.',
-contactT:'Contact',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',ships:'Ships worldwide from our studio',footNote:'Natural stones vary – each piece is unique.'},
+contactT:'Contact',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',terms:'Terms',withdrawal:'Withdrawal',ships:'Ships across the EU from our studio',footNote:'Natural stones vary – each piece is unique.'},
 de:{docTitle:'OMGem! – gestalte dein Armband',brand:'OMGem!',brandMega:'OMGem!',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',musicOn:'Musik abspielen',musicOff:'Musik stummschalten',musicLab:'Hintergrundmusik',langLab:'Sprache',
 nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
 heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle und Natursteine auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
@@ -610,7 +610,7 @@ gd:[[['Umfang einstellen','Tippe oben auf den Handgelenkumfang und gib dein Maß
 [['Am Handgelenk','Dasselbe Handgelenk mit 8, 10 und 12 mm Perlen, maßstabsgetreu. 8 mm wirkt zart, 10 mm ist am beliebtesten, 12 mm setzt ein Statement.'],['Echte Größe','Dieselbe Perle in verschiedenen Durchmessern, maßstabsgetreu zueinander.'],['Perlen pro Armband','Eine grobe Anzahl nach Umfang – der Teller zeigt dir die genaue Zahl. Größere Perlen heißt weniger Perlen und ein kräftigerer Look.']]],
 cartT:'Warenkorb',cartS:'fast deins',cartEmpty:'Dein Warenkorb ist leer',goDesign:'Jetzt eins gestalten',innerApprox:'Innenweite ≈ {v}',edit:'Bearbeiten',sub:'Artikel {a} · Versand {s}',freeShip:'kostenlos',freeOver:'(kostenlos ab {x})',craftN:'Inkl. Auffädeln und Geschenkbox ({x})',total:'Gesamt {x}',checkout:'Zur Kasse',checkoutP:'Dies ist ein Prototyp – Kasse und Zahlung sind noch nicht angebunden. Zum Start z. B. über Shopify oder Stripe.',okay:'OK',
 meT:'Mein Konto',meS:'deine Designs',savedT:'Meine gespeicherten Designs',myWrist:'Mein Handgelenk',changeWrist:'Ändern',notSet:'Noch nicht festgelegt',ordersT:'Meine Bestellungen',ordersP:'Noch keine Bestellungen. Die Sendungsverfolgung erscheint hier, sobald die Zahlung angebunden ist.',helpT:'Hilfe?',helpP:'Unsicher mit der Größe? Schick uns einen Screenshot deines Designs – wir prüfen es.',load:'Laden',noSaved:'Noch keine Designs gespeichert. Tippe auf der Gestalten-Seite auf Speichern.',
-contactT:'Kontakt',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',ships:'Weltweiter Versand aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
+contactT:'Kontakt',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',terms:'AGB',withdrawal:'Widerruf',ships:'Versand in die ganze EU aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
 zh:{docTitle:'噢！我的水晶！ · 水晶手串定制',brand:'噢！我的水晶！',brandMega:'噢！\n我的水晶！',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',musicOn:'播放音乐',musicOff:'关闭音乐',musicLab:'背景音乐',langLab:'语言',
 nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
 heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶和天然石，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
@@ -633,7 +633,7 @@ gd:[[['设置手围','点顶部的手围，填上你的手腕尺寸。托盘会�
 [['上手效果','同一只手腕分别戴 8、10、12 mm 的效果，按真实比例绘制。8 mm 秀气百搭，10 mm 最受欢迎，12 mm 更有存在感。'],['实际大小','同一种珠子在不同直径下的大小对比，按比例显示。'],['一圈要几颗','按手围估算的大致颗数，托盘里会给出准确提示。珠子越大颗数越少，戴起来也更有分量。']]],
 cartT:'购物车',cartS:'差一步就是你的',cartEmpty:'购物车是空的',goDesign:'去定制一条',innerApprox:'净手围约 {v}',edit:'再编辑',sub:'商品 {a} · 运费 {s}',freeShip:'包邮',freeOver:'（满 {x} 包邮）',craftN:'含穿绳和礼盒（{x}）',total:'合计 {x}',checkout:'去结算',checkoutP:'这是独立站雏形，下单和支付流程还没有接入。正式上线时可以接 Shopify 或 Stripe。',okay:'好的',
 meT:'我的',meS:'你的设计',savedT:'我保存的设计',myWrist:'我的手围',changeWrist:'修改手围',notSet:'还没有设置',ordersT:'我的订单',ordersP:'还没有订单。接入支付后在这里查看物流。',helpT:'联系客服',helpP:'尺寸不确定？先把设计截图发给客服确认。',load:'载入编辑',noSaved:'还没有保存的设计。在 DIY 页点保存按钮即可存到这里。',
-contactT:'联系我们',shipping:'配送',returns:'退换',privacy:'隐私',imprint:'公司信息',ships:'工作室发货，全球配送',footNote:'天然石材每颗纹理不同，每一串都独一无二。'}};
+contactT:'联系我们',shipping:'配送',returns:'退换',privacy:'隐私',imprint:'公司信息',terms:'服务条款',withdrawal:'撤销须知',ships:'工作室发货，配送欧盟全境',footNote:'天然石材每颗纹理不同，每一串都独一无二。'}};
 let lang='en';try{const s=localStorage.getItem('bead-lang'),n=(navigator.language||'').toLowerCase();lang=s||(['de','zh','fr','it','es'].find(x=>n.startsWith(x))||'en')}catch(e){}
 const XL=window.OMG_LANG||{};for(const k in XL)I18N[k]={};/* filled below, once English is complete */
 if(!I18N[lang])lang='en';
@@ -668,7 +668,7 @@ certH:'Get the real-photo badge',certP:'Verified designs earn crystal coins when
 orderMine:'Order this design',upPhoto:'Upload real photo',certOk:'Verified – it now earns coins',delPub:'Delete',delQ:'Delete “{n}” from the community?',
 repH:'Report this design',repR:['Copies someone else’s design with tiny changes','Photo doesn’t match the beads','Inappropriate content','Other'],repNote:'Details (optional)',repGo:'Send report',repOk:'Thanks – our team will review it',
 walletT:'Crystal coins',coinsBal:'{n} coins available',coinsPend:'{n} pending',coinRule:'When someone buys your verified design and the 30-day return window has passed, you get coins worth 5% of the beads in that order (shipping, the stringing and gift box fee and coins spent don’t count). Coins are valued in euros: 100 coins = €1. Spend them at checkout, or cash out from 2,000 coins (€20) after ID verification. Up to 5,000 coins per design per month; coins expire after 12 months. Orders from your own account, device, address or payment method don’t count.',
-checkoutGo:'Place order (demo)',orderOk:'Order placed – prototype, no payment taken',ordN:'Order {n}',ordPaid:'On its way',ordRecv:'Received',ordConfirm:'Confirm receipt (demo)',noOrders:'No orders yet.',photoBig:'Could not read that image'});
+checkoutGo:'Place order (demo)',orderOk:'Order placed – prototype, no payment taken',ordN:'Order {n}',ordPaid:'On its way',ordRecv:'Received',ordConfirm:'Confirm receipt (demo)',noOrders:'No orders yet.',shipL:'Shipping',totalL:'Total',payEur:'You pay in euros; prices in other currencies are a guide only.',payNote:'Next you enter your delivery address and payment on Stripe’s secure payment page. We deliver to all EU countries in 2–3 weeks.',payLegal:'Bracelets made to your own or a changed design are made just for you, so the statutory right of withdrawal does not apply – you can still return them within 7 days. No VAT is charged under § 19 UStG.',safety:'Product safety',payGo:'Continue to payment',payWait:'One moment…',payFail:'Checkout is not available right now. Please try again later.',paidH:'Thank you!',paidP:'Your order {n} is paid. The confirmation is on its way to your inbox, and we are starting on your bracelet.',paidBtn:'Great',ordMaking:'Being made',ordRefund:'Refunded',ordCancel:'Cancelled',ordConfirm2:'Confirm receipt',ordGuest:'Ordered without an account? Your confirmation and tracking number come by email.',track:'Tracking',vatNote:'No VAT is charged (§ 19 UStG).',photoBig:'Could not read that image'});
 Object.assign(I18N.de,{nav_inspo:'Community',inspoT:'Community',inspoS:'von Träger:innen gestaltet',ctaInspo:'Zur Community',galS:'aus der Community',
 fOff:'Offiziell',fCert:'Verifiziert',fDraft:'Entwürfe',fMine:'Meine',sHot:'Beliebt',sNew:'Neueste',
 commNote:'Natursteine variieren – jede Kopie hat ihre eigene Zeichnung und sieht etwas anders aus als auf dem Foto.',commProto:'Prototyp: Beiträge, Bestellungen und Münzen werden nur in diesem Browser gespeichert. Zum Start kommt ein gemeinsames Backend.',
@@ -681,7 +681,7 @@ certH:'Echtes-Foto-Abzeichen holen',certP:'Verifizierte Designs bringen dir Kris
 orderMine:'Dieses Design bestellen',upPhoto:'Echtes Foto hochladen',certOk:'Verifiziert – bringt jetzt Münzen',delPub:'Löschen',delQ:'„{n}“ aus der Community löschen?',
 repH:'Design melden',repR:['Kopiert ein fremdes Design mit minimalen Änderungen','Foto passt nicht zu den Perlen','Unangemessener Inhalt','Sonstiges'],repNote:'Details (optional)',repGo:'Meldung senden',repOk:'Danke – unser Team prüft das',
 walletT:'Kristallmünzen',coinsBal:'{n} Münzen verfügbar',coinsPend:'{n} ausstehend',coinRule:'Kauft jemand dein verifiziertes Design und ist die 30-tägige Rückgabefrist vorbei, erhältst du Münzen im Wert von 5 % der Perlen dieser Bestellung (Versand, Auffädel- und Geschenkbox-Gebühr und eingelöste Münzen zählen nicht). Münzen werden in Euro bewertet: 100 Münzen = 1 €. Einlösbar an der Kasse oder ab 2.000 Münzen (20 €) nach Identitätsprüfung auszahlbar. Höchstens 5.000 Münzen pro Design und Monat; Münzen verfallen nach 12 Monaten. Bestellungen von deinem Konto, Gerät, deiner Adresse oder Zahlungsart zählen nicht.',
-checkoutGo:'Bestellen (Demo)',orderOk:'Bestellt – Prototyp, keine Zahlung',ordN:'Bestellung {n}',ordPaid:'Unterwegs',ordRecv:'Erhalten',ordConfirm:'Erhalt bestätigen (Demo)',noOrders:'Noch keine Bestellungen.',photoBig:'Bild konnte nicht gelesen werden'});
+checkoutGo:'Bestellen (Demo)',orderOk:'Bestellt – Prototyp, keine Zahlung',ordN:'Bestellung {n}',ordPaid:'Unterwegs',ordRecv:'Erhalten',ordConfirm:'Erhalt bestätigen (Demo)',noOrders:'Noch keine Bestellungen.',shipL:'Versand',totalL:'Gesamt',payEur:'Abgerechnet wird in Euro.',payNote:'Lieferadresse und Zahlung gibst du gleich auf der sicheren Bezahlseite von Stripe ein. Wir liefern in alle EU-Länder, in 2–3 Wochen.',payLegal:'Armbänder nach eigenem oder verändertem Entwurf werden nur für dich angefertigt und sind deshalb vom gesetzlichen Widerrufsrecht ausgenommen – du kannst sie aber freiwillig innerhalb von 7 Tagen zurückgeben. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.',safety:'Produktsicherheit',payGo:'Weiter zur Bezahlung',payWait:'Einen Moment …',payFail:'Die Kasse ist gerade nicht erreichbar. Bitte versuch es später noch einmal.',paidH:'Danke!',paidP:'Deine Bestellung {n} ist bezahlt. Die Bestätigung kommt per E-Mail, und wir beginnen mit deinem Armband.',paidBtn:'Super',ordMaking:'In Arbeit',ordRefund:'Erstattet',ordCancel:'Storniert',ordConfirm2:'Erhalt bestätigen',ordGuest:'Ohne Konto bestellt? Bestätigung und Sendungsnummer bekommst du per E-Mail.',track:'Sendung',vatNote:'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.',photoBig:'Bild konnte nicht gelesen werden'});
 Object.assign(I18N.zh,{nav_inspo:'社区',inspoT:'灵感社区',inspoS:'由戴它的人设计',ctaInspo:'逛逛社区',galS:'来自社区',
 fOff:'官方',fCert:'实拍认证',fDraft:'设计稿',fMine:'我的',sHot:'最受欢迎',sNew:'最新',
 commNote:'天然石纹理各异，同款不同样：你收到的每颗珠子都会和照片略有不同。',commProto:'原型阶段：社区作品、订单和晶币只保存在当前浏览器，正式上线时接入后台后所有人共享。',
@@ -694,7 +694,7 @@ certH:'升级为实拍认证设计',certP:'认证后，别人购买这款时你�
 orderMine:'下单这款',upPhoto:'上传实拍图',certOk:'已认证，开始获得分成',delPub:'删除',delQ:'确定从社区删除「{n}」？',
 repH:'举报这款设计',repR:['抄袭或只微改他人设计','图片与实物不符','不当内容','其他'],repNote:'补充说明（选填）',repGo:'提交举报',repOk:'已提交，我们会人工审核',
 walletT:'我的晶币',coinsBal:'可用 {n} 晶币',coinsPend:'待入账 {n}',coinRule:'你的认证设计被别人买走，对方收货且 30 天退货期结束后，你会获得这笔订单珠子金额 5% 的晶币（运费、穿绳礼盒费和用晶币抵扣的部分不算）。晶币统一按欧元计算：100 晶币 = €1。可在下单时直接抵扣；满 2000 晶币（€20）并实名认证后可提现。每个设计每月最多获得 5000 晶币，晶币有效期 12 个月。本人账号、同设备、同地址或同支付账户的订单不计分成。',
-checkoutGo:'模拟下单',orderOk:'下单成功（原型：未真实扣款）',ordN:'订单 {n}',ordPaid:'待收货',ordRecv:'已签收',ordConfirm:'确认收货（模拟）',noOrders:'还没有订单。',photoBig:'图片读取失败'});
+checkoutGo:'模拟下单',orderOk:'下单成功（原型：未真实扣款）',ordN:'订单 {n}',ordPaid:'待收货',ordRecv:'已签收',ordConfirm:'确认收货（模拟）',noOrders:'还没有订单。',shipL:'运费',totalL:'合计',payEur:'实际以欧元结算，其他货币价格仅供参考。',payNote:'接下来在 Stripe 的安全付款页填写收货地址并付款。配送欧盟全境，2–3 周送达。',payLegal:'按你自己的或改动过的设计制作的手串是专门为你定制的，不适用法定撤销权，但你仍可以在 7 天内自愿退货。根据德国增值税法第 19 条，不收取增值税。',safety:'产品安全',payGo:'去付款',payWait:'请稍候…',payFail:'结算暂时无法使用，请稍后再试。',paidH:'谢谢！',paidP:'订单 {n} 已付款。确认邮件马上发到你的邮箱，我们这就开始串你的手串。',paidBtn:'好的',ordMaking:'制作中',ordRefund:'已退款',ordCancel:'已取消',ordConfirm2:'确认收货',ordGuest:'没登录下的单？订单确认和物流单号会发到你的邮箱。',track:'物流',vatNote:'根据德国增值税法第 19 条，不收取增值税。',photoBig:'图片读取失败'});
 Object.assign(I18N.en,{loginH:'Sign in',loginP:'Enter your email and we’ll send you a sign-in link – no password needed. Open the link in this browser.',email:'Email',loginCode:'Code from the email (if there is one)',loginSend:'Send link',gBtn:'Continue with Google',orEmail:'or with your email',gFail:'Google sign-in did not work – please try again',loginVerify:'Sign in with code',loginSent:'Check your inbox',loginOk:'Signed in',loginFail:'Could not send the email – please try again',codeBad:'That code didn’t work',emailBad:'Please enter a valid email address',tooMany:'Too many attempts – please wait a minute',cloudWait:'Connecting… try again in a moment',
 loginPriv:'We store your email to run your account. See our <a href="datenschutz.html">privacy policy</a>.',loginWhyPub:'Sign in to publish your design to the community.',loginWhySave:'Sign in to save your design – it is saved as soon as you are in.',loginWhyLike:'Sign in to like designs.',loginWhyRep:'Sign in to report a design.',
 acctT:'Your account',acctP:'Sign in to publish designs, keep them on every device and earn coins later.',dispName:'Display name',dispNameP:'Shown next to your designs',saveName:'Save',logout:'Sign out',loggedOut:'Signed out',delAcct:'Delete my account',delAcctQ:'Delete your account, your published designs and photos for good?',acctGone:'Your account has been deleted',
@@ -1412,6 +1412,7 @@ async function migrateLocal(){let n=0;const sb=CLOUD.sb;
 async function setUser(u){if((u&&u.id)===(CLOUD.user&&CLOUD.user.id))return;CLOUD.user=u;CLOUD.name='';
   if(u){const p=await CLOUD.sb.from('profiles').select('id,name').eq('id',u.id).maybeSingle();CLOUD.name=p.data?.name||'';await migrateLocal();
     try{const w=+sessionStorage.getItem('omg_save_after_login');if(w){sessionStorage.removeItem('omg_save_after_login');if(Date.now()-w<20*60e3)saveDesign()}}catch(_){}}
+  CLOUD.orders=[];if(u)cloudOrders();
   if(CLOUD.ready)await cloudLoad();renderMe();renderInspo()}
 async function cloudInit(){if(!CLOUD.on)return;const qs=new URLSearchParams(location.search),back=qs.has('code');
   if(qs.has('error')&&!back){history.replaceState(null,'',location.pathname+'#me');setTimeout(()=>toast(t('gFail')),600)}
@@ -1544,10 +1545,36 @@ function renderCart(){const L=$('cartList');
   L.innerHTML=st.cart.map((c,i)=>`<div class="line glass">${svgOf(c.s)}<div><h3>${itemName(c)}</h3><div class="note">${t('beadsN',{n:c.s.length})} · ${t('innerApprox',{v:fL(netCm(c.s))+' cm'})}</div><div class="note">${[...new Set(c.s)].map(id=>nm(B[id])).join(' / ')}</div></div><div class="acts"><span class="price">${fmt(sumP(c.s)*c.q)}</span><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div><button class="ghost" data-edit="${i}">${t('edit')}</button><button class="ghost" data-rm="${i}">${t('remove')}</button></div></div>`).join('');
   const C=CUR[lang],tot=st.cart.reduce((a,c)=>a+sumP(c.s)*c.q,0),ship=tot>=C.free?0:C.fee;
   $('cartSum').innerHTML=`<div><div class="note">${t('sub',{a:fmtL(tot),s:ship?fmtL(ship):t('freeShip')})} ${t('freeOver',{x:fmtL(C.free)})}${C.craft?'<br>'+t('craftN',{x:fmtL(C.craft)}):''}</div><span class="price">${t('total',{x:fmtL(tot+ship)})}</span></div><button class="pill" id="payBtn">${t('checkout')}</button>`;
-  $('payBtn').onclick=()=>{$('dlgBody').innerHTML=`<h3>${t('checkout')}</h3><p>${t('checkoutP')}</p><div class="dlgacts"><button class="pill" data-go>${t('checkoutGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  if(PAY())$('cartSum').querySelector('.note').insertAdjacentHTML('beforeend',`<br>${t('vatNote')} <a href="impressum.html#gpsr" target="_blank">${t('safety')}</a>`);
+  $('payBtn').onclick=()=>{if(PAY())return payDlg();$('dlgBody').innerHTML=`<h3>${t('checkout')}</h3><p>${t('checkoutP')}</p><div class="dlgacts"><button class="pill" data-go>${t('checkoutGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
     $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(!e.target.closest('[data-go]'))return;
       st.orders.unshift({id:'A'+String(Date.now()).slice(-6),at:Date.now(),status:'paid',items:st.cart.map(c=>({n:c.n,s:c.s,q:c.q,ref:c.ref||null}))});st.cart=[];save();cartBadge();dlg.close();renderCart();toast(t('orderOk'));location.hash='me'};
     dlg.showModal()}}
+/* real checkout: the shop function prices the cart again on the server (euro prices) and opens Stripe's payment page.
+   Switched on by pay:true in config.js once Stripe and the function are set up; until then the demo checkout stays. */
+const PAY=()=>!!(CLOUD.on&&CFG.pay);
+const eurP=s=>s.length?s.reduce((a,id)=>a+B[id].pe,0)+CUR.de.craft:0;
+const fmtE=v=>lang==='en'||lang==='zh'?'€'+v.toFixed(2):v.toFixed(2).replace('.',',')+'\u00a0€';
+function payDlg(){const C=CUR.de,sub=st.cart.reduce((a,c)=>a+eurP(c.s)*c.q,0),ship=sub>=C.free?0:C.fee;
+  $('dlgBody').innerHTML=`<h3>${t('checkout')}</h3><div class="paysum">${st.cart.map(c=>`<div><span>${itemName(c)} ×${c.q}</span><span>${fmtE(eurP(c.s)*c.q)}</span></div>`).join('')}<div><span>${t('shipL')}</span><span>${ship?fmtE(ship):t('freeShip')}</span></div><div class="tot"><span>${t('totalL')}</span><span>${fmtE(sub+ship)}</span></div></div>${CUR[lang].k==='pe'?'':`<p class="note">${t('payEur')}</p>`}<p class="note">${t('payNote')}</p><p class="note">${t('payLegal')}</p><p class="note"><a href="agb.html" target="_blank">${t('terms')}</a> · <a href="widerruf.html" target="_blank">${t('withdrawal')}</a> · <a href="datenschutz.html" target="_blank">${t('privacy')}</a> · <a href="impressum.html#gpsr" target="_blank">${t('safety')}</a></p><div class="dlgacts"><button class="pill" data-go>${t('payGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  $('dlgBody').onclick=async e=>{if(e.target.closest('[data-x]'))return dlg.close();const b=e.target.closest('[data-go]');if(!b)return;b.disabled=true;b.textContent=t('payWait');
+    try{const s=CLOUD.sb&&(await CLOUD.sb.auth.getSession()).data.session;
+      const r=await fetch(CFG.url+'/functions/v1/shop/checkout',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+(s?s.access_token:CFG.key),'Content-Type':'application/json'},body:JSON.stringify({lang,items:st.cart.map(c=>({n:c.n,s:c.s,q:c.q,ref:c.ref||null}))})});
+      const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw j;location.href=j.url}
+    catch(x){console.warn('checkout',x);b.disabled=false;b.textContent=t('payGo');toast(t('payFail'))}};
+  dlg.showModal()}
+/* back from Stripe: ?paid=<order number>. The webhook marks the order paid; here we only empty the cart and say thanks. */
+function paidBack(){const no=new URLSearchParams(location.search).get('paid');if(!no)return;
+  st.cart=[];save();cartBadge();history.replaceState(null,'',location.pathname+location.hash);
+  $('dlgBody').innerHTML=`<h3>${t('paidH')}</h3><p>${t('paidP',{n:esc(no)})}</p><div class="dlgacts"><button class="pill" data-x>${t('paidBtn')}</button></div>`;
+  $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close()};dlg.showModal();setTimeout(cloudOrders,4000)}
+async function cloudOrders(){if(!PAY()||!CLOUD.user||!CLOUD.sb)return;
+  const r=await CLOUD.sb.from('orders').select('id,no,status,items,total,created_at,tracking').neq('status','pending').order('created_at',{ascending:false}).limit(50);
+  CLOUD.orders=r.data||[];renderMe()}
+const OST={paid:'ordMaking',shipped:'ordPaid',delivered:'ordRecv',refunded:'ordRefund',cancelled:'ordCancel'};
+function ordersHtml(){if(!PAY())return null;const O=CLOUD.orders||[],g=CLOUD.user?'':`<p class="note" style="margin:0">${t('ordGuest')}</p>`;
+  if(!O.length)return g||`<p class="note" style="margin:0">${t('noOrders')}</p>`;
+  return O.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:esc(o.no)})}</b> · <span class="note">${new Date(o.created_at).toLocaleDateString()} · ${t(OST[o.status]||'ordMaking')} · ${fmtE(o.total/100)}</span><div class="note">${(o.items||[]).map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.tracking?`<div class="note">${t('track')}: <a href="https://t.17track.net/en#nums=${encodeURIComponent(o.tracking)}" target="_blank" rel="noopener">${esc(o.tracking)}</a></div>`:''}${o.status==='shipped'?`<button class="ghost" style="margin-top:8px" data-crecv="${esc(o.id)}">${t('ordConfirm2')}</button>`:''}</div>`).join('')+g}
 /* receipt: own draft designs in the order become eligible for the photo step. Someone else's verified
    design would credit its author pending coins here – that needs the shared backend (and excludes self-purchases). */
 function confirmOrder(o){o.status='recv';o.recvAt=Date.now();for(const it of o.items){if(!it.ref)continue;if(CLOUD.on){if(!st.recv.includes(it.ref))st.recv.push(it.ref)}else{const d=st.mine.find(x=>x.id===it.ref);if(d&&d.st==='draft')d.recv=true}}save();renderMe()}
@@ -1559,12 +1586,12 @@ $('cartList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
   save();cartBadge();renderCart()};
 function renderMe(){renderAcct();renderPub();
   $('wallet').innerHTML=`<div class="coin">${st.coins.bal}</div><p style="margin:4px 0 10px">${t('coinsBal',{n:st.coins.bal})} (≈ ${coinEur(st.coins.bal)}) · ${t('coinsPend',{n:st.coins.pend})}</p><p class="note" style="margin:0">${t('coinRule')}</p>`;
-  $('orderList').innerHTML=st.orders.length?st.orders.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:o.id})}</b> · <span class="note">${new Date(o.at).toLocaleDateString()} · ${o.status==='recv'?t('ordRecv'):t('ordPaid')}</span><div class="note">${o.items.map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.status==='paid'?`<button class="ghost" style="margin-top:8px" data-recv="${i}">${t('ordConfirm')}</button>`:''}</div>`).join(''):`<p class="note" style="margin:0">${t('noOrders')}</p>`;
+  $('orderList').innerHTML=ordersHtml()??(st.orders.length?st.orders.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:o.id})}</b> · <span class="note">${new Date(o.at).toLocaleDateString()} · ${o.status==='recv'?t('ordRecv'):t('ordPaid')}</span><div class="note">${o.items.map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.status==='paid'?`<button class="ghost" style="margin-top:8px" data-recv="${i}">${t('ordConfirm')}</button>`:''}</div>`).join(''):`<p class="note" style="margin:0">${t('noOrders')}</p>`);
   $('meWrist').textContent=st.wrist?cmS(st.wrist):t('notSet');const L=$('savedList');
   L.innerHTML=st.saved.length?st.saved.map((d,i)=>`<div class="line glass">${svgOf(d.s)}<div><h3>${esc(savedName(d))}</h3><div class="note">${savedDate(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))}</div></div><div class="acts"><button class="ghost" data-load="${i}">${t('load')}</button><button class="ghost" data-del="${i}">${t('remove')}</button></div></div>`).join(''):`<div class="box glass note">${t('noSaved')}</div>`}
 function renderPub(){const L=$('pubList'),M=COMM.mine();
   if(CLOUD.on&&!CLOUD.user){L.innerHTML=`<div class="box glass note">${t('pubLogin')}</div>`;return}
-  L.innerHTML=M.length?M.map(d=>{const ordered=st.orders.some(o=>o.items.some(it=>it.ref===d.id)),recv=CLOUD.on?st.recv.includes(d.id):!!d.recv,done=[ordered,recv,d.st==='cert'];
+  L.innerHTML=M.length?M.map(d=>{const ordered=st.orders.concat(CLOUD.orders||[]).some(o=>(o.items||[]).some(it=>it.ref===d.id)),recv=CLOUD.on?st.recv.includes(d.id):!!d.recv,done=[ordered,recv,d.st==='cert'];
     const act=d.st==='hidden'?`<span class="note">${t('hiddenNote')}</span>`:d.st==='cert'?`<span class="badge cert">${t('certOk')}</span>`:d.pst==='pending'?`<span class="badge draft">${t('photoPending')}</span>`:recv?(d.pst==='rejected'?`<span class="note" style="flex-basis:100%">${t('photoRejected')}</span>`:'')+`<label class="pill" style="cursor:pointer">${t('upPhoto')}<input type="file" accept="image/*" data-photo="${d.id}" hidden></label>`:ordered?'':`<button class="ghost" data-ordme="${d.id}">${t('orderMine')}</button>`;
     return `<div class="line glass">${svgOf(d.s)}<div><h3>${esc(d.n)}</h3><div class="note">${badge(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))} · ♥ ${likeN(d)}</div>${d.st==='cert'?'':`<ol class="steps3" style="margin:8px 0 0;font-size:13px">${tl('certL').map((x,i)=>`<li class="${done[i]?'ok':''}">${done[i]?'✓ ':''}${x}</li>`).join('')}</ol>`}</div><div class="acts">${act}<button class="ghost" data-delpub="${d.id}">${t('delPub')}</button></div></div>`}).join(''):`<div class="box glass note">${t('noPub')}</div>`}
 $('pubList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
@@ -1583,7 +1610,7 @@ $('pubList').onchange=async e=>{const inp=e.target.closest('[data-photo]');if(!i
     if(old)sb.storage.from('photos').remove([old]);
     await cloudLoad();renderMe();return toast(t('photoSent'))}
   const d=st.mine.find(x=>x.id===id);if(!d)return;d.photo=url;d.st='cert';d.certAt=Date.now();save();renderMe();renderInspo();toast(t('certOk'))};
-$('orderList').onclick=e=>{const b=e.target.closest('[data-recv]');if(b){confirmOrder(st.orders[+b.dataset.recv])}};
+$('orderList').onclick=e=>{const c=e.target.closest('[data-crecv]');if(c){c.disabled=true;CLOUD.sb.rpc('order_received',{p_id:c.dataset.crecv}).then(cloudOrders);return}const b=e.target.closest('[data-recv]');if(b){confirmOrder(st.orders[+b.dataset.recv])}};
 $('savedList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.load){push();setStrand(st.saved[+b.dataset.load].s);st.closed=true;location.hash='diy'}
   if(b.dataset.del){st.saved.splice(+b.dataset.del,1)}save();renderMe()};
@@ -1670,7 +1697,7 @@ if(!st.strand.length&&fresh){st.strand=DESIGNS[1].s.slice(0,9);st.closed=false}
 /* opened from a try-on QR code / link: load that design and offer the try-on straight away */
 let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(decodeURIComponent(m[1]));try{history.replaceState(null,'','#diy')}catch(e){location.hash='diy'}if(tryIn){st.strand=tryIn.slice();st.closed=true}}}
 if(CLOUD.on)$('commNote2').dataset.i='commLive';
-keys=st.strand.map(newKey);applyI18n();route();cloudInit();
+keys=st.strand.map(newKey);applyI18n();route();cloudInit();paidBack();
 if(tryIn)setTimeout(()=>tryDlg(tryIn,null),400);
 /* real 3D renders (Three.js) for every material that has no photo yet; vector shapes stay as SVG */
 {const need=MLIST.map(m=>B[m.cur]).filter(b=>!b.img&&!VEC(b)&&!['flower','rondelle'].includes(b.fx));

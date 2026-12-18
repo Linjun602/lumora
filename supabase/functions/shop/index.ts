@@ -1,0 +1,357 @@
+// OMGem! shop backend – one Supabase Edge Function with three routes:
+//   POST /shop/checkout  shopper's cart → priced on the server → Stripe Checkout URL
+//   POST /shop/webhook   Stripe events → order paid / cancelled / refunded, confirmation email
+//   POST /shop/ship      admin enters a tracking number → order shipped, shipping email
+// Deploy with "Verify JWT" turned OFF (Stripe can't send a Supabase token; the routes check callers themselves).
+// Secrets (Edge Functions → Secrets): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY.
+// Optional: SHOP_URL (default https://omgemshop.com), SHOP_FROM, SHOP_REPLY_TO.
+// Prices are never taken from the browser: they are recomputed from the bead table in the live index.html.
+
+const SB = Deno.env.get('SUPABASE_URL')!;
+const SR = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || (() => {
+  try { return String(Object.values(JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}'))[0] || ''); } catch { return ''; }
+})();
+const STRIPE = Deno.env.get('STRIPE_SECRET_KEY') || '';
+const WHSEC = Deno.env.get('STRIPE_WEBHOOK_SECRET') || '';
+const RESEND = Deno.env.get('RESEND_API_KEY') || '';
+const SITE = (Deno.env.get('SHOP_URL') || 'https://omgemshop.com').replace(/\/$/, '');
+const FROM = Deno.env.get('SHOP_FROM') || 'OMGem! <noreply@omgemshop.com>';
+const REPLY = Deno.env.get('SHOP_REPLY_TO') || 'lj.sunny98@gmail.com';
+const ORIGINS = [SITE, 'https://www.omgemshop.com', 'http://localhost:8765', 'http://127.0.0.1:8765'];
+const EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','HU'];
+const LANGS = ['de','en','zh','fr','it','es'];
+
+// ---------------------------------------------------------------- helpers
+const cors = (req: Request) => {
+  const o = req.headers.get('origin') || '';
+  return {
+    'Access-Control-Allow-Origin': ORIGINS.includes(o) ? o : SITE,
+    'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Vary': 'Origin',
+  };
+};
+const json = (req: Request, body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json' } });
+
+function dbHeaders(extra: Record<string, string> = {}) {
+  const h: Record<string, string> = { apikey: SR, 'Content-Type': 'application/json', ...extra };
+  if (SR.startsWith('eyJ')) h.Authorization = 'Bearer ' + SR;
+  return h;
+}
+async function db(path: string, init: RequestInit = {}) {
+  const r = await fetch(`${SB}/rest/v1/${path}`, { ...init, headers: dbHeaders((init.headers || {}) as Record<string, string>) });
+  const txt = await r.text();
+  if (!r.ok) throw new Error(`db ${r.status}: ${txt}`);
+  return txt ? JSON.parse(txt) : null;
+}
+
+// Stripe takes form encoding with nested keys: a[b][0][c]=1
+function form(obj: unknown, pre = '', out: string[] = []) {
+  if (obj === undefined || obj === null) return out;
+  if (typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj as Record<string, unknown>)) form(v, pre ? `${pre}[${k}]` : k, out);
+  } else out.push(`${encodeURIComponent(pre)}=${encodeURIComponent(String(obj))}`);
+  return out;
+}
+async function stripe(path: string, params: unknown) {
+  const r = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + STRIPE, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form(params).join('&'),
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error('stripe: ' + (j.error?.message || r.status));
+  return j;
+}
+
+async function userOf(req: Request) {
+  const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!tok.startsWith('eyJ')) return null; // the publishable key, i.e. a guest
+  const r = await fetch(`${SB}/auth/v1/user`, { headers: { apikey: SR, Authorization: 'Bearer ' + tok } });
+  if (!r.ok) return null;
+  const u = await r.json();
+  return u?.id ? { id: u.id as string, email: (u.email || '') as string } : null;
+}
+
+const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+const eur = (c: number, lang: string) => {
+  const v = (c / 100).toFixed(2);
+  return lang === 'de' || lang === 'fr' || lang === 'it' || lang === 'es' ? v.replace('.', ',') + ' €' : '€' + v;
+};
+
+// ---------------------------------------------------------------- bead prices from the live shop page
+type Bead = { pe: number; zh: string; en: string; de: string };
+let PRICES: { at: number; beads: Map<string, Bead>; craft: number; free: number; fee: number } | null = null;
+async function prices() {
+  if (PRICES && Date.now() - PRICES.at < 10 * 60e3) return PRICES;
+  const html = await (await fetch(`${SITE}/index.html`, { cache: 'no-store' })).text();
+  const mats = html.slice(html.indexOf('const MATS='), html.indexOf(']];', html.indexOf('const MATS=')) + 2);
+  const ck = Object.fromEntries([...(/const CK=\{([^}]*)\}/.exec(html)?.[1] || '').matchAll(/'([^']+)':'([^']+)'/g)].map(m => [m[1], m[2]]));
+  const soon = new Set([...(/const SOON=new Set\(\[([^\]]*)\]\)/.exec(html)?.[1] || '').matchAll(/'([^']+)'/g)].map(m => m[1]));
+  const cur = /de:\{r:[\d.]+,free:([\d.]+),fee:([\d.]+),craft:([\d.]+)/.exec(html);
+  if (!mats || !cur || !Object.keys(ck).length) throw new Error('price table not found');
+  const beads = new Map<string, Bead>();
+  for (const row of mats.matchAll(/\[('(?:[^'\\]|\\.)*'(?:,'(?:[^'\\]|\\.)*')*)\]/g)) {
+    const f = [...row[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(m => m[1].replace(/\\(.)/g, '$1'));
+    const [id, cz, , zh, en, de, sz, pr] = f;
+    if (!id || !sz || soon.has(ck[cz])) continue;
+    const sizes = sz.split('/').map(Number), ps = pr.split('/').map(Number);
+    let di = 0; sizes.forEach((s, i) => { if (Math.abs(s - 8) < Math.abs(sizes[di] - 8)) di = i; });
+    sizes.forEach((s, i) => {
+      const vid = /\d/.test(id) ? (i === di ? id : id + '_' + s) : id + s;
+      const p = ps[i] ?? ps[ps.length - 1];
+      // same curve as index.html: o.pe=Math.max(.7,Math.round(.375*o.p**.68*20)/20)
+      beads.set(vid, { pe: Math.max(.7, Math.round(.375 * p ** .68 * 20) / 20), zh, en, de: de || en });
+    });
+  }
+  if (beads.size < 20) throw new Error('price table too small');
+  PRICES = { at: Date.now(), beads, craft: +cur[3], free: +cur[1], fee: +cur[2] };
+  return PRICES;
+}
+
+// ---------------------------------------------------------------- texts
+const T: Record<string, Record<string, string>> = {
+  de: {
+    custom: 'Eigenes Design', item: 'Armband „{n}“', beads: '{n} Perlen', ship: 'Versand', shipFree: 'Kostenloser Versand',
+    submit: 'Mit „Bezahlen“ bestellst du zahlungspflichtig. Es gelten unsere [AGB]({s}/agb.html) und die [Widerrufsbelehrung]({s}/widerruf.html); für Armbänder nach eigenem oder verändertem Entwurf besteht kein Widerrufsrecht. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. [Datenschutz]({s}/datenschutz.html)',
+    subjPaid: 'Deine Bestellung {no} bei OMGem!', hi: 'Hallo {n},', paid1: 'danke für deine Bestellung! Wir haben deine Zahlung erhalten. Diese E-Mail ist deine Bestellbestätigung; damit ist der Kaufvertrag zustande gekommen.',
+    paid2: 'Wir fädeln dein Armband jetzt von Hand. Die Lieferung dauert 2–3 Wochen. Sobald es unterwegs ist, bekommst du eine E-Mail mit der Sendungsnummer.',
+    order: 'Bestellung', qty: 'Anzahl', sub: 'Zwischensumme', total: 'Gesamt', vat: 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.', addr: 'Lieferadresse',
+    legal: 'Es gelten unsere AGB: {s}/agb.html · Widerrufsbelehrung und Muster-Widerrufsformular: {s}/widerruf.html (Armbänder nach eigenem oder verändertem Entwurf sind vom Widerrufsrecht ausgenommen; für sie gilt unsere freiwillige 7-Tage-Rückgabe).',
+    seller: 'Verkäufer', q: 'Fragen? Antworte einfach auf diese E-Mail.',
+    subjShip: 'Dein Armband ist unterwegs – {no}', ship1: 'gute Nachricht: deine Bestellung {no} ist unterwegs.', track: 'Sendungsnummer', trackBtn: 'Sendung verfolgen',
+    ship2: 'Bitte prüfe dein Armband nach Erhalt. Wenn etwas nicht stimmt, antworte einfach auf diese E-Mail.',
+  },
+  en: {
+    custom: 'Own design', item: 'Bracelet “{n}”', beads: '{n} beads', ship: 'Shipping', shipFree: 'Free shipping',
+    submit: 'By clicking “Pay” you place a binding order. Our [terms]({s}/agb.html?lang=en) and [withdrawal notice]({s}/widerruf.html?lang=en) apply; bracelets made to your own or a changed design cannot be withdrawn from. No VAT is charged under § 19 of the German VAT Act. [Privacy]({s}/datenschutz.html?lang=en)',
+    subjPaid: 'Your OMGem! order {no}', hi: 'Hi {n},', paid1: 'thank you for your order! We have received your payment. This email is your order confirmation; the purchase contract is now in place.',
+    paid2: 'We are now stringing your bracelet by hand. Delivery takes 2–3 weeks. Once it ships, you get an email with the tracking number.',
+    order: 'Order', qty: 'Qty', sub: 'Subtotal', total: 'Total', vat: 'No VAT is charged under § 19 of the German VAT Act (small business).', addr: 'Delivery address',
+    legal: 'Our terms apply: {s}/agb.html?lang=en · Withdrawal notice and model form: {s}/widerruf.html?lang=en (bracelets made to your own or a changed design are excluded from withdrawal; our voluntary 7-day return applies to them).',
+    seller: 'Seller', q: 'Questions? Just reply to this email.',
+    subjShip: 'Your bracelet is on its way – {no}', ship1: 'good news: your order {no} is on its way.', track: 'Tracking number', trackBtn: 'Track parcel',
+    ship2: 'Please check your bracelet when it arrives. If anything is wrong, just reply to this email.',
+  },
+  zh: {
+    custom: '自定义手串', item: '手串「{n}」', beads: '{n} 颗珠子', ship: '运费', shipFree: '包邮',
+    submit: '点击「支付」即确认付费下单。适用我们的[服务条款]({s}/agb.html?lang=zh)和[撤销须知]({s}/widerruf.html?lang=zh)；按你自己的或改动过的设计制作的手串不适用撤销权。根据德国增值税法第 19 条，不收取增值税。[隐私政策]({s}/datenschutz.html?lang=zh)',
+    subjPaid: '你在 OMGem! 的订单 {no}', hi: '{n}，你好：', paid1: '谢谢你的订单！我们已经收到付款。这封邮件就是订单确认，买卖合同已经成立。',
+    paid2: '我们现在开始手工串制你的手串，2–3 周内送达。发货后你会收到一封带物流单号的邮件。',
+    order: '订单', qty: '数量', sub: '商品小计', total: '合计', vat: '根据德国增值税法第 19 条（小规模经营者），不收取增值税。', addr: '收货地址',
+    legal: '适用我们的服务条款：{s}/agb.html?lang=zh · 撤销须知和撤销表格：{s}/widerruf.html?lang=zh（按你自己的或改动过的设计制作的手串不适用撤销权，适用我们的 7 天自愿退货）。',
+    seller: '卖家', q: '有问题？直接回复这封邮件即可。',
+    subjShip: '你的手串已发货 – {no}', ship1: '好消息：你的订单 {no} 已经发货。', track: '物流单号', trackBtn: '查询物流',
+    ship2: '收到后请检查一下手串。如有问题，直接回复这封邮件即可。',
+  },
+};
+const tr = (lang: string, k: string, v: Record<string, string> = {}) =>
+  (T[lang]?.[k] ?? T.en[k]).replace(/\{(\w+)\}/g, (_, x) => x === 's' ? SITE : (v[x] ?? ''));
+const mailLang = (l: string) => (l === 'de' || l === 'zh' ? l : 'en');
+
+// ---------------------------------------------------------------- checkout
+type Item = { n: string | null; s: string[]; q: number; ref: string | null; unit: number };
+async function checkout(req: Request) {
+  if (!STRIPE) return json(req, { error: 'payments not configured' }, 503);
+  const body = await req.json().catch(() => null);
+  const lang = LANGS.includes(body?.lang) ? body.lang : 'de';
+  const raw = Array.isArray(body?.items) ? body.items : [];
+  if (!raw.length || raw.length > 20) return json(req, { error: 'bad cart' }, 400);
+  const P = await prices();
+  const items: Item[] = [];
+  for (const it of raw) {
+    const s = Array.isArray(it?.s) ? it.s.map(String) : [];
+    const q = Math.floor(Number(it?.q));
+    if (s.length < 8 || s.length > 120 || !(q >= 1 && q <= 10)) return json(req, { error: 'bad item' }, 400);
+    let sum = 0;
+    for (const id of s) { const b = P.beads.get(id); if (!b) return json(req, { error: 'unknown bead ' + id }, 400); sum += b.pe; }
+    items.push({ n: typeof it.n === 'string' ? it.n.slice(0, 40) : null, s, q, ref: typeof it.ref === 'string' ? it.ref.slice(0, 40) : null, unit: Math.round((sum + P.craft) * 100) });
+  }
+  const subtotal = items.reduce((a, it) => a + it.unit * it.q, 0);
+  const shipping = subtotal >= P.free * 100 ? 0 : Math.round(P.fee * 100);
+  const user = await userOf(req);
+  const [order] = await db('orders', {
+    method: 'POST', headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({ user_id: user?.id ?? null, lang, items, subtotal, shipping, total: subtotal + shipping }),
+  });
+  const nm = (b: Bead) => lang === 'zh' ? b.zh : lang === 'de' ? b.de : b.en;
+  const session = await stripe('checkout/sessions', {
+    mode: 'payment',
+    client_reference_id: order.id,
+    customer_email: user?.email || undefined,
+    locale: lang,
+    submit_type: 'pay',
+    line_items: items.map(it => ({
+      quantity: it.q,
+      price_data: {
+        currency: 'eur', unit_amount: it.unit,
+        product_data: {
+          name: tr(lang, 'item', { n: it.n || tr(lang, 'custom') }) + ' · ' + tr(lang, 'beads', { n: String(it.s.length) }),
+          description: [...new Set(it.s)].map(id => nm(P.beads.get(id)!)).join(', ').slice(0, 450),
+        },
+      },
+    })),
+    shipping_address_collection: { allowed_countries: EU },
+    shipping_options: [{ shipping_rate_data: {
+      type: 'fixed_amount', display_name: shipping ? tr(lang, 'ship') : tr(lang, 'shipFree'),
+      fixed_amount: { amount: shipping, currency: 'eur' },
+      delivery_estimate: { minimum: { unit: 'week', value: 2 }, maximum: { unit: 'week', value: 3 } },
+    } }],
+    phone_number_collection: { enabled: true },
+    custom_text: { submit: { message: tr(lang, 'submit') } },
+    success_url: `${SITE}/?paid=${order.no}#me`,
+    cancel_url: `${SITE}/#cart`,
+    metadata: { order_id: order.id, order_no: order.no },
+    payment_intent_data: { description: `OMGem! ${order.no}`, metadata: { order_id: order.id, order_no: order.no } },
+  });
+  await db(`orders?id=eq.${order.id}`, { method: 'PATCH', body: JSON.stringify({ stripe_session: session.id }) });
+  return json(req, { url: session.url, no: order.no });
+}
+
+// ---------------------------------------------------------------- webhook
+async function verify(req: Request, payload: string) {
+  const sig = req.headers.get('stripe-signature') || '';
+  const t = /t=(\d+)/.exec(sig)?.[1];
+  const v1 = [...sig.matchAll(/v1=([0-9a-f]+)/g)].map(m => m[1]);
+  if (!t || !v1.length || !WHSEC) return false;
+  if (Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(WHSEC), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${t}.${payload}`)));
+  const hex = [...mac].map(b => b.toString(16).padStart(2, '0')).join('');
+  return v1.some(s => s.length === hex.length && [...s].reduce((a, c, i) => a | (c.charCodeAt(0) ^ hex.charCodeAt(i)), 0) === 0);
+}
+
+async function markPaid(s: any) {
+  const id = s.metadata?.order_id || s.client_reference_id;
+  if (!id) return;
+  const sh = s.collected_information?.shipping_details || s.shipping_details || {};
+  const cd = s.customer_details || {};
+  const rows = await db(`orders?id=eq.${id}&status=eq.pending`, {
+    method: 'PATCH', headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({
+      status: 'paid', paid_at: new Date().toISOString(), stripe_session: s.id, stripe_payment: s.payment_intent,
+      email: cd.email || null, name: sh.name || cd.name || null, phone: cd.phone || null, address: sh.address || cd.address || null,
+    }),
+  });
+  if (rows?.[0]) await mailPaid(rows[0]).catch(e => console.error('mail', e));
+}
+
+async function webhook(req: Request) {
+  const payload = await req.text();
+  if (!(await verify(req, payload))) return new Response('bad signature', { status: 400 });
+  const ev = JSON.parse(payload), o = ev.data?.object || {};
+  switch (ev.type) {
+    case 'checkout.session.completed':
+      if (o.payment_status === 'paid') await markPaid(o);
+      break;
+    case 'checkout.session.async_payment_succeeded':
+      await markPaid(o);
+      break;
+    case 'checkout.session.async_payment_failed':
+    case 'checkout.session.expired': {
+      const id = o.metadata?.order_id || o.client_reference_id;
+      if (id) await db(`orders?id=eq.${id}&status=eq.pending`, { method: 'PATCH', body: JSON.stringify({ status: 'cancelled' }) });
+      break;
+    }
+    case 'charge.refunded':
+      if (o.payment_intent && o.refunded)
+        await db(`orders?stripe_payment=eq.${o.payment_intent}`, { method: 'PATCH', body: JSON.stringify({ status: 'refunded', refunded_at: new Date().toISOString() }) });
+      else if (o.payment_intent)
+        await db(`orders?stripe_payment=eq.${o.payment_intent}`, { method: 'PATCH', body: JSON.stringify({ note: `partial refund ${(o.amount_refunded / 100).toFixed(2)} EUR` }) });
+      break;
+  }
+  return new Response('ok');
+}
+
+// ---------------------------------------------------------------- admin: ship
+async function ship(req: Request) {
+  const user = await userOf(req);
+  if (!user) return json(req, { error: 'sign in' }, 401);
+  const [p] = await db(`profiles?id=eq.${user.id}&select=role`);
+  if (p?.role !== 'admin') return json(req, { error: 'not allowed' }, 403);
+  const b = await req.json().catch(() => ({}));
+  const tracking = String(b.tracking || '').trim().slice(0, 60), carrier = String(b.carrier || '').trim().slice(0, 40);
+  if (!/^[0-9a-f-]{36}$/.test(String(b.id)) || !tracking) return json(req, { error: 'bad input' }, 400);
+  const rows = await db(`orders?id=eq.${b.id}&status=in.(paid,shipped)`, {
+    method: 'PATCH', headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({ status: 'shipped', tracking, carrier: carrier || null, shipped_at: new Date().toISOString() }),
+  });
+  if (!rows?.[0]) return json(req, { error: 'order not found or not paid' }, 404);
+  let mailed = false;
+  if (b.notify !== false) { await mailShip(rows[0]); mailed = true; }
+  return json(req, { ok: true, mailed });
+}
+
+// ---------------------------------------------------------------- emails
+async function send(to: string, subject: string, html: string) {
+  if (!RESEND) throw new Error('RESEND_API_KEY missing');
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: FROM, to: [to], reply_to: REPLY, subject, html }),
+  });
+  if (!r.ok) throw new Error('resend ' + r.status + ' ' + (await r.text()));
+}
+const shell = (inner: string) => `<!doctype html><html><body style="margin:0;background:#f6efe6;padding:24px 12px;font:15px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#2a1a3f">
+<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:28px">
+<div style="font:800 26px/1 Arial,sans-serif;color:#24113f;margin-bottom:18px">OMGem!</div>${inner}</div></body></html>`;
+const addrHtml = (o: any) => {
+  const a = o.address || {};
+  return [o.name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.state, a.country].filter(Boolean).map(esc).join('<br>');
+};
+const SELLER = 'Linjun Sun · OMGem! · Köllnische Str. 63 · 12439 Berlin · Deutschland · lj.sunny98@gmail.com';
+
+async function mailPaid(o: any) {
+  if (!o.email) return;
+  const L = mailLang(o.lang), P = await prices().catch(() => null);
+  const nm = (id: string) => { const b = P?.beads.get(id); return b ? (L === 'zh' ? b.zh : L === 'de' ? b.de : b.en) : id; };
+  const rows = (o.items as Item[]).map(it => `<tr><td style="padding:8px 0;border-bottom:1px solid #eee">
+    <b>${esc(tr(L, 'item', { n: it.n || tr(L, 'custom') }))}</b><br><span style="color:#6b5a80;font-size:13px">${esc(tr(L, 'beads', { n: String(it.s.length) }))}: ${esc(it.s.map(nm).join(' · '))}</span></td>
+    <td style="padding:8px 0 8px 12px;border-bottom:1px solid #eee;white-space:nowrap;text-align:right">${it.q} × ${eur(it.unit, L)}</td></tr>`).join('');
+  const html = shell(`<p>${esc(tr(L, 'hi', { n: o.name || '' }))}</p><p>${esc(tr(L, 'paid1'))}</p><p>${esc(tr(L, 'paid2'))}</p>
+    <h3 style="margin:22px 0 6px;color:#24113f">${esc(tr(L, 'order'))} ${esc(o.no)}</h3>
+    <table style="width:100%;border-collapse:collapse">${rows}
+    <tr><td style="padding:6px 0">${esc(tr(L, 'sub'))}</td><td style="text-align:right">${eur(o.subtotal, L)}</td></tr>
+    <tr><td style="padding:2px 0">${esc(tr(L, 'ship'))}</td><td style="text-align:right">${eur(o.shipping, L)}</td></tr>
+    <tr><td style="padding:6px 0"><b>${esc(tr(L, 'total'))}</b></td><td style="text-align:right"><b>${eur(o.total, L)}</b></td></tr></table>
+    <p style="color:#6b5a80;font-size:13px">${esc(tr(L, 'vat'))}</p>
+    <h3 style="margin:22px 0 6px;color:#24113f">${esc(tr(L, 'addr'))}</h3><p>${addrHtml(o)}</p>
+    <p>${esc(tr(L, 'q'))}</p>
+    <hr style="border:0;border-top:1px solid #eee;margin:22px 0">
+    <p style="color:#6b5a80;font-size:12px">${esc(tr(L, 'legal'))}</p>
+    <p style="color:#6b5a80;font-size:12px">${esc(tr(L, 'seller'))}: ${esc(SELLER)}</p>
+    <div style="color:#6b5a80;font-size:12px;border:1px solid #eee;border-radius:10px;padding:10px 12px">${WIDERRUF}</div>`);
+  await send(o.email, tr(L, 'subjPaid', { no: o.no }), html);
+}
+
+async function mailShip(o: any) {
+  if (!o.email) return;
+  const L = mailLang(o.lang), url = `https://t.17track.net/${L === 'zh' ? 'zh-cn' : L}#nums=${encodeURIComponent(o.tracking)}`;
+  const html = shell(`<p>${esc(tr(L, 'hi', { n: o.name || '' }))}</p><p>${esc(tr(L, 'ship1', { no: o.no }))}</p>
+    <p>${esc(tr(L, 'track'))}: <b>${esc(o.tracking)}</b>${o.carrier ? ' (' + esc(o.carrier) + ')' : ''}</p>
+    <p><a href="${esc(url)}" style="display:inline-block;background:#24113f;color:#fff;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:600">${esc(tr(L, 'trackBtn'))}</a></p>
+    <p>${esc(tr(L, 'ship2'))}</p><p style="color:#6b5a80;font-size:12px">${esc(SELLER)}</p>`);
+  await send(o.email, tr(L, 'subjShip', { no: o.no }), html);
+}
+
+// The legally binding withdrawal notice (German), sent with every confirmation as a durable copy.
+const WIDERRUF = `<b>Widerrufsbelehrung</b><br>
+<b>Widerrufsrecht.</b> Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen hast bzw. hat. Um dein Widerrufsrecht auszuüben, musst du uns (Linjun Sun, OMGem!, Köllnische Str. 63, 12439 Berlin, Deutschland, E-Mail: lj.sunny98@gmail.com) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das Muster-Widerrufsformular unter ${SITE}/widerruf.html verwenden, das jedoch nicht vorgeschrieben ist. Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.<br>
+<b>Folgen des Widerrufs.</b> Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass du eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt hast), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast, es sei denn, mit dir wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden dir wegen dieser Rückzahlung Entgelte berechnet. Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis du den Nachweis erbracht hast, dass du die Waren zurückgesandt hast, je nachdem, welches der frühere Zeitpunkt ist. Du hast die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem du uns über den Widerruf dieses Vertrags unterrichtest, an uns zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn du die Waren vor Ablauf der Frist von vierzehn Tagen absendest. Wir tragen die Kosten der Rücksendung der Waren. Du musst für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.<br>
+<b>Ausschluss.</b> Das Widerrufsrecht besteht nicht bei Verträgen zur Lieferung von Waren, die nicht vorgefertigt sind und für deren Herstellung eine individuelle Auswahl oder Bestimmung durch den Verbraucher maßgeblich ist (§ 312g Abs. 2 Nr. 1 BGB), also bei Armbändern nach deinem eigenen oder einem von dir veränderten Entwurf.`;
+
+// ---------------------------------------------------------------- router
+Deno.serve(async req => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) });
+  if (req.method !== 'POST') return new Response('not found', { status: 404 });
+  const path = new URL(req.url).pathname;
+  try {
+    if (path.endsWith('/webhook')) return await webhook(req);
+    if (path.endsWith('/checkout')) return await checkout(req);
+    if (path.endsWith('/ship')) return await ship(req);
+    return new Response('not found', { status: 404 });
+  } catch (e) {
+    console.error(e);
+    return path.endsWith('/webhook') ? new Response('error', { status: 500 }) : json(req, { error: 'server error' }, 500);
+  }
+});
