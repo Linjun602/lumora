@@ -15,6 +15,7 @@
   <url><loc>https://omgemshop.com/?lang=fr</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omgemshop.com/?lang=it</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omgemshop.com/?lang=es</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omgemshop.com/guide.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://omgemshop.com/versand.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://omgemshop.com/agb.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://omgemshop.com/widerruf.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
