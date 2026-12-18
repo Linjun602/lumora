@@ -116,10 +116,10 @@ async function prices() {
 const T: Record<string, Record<string, string>> = {
   de: {
     custom: 'Eigenes Design', item: 'Armband „{n}“', beads: '{n} Perlen', ship: 'Versand', shipFree: 'Kostenloser Versand', gift: 'Geschenkbox', disc: 'Mehrfachrabatt', coinsUsed: 'Kristallmünzen',
-    submit: 'Mit „Bezahlen“ bestellst du zahlungspflichtig. Es gelten unsere [AGB]({s}/agb.html) und die [Widerrufsbelehrung]({s}/widerruf.html); für Armbänder nach eigenem oder verändertem Entwurf besteht kein Widerrufsrecht. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. [Datenschutz]({s}/datenschutz.html)',
+    submit: 'Mit „Bezahlen“ bestellst du zahlungspflichtig. Es gelten unsere [AGB]({s}/agb.html) und die [Widerrufsbelehrung]({s}/widerruf.html); für Armbänder nach eigenem oder verändertem Entwurf besteht kein Widerrufsrecht. Alle Preise inkl. MwSt. [Datenschutz]({s}/datenschutz.html)',
     subjPaid: 'Deine Bestellung {no} bei OMGem!', hi: 'Hallo {n},', paid1: 'danke für deine Bestellung! Wir haben deine Zahlung erhalten. Diese E-Mail ist deine Bestellbestätigung; damit ist der Kaufvertrag zustande gekommen.',
     paid2: 'Wir fädeln dein Armband jetzt von Hand. Die Lieferung dauert 2–3 Wochen. Sobald es unterwegs ist, bekommst du eine E-Mail mit der Sendungsnummer.',
-    order: 'Bestellung', qty: 'Anzahl', sub: 'Zwischensumme', total: 'Gesamt', vat: 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.', addr: 'Lieferadresse',
+    order: 'Bestellung', qty: 'Anzahl', sub: 'Zwischensumme', total: 'Gesamt', vat: 'Alle Preise inkl. Umsatzsteuer (abgeführt über IOSS); bei der Zustellung fallen keine weiteren Steuern oder Zölle an.', addr: 'Lieferadresse',
     legal: 'Es gelten unsere AGB: {s}/agb.html · Widerrufsbelehrung und Muster-Widerrufsformular: {s}/widerruf.html (Armbänder nach eigenem oder verändertem Entwurf sind vom Widerrufsrecht ausgenommen; für sie gilt unsere freiwillige 7-Tage-Rückgabe).',
     seller: 'Verkäufer', q: 'Fragen? Antworte einfach auf diese E-Mail.',
     subjShip: 'Dein Armband ist unterwegs – {no}', ship1: 'gute Nachricht: deine Bestellung {no} ist unterwegs.', track: 'Sendungsnummer', trackBtn: 'Sendung verfolgen',
@@ -127,10 +127,10 @@ const T: Record<string, Record<string, string>> = {
   },
   en: {
     custom: 'Own design', item: 'Bracelet “{n}”', beads: '{n} beads', ship: 'Shipping', shipFree: 'Free shipping', gift: 'gift box', disc: 'multi-bracelet discount', coinsUsed: 'Crystal coins',
-    submit: 'By clicking “Pay” you place a binding order. Our [terms]({s}/agb.html?lang=en) and [withdrawal notice]({s}/widerruf.html?lang=en) apply; bracelets made to your own or a changed design cannot be withdrawn from. No VAT is charged under § 19 of the German VAT Act. [Privacy]({s}/datenschutz.html?lang=en)',
+    submit: 'By clicking “Pay” you place a binding order. Our [terms]({s}/agb.html?lang=en) and [withdrawal notice]({s}/widerruf.html?lang=en) apply; bracelets made to your own or a changed design cannot be withdrawn from. All prices include VAT. [Privacy]({s}/datenschutz.html?lang=en)',
     subjPaid: 'Your OMGem! order {no}', hi: 'Hi {n},', paid1: 'thank you for your order! We have received your payment. This email is your order confirmation; the purchase contract is now in place.',
     paid2: 'We are now stringing your bracelet by hand. Delivery takes 2–3 weeks. Once it ships, you get an email with the tracking number.',
-    order: 'Order', qty: 'Qty', sub: 'Subtotal', total: 'Total', vat: 'No VAT is charged under § 19 of the German VAT Act (small business).', addr: 'Delivery address',
+    order: 'Order', qty: 'Qty', sub: 'Subtotal', total: 'Total', vat: 'All prices include VAT (paid through IOSS); no further taxes or duties on delivery.', addr: 'Delivery address',
     legal: 'Our terms apply: {s}/agb.html?lang=en · Withdrawal notice and model form: {s}/widerruf.html?lang=en (bracelets made to your own or a changed design are excluded from withdrawal; our voluntary 7-day return applies to them).',
     seller: 'Seller', q: 'Questions? Just reply to this email.',
     subjShip: 'Your bracelet is on its way – {no}', ship1: 'good news: your order {no} is on its way.', track: 'Tracking number', trackBtn: 'Track parcel',
@@ -138,10 +138,10 @@ const T: Record<string, Record<string, string>> = {
   },
   zh: {
     custom: '自定义手串', item: '手串「{n}」', beads: '{n} 颗珠子', ship: '运费', shipFree: '包邮', gift: '礼盒', disc: '多条优惠', coinsUsed: '晶币抵扣',
-    submit: '点击「支付」即确认付费下单。适用我们的[服务条款]({s}/agb.html?lang=zh)和[撤销须知]({s}/widerruf.html?lang=zh)；按你自己的或改动过的设计制作的手串不适用撤销权。根据德国增值税法第 19 条，不收取增值税。[隐私政策]({s}/datenschutz.html?lang=zh)',
+    submit: '点击「支付」即确认付费下单。适用我们的[服务条款]({s}/agb.html?lang=zh)和[撤销须知]({s}/widerruf.html?lang=zh)；按你自己的或改动过的设计制作的手串不适用撤销权。所有价格均已含增值税。[隐私政策]({s}/datenschutz.html?lang=zh)',
     subjPaid: '你在 OMGem! 的订单 {no}', hi: '{n}，你好：', paid1: '谢谢你的订单！我们已经收到付款。这封邮件就是订单确认，买卖合同已经成立。',
     paid2: '我们现在开始手工串制你的手串，2–3 周内送达。发货后你会收到一封带物流单号的邮件。',
-    order: '订单', qty: '数量', sub: '商品小计', total: '合计', vat: '根据德国增值税法第 19 条（小规模经营者），不收取增值税。', addr: '收货地址',
+    order: '订单', qty: '数量', sub: '商品小计', total: '合计', vat: '所有价格均已含增值税（通过 IOSS 缴纳），收货时无需再付税费或关税。', addr: '收货地址',
     legal: '适用我们的服务条款：{s}/agb.html?lang=zh · 撤销须知和撤销表格：{s}/widerruf.html?lang=zh（按你自己的或改动过的设计制作的手串不适用撤销权，适用我们的 7 天自愿退货）。',
     seller: '卖家', q: '有问题？直接回复这封邮件即可。',
     subjShip: '你的手串已发货 – {no}', ship1: '好消息：你的订单 {no} 已经发货。', track: '物流单号', trackBtn: '查询物流',
@@ -322,7 +322,7 @@ const addrHtml = (o: any) => {
   const a = o.address || {};
   return [o.name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.state, a.country].filter(Boolean).map(esc).join('<br>');
 };
-const SELLER = 'Linjun Sun · OMGem! · Köllnische Str. 63 · 12439 Berlin · Deutschland · hello@omgemshop.com';
+const SELLER = 'Pinghu Danghu Liuliufu Jewelry Store (Inhaber Xu Yuanye) · Jiefangxi Road 74-1, Danghu Subdistrict · 314200 Pinghu, Zhejiang · VR China · hello@omgemshop.com';
 
 async function mailPaid(o: any) {
   if (!o.email) return;
