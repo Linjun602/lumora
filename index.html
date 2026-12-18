@@ -167,10 +167,26 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 /* footer */
 footer{padding-block:clamp(80px,10vw,130px) 110px;color:#fbf6ff}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
-.flinks{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.flinks a{background:rgba(255,255,255,.12);color:#fbf6ff;font:700 clamp(26px,3.2vw,40px)/1 var(--cond);padding:8px 16px;border-radius:6px;text-decoration:none}
-.flinks a:hover{background:#f4d35e;color:#24113f}
-.fcon .giant{font-size:clamp(64px,10vw,140px);margin-bottom:18px}
+.lexcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;background:radial-gradient(120% 140% at 100% 0%,#6a3aa8 0%,#3b1d66 45%,#2c1450 100%);border:1px solid rgba(255,255,255,.1);border-radius:32px;padding:clamp(28px,4.5vw,56px);margin-bottom:clamp(70px,9vw,120px);overflow:hidden}
+.lexcard .kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f4d35e;margin-bottom:14px}
+.lexcard h3{font:800 clamp(38px,5.4vw,72px)/.95 var(--cond);text-transform:uppercase;margin:0 0 16px;color:#fff}
+.lexcard p{font-size:17px;line-height:1.55;opacity:.82;margin:0 0 26px;max-width:440px}
+.lexgo{display:inline-flex;align-items:center;gap:10px;background:#f4d35e;color:#24113f;font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.lexgo:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(244,211,94,.35)}
+.orbit{position:relative;aspect-ratio:1.25;min-height:220px}
+.orbit a{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;transform:translate(-50%,-50%);animation:bob 6s ease-in-out var(--d) infinite;border-radius:50%}
+.orbit img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transition:transform .25s}
+.orbit a:hover img{transform:scale(1.15) rotate(-6deg)}
+.orbit a span{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;background:#fff;color:#24113f;padding:3px 9px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.orbit a:hover span,.orbit a:focus-visible span{opacity:1}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-10px}}
+@media(prefers-reduced-motion:reduce){.orbit a{animation:none}}
+.fhelp h4{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f4d35e;margin:0 0 14px}
+.flinks{display:grid;grid-template-columns:repeat(2,max-content);gap:12px 40px}
+.flinks a{color:#fbf6ff;opacity:.8;font-size:17px;text-decoration:none;border-bottom:1px solid transparent;width:max-content;transition:opacity .2s,border-color .2s}
+.flinks a:hover{opacity:1;border-color:#f4d35e}
+.fcon .giant{font-size:clamp(56px,8vw,110px);margin-bottom:10px}
+.foot .fhelp{justify-self:end;padding-bottom:6px}
 .fline{display:flex;gap:16px;align-items:center;font-size:18px;margin-top:14px}
 .fline svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
 .fnote{margin-top:46px;font-size:13px;opacity:.65;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -308,7 +324,7 @@ body.v-diy .sidetab,body.v-diy .langpill,body.v-diy #topBtn,body.v-diy footer{di
 @media(max-width:900px){
 .diy{grid-template-columns:minmax(0,1fr)}.trayside{position:static}.stepgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}
 .aboutgrid{grid-template-columns:minmax(0,1fr);margin-top:-.15em}.about .card{margin-right:0}.photo{aspect-ratio:16/10;margin-top:16px}
-.foot{grid-template-columns:minmax(0,1fr)}.flinks{align-items:flex-start;order:2}
+.foot{grid-template-columns:minmax(0,1fr)}.foot .fhelp{justify-self:start}.lexcard{grid-template-columns:minmax(0,1fr)}.orbit{order:-1;aspect-ratio:1.6;min-height:0}
 .line{grid-template-columns:72px minmax(0,1fr)}.line svg{width:72px;height:72px}.line .acts{grid-column:1/-1;justify-content:space-between}
 .cat-body{grid-template-columns:96px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.item svg{width:60px;height:60px}
 .fab{width:46px;height:46px;border-radius:13px}#menuBtn{top:12px;right:12px}#cartBtn{top:12px;right:66px}
@@ -561,9 +577,13 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 </main>
 
 <footer data-bg="#24113f" data-ink="#fbf6ff" data-ac="#8a5cd6"><div class="wrap">
+  <div class="lexcard rv">
+    <div><span class="kick" data-i="lexL">Crystal guide</span><h3 data-i="lexH">Meet your stones</h3><p data-i="lexP">24 crystals and natural stones – where they come from, what they have meant across cultures, and how to care for them.</p><a class="lexgo" href="guide.html"><span data-i="lexGo">Open the guide</span> →</a></div>
+    <div class="orbit" id="lexOrbit"></div>
+  </div>
   <div class="foot">
-    <div class="flinks rv"><a href="guide.html" data-i="lexL">Crystal guide</a><a href="versand.html#versand" data-i="shipping">Shipping</a><a href="versand.html#rueckgabe" data-i="returns">Returns</a><a href="widerruf.html" data-i="withdrawal">Withdrawal</a><a href="agb.html" data-i="terms">Terms</a><a href="datenschutz.html" data-i="privacy">Privacy</a><a href="impressum.html" data-i="imprint">Imprint</a></div>
-    <div class="fcon rv r">
+    <div class="fhelp rv"><h4 data-i="helpT">Help &amp; legal</h4><div class="flinks"><a href="guide.html" data-i="lexL">Crystal guide</a><a href="versand.html#versand" data-i="shipping">Shipping</a><a href="versand.html#rueckgabe" data-i="returns">Returns</a><a href="widerruf.html" data-i="withdrawal">Withdrawal</a><a href="agb.html" data-i="terms">Terms</a><a href="datenschutz.html" data-i="privacy">Privacy</a><a href="impressum.html" data-i="imprint">Imprint</a></div></div>
+    <div class="fcon rv">
       <div class="giant" data-i="contactT">Contact</div>
       <div class="fline"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg><a href="mailto:hello@omgemshop.com" style="color:inherit">hello@omgemshop.com</a></div>
       <div class="fline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="ships">Ships across the EU from our studio</span></div>
@@ -605,7 +625,7 @@ gd:[[['Set your wrist','Tap the wrist size at the top and enter your measurement
 [['On the wrist','The same wrist wearing 8, 10 and 12 mm beads, drawn to scale. 8 mm is delicate, 10 mm the most popular, 12 mm makes a statement.'],['Actual size','The same bead in different diameters, drawn to scale against each other.'],['Beads per bracelet','A rough count by wrist size – the plate tells you the exact number. Bigger beads mean fewer of them and a bolder look.']]],
 cartT:'Cart',cartS:'almost yours',cartEmpty:'Your cart is empty',goDesign:'Design one',innerApprox:'inner ≈ {v}',edit:'Edit',sub:'Items {a} · Shipping {s}',freeShip:'free',freeOver:'(free over {x})',craftN:'Stringing is free. Shipped in a protective bag and mailer box; gift box optional.',giftL:'Gift box (+{x})',discL:'From the 2nd bracelet −15%',discHint:'Tip: every bracelet after the first is 15% off.',total:'Total {x}',checkout:'Checkout',checkoutP:'This is a prototype – checkout and payment are not connected yet. At launch this can run on Shopify or Stripe.',okay:'OK',
 meT:'Account',meS:'your designs',savedT:'My saved designs',myWrist:'My wrist size',changeWrist:'Change',notSet:'Not set yet',ordersT:'My orders',ordersP:'No orders yet. Tracking appears here once payment is connected.',helpT:'Need help?',helpP:'Unsure about the size? Send us a screenshot of your design and we’ll check it.',load:'Load',noSaved:'No saved designs yet. Tap the save icon on the design page.',
-contactT:'Contact',lexL:'Crystal guide',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',terms:'Terms',withdrawal:'Withdrawal',ships:'Ships across the EU from our studio',footNote:'Natural stones vary – each piece is unique.'},
+contactT:'Contact',lexL:'Crystal guide',lexH:'Meet your stones',lexP:'24 crystals and natural stones – where they come from, what they have meant across cultures, and how to care for them.',lexGo:'Open the guide',helpT:'Help & legal',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',terms:'Terms',withdrawal:'Withdrawal',ships:'Ships across the EU from our studio',footNote:'Natural stones vary – each piece is unique.'},
 de:{docTitle:'OMGem! – gestalte dein Armband',metaDesc:'Gestalte dein eigenes Armband aus Kristall- und Natursteinperlen – auf dein Handgelenk abgestimmt, von Hand gefädelt und in die ganze EU versendet.',brand:'OMGem!',brandMega:'OMGem!',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',musicOn:'Musik abspielen',musicOff:'Musik stummschalten',musicLab:'Hintergrundmusik',langLab:'Sprache',
 nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
 heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle und Natursteine auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
@@ -628,7 +648,7 @@ gd:[[['Umfang einstellen','Tippe oben auf den Handgelenkumfang und gib dein Maß
 [['Am Handgelenk','Dasselbe Handgelenk mit 8, 10 und 12 mm Perlen, maßstabsgetreu. 8 mm wirkt zart, 10 mm ist am beliebtesten, 12 mm setzt ein Statement.'],['Echte Größe','Dieselbe Perle in verschiedenen Durchmessern, maßstabsgetreu zueinander.'],['Perlen pro Armband','Eine grobe Anzahl nach Umfang – der Teller zeigt dir die genaue Zahl. Größere Perlen heißt weniger Perlen und ein kräftigerer Look.']]],
 cartT:'Warenkorb',cartS:'fast deins',cartEmpty:'Dein Warenkorb ist leer',goDesign:'Jetzt eins gestalten',innerApprox:'Innenweite ≈ {v}',edit:'Bearbeiten',sub:'Artikel {a} · Versand {s}',freeShip:'kostenlos',freeOver:'(kostenlos ab {x})',craftN:'Auffädeln kostenlos. Versand im Schutzbeutel und Versandkarton; Geschenkbox optional.',giftL:'Geschenkbox (+{x})',discL:'Ab dem 2. Armband −15 %',discHint:'Tipp: Jedes weitere Armband ist 15 % günstiger.',total:'Gesamt {x}',checkout:'Zur Kasse',checkoutP:'Dies ist ein Prototyp – Kasse und Zahlung sind noch nicht angebunden. Zum Start z. B. über Shopify oder Stripe.',okay:'OK',
 meT:'Mein Konto',meS:'deine Designs',savedT:'Meine gespeicherten Designs',myWrist:'Mein Handgelenk',changeWrist:'Ändern',notSet:'Noch nicht festgelegt',ordersT:'Meine Bestellungen',ordersP:'Noch keine Bestellungen. Die Sendungsverfolgung erscheint hier, sobald die Zahlung angebunden ist.',helpT:'Hilfe?',helpP:'Unsicher mit der Größe? Schick uns einen Screenshot deines Designs – wir prüfen es.',load:'Laden',noSaved:'Noch keine Designs gespeichert. Tippe auf der Gestalten-Seite auf Speichern.',
-contactT:'Kontakt',lexL:'Kristall-Lexikon',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',terms:'AGB',withdrawal:'Widerruf',ships:'Versand in die ganze EU aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
+contactT:'Kontakt',lexL:'Kristall-Lexikon',lexH:'Lerne deine Steine kennen',lexP:'24 Kristalle und Natursteine – woher sie kommen, wofür sie in verschiedenen Kulturen standen und wie du sie pflegst.',lexGo:'Zum Lexikon',helpT:'Hilfe & Rechtliches',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',terms:'AGB',withdrawal:'Widerruf',ships:'Versand in die ganze EU aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
 zh:{docTitle:'噢！我的水晶！ · 水晶手串定制',metaDesc:'在线定制水晶手串：自选天然水晶和宝石珠子，按手围精确搭配，手工串制，发往欧盟各国。',brand:'噢！我的水晶！',brandMega:'噢！\n我的水晶！',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',musicOn:'播放音乐',musicOff:'关闭音乐',musicLab:'背景音乐',langLab:'语言',
 nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
 heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶和天然石，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
@@ -651,7 +671,7 @@ gd:[[['设置手围','点顶部的手围，填上你的手腕尺寸。托盘会�
 [['上手效果','同一只手腕分别戴 8、10、12 mm 的效果，按真实比例绘制。8 mm 秀气百搭，10 mm 最受欢迎，12 mm 更有存在感。'],['实际大小','同一种珠子在不同直径下的大小对比，按比例显示。'],['一圈要几颗','按手围估算的大致颗数，托盘里会给出准确提示。珠子越大颗数越少，戴起来也更有分量。']]],
 cartT:'购物车',cartS:'差一步就是你的',cartEmpty:'购物车是空的',goDesign:'去定制一条',innerApprox:'净手围约 {v}',edit:'再编辑',sub:'商品 {a} · 运费 {s}',freeShip:'包邮',freeOver:'（满 {x} 包邮）',craftN:'免费穿绳。标准包装为塑料袋 + 邮寄盒，礼盒可选。',giftL:'礼盒包装（+{x}）',discL:'第二条起 85 折',discHint:'小提示：同一单第二条起每条 85 折。',total:'合计 {x}',checkout:'去结算',checkoutP:'这是独立站雏形，下单和支付流程还没有接入。正式上线时可以接 Shopify 或 Stripe。',okay:'好的',
 meT:'我的',meS:'你的设计',savedT:'我保存的设计',myWrist:'我的手围',changeWrist:'修改手围',notSet:'还没有设置',ordersT:'我的订单',ordersP:'还没有订单。接入支付后在这里查看物流。',helpT:'联系客服',helpP:'尺寸不确定？先把设计截图发给客服确认。',load:'载入编辑',noSaved:'还没有保存的设计。在 DIY 页点保存按钮即可存到这里。',
-contactT:'联系我们',lexL:'水晶百科',shipping:'配送',returns:'退换',privacy:'隐私',imprint:'公司信息',terms:'服务条款',withdrawal:'撤销须知',ships:'工作室发货，配送欧盟全境',footNote:'天然石材每颗纹理不同，每一串都独一无二。'}};
+contactT:'联系我们',lexL:'水晶百科',lexH:'认识你的每一颗珠子',lexP:'24 种水晶和天然石：它们从哪里来，在不同文化里有什么寓意，以及该怎么保养。',lexGo:'打开水晶百科',helpT:'帮助与法律信息',shipping:'配送',returns:'退换',privacy:'隐私',imprint:'公司信息',terms:'服务条款',withdrawal:'撤销须知',ships:'工作室发货，配送欧盟全境',footNote:'天然石材每颗纹理不同，每一串都独一无二。'}};
 let lang='en';try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('bead-lang'),n=(navigator.language||'').toLowerCase();if(['en','de','zh','fr','it','es'].includes(q))localStorage.setItem('bead-lang',q);lang=(['en','de','zh','fr','it','es'].includes(q)?q:null)||s||(['de','zh','fr','it','es'].find(x=>n.startsWith(x))||'en')}catch(e){}
 const XL=window.OMG_LANG||{};for(const k in XL)I18N[k]={};/* filled below, once English is complete */
 if(!I18N[lang])lang='en';
@@ -1714,7 +1734,12 @@ async function setMusic(on){
   else{bgmOn=false;musicUI();if(bgm)bgmVol(0,500,()=>{if(!bgmOn)bgm.pause()})}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-music]'))setMusic(!bgmOn)});
 document.addEventListener('visibilitychange',()=>{if(!bgm||!bgmOn)return;if(document.hidden)bgm.pause();else bgm.play().catch(()=>{})});/* language */
-function applyI18n(){document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=t('docTitle');document.querySelector('meta[name=description]').content=t('metaDesc');
+/* footer: floating beads that open their crystal guide entry */
+function renderOrbit(){const o=$('lexOrbit');if(!o)return;
+  o.innerHTML=[['amu','amethyst',50,46,30,0],['pq','rose',20,24,20,-1.2],['gr','rutil',80,22,21,-2.4],['lx07','aqua',13,70,19,-3.1],['te','tiger',84,70,20,-.6],['ms','mond',33,86,15,-4],['ny','achat',66,90,15,-1.8],['lq','citrin',38,14,13,-2.9],['wq','quarz',62,10,12,-3.6]]
+    .map(([m,k,x,y,s,d])=>{const M=MAT[m];if(!M)return'';const b=B[M.cur];return `<a href="guide.html?lang=${lang}#${k}" style="--x:${x}%;--y:${y}%;--s:${s}%;--d:${d}s" aria-label="${t('lexL')}: ${nm(b)}"><img src="${b.img}" alt="" loading="lazy"><span>${nm(b)}</span></a>`}).join('');
+  document.querySelectorAll('footer a[href="guide.html"],footer a[href^="guide.html?"]').forEach(a=>a.href='guide.html?lang='+lang)}
+function applyI18n(){renderOrbit();document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=t('docTitle');document.querySelector('meta[name=description]').content=t('metaDesc');
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   document.querySelectorAll('[data-ih]').forEach(el=>el.innerHTML=t(el.dataset.ih));
   document.querySelectorAll('[data-ip]').forEach(el=>el.placeholder=t(el.dataset.ip));
