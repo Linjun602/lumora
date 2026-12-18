@@ -37,6 +37,10 @@ alter table public.orders enable row level security;
 
 revoke all on public.orders from anon, authenticated;
 grant select on public.orders to authenticated;
+-- the shop function writes orders as service_role and checks admins through profiles; this project grants nothing by default
+grant select, insert, update on public.orders to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant select on public.profiles to service_role;
 drop policy if exists "own orders" on public.orders;
 create policy "own orders" on public.orders for select
   using ((user_id = auth.uid() and status <> 'pending') or public.is_admin());
