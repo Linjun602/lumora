@@ -82,7 +82,7 @@ const eur = (c: number, lang: string) => {
 
 // ---------------------------------------------------------------- bead prices from the live shop page
 type Bead = { pe: number; zh: string; en: string; de: string };
-let PRICES: { at: number; beads: Map<string, Bead>; craft: number; gift: number; free: number; fee: number } | null = null;
+let PRICES: { at: number; beads: Map<string, Bead>; craft: number; gift: number; disc: number; free: number; fee: number } | null = null;
 async function prices() {
   if (PRICES && Date.now() - PRICES.at < 10 * 60e3) return PRICES;
   const html = await (await fetch(`${SITE}/index.html`, { cache: 'no-store' })).text();
@@ -90,7 +90,9 @@ async function prices() {
   const ck = Object.fromEntries([...(/const CK=\{([^}]*)\}/.exec(html)?.[1] || '').matchAll(/'([^']+)':'([^']+)'/g)].map(m => [m[1], m[2]]));
   const soon = new Set([...(/const SOON=new Set\(\[([^\]]*)\]\)/.exec(html)?.[1] || '').matchAll(/'([^']+)'/g)].map(m => m[1]));
   const cur = /de:\{r:[\d.]+,free:([\d.]+),fee:([\d.]+),craft:([\d.]+)(?:,gift:([\d.]+))?/.exec(html);
-  if (!mats || !cur || !Object.keys(ck).length) throw new Error('price table not found');
+  const pr = /const PRICE=\{fx:([\d.]+),k:([\d.]+),a:([\d.]+),min:([\d.]+),disc:([\d.]+)\}/.exec(html);
+  if (!mats || !cur || !pr || !Object.keys(ck).length) throw new Error('price table not found');
+  const [FX, K, A, MIN, DISC] = pr.slice(1).map(Number);
   const beads = new Map<string, Bead>();
   for (const row of mats.matchAll(/\[('(?:[^'\\]|\\.)*'(?:,'(?:[^'\\]|\\.)*')*)\]/g)) {
     const f = [...row[1].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(m => m[1].replace(/\\(.)/g, '$1'));
@@ -101,19 +103,19 @@ async function prices() {
     sizes.forEach((s, i) => {
       const vid = /\d/.test(id) ? (i === di ? id : id + '_' + s) : id + s;
       const p = ps[i] ?? ps[ps.length - 1];
-      // same curve as index.html: o.pe=Math.max(.7,Math.round(.375*o.p**.68*20)/20)
-      beads.set(vid, { pe: Math.max(.7, Math.round(.375 * p ** .68 * 20) / 20), zh, en, de: de || en });
+      // same formula as index.html: o.pe=Math.max(PRICE.min,Math.round((o.p/PRICE.fx*PRICE.k+PRICE.a)*20)/20)
+      beads.set(vid, { pe: Math.max(MIN, Math.round((p / FX * K + A) * 20) / 20), zh, en, de: de || en });
     });
   }
   if (beads.size < 20) throw new Error('price table too small');
-  PRICES = { at: Date.now(), beads, craft: +cur[3], gift: cur[4] ? +cur[4] : 3.5, free: +cur[1], fee: +cur[2] };
+  PRICES = { at: Date.now(), beads, craft: +cur[3], gift: cur[4] ? +cur[4] : 3.5, disc: DISC, free: +cur[1], fee: +cur[2] };
   return PRICES;
 }
 
 // ---------------------------------------------------------------- texts
 const T: Record<string, Record<string, string>> = {
   de: {
-    custom: 'Eigenes Design', item: 'Armband „{n}“', beads: '{n} Perlen', ship: 'Versand', shipFree: 'Kostenloser Versand', gift: 'Geschenkbox',
+    custom: 'Eigenes Design', item: 'Armband „{n}“', beads: '{n} Perlen', ship: 'Versand', shipFree: 'Kostenloser Versand', gift: 'Geschenkbox', disc: 'Mehrfachrabatt',
     submit: 'Mit „Bezahlen“ bestellst du zahlungspflichtig. Es gelten unsere [AGB]({s}/agb.html) und die [Widerrufsbelehrung]({s}/widerruf.html); für Armbänder nach eigenem oder verändertem Entwurf besteht kein Widerrufsrecht. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. [Datenschutz]({s}/datenschutz.html)',
     subjPaid: 'Deine Bestellung {no} bei OMGem!', hi: 'Hallo {n},', paid1: 'danke für deine Bestellung! Wir haben deine Zahlung erhalten. Diese E-Mail ist deine Bestellbestätigung; damit ist der Kaufvertrag zustande gekommen.',
     paid2: 'Wir fädeln dein Armband jetzt von Hand. Die Lieferung dauert 2–3 Wochen. Sobald es unterwegs ist, bekommst du eine E-Mail mit der Sendungsnummer.',
@@ -124,7 +126,7 @@ const T: Record<string, Record<string, string>> = {
     ship2: 'Bitte prüfe dein Armband nach Erhalt. Wenn etwas nicht stimmt, antworte einfach auf diese E-Mail.',
   },
   en: {
-    custom: 'Own design', item: 'Bracelet “{n}”', beads: '{n} beads', ship: 'Shipping', shipFree: 'Free shipping', gift: 'gift box',
+    custom: 'Own design', item: 'Bracelet “{n}”', beads: '{n} beads', ship: 'Shipping', shipFree: 'Free shipping', gift: 'gift box', disc: 'multi-bracelet discount',
     submit: 'By clicking “Pay” you place a binding order. Our [terms]({s}/agb.html?lang=en) and [withdrawal notice]({s}/widerruf.html?lang=en) apply; bracelets made to your own or a changed design cannot be withdrawn from. No VAT is charged under § 19 of the German VAT Act. [Privacy]({s}/datenschutz.html?lang=en)',
     subjPaid: 'Your OMGem! order {no}', hi: 'Hi {n},', paid1: 'thank you for your order! We have received your payment. This email is your order confirmation; the purchase contract is now in place.',
     paid2: 'We are now stringing your bracelet by hand. Delivery takes 2–3 weeks. Once it ships, you get an email with the tracking number.',
@@ -135,7 +137,7 @@ const T: Record<string, Record<string, string>> = {
     ship2: 'Please check your bracelet when it arrives. If anything is wrong, just reply to this email.',
   },
   zh: {
-    custom: '自定义手串', item: '手串「{n}」', beads: '{n} 颗珠子', ship: '运费', shipFree: '包邮', gift: '礼盒',
+    custom: '自定义手串', item: '手串「{n}」', beads: '{n} 颗珠子', ship: '运费', shipFree: '包邮', gift: '礼盒', disc: '多条优惠',
     submit: '点击「支付」即确认付费下单。适用我们的[服务条款]({s}/agb.html?lang=zh)和[撤销须知]({s}/widerruf.html?lang=zh)；按你自己的或改动过的设计制作的手串不适用撤销权。根据德国增值税法第 19 条，不收取增值税。[隐私政策]({s}/datenschutz.html?lang=zh)',
     subjPaid: '你在 OMGem! 的订单 {no}', hi: '{n}，你好：', paid1: '谢谢你的订单！我们已经收到付款。这封邮件就是订单确认，买卖合同已经成立。',
     paid2: '我们现在开始手工串制你的手串，2–3 周内送达。发货后你会收到一封带物流单号的邮件。',
@@ -151,7 +153,7 @@ const tr = (lang: string, k: string, v: Record<string, string> = {}) =>
 const mailLang = (l: string) => (l === 'de' || l === 'zh' ? l : 'en');
 
 // ---------------------------------------------------------------- checkout
-type Item = { n: string | null; s: string[]; q: number; g?: boolean; ref: string | null; unit: number };
+type Item = { n: string | null; s: string[]; q: number; g?: boolean; ref: string | null; unit: number; qd?: number; unitD?: number };
 async function checkout(req: Request) {
   if (!STRIPE) return json(req, { error: 'payments not configured' }, 503);
   const body = await req.json().catch(() => null);
@@ -169,7 +171,10 @@ async function checkout(req: Request) {
     const g = it.g === true;
     items.push({ n: typeof it.n === 'string' ? it.n.slice(0, 40) : null, s, q, g, ref: typeof it.ref === 'string' ? it.ref.slice(0, 40) : null, unit: Math.round((sum + P.craft + (g ? P.gift : 0)) * 100) });
   }
-  const subtotal = items.reduce((a, it) => a + it.unit * it.q, 0);
+  // multi-bracelet discount: the dearest bracelet at full price, every other one P.disc off (same as cartTot in index.html)
+  const top = items.reduce((b, it, i) => it.unit > items[b].unit ? i : b, 0);
+  items.forEach((it, i) => { it.qd = it.q - (i === top ? 1 : 0); it.unitD = Math.round(it.unit * (1 - P.disc)); });
+  const subtotal = items.reduce((a, it) => a + it.unit * (it.q - it.qd!) + it.unitD! * it.qd!, 0);
   const shipping = subtotal >= P.free * 100 ? 0 : Math.round(P.fee * 100);
   const user = await userOf(req);
   const [order] = await db('orders', {
@@ -183,16 +188,16 @@ async function checkout(req: Request) {
     customer_email: user?.email || undefined,
     locale: lang,
     submit_type: 'pay',
-    line_items: items.map(it => ({
-      quantity: it.q,
+    line_items: items.flatMap(it => ([[it.q - it.qd!, it.unit, ''], [it.qd!, it.unitD!, ` (${tr(lang, 'disc')} −${Math.round(P.disc * 100)} %)`]] as [number, number, string][]).filter(x => x[0]).map(([quantity, unit, tag]) => ({
+      quantity,
       price_data: {
-        currency: 'eur', unit_amount: it.unit,
+        currency: 'eur', unit_amount: unit,
         product_data: {
-          name: tr(lang, 'item', { n: it.n || tr(lang, 'custom') }) + ' · ' + tr(lang, 'beads', { n: String(it.s.length) }) + (it.g ? ' + ' + tr(lang, 'gift') : ''),
+          name: tr(lang, 'item', { n: it.n || tr(lang, 'custom') }) + ' · ' + tr(lang, 'beads', { n: String(it.s.length) }) + (it.g ? ' + ' + tr(lang, 'gift') : '') + tag,
           description: [...new Set(it.s)].map(id => nm(P.beads.get(id)!)).join(', ').slice(0, 450),
         },
       },
-    })),
+    }))),
     shipping_address_collection: { allowed_countries: EU },
     shipping_options: [{ shipping_rate_data: {
       type: 'fixed_amount', display_name: shipping ? tr(lang, 'ship') : tr(lang, 'shipFree'),
@@ -308,7 +313,7 @@ async function mailPaid(o: any) {
   const nm = (id: string) => { const b = P?.beads.get(id); return b ? (L === 'zh' ? b.zh : L === 'de' ? b.de : b.en) : id; };
   const rows = (o.items as Item[]).map(it => `<tr><td style="padding:8px 0;border-bottom:1px solid #eee">
     <b>${esc(tr(L, 'item', { n: it.n || tr(L, 'custom') }))}</b>${it.g ? ' + 🎁 ' + esc(tr(L, 'gift')) : ''}<br><span style="color:#6b5a80;font-size:13px">${esc(tr(L, 'beads', { n: String(it.s.length) }))}: ${esc(it.s.map(nm).join(' · '))}</span></td>
-    <td style="padding:8px 0 8px 12px;border-bottom:1px solid #eee;white-space:nowrap;text-align:right">${it.q} × ${eur(it.unit, L)}</td></tr>`).join('');
+    <td style="padding:8px 0 8px 12px;border-bottom:1px solid #eee;white-space:nowrap;text-align:right">${[it.q - (it.qd ?? 0) ? `${it.q - (it.qd ?? 0)} × ${eur(it.unit, L)}` : '', it.qd ? `${it.qd} × ${eur(it.unitD!, L)} (${esc(tr(L, 'disc'))})` : ''].filter(Boolean).join('<br>')}</td></tr>`).join('');
   const html = shell(`<p>${esc(tr(L, 'hi', { n: o.name || '' }))}</p><p>${esc(tr(L, 'paid1'))}</p><p>${esc(tr(L, 'paid2'))}</p>
     <h3 style="margin:22px 0 6px;color:#24113f">${esc(tr(L, 'order'))} ${esc(o.no)}</h3>
     <table style="width:100%;border-collapse:collapse">${rows}
