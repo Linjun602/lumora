@@ -46,3 +46,5 @@
 - page error：0
 - request failed：0
 - 线上设计数据核对：Aurora / Tidal Pool / Honeylight 三组配方与作者信息均正确
+- 本轮线上落盘逐帧验收：300–3600ms 过渡截图均成功，晶洞、盘面接触、回弹和最终成环连续可见
+- 线上落盘验收 page error：0，request failed：0
