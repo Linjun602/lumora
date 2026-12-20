@@ -2,7 +2,7 @@
 // Tap a planet: it cracks along gold seams, the shards round into the bracelet's beads in their real order.
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
 import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
-import { crystalMaterial, shellParts, mineral, makeSky, haloSprite, orbit } from './planet-optics.js';
+import { crystalMaterial, shellParts, mineral, makeSky, haloSprite, orbit } from './planet-optics.js?v=5';
 import { T } from './scenes-i18n.js';
 
 const O = () => window.OMG;

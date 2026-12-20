@@ -168,17 +168,16 @@ const frag=`
       float depth=1.-ndv;
       vec3 transmitted=texture2D(beadTex,.5+cap*(.32-.09*depth),.65).rgb;
       vec3 body=mix(photo.rgb,transmitted,.1+.19*depth);
-      body+=.07*vec3(.76,.67,.95)*(1.-body);
+      body+=.035*vec3(.76,.67,.95)*(1.-body);
       col=mix(col,body,smoothstep(.02,.85,morph)*hasPhoto);
-      // The reference fracture has a cool opal grade. Preserve each
-      // catalogue bead's pigment, then lift it toward cyan-lilac glass as the
-      // shell opens and catches the studio light.
-      float pastelGrade=.28+.38*morph;
-      vec3 pastel=col*vec3(.78,1.08,1.30)+vec3(.055,.105,.17);
+      // Keep the catalogue pigment readable. A restrained glass lift gives
+      // the render its translucent edge without turning every recipe cyan.
+      float pastelGrade=.10+.18*morph;
+      vec3 pastel=col*vec3(.92,1.02,1.06)+vec3(.018,.028,.04);
       vec3 opalHue=mix(vec3(.60,.84,.96),vec3(.85,.70,1.0),
         .5+.5*sin(vLocal.x*3.2+vLocal.y*1.7+vLocal.z*2.6));
       col=mix(col,pastel,clamp(pastelGrade,0.,.60));
-      col=mix(col,opalHue,.10+.10*morph);
+      col=mix(col,opalHue,.025+.04*morph);
     #endif
     col=mix(vec3(dot(col,vec3(.30,.59,.11))),col,1.35);
     float scatter=mix(.74+.21*dot(n,l)+.08*pow(ndv,3.),.88+.09*dot(n,l),morph);

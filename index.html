@@ -1015,14 +1015,12 @@ MATS.forEach(r=>{const [id,cz,sb,zh,en,de,sz,pr,tone,col,fx,k,ph]=r,cat=CK[cz],s
     if(img)o.img='beads/'+img+'.png';B[vid]=o;LIST.push(o);m.vs.push(vid)});
   m.cur=m.vs[di];MAT[id]=m;MLIST.push(m)});
 const TONES=[['白','#eef0f2'],['粉','#f4b6c6'],['紫','#a57ad6'],['黄','#f0cc66'],['绿','#86c8b8'],['蓝','#4f74c8'],['红','#cf4a2b'],['棕','#8a5a3a'],['黑','#1d1e23']];
+/* The public render uses three editorial designs. Keep their recipe explicit so
+   the card, planet and fracture all resolve to the same stocked beads. */
 const DESIGNS=[
-{n:'薰衣草晨雾',t:'设计师款',p:['lv8','wq8','lv8','sp4s','am8','sp4s']},
-{n:'粉晶月光',t:'设计师款',p:['pq8','ms8','pq8','sp4g','pl8','sp4g']},
-{n:'黑曜守护',t:'设计师款',p:['ob10','ob10','sp4g','lb8','sp4g']},
-{n:'金发晶招财',t:'设计师款',p:['gr8','ct8','sp4g','sm8','sp4g','ct8']},
-{n:'海盐蓝调',t:'客订灵感',p:['aq8','wq8','aq8','sp4s','lp8','sp4s']},
-{n:'檀香禅意',t:'客订灵感',p:['sd8','sd8','ag8','sp4g']},
-{n:'草莓甜心',t:'客订灵感',p:['sb8','pq8','sp4s'],x:'pd2'}];
+{n:'Aurora',t:'设计师款',author:'Mira · Oslo',likes:128,p:['lv10','lx09','wq10','lv10','lx09','lx09','wq10','lv10','lx09','wq10','lv10','lx09','lx09','wq10','lv10','lx09','wq10','lv10']},
+{n:'Tidal Pool',t:'设计师款',author:'Kai · Tokyo',likes:96,p:['ln03','ln02','wq10','ln03','ln02','ln03','wq10','ln02','ln03','ln02','wq10','ln03','ln02','ln03','wq10','ln02','ln03','ln02']},
+{n:'Honeylight',t:'设计师款',author:'Sofia · Lisbon',likes:84,p:['lx10','pq10','wq10','lx10','lx10','pq10','wq10','lx10','pq10','lx10','wq10','lx10','lx10','pq10','wq10','lx10','pq10','lx10']}];
 const AL={sd:'lw01',ag:'lw01',nan:'lw01',vgs:'lw01',san:'lw01',s925:'sp4s',sgf:'sp4g',srh:'sp4s',cap:'sp4g',la21:'la18',la25:'la23',plb:'pl',pls:'pl',shp:'pl',mop:'pl',la24:'la81',la26:'la81',la84:'la81',la29:'la22',la55:'la22',la92:'la22',la99:'la22',la94:'la95',nu1:'lf19',nu2:'lf18',nu3:'lf03',nu4:'lf16',nu5:'lf21',nu6:'lf43',nu7:'ms',nu8:'gms',nu9:'lf46',cfl:'lf62',fam:'lf18',fwq:'lf63',fpq:'lf03',rms:'ms',pms:'sun',lb:'gms',ob:'ln07',rob:'ln07',ony:'ln07',hem:'ln07',aq:'lx09',lp:'ln03',sod:'ln03',apa:'tq',lar:'tq',tqs:'tq',ga:'ny',car:'ny',rho:'lx02',rhq:'lx15',smt:'te',nep:'ln01',mal:'ln09',ave:'ln11',flu:'ln04',gtm:'ln09',rtm:'ln10',how:'wq',wch:'lx21',wqc:'wa',pqm:'lx01',pqs:'pq',am:'lx06',ame:'lx05',ct:'lx10',ti:'lx28',bkr:'lx29',gru:'lx33',gp:'lx19',fsp:'lx20',gdq:'lx13'};/* crystals no longer sold -> closest 灵感石 bead */
 /* crystal guide entry for each material (guide.html#key), see guide.js */
 const GUIDE={};Object.entries({quarz:'wq wqp wa wph lx34',rose:'pq sb lx01 lx02 lx03',amethyst:'lv amu lx04 lx05 lx06',citrin:'lq lx10 lx11',rutil:'gr lx28 lx29 lx30 lx31 lx32 lx33',rauch:'sm sml',phantom:'lx19 lx20 lx21 lx22 lx23 lx24',super7:'lx25 lx26 lx27',garten:'lx13 lx14 lx15 lx16 lx17 lx18',mond:'ms gms ln06',obsidian:'gob ln07 ln08',aqua:'lx07 lx08 lx09',kyanit:'kya',achat:'ny',sonne:'sun ln05',tiger:'te ln03',amazonit:'tq',prehnit:'pr',kunzit:'kun',lepidolith:'ln10',fluorit:'ln04',seraphinit:'ln09',jade:'ln01 ln02 ln11 lx12',zinnober:'ln12',holz:'lw01'}).forEach(([k,v])=>v.split(' ').forEach(m=>GUIDE[m]=k));
@@ -1033,7 +1031,7 @@ const fixS=a=>(a||[]).map(fixId).filter(Boolean);
 DESIGNS.forEach(d=>{d.p=fixS(d.p);if(d.x)d.x=fixId(d.x)});
 const sumD=s=>s.reduce((a,id)=>a+B[id].L,0), sumP=s=>s.length?s.reduce((a,id)=>a+beadP(B[id]),0)+CUR[lang].craft:0, lineP=c=>(sumP(c.s)+(c.g?CUR[lang].gift:0))*c.q;
 const fit=(p,x,t=162)=>{const o=[];let i=0;while(sumD(o)<t-2&&o.length<90){o.push(p[i%p.length]);i++}if(x)o.splice(o.length>>1,0,x);return o};
-DESIGNS.forEach(d=>d.s=fit(d.p,d.x));
+DESIGNS.forEach(d=>d.s=d.p.slice());
 
 /* gradients */
 document.getElementById('defs').innerHTML=LIST.map(b=>`<radialGradient id="g_${b.id}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${b.c[0]}"/><stop offset=".55" stop-color="${b.c[1]}"/><stop offset="1" stop-color="${b.c[2]}"/></radialGradient>`).join('')+`<radialGradient id="plateG" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="var(--plate1)"/><stop offset=".85" stop-color="var(--plate1)"/><stop offset="1" stop-color="var(--plate2)"/></radialGradient><linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--plate1)"/><stop offset="1" stop-color="var(--plate2)"/></linearGradient><clipPath id="cc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>`;
@@ -1443,7 +1441,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function unitOf(s){const n=s.length;for(let p=1;p<=n/2;p++){if(n%p)continue;let ok=true;for(let i=0;i<n&&ok;i++)ok=s[i]===s[(i+p)%n];if(ok)return s.slice(0,p)}return s.slice()}
 function canon(s){const u=unitOf(s),n=u.length,r=u.slice().reverse();let best=null;
   for(const a of [u,r])for(let i=0;i<n;i++){const k=a.slice(i).concat(a.slice(0,i)).join(',');if(best===null||k<best)best=k}return best}
-const OFF=DESIGNS.map((d,i)=>({id:'o'+i,n:d.n,s:d.s,st:'off',by:'studio',at:0,likes:[40,36,29,33,22,18,25,15][i]||10}));
+const OFF=DESIGNS.map((d,i)=>({id:'o'+i,n:d.n,s:d.s,st:'off',by:'studio',author:d.author,byline:d.author,at:0,likes:d.likes}));
 window.LUMORA_OFFICIAL=OFF.map(d=>({id:d.id,s:d.s}));   /* public data, used to seed the backend's copy check */
 /* Shared backend (Supabase) when config.js names a project; otherwise everything stays in this browser. */
 const CFG=window.LUMORA_CFG||{};
@@ -1522,7 +1520,7 @@ const badge=d=>d.st==='off'?`<span class="badge off">${t('bOff')}</span>`:d.st==
 function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.reported.has(d.id):st.reports.some(r=>r.id===d.id);
   return `<div class="work glass"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
-  <div class="by"><span>${d.by==='studio'?esc(t('brand'))+' · '+t('byStudio'):d.by==='me'?t('byMe'):esc(d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
+  <div class="by"><span>${esc(d.byline||(d.by==='studio'?t('brand')+' · '+t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser')))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
   ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note" style="margin:0">${esc(d.story)}</p>`:''}
   <div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div>
   ${d.by==='me'||d.st==='off'?'':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}</div>`}
@@ -1714,7 +1712,7 @@ $('savedList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 
 /* home */
 const ICONS=[['am10'],['lv8','pq10','lv8'],['pq8','pq8','pq8'],['ms8']].map(fixS);
-function renderHome(){$('heroFig').innerHTML=svgOf(DESIGNS[0].s);$('aboutFig').innerHTML=svgOf(DESIGNS[3].s,{mark:false});
+function renderHome(){$('heroFig').innerHTML=svgOf(DESIGNS[0].s);$('aboutFig').innerHTML=svgOf(DESIGNS[2].s,{mark:false});
   $('steps').innerHTML=tl('steps').map((s,i)=>`<div class="step glass rv u" style="transition-delay:${i*.08}s"><svg viewBox="-28 -28 56 56">${ICONS[i].map((id,j,a)=>`<g transform="translate(${(j-(a.length-1)/2)*17},0)">${bead(B[id],a.length>1?8:16,j+2,Math.PI/2)}</g>`).join('')}</svg><span class="note">${t('stepN',{n:i+1})}</span><b>${s[0]}</b><span class="note">${s[1]}</span></div>`).join('');
   watchReveal()}
 const imgs=a=>a.map(src=>`<img src="${src}" alt="" loading="lazy">`).join('');
@@ -1824,7 +1822,7 @@ window.OMG={
   /* community: the same filtered set the list shows, newest data from the backend */
   designs(){let L=COMM.list();if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
     L.sort(isort==='new'?(a,b)=>b.at-a.at:(a,b)=>likeN(b)-likeN(a)||b.at-a.at);return L.map(this.design)},
-  design(d){if(typeof d==='string')d=COMM.byId(d);if(!d)return null;return {id:d.id,name:dName(d),author:d.by==='studio'?t('brand'):d.by==='me'?t('byMe'):(d.an||t('anonUser')),mine:d.by==='me',st:d.st,s:d.s.slice(),from:d.from||null,likes:likeN(d),at:d.at}},
+  design(d){if(typeof d==='string')d=COMM.byId(d);if(!d)return null;return {id:d.id,name:dName(d),author:d.author||d.byline||(d.by==='studio'?t('brand'):d.by==='me'?t('byMe'):(d.an||t('anonUser'))),mine:d.by==='me',st:d.st,s:d.s.slice(),from:d.from||null,likes:likeN(d),at:d.at}},
   get filter(){return {tag:itag,sort:isort}},
   reload:()=>CLOUD.on?cloudLoad():Promise.resolve(),
   tryOn(s,name){const u=unitOf(s);if(u.length<s.length)s=fit(u,null,(st.wrist||16)*10+Math.PI*avgD(u)+6);tryDlg(s,name)},
