@@ -204,15 +204,19 @@ export function openCrystalEntry(opts = {}) {
   }
 
   /* ---------- the film ---------- */
+  // play() is called inside the tap/swipe itself: iOS refuses a play started later (after metadata
+  // or a seek), and in Low Power Mode it refuses even muted autoplay. #t= starts at the entry point.
   function enter() {
     if (playing) return;
     const g = GEMS[idx];
     playing = true; hold = HOLD_COLLECT;
     el.classList.toggle('baked', !!g.baked);
-    vid.preload = 'auto'; vid.muted = muted; vid.src = filmSrc(g);
-    const play = () => vid.play().catch(() => { vid.muted = true; vid.play().catch(() => { }); });
-    vid.addEventListener('loadedmetadata', () => { vid.addEventListener('seeked', play, { once: true }); try { vid.currentTime = ENTER_AT; } catch (e) { play(); } }, { once: true });
-    vid.addEventListener('playing', () => { el.classList.add('playing'); heroes.forEach(v => v.pause()); }, { once: true });
+    vid.preload = 'auto'; vid.muted = muted; vid.src = filmSrc(g) + '#t=' + ENTER_AT;
+    vid.addEventListener('loadedmetadata', () => { if (vid.currentTime < ENTER_AT - .2) try { vid.currentTime = ENTER_AT; } catch (e) { } }, { once: true });
+    const shown = () => { if (vid.currentTime < ENTER_AT - .2) return; vid.removeEventListener('timeupdate', shown); el.classList.add('playing'); heroes.forEach(v => v.pause()); };
+    vid.addEventListener('timeupdate', shown);
+    const failed = () => { vid.removeEventListener('timeupdate', shown); vid.removeAttribute('src'); vid.load(); playing = false; el.classList.remove('baked'); };
+    vid.play().catch(() => { if (vid.muted) return failed(); vid.muted = true; vid.play().catch(failed); });
   }
   function go(a) {
     if (a === 'collect') { hold = HOLD_STRING; vid.play().catch(() => { }); ctas.collect.classList.remove('on'); }
@@ -280,8 +284,12 @@ export function openCrystalEntry(opts = {}) {
     alive = false; cancelAnimationFrame(raf); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
     [vid, ...heroes.values()].forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
   }
+  const unlock = () => { const v = heroes.get(idx); if (!playing && v && v.paused && !low) v.play().catch(() => { }); };
+  el.addEventListener('pointerdown', unlock); el.addEventListener('touchstart', unlock, { passive: true });
   setMode(true);
   show(idx, true);
+  // the page showed the poster as a cover while this module loaded; the scene is now in front of it
+  setTimeout(() => document.documentElement.classList.remove('cx-boot'), 450);
   tick();
   return S;
 }

@@ -23,7 +23,7 @@ async function load(file, fn, arg) {
 }
 const openGem = o => load('./gem.js?v=7', 'openGem', o || {});
 const openUni = o => load('./universe.js?v=7', 'openUniverse', o || {});
-const openCrystalEntry = o => load('./crystal-entry.js?v=5', 'openCrystalEntry', o || {});
+const openCrystalEntry = o => load('./crystal-entry.js?v=6', 'openCrystalEntry', o || {});
 
 /* the visible community cards, so their thumbnails can lift off into the sky */
 function visibleCards() {
@@ -45,9 +45,9 @@ let first = true;
 const initialHash = location.hash;
 let entryFirst = true;
 function maybeOpenCrystalEntry() {
-  if (!entryFirst || !ON.gem) return;
+  if (!entryFirst) return;
   const qEntry = new URLSearchParams(location.search);
-  if (qEntry.has('u') || qEntry.has('scene') || (initialHash !== '' && initialHash !== '#home')) return;
+  if (!ON.gem || qEntry.has('u') || qEntry.has('scene') || (initialHash !== '' && initialHash !== '#home')) { entryFirst = false; document.documentElement.classList.remove('cx-boot'); return; }
   entryFirst = false;
   openCrystalEntry();
 }
@@ -60,8 +60,8 @@ addEventListener('omg:comm', () => {
   if (u) { q.delete('u'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + '#inspo'); } catch (e) { } if (location.hash !== '#inspo') location.hash = 'inspo'; return openUni({ focus: u }); }
   try { const r = JSON.parse(sessionStorage.getItem('omg_remix') || 'null'); if (r && Date.now() - (r.at || 0) < 20 * 60e3 && om() && om().signedIn) { location.hash = 'inspo'; openUni({ resume: true }); } } catch (e) { }
 });
-// Cloud data is optional. Open the landing scene even when Supabase is off or slow.
-setTimeout(maybeOpenCrystalEntry, 700);
+// Cloud data is optional: open the landing scene at once (window.OMG is ready before this module runs).
+maybeOpenCrystalEntry();
 
 // Local review links leave production routing, shared designs and sign-in callbacks alone.
 if (['127.0.0.1','localhost'].includes(location.hostname)) {
