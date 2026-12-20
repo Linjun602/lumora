@@ -11,6 +11,9 @@
 <link rel="alternate" hreflang="de" href="https://omgemshop.com/?lang=de">
 <link rel="alternate" hreflang="zh" href="https://omgemshop.com/?lang=zh">
 <link rel="alternate" hreflang="fr" href="https://omgemshop.com/?lang=fr">
+<link rel="alternate" hreflang="pl" href="https://omgemshop.com/?lang=pl">
+<link rel="alternate" hreflang="ru" href="https://omgemshop.com/?lang=ru">
+<link rel="alternate" hreflang="uk" href="https://omgemshop.com/?lang=uk">
 <link rel="alternate" hreflang="it" href="https://omgemshop.com/?lang=it">
 <link rel="alternate" hreflang="es" href="https://omgemshop.com/?lang=es">
 <meta property="og:type" content="website">
@@ -30,6 +33,7 @@
    TYPE Dancing Script (handwritten) for the logo and big titles, Fredoka (round, bubbly) for buttons and small heads, ZCOOL KuaiLe for Chinese, Inter for text, Noto Sans SC for Chinese
    LAYOUT floating menu button + glass slide-out menu, vertical side tab, language pill, back-to-top; full-bleed bands, 2x2 tiles; phone: design view is an app screen with a pull-up material drawer */
 :root{color-scheme:light;--bg:#24113f;--ink:#fbf6ff;--ac:#8a5cd6;--deep:#24113f;--price:#b0185a;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Fredoka","ZCOOL KuaiLe","Noto Sans SC",sans-serif;--script:"Dancing Script","ZCOOL KuaiLe","Noto Sans SC",cursive}
+html:lang(ru),html:lang(uk){--cond:"Fredoka",Inter,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip;transition:background-color .8s ease,color .5s ease}
@@ -105,6 +109,11 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 .hero-sub h2{font:700 clamp(30px,3.6vw,48px)/1 var(--cond);text-transform:none;margin-bottom:12px}
 .hero-sub p{margin:0 0 20px;color:#eadff7}
 .hero-sub .acts{display:flex;gap:10px;flex-wrap:wrap}
+.gemgo{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 16px;min-height:52px;border-radius:16px;border:1px solid rgba(255,229,158,.55);background:linear-gradient(100deg,rgba(255,229,158,.08),rgba(201,160,255,.18) 50%,rgba(255,229,158,.08));background-size:200% 100%;color:#ffe59e;font:600 16px/1.2 Inter,"Noto Sans SC",sans-serif;text-align:left;cursor:pointer;animation:gemShine 5s linear infinite}
+.gemgo svg{flex:none;width:24px;height:24px;fill:rgba(201,160,255,.35);stroke:#ffe59e;stroke-width:1.4;stroke-linejoin:round}
+.gemgo span{flex:1}.gemgo i{font-style:normal;transition:transform .2s}.gemgo:hover i{transform:translateX(4px)}
+@keyframes gemShine{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.gemgo{animation:none}}
+#viewSeg button{display:inline-flex;align-items:center;gap:6px}
 .hero .pill{background:#f4d35e;color:#24113f}.hero .ghost{color:#fff;background:rgba(255,255,255,.12)}
 .about .giant{color:var(--deep)}
 .aboutgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;margin-top:-.25em}
@@ -442,7 +451,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <button class="fab" id="musicBtn" data-music aria-pressed="false" aria-label="Play music"><svg class="nt" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <button class="fab" id="menuBtn" data-ia="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
 <a class="sidetab" href="#diy" data-i="side">Design</a>
-<label class="langpill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="langSel" aria-label="Language / Sprache / 语言"><option value="en">English</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+<label class="langpill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="langSel" aria-label="Language / Sprache / 语言"><option value="en">English</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
 <button class="fab" id="topBtn" data-ia="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="scrim"></div>
 <aside id="menu" aria-label="Menu">
@@ -457,7 +466,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
   <div class="mlab" data-i="musicLab">Background music</div>
   <button class="mmusic" data-music aria-pressed="false"><svg class="nt" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>Play music</span></button>
   <div class="mlab" data-i="langLab" style="margin-top:14px">Language</div>
-  <div class="langs"><button data-lang="en">English</button><button data-lang="de">Deutsch</button><button data-lang="zh">中文</button><button data-lang="fr">Français</button><button data-lang="it">Italiano</button><button data-lang="es">Español</button></div>
+  <div class="langs"><button data-lang="en">English</button><button data-lang="de">Deutsch</button><button data-lang="zh">中文</button><button data-lang="fr">Français</button><button data-lang="it">Italiano</button><button data-lang="es">Español</button><button data-lang="pl">Polski</button><button data-lang="ru">Русский</button><button data-lang="uk">Українська</button></div>
 </aside>
 
 <main>
@@ -470,6 +479,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
       <h2 data-i="heroH">String your own light.</h2>
       <p data-i="heroP">Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.</p>
       <div class="acts"><a class="pill" href="#diy" data-i="ctaDiy">Start designing</a><a class="ghost" href="#inspo" data-i="ctaInspo">See inspiration</a></div>
+      <button class="gemgo" data-scene="gem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6.5 7.5 8 19l4 3 4-3 1.5-11.5z"/><path d="M6.5 7.5h11M12 2v20"/></svg><span data-sc="explore">Explore the gem</span><i aria-hidden="true">→</i></button>
     </div>
   </div>
   <div class="sec about" data-bg="#f2b8c6" data-ink="#24113f" data-ac="#b8456c">
@@ -514,6 +524,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
     <h2 class="title"><span data-i="inspoT">Inspiration</span><em data-i="inspoS">string it, wear it</em></h2>
     <div class="cbar">
       <div class="seg" id="inspoSeg"><button class="on" data-t="" data-i="all">All</button><button data-t="off" data-i="fOff">Official</button><button data-t="cert" data-i="fCert">Verified</button><button data-t="draft" data-i="fDraft">Drafts</button><button data-t="mine" data-i="fMine">Mine</button></div>
+      <div class="seg" id="viewSeg"><button class="on" data-view="list" data-sc="list">List</button><button data-view="uni" data-sc="uni">Universe</button></div>
       <div class="seg" id="sortSeg"><button class="on" data-s="hot" data-i="sHot">Popular</button><button data-s="new" data-i="sNew">Newest</button></div>
     </div>
     <p class="note" style="margin:0 0 16px" data-i="commNote">Natural stones vary – every copy looks a little different.</p>
@@ -602,7 +613,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <script src="config.js"></script>
-<script src="lang/fr.js"></script><script src="lang/it.js"></script><script src="lang/es.js"></script>
+<script src="lang/fr.js"></script><script src="lang/it.js"></script><script src="lang/es.js"></script><script src="lang/pl.js"></script><script src="lang/ru.js"></script><script src="lang/uk.js"></script>
 <script>
 {
 /* ---- i18n ---- */
@@ -676,7 +687,7 @@ gd:[[['设置手围','点顶部的手围，填上你的手腕尺寸。托盘会�
 cartT:'购物车',cartS:'差一步就是你的',cartEmpty:'购物车是空的',goDesign:'去定制一条',innerApprox:'净手围约 {v}',edit:'再编辑',sub:'商品 {a} · 运费 {s}',freeShip:'包邮',freeOver:'（满 {x} 包邮）',craftN:'免费穿绳。标准包装为塑料袋 + 邮寄盒，礼盒可选。',giftL:'礼盒包装（+{x}）',discL:'第二条起 85 折',discHint:'小提示：同一单第二条起每条 85 折。',total:'合计 {x}',checkout:'去结算',checkoutP:'这是独立站雏形，下单和支付流程还没有接入。正式上线时可以接 Shopify 或 Stripe。',okay:'好的',
 meT:'我的',meS:'你的设计',savedT:'我保存的设计',myWrist:'我的手围',changeWrist:'修改手围',notSet:'还没有设置',ordersT:'我的订单',ordersP:'还没有订单。接入支付后在这里查看物流。',helpT:'联系客服',helpP:'尺寸不确定？先把设计截图发给客服确认。',load:'载入编辑',noSaved:'还没有保存的设计。在 DIY 页点保存按钮即可存到这里。',
 contactT:'联系我们',lexL:'水晶百科',lexH:'认识你的每一颗珠子',lexP:'25 种水晶和天然石：它们从哪里来，在不同文化里有什么寓意，以及该怎么保养。',lexGo:'打开水晶百科',helpT:'帮助与法律信息',shipping:'配送',returns:'退换',privacy:'隐私',imprint:'公司信息',terms:'服务条款',withdrawal:'撤销须知',ships:'工作室发货，配送欧盟全境',footNote:'天然石材每颗纹理不同，每一串都独一无二。'}};
-let lang='en';try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('bead-lang'),n=(navigator.language||'').toLowerCase();if(['en','de','zh','fr','it','es'].includes(q))localStorage.setItem('bead-lang',q);lang=(['en','de','zh','fr','it','es'].includes(q)?q:null)||s||(['de','zh','fr','it','es'].find(x=>n.startsWith(x))||'en')}catch(e){}
+let lang='en';try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('bead-lang'),n=(navigator.language||'').toLowerCase();if(['en','de','zh','fr','it','es','pl','ru','uk'].includes(q))localStorage.setItem('bead-lang',q);lang=(['en','de','zh','fr','it','es','pl','ru','uk'].includes(q)?q:null)||s||(['de','zh','fr','it','es','pl','ru','uk'].find(x=>n.startsWith(x))||'en')}catch(e){}
 const XL=window.OMG_LANG||{};for(const k in XL)I18N[k]={};/* filled below, once English is complete */
 if(!I18N[lang])lang='en';
 function t(k,o){let s=I18N[lang][k]??I18N.en[k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s}
@@ -1458,7 +1469,7 @@ async function cloudLoad(){const sb=CLOUD.sb;if(!sb)return;CLOUD.at=Date.now();
   CLOUD.liked=new Set();CLOUD.reported=new Set();
   if(CLOUD.user){const [l,rp]=await Promise.all([sb.from('likes').select('design_id'),sb.from('reports').select('design_id')]);
     for(const r of l.data||[])CLOUD.liked.add(r.design_id);for(const r of rp.data||[])CLOUD.reported.add(r.design_id)}
-  renderInspo();if(document.body.className==='v-me')renderMe()}
+  renderInspo();if(document.body.className==='v-me')renderMe();dispatchEvent(new Event('omg:comm'))}
 /* designs and likes made in this browser before signing in move into the account */
 async function migrateLocal(){let n=0;const sb=CLOUD.sb;
   for(const d of st.mine.slice()){const r=await sb.from('designs').insert({name:String(d.n).slice(0,20),story:(d.story||'').slice(0,120),beads:d.s,from_id:d.from||null});
@@ -1544,25 +1555,27 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-copy],[da
     const i=st.likes.indexOf(id);i<0?st.likes.push(id):st.likes.splice(i,1);save();renderInspo()}
   else if(ds.rep){if(needLogin(t('loginWhyRep')))return;const d=COMM.byId(ds.rep);if(d)reportDlg(d)}});
 /* publish from the design page */
-$('pubBtn').onclick=()=>{if(!st.closed||st.strand.length<8)return toast(t('pubNeed'));
+$('pubBtn').onclick=()=>{if(!st.closed||st.strand.length<8)return toast(t('pubNeed'));pubDlg(st.strand.slice(),st.from)};
+/* publish dialog, shared by the design page and the Crystal Universe remix (cb gets the new design id instead of the badge note) */
+function pubDlg(S,fromId,cb,name){
   if(needLogin(t('loginWhyPub')))return;
-  const dup=COMM.dupOf(st.strand);if(dup)return okDlg(t('pubH'),`<p>${esc(t('pubDup',{n:dName(dup)}))}</p>`);
-  const from=st.from&&COMM.byId(st.from);
-  $('dlgBody').innerHTML=`<h3>${t('pubH')}</h3>${svgOf(st.strand)}<label class="fld"><span>${t('pubName')}</span><input id="pn" maxlength="20"></label><label class="fld"><span>${t('pubStory')}</span><textarea id="ps" maxlength="120"></textarea></label><label class="fld"><span>${t('pubFrom')}</span><select id="pf"><option value="">${t('pubNone')}</option>${from?`<option value="${from.id}" selected>${esc(dName(from))}</option>`:''}</select></label>${CLOUD.on&&!CLOUD.name?`<label class="fld"><span>${t('dispName')}</span><input id="pdn" maxlength="30" placeholder="${esc(t('dispNameP'))}"></label>`:''}<div class="dlgacts"><button class="pill" data-go>${t('pubGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  const dup=COMM.dupOf(S);if(dup)return okDlg(t('pubH'),`<p>${esc(t('pubDup',{n:dName(dup)}))}</p>`);
+  const from=fromId&&COMM.byId(fromId);
+  $('dlgBody').innerHTML=`<h3>${t('pubH')}</h3>${svgOf(S)}<label class="fld"><span>${t('pubName')}</span><input id="pn" maxlength="20" value="${esc(name||'')}"></label><label class="fld"><span>${t('pubStory')}</span><textarea id="ps" maxlength="120"></textarea></label><label class="fld"><span>${t('pubFrom')}</span><select id="pf"><option value="">${t('pubNone')}</option>${from?`<option value="${from.id}" selected>${esc(dName(from))}</option>`:''}</select></label>${CLOUD.on&&!CLOUD.name?`<label class="fld"><span>${t('dispName')}</span><input id="pdn" maxlength="30" placeholder="${esc(t('dispNameP'))}"></label>`:''}<div class="dlgacts"><button class="pill" data-go>${t('pubGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
   $('dlgBody').querySelector('svg').style.cssText='width:150px;display:block;margin:8px auto';
   $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(!e.target.closest('[data-go]'))return;const n=$('pn').value.trim();if(!n){$('pn').focus();return toast(t('pubNameNeed'))}
     const done=()=>okDlg(t('pubOk'),`<p><b>${t('certH')}</b></p><p class="note">${t('certP')}</p><ol class="steps3">${tl('certL').map(x=>`<li>${x}</li>`).join('')}</ol>`);
     if(CLOUD.on){const go=e.target.closest('[data-go]'),dn=$('pdn');if(dn&&!dn.value.trim()){dn.focus();return toast(t('needName'))}go.disabled=true;
       (async()=>{const sb=CLOUD.sb;
         if(dn){const nn=dn.value.trim().slice(0,30);const u=await sb.from('profiles').update({name:nn}).eq('id',CLOUD.user.id);if(!u.error)CLOUD.name=nn}
-        const r=await sb.from('designs').insert({name:n.slice(0,20),story:$('ps').value.trim().slice(0,120),beads:st.strand.slice(),from_id:$('pf').value||null});
+        const r=await sb.from('designs').insert({name:n.slice(0,20),story:$('ps').value.trim().slice(0,120),beads:S.slice(),from_id:$('pf').value||null}).select('id').single();
         go.disabled=false;
         if(r.error){if(r.error.code==='23505'){dlg.close();return okDlg(t('pubH'),`<p>${esc(t('pubDupAny'))}</p>`)}return toast(t('saveFail'))}
-        dlg.close();await cloudLoad();renderMe();done()})();return}
-    const o={id:'m'+Date.now().toString(36),n:n.slice(0,20),story:$('ps').value.trim().slice(0,120),s:st.strand.slice(),from:$('pf').value||null,st:'draft',at:Date.now(),likes:0};
+        dlg.close();await cloudLoad();renderMe();cb?cb(r.data.id):done()})();return}
+    const o={id:'m'+Date.now().toString(36),n:n.slice(0,20),story:$('ps').value.trim().slice(0,120),s:S.slice(),from:$('pf').value||null,st:'draft',at:Date.now(),likes:0};
     COMM.publish(o);dlg.close();renderInspo();renderMe();
-    done()};
-  dlg.showModal();setTimeout(()=>$('pn').focus(),50)};
+    cb?cb(o.id):done()};
+  dlg.showModal();setTimeout(()=>$('pn').focus(),50)}
 
 /* ================= AR try-on =================
    Phone: camera (or a wrist photo) right here. Desktop: a QR code carries the bead order to the phone.
@@ -1769,7 +1782,7 @@ function applyI18n(){renderOrbit();document.documentElement.lang=lang==='zh'?'zh
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));if($('langSel'))$('langSel').value=lang;
   $('rotw').replaceChildren(Object.assign(document.createElement('span'),{textContent:tl('rot')[rotI%tl('rot').length]}));
   PLATE=null;renderCats();renderGrid();renderInspo();renderHome();stats();kick();cartBadge();setSheet(sheet.classList.contains('open'));
-  const v=document.body.className;if(v==='v-cart')renderCart();if(v==='v-me')renderMe();musicUI()}
+  const v=document.body.className;if(v==='v-cart')renderCart();if(v==='v-me')renderMe();musicUI();dispatchEvent(new Event('omg:lang'))}
 function setLang(l,label){if(!l||l===lang)return;lang=l;try{localStorage.setItem('bead-lang',lang);const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch(x){}applyI18n();toast(label)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang,b.textContent)});
 $('langSel').onchange=e=>setLang(e.target.value,e.target.selectedOptions[0].textContent);
@@ -1790,12 +1803,43 @@ let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(dec
 if(CLOUD.on)$('commNote2').dataset.i='commLive';
 keys=st.strand.map(newKey);applyI18n();route();cloudInit();paidBack();
 if(tryIn)setTimeout(()=>tryDlg(tryIn,null),400);
+/* ===== bridge for the two 3D scenes (gem.js: Inside the Gem, universe.js: Crystal Universe). They only read through here and change the design through here. ===== */
+window.OMG={
+  get lang(){return lang},get signedIn(){return !!CLOUD.user},t,fmt,esc,toast,
+  bead(id){const b=B[id];return b&&{id:b.id,m:b.m,name:nm(b),d:b.d,c:b.c,fx:b.fx,tone:b.tone,img:b.img||null,price:beadP(b)}},
+  mat(m){const x=MAT[m];return x&&{id:x.id,name:nm(B[x.cur]),cur:x.cur,vs:x.vs.slice()}},
+  /* materials a remix may swap in: real, stocked beads of one diameter */
+  swaps(d){return MLIST.filter(m=>!SOON.has(m.cat)&&m.vs.some(v=>B[v].d===d)).map(m=>m.vs.find(v=>B[v].d===d))},
+  price:s=>sumP(s),netCm:s=>netCm(s),
+  get wrist(){return st.wrist},
+  draft(){return {s:st.strand.slice(),closed:st.closed,from:st.from}},
+  /* the recipe fitted to the wrist the way 一键同款 does it; without a wrist it stays as given */
+  fitWrist(unit,n){return st.wrist?fit(unit,null,st.wrist*10+Math.PI*avgD(unit)+6):Array.from({length:n||unit.length},(_,i)=>unit[i%unit.length])},
+  /* one undoable edit: 'add' puts beads after the current ones, 'new' keeps the old design in My saved designs and starts a new one */
+  importBeads(ids,mode){ids=fixS(ids);if(!ids.length)return false;
+    if(mode==='new'&&st.strand.length){const d={k:st.saved.reduce((a,x)=>Math.max(a,x.k||0),0)+1,s:st.strand.slice(),at:Date.now()};st.saved.unshift(d);if(CLOUD.user)cloudSaveOne(d)}
+    push();if(mode==='new'){setStrand(ids);st.from=null;st.ref=null;st.closed=ids.length>=8}else{setStrand(st.strand.concat(ids));if(st.strand.length<8)st.closed=false}
+    sel=null;keys.forEach(k=>{if(!bodies.has(k))spawn.set(k,{x:200,y:200})});refresh();return true},
+  /* community: the same filtered set the list shows, newest data from the backend */
+  designs(){let L=COMM.list();if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
+    L.sort(isort==='new'?(a,b)=>b.at-a.at:(a,b)=>likeN(b)-likeN(a)||b.at-a.at);return L.map(this.design)},
+  design(d){if(typeof d==='string')d=COMM.byId(d);if(!d)return null;return {id:d.id,name:dName(d),author:d.by==='studio'?t('brand'):d.by==='me'?t('byMe'):(d.an||t('anonUser')),mine:d.by==='me',st:d.st,s:d.s.slice(),from:d.from||null,likes:likeN(d),at:d.at}},
+  get filter(){return {tag:itag,sort:isort}},
+  reload:()=>CLOUD.on?cloudLoad():Promise.resolve(),
+  tryOn(s,name){const u=unitOf(s);if(u.length<s.length)s=fit(u,null,(st.wrist||16)*10+Math.PI*avgD(u)+6);tryDlg(s,name)},
+  /* Shop: the design at the customer's wrist into the cart, through the normal cart line */
+  cartAdd(s,ref,name){if(s.length<8)return toast(t('order8'));st.cart.push({n:name||null,s:s.slice(),q:1,ref:ref||null});save();cartBadge();toast(t('addedCart'))},
+  sized(s){const u=unitOf(s);return u.length<s.length&&st.wrist?fit(u,null,st.wrist*10+Math.PI*avgD(u)+6):s.slice()},
+  publish(s,fromId,name,cb){if(s.length<8)return toast(t('pubNeed'));if(needLogin(t('loginWhyPub')))return;pubDlg(s.slice(),fromId,cb,name)},
+  openDesign(s,fromId){push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=s.length>=8;sel=null;st.from=fromId||null;save();location.hash='diy'}
+};
 /* real 3D renders (Three.js) for every material that has no photo yet; vector shapes stay as SVG */
 {const need=MLIST.map(m=>B[m.cur]).filter(b=>!b.img&&!VEC(b)&&!['flower','rondelle'].includes(b.fx));
   const redraw=()=>{try{drawTray();renderGrid();renderInspo();renderHome()}catch(e){}};
   if(need.length)import('./bead3d.js?v=11').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
+<script type="module" src="scenes.js?v=1"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 </body>
 </html>
