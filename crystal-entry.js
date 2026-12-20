@@ -2,18 +2,18 @@
 // Aquamarine, rose quartz and golden rutilated quartz play the textless films rendered from
 // OMGem-Renderer (tools/omgem-renderer.md). Every word and button on top is real HTML, in the
 // shop's nine languages. The film holds where the customer has to act (collect, string) and ends
-// on the plate with "Start designing" and "Home". Amethyst's film (supplied, portrait only) has its words and buttons drawn in; the page lays invisible buttons over them.
+// on the plate with "Start designing" and "Home". Amethyst's world is the renderer's geode cave (studio/cave.h).
 import { shell, reduced } from './scene-kit.js';
 import { T } from './scenes-i18n.js';
 
 const O = () => window.OMG;
 const lang = () => (O() && O().lang) || 'en';
 const tr = (k, o) => T(lang(), k, o);
-const V = 'v2';
+const V = 'v3';
 
-// order = swipe order. film: index of the rendered film, baked: text and buttons are in the picture, portrait only.
+// order = swipe order. film: index of the rendered film.
 const GEMS = [
-  { id: 'amethyst', hero: 3, film: 3, baked: true, ink: '#2e1747' },
+  { id: 'amethyst', hero: 3, film: 3, ink: '#2e1747' },
   { id: 'aquamarine', hero: 0, film: 0, ink: '#103554' },
   { id: 'rose', hero: 1, film: 1, ink: '#50203f' },
   { id: 'golden-rutile', hero: 2, film: 2, ink: '#462311' }
@@ -49,6 +49,7 @@ const CSS = `
 .scn.cx .slide{position:relative;flex:0 0 100%;height:100%}
 .scn.cx .film{position:absolute;inset:0;opacity:0;pointer-events:none}
 .scn.cx.playing .film{opacity:1}
+.scn.cx video.holdv{opacity:0;transition:opacity .4s ease}.scn.cx.playing video.holdv.on{opacity:1;transition:none}
 .scn.cx.playing .slides,.scn.cx.playing .chooser{opacity:0;pointer-events:none;transition:opacity .45s}
 .scn.cx .ui{position:absolute;top:0;bottom:0;left:50%;width:min(100%,100vw);transform:translateX(-50%);container-type:size;pointer-events:none;color:#fff;text-align:center}
 .scn.cx .ui>*{position:absolute;left:0;right:0}
@@ -88,11 +89,6 @@ const CSS = `
 .scn.cx.wide .stage{aspect-ratio:auto;width:min(100%,calc(100dvh*16/9))}
 .scn.cx.wide .ui{width:min(100%,calc(100dvh*9/16))}
 .scn.cx.wide .arrow.p{left:-8cqw}.scn.cx.wide .arrow.n{right:-8cqw}
-.scn.cx.wide.baked.playing .stage{aspect-ratio:9/16;width:auto}
-.scn.cx.baked .filmui>*{opacity:0!important;transition:none}
-.scn.cx.baked.playing .top .brand{opacity:0}
-.scn.cx.baked .filmui>.homel{top:96.6cqh;padding:4px 14px}.scn.cx.baked .filmui>.homel.on{opacity:.9!important}
-@media (max-aspect-ratio:9/16){.scn.cx.baked.playing .stage{height:auto;width:100%;top:50%;bottom:auto;transform:translate(-50%,-50%)}}
 .scn.cx .filmui{opacity:0;transition:opacity .4s}
 .scn.cx.playing .filmui{opacity:1}
 @media (min-aspect-ratio:9/16){.scn.cx .arrow{display:block}}
@@ -120,8 +116,7 @@ function res(wide) {
 let wide = false;
 const src = (kind, n) => `entry/${wide ? 'w' : ''}${kind}-${n}-${res(wide)}.mp4?${V}`;
 const poster = n => `entry/${wide ? 'w' : ''}hero-${n}.webp?${V}`;
-// a film with its UI baked in exists only in portrait
-const filmSrc = g => g.baked ? `entry/film-${g.film}-${res(false)}.mp4?${V}` : src('film', g.film);
+const filmSrc = g => src('film', g.film);
 
 export function openCrystalEntry(opts = {}) {
   css();
@@ -134,6 +129,7 @@ export function openCrystalEntry(opts = {}) {
   el.insertAdjacentHTML('beforeend', `<div class="stage">
     <div class="slides">${GEMS.map(g => `<div class="slide"><img class="post" alt=""></div>`).join('')}</div>
     <video class="film" playsinline muted preload="none"></video>
+    <video class="film holdv" playsinline muted loop preload="none"></video>
     <div class="ui chooser">
       <div class="dots">${GEMS.map((g, i) => `<button data-i="${i}" aria-label="${name(i)}"></button>`).join('')}</div>
       <button class="arrow p" data-a="prev" aria-label="${tr('prev')}">‹</button><button class="arrow n" data-a="next" aria-label="${tr('next')}">›</button>
@@ -151,7 +147,7 @@ export function openCrystalEntry(opts = {}) {
   </div>`);
   const top = el.querySelector('.top');
   top.insertAdjacentHTML('beforeend', `<button class="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="m17 9 5 6m0-6-5 6"/></svg></button>`);
-  const $ = s => el.querySelector(s), slides = $('.slides'), vid = $('video.film'), ttl = $('.ttl');
+  const $ = s => el.querySelector(s), slides = $('.slides'), vid = $('video.film:not(.holdv)'), holdV = $('video.holdv'), ttl = $('.ttl');
   const ctas = { collect: $('.c1'), string: $('.c2'), diy: $('.c3') }, endl = $('.endl'), homel = $('.homel');
 
   // one looping hero video per slide, created on demand and kept only for the visible one
@@ -210,15 +206,31 @@ export function openCrystalEntry(opts = {}) {
     if (playing) return;
     const g = GEMS[idx];
     playing = true; hold = HOLD_COLLECT;
-    el.classList.toggle('baked', !!g.baked);
     vid.preload = 'auto'; vid.muted = muted; vid.src = filmSrc(g) + '#t=' + ENTER_AT;
     vid.addEventListener('loadedmetadata', () => { if (vid.currentTime < ENTER_AT - .2) try { vid.currentTime = ENTER_AT; } catch (e) { } }, { once: true });
     const shown = () => { if (vid.currentTime < ENTER_AT - .2) return; vid.removeEventListener('timeupdate', shown); el.classList.add('playing'); heroes.forEach(v => v.pause()); };
     vid.addEventListener('timeupdate', shown);
-    const failed = () => { vid.removeEventListener('timeupdate', shown); vid.removeAttribute('src'); vid.load(); playing = false; el.classList.remove('baked'); };
+    const failed = () => { vid.removeEventListener('timeupdate', shown); vid.removeAttribute('src'); vid.load(); playing = false; };
     vid.play().catch(() => { if (vid.muted) return failed(); vid.muted = true; vid.play().catch(failed); });
   }
+  // While the film waits (collect, string, end) a rendered loop of the same moment plays on top:
+  // the story stands still, the sea, clouds, petals, gold threads and satin keep moving.
+  // It starts on the film's own frame, so it cuts in invisibly; leaving it fades for .4 s.
+  let holdK = -1, holdOn = false;
+  function armHold(k) {
+    const g = GEMS[idx]; if (low || holdK === k) return;
+    holdK = k; holdV.classList.remove('on');
+    holdV.src = `entry/${wide ? 'w' : ''}hold-${g.film}-${k}-${res(wide)}.mp4?${V}`; holdV.preload = 'auto'; holdV.load();
+  }
+  function showHold(k) {
+    if (holdOn || holdK !== k) return; holdOn = true;
+    try { holdV.currentTime = 0; } catch (e) { }
+    holdV.addEventListener('playing', () => { if (holdOn) holdV.classList.add('on'); }, { once: true });
+    holdV.play().catch(() => { holdOn = false; });
+  }
+  function hideHold() { holdOn = false; holdV.classList.remove('on'); setTimeout(() => { if (!holdOn) holdV.pause(); }, 450); }
   function go(a) {
+    hideHold();
     if (a === 'collect') { hold = HOLD_STRING; vid.play().catch(() => { }); ctas.collect.classList.remove('on'); }
     else if (a === 'string') { hold = 99; vid.play().catch(() => { }); ctas.string.classList.remove('on'); }
   }
@@ -228,12 +240,15 @@ export function openCrystalEntry(opts = {}) {
     // ambient fill for wide screens, sampled from whatever is visible
     if (now - (tick.l || 0) > 120) {
       tick.l = now;
-      const v = playing ? vid : heroes.get(idx);
+      const v = playing ? (holdOn && holdV.readyState >= 2 ? holdV : vid) : heroes.get(idx);
       if (v && v.readyState >= 2) try { bgx.drawImage(v, 0, 0, bg.width, bg.height); } catch (e) { }
     }
     if (!playing) return;
     const t = vid.currentTime;
-    if (t >= hold - .02 && !vid.paused) { vid.pause(); try { vid.currentTime = hold; } catch (e) { } }
+    const k = hold === HOLD_COLLECT ? 0 : hold === HOLD_STRING ? 1 : 2;
+    if (t > (k === 2 ? 17 : hold - 2)) armHold(k);
+    if (t >= hold - .02 && !vid.paused) { vid.pause(); try { vid.currentTime = hold; } catch (e) { } showHold(k); }
+    if (k === 2 && (vid.ended || t >= 18.93)) showHold(2);
     ctas.collect.classList.toggle('on', t > CTA.collect[0] && hold === HOLD_COLLECT);
     ctas.string.classList.toggle('on', t > CTA.string[0] && hold === HOLD_STRING);
     const end = t > CTA.end;
@@ -282,7 +297,7 @@ export function openCrystalEntry(opts = {}) {
 
   function stop() {
     alive = false; cancelAnimationFrame(raf); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
-    [vid, ...heroes.values()].forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
+    [vid, holdV, ...heroes.values()].forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
   }
   const unlock = () => { const v = heroes.get(idx); if (!playing && v && v.paused && !low) v.play().catch(() => { }); };
   el.addEventListener('pointerdown', unlock); el.addEventListener('touchstart', unlock, { passive: true });

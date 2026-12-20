@@ -48,3 +48,4 @@ if [[ "$cmd" == wfilm || "$cmd" == whero ]]; then
     IW=1920 NOUI=1 build/render "$id" 608 -173 65 2>build/whero$id.log | ffmpeg -y -v error -f rawvideo -framerate 30 -pixel_format bgra -s 1920x1081 -i - -vf "$V" $E -an out/whero-$id.mp4
   fi
 fi
+# amethyst masters reuse the same commands: film 3 / wfilm 3 (needs build/sound3.wav from sound.py)

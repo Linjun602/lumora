@@ -42,8 +42,16 @@ portrait output unchanged (PSNR ~70 dB vs before, float rounding only).
 `web-render.sh wfilm N` / `whero N` render 1920x1080 masters (w=608); `web-encode.sh`
 writes `entry/wfilm-*`, `entry/whero-*`. The page picks them when the window is wider than tall.
 
-## Amethyst film
+## Amethyst (scene 3)
 
-`entry/film-3-*.mp4` is a supplied 810x1440 film (amethyst cave) with its text and buttons
-drawn into the picture and the same timeline as the other three. The page hides its own
-labels on it and lays invisible buttons over the drawn ones; it plays portrait on every screen.
+`cave.h` (in this folder; drop it into `studio/`) is the amethyst world: a geode cave over
+still water, hexagonal crystal clusters on the walls, vault and waterline, light shafts, drifting
+shards, mirrored in the water. Hooked in with `else if(id==3)cave();`, `waves.setup()` for id 3,
+`void cave();` in `Scene`, palette 3 in `core.h`, and an `i==3` branch in `sound.py`.
+
+## Hold loops
+
+`HOLD=<story s>` stops the story clock (camera pose, layout) and runs the ambient clock
+(`Scene::A`, `ta`, `Lens::time`). `web-hold.sh` renders 8 s loops for the three waits
+(frames 326, 441, 569), starting on the film's own frame and crossfading the last second into
+ambient -1..0 s: `entry/hold-<id>-<k>-*.mp4`, landscape `whold-*`.
