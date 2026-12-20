@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T18:25:11.231Z",
+  "date": "2026-12-20T18:36:57.038Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
@@ -22,32 +22,32 @@
   "results": [
     {
       "name": "gem-entry",
-      "frames": 1378,
-      "durationMs": 8202,
-      "fps": 167.9,
+      "frames": 1356,
+      "durationMs": 8239,
+      "fps": 164.5,
       "drawWidth": [
         468
       ],
       "p50": 6,
-      "p95": 8,
+      "p95": 9,
       "over100": 0
     },
     {
       "name": "gem-collect",
-      "frames": 451,
-      "durationMs": 3050,
-      "fps": 147.6,
+      "frames": 449,
+      "durationMs": 3055,
+      "fps": 146.7,
       "drawWidth": [
         468
       ],
       "p50": 6,
-      "p95": 8,
+      "p95": 9,
       "over100": 3
     },
     {
       "name": "universe-crack",
-      "frames": 995,
-      "durationMs": 5691,
+      "frames": 994,
+      "durationMs": 5685,
       "fps": 174.7,
       "drawWidth": [
         468
@@ -60,13 +60,14 @@
   "errors": [],
   "landing": {
     "referenceCollectToStringMs": 2650,
-    "measuredCollectToStringMs": 2680,
+    "measuredCollectToStringMs": 2700,
     "whiteFlash": "0.1-0.3s",
     "plateEdge": "~1.0s",
-    "radialZoom": "~0.96-2.34s",
+    "radialZoom": "~0.90-2.48s",
     "firstContact": "~2.12s",
-    "rebound": "first ~2.29s, second ~2.57s, settle ~2.68s",
-    "blackFrames": 0
+    "rebound": "first ~2.29s, second ~2.55s, settle ~2.64s",
+    "blackFrames": 0,
+    "slowMotion": "slightly eased pullback"
   },
   "interaction": {
     "local": {
@@ -90,5 +91,10 @@
       "pageErrors": 0,
       "requestFailed": 0
     }
+  },
+  "rotation": {
+    "bracelet": "counter-clockwise",
+    "beads": "individual self-rotation",
+    "speed": "0.36 rad/s ring, 0.48-0.70 rad/s bead"
   }
 }

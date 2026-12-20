@@ -126,13 +126,15 @@ export function openGem() {
     // Keep the cave legible, then snap the view away in a short half-second
     // burst. The radial pass only lives during that snap and fades before
     // the bead reaches the porcelain so the contact stays crisp.
-    const snap=ease(seg(s,.96,1.28))*(1-ease(seg(s,1.28,2.34)));
+    // Let the zoom breathe for a few more frames. This reads as a short
+    // slow-motion pull instead of a one-frame flashback.
+    const snap=ease(seg(s,.90,1.30))*(1-ease(seg(s,1.30,2.48)));
     // Keep the porcelain out of focus through the snap and the first landing.
     // The reference holds the soft radial wash until the camera is overhead.
-    const focusBlur=3.0*(1-ease(seg(t-t0,920,2160)));
+    const focusBlur=3.0*(1-ease(seg(t-t0,920,2300)));
     const landingBlur=.82*(1-ease(seg(s,1.12,2.72)));
     const blur=phase==='collect'?Math.max(focusBlur,landingBlur):0;
-    const radial=phase==='collect'?.13*snap:0;
+    const radial=phase==='collect'?.115*snap:0;
     if(blur<.05 && radial<.001){renderer.render(table,cam);return;}
     background.setSize(rt.width,rt.height);
     heroMesh.visible=false;
@@ -338,8 +340,8 @@ export function openGem() {
     // slow dolly.
     // The reference pulls hard as soon as the plate appears, then lets the
     // last half of the move coast instead of accelerating into the overhead.
-    const wideBase=ease(seg(s,1.08,2.45));
-    const wide=Math.pow(wideBase,.9);
+    const wideBase=ease(seg(s,1.08,2.55));
+    const wide=Math.pow(wideBase,.94);
     const settleCam=ease(seg(s,2.45,2.68));
     const pulled=lerp(d,topDistance()*1.04,wide);
     const dist=lerp(pulled,topDistance()*1.04,settleCam);
@@ -417,9 +419,21 @@ export function openGem() {
   }
   function finishString() {
     phase = 'strung'; t0 = performance.now();
+    tray.forEach(x => { x.ringBase = x.mesh.position.clone(); x.ringRotX = x.mesh.rotation.x; x.ringRotY = x.mesh.rotation.y; x.ringRotZ = x.mesh.rotation.z; });
     head.querySelector('.ttl').textContent = om.t('heroH'); head.querySelector('.sub').textContent = [tr('preview'), tr('wholeP', { n: recipe().length, v: om.netCm(recipe()).toFixed(1) + ' cm', p: om.fmt(om.price(recipe())) })].join(' · '); head.style.opacity = '1';
     bot.innerHTML = `<button class="go" data-a="import">${om.esc(om.t('ctaDiy'))} <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></button>`;
     S.say(om.t('heroH'));
+  }
+  function tickRingSpin(t) {
+    if (phase !== 'strung' || !ringPos) return;
+    const s = (t - t0) / 1000, spin = s * .36;
+    tray.forEach((x, i) => {
+      const b = x.ringBase || ringPos[i], r = Math.hypot(b.x, b.z), a = Math.atan2(b.z, b.x) + spin;
+      x.mesh.position.set(Math.cos(a) * r, b.y, Math.sin(a) * r);
+      x.mesh.rotation.y = x.ringRotY + s * (.48 + i * .015);
+      x.mesh.rotation.x = x.ringRotX + s * (.24 + (i % 3) * .03);
+      x.mesh.rotation.z = x.ringRotZ + Math.sin(s * 1.1 + i) * .04;
+    });
   }
   function tickSparks(t) { // four-point stars run around the closed ring two or three times, then fade
     const s = (t - t0) / 1000; if (!ringPos || s > 2.4) { sparks.material.opacity = 0; return; }
@@ -471,7 +485,8 @@ export function openGem() {
     if (phase==='collect') {
       tickCollect(t); if(mode==='night')return;
     } else if(phase==='string') tickString(t);
-    if (!low && (phase === 'strung' || phase === 'import')) tickSparks(t);
+    if (!low && phase === 'strung') { tickRingSpin(t); tickSparks(t); }
+    else if (!low && phase === 'import') tickSparks(t);
     // The cave camera sits far behind the worktable. Blend quickly at the
     // hand-off so the plate is already readable while the crystal dissolves.
     const cameraBlend=phase==='collect' ? (mode==='table' ? 1 : Math.min(1,dt*28)) : (low ? 1 : Math.min(1,dt*12));
