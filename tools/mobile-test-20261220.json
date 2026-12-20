@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T20:09:20.056Z",
+  "date": "2026-12-20T20:32:56.342Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
@@ -7,7 +7,11 @@
     "cpuThrottle": 4,
     "latencyMs": 80,
     "downlinkMbps": 2,
-    "upLinkMbps": 0.75
+    "upLinkMbps": 0.75,
+    "canvas": [
+      468,
+      1012
+    ]
   },
   "device": {
     "innerWidth": 390,
@@ -22,9 +26,9 @@
   "results": [
     {
       "name": "gem-entry",
-      "frames": 1418,
-      "durationMs": 8208,
-      "fps": 172.6,
+      "frames": 1412,
+      "durationMs": 8158,
+      "fps": 173,
       "drawWidth": [
         468
       ],
@@ -34,9 +38,9 @@
     },
     {
       "name": "gem-collect",
-      "frames": 452,
-      "durationMs": 2987,
-      "fps": 151,
+      "frames": 444,
+      "durationMs": 3009,
+      "fps": 147.2,
       "drawWidth": [
         468
       ],
@@ -47,8 +51,8 @@
     {
       "name": "universe-crack",
       "frames": 996,
-      "durationMs": 5664,
-      "fps": 175.7,
+      "durationMs": 5676,
+      "fps": 175.3,
       "drawWidth": [
         468
       ],
@@ -90,7 +94,14 @@
       "url": "https://omgemshop.com/",
       "status": 200,
       "pageErrors": 0,
-      "requestFailed": 0
+      "requestFailed": 0,
+      "universeScriptStatus": 200,
+      "background": "universe-real-starfield.webp",
+      "backgroundStatus": 200,
+      "touchAction": "none",
+      "hasSpring": true,
+      "hasDepthDust": true,
+      "hasNasaPanorama": true
     }
   },
   "rotation": {
@@ -115,7 +126,49 @@
     "本地外部失败为 Cloudflare RUM，不是应用请求或页面错误。",
     "主背景使用 NASA 官方随机星图并做移动端色彩处理，叠加三层近中远视差星尘，Blender Cycles + AgX 纵向星云渲染作为后备。",
     "拖动释放后先产生明显反向位移，再回到释放位置。",
-    "当前性能结果来自 Edge 手机设备模拟，未接入实体 iPhone 或 Android。"
-  ]
+    "当前性能结果来自 Edge 手机设备模拟，未接入实体 iPhone 或 Android。",
+    "本轮采样对应提交 2bd2f15，三层视差星尘与增强反向回弹已纳入。"
+  ],
+  "performance": [
+    {
+      "name": "gem-entry",
+      "over100": 0,
+      "p50": 6,
+      "frames": 1412,
+      "durationMs": 8158,
+      "fps": 173,
+      "p95": 7
+    },
+    {
+      "name": "gem-collect",
+      "over100": 3,
+      "p50": 6,
+      "frames": 444,
+      "durationMs": 3009,
+      "fps": 147.2,
+      "p95": 7
+    },
+    {
+      "name": "universe-crack",
+      "over100": 1,
+      "p50": 6,
+      "frames": 996,
+      "durationMs": 5676,
+      "fps": 175.3,
+      "p95": 6
+    }
+  ],
+  "commit": "2bd2f15",
+  "onlineQA": {
+    "checkedAt": "2026-12-20T20:34:00Z",
+    "viewport": "390x844",
+    "releaseDrag": "canvas pointer drag + release",
+    "visualSamples": [
+      "held",
+      "rebound-55ms",
+      "rest-315ms"
+    ],
+    "errors": 0,
+    "failedRequests": 0
+  }
 }
-
