@@ -94,7 +94,7 @@
     }
   },
   "rotation": {
-    "bracelet": "counter-clockwise",
+    "bracelet": "clockwise",
     "beads": "independent self-rotation"
   },
   "blender": {
@@ -113,8 +113,9 @@
   },
   "notes": [
     "本地外部失败为 Cloudflare RUM，不是应用请求或页面错误。",
-    "主背景使用 NASA 官方随机星图并做移动端色彩处理，Blender Cycles + AgX 纵向星云渲染作为后备。",
-    "拖动释放后先产生微小反向位移，再回到释放位置。",
+    "主背景使用 NASA 官方随机星图并做移动端色彩处理，叠加三层近中远视差星尘，Blender Cycles + AgX 纵向星云渲染作为后备。",
+    "拖动释放后先产生明显反向位移，再回到释放位置。",
     "当前性能结果来自 Edge 手机设备模拟，未接入实体 iPhone 或 Android。"
   ]
 }
+

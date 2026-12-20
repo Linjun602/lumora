@@ -88,6 +88,13 @@ export function openUniverse(opts = {}) {
   </style>`);
   scene.add(dots(low ? 900 : 2200, () => { const v = new THREE.Vector3(R0() - .5, R0() - .5, R0() - .5).normalize().multiplyScalar(60 + R0() * 200); return v; }, .5, '#ffffff', .85));
   scene.add(dots(500, () => new THREE.Vector3((R0() - .5) * 70, (R0() - .5) * 40, (R0() - .5) * 70), .16, '#ffe59e', .5, 'star'));
+  // Three depth bands add real parallax over the NASA star map. The near
+  // lavender dust moves more than the distant pinpoints during orbit drag.
+  const depthDust = new THREE.Group();
+  depthDust.add(dots(low ? 180 : 520, () => new THREE.Vector3((R0() - .5) * 34, (R0() - .5) * 22, 5 + R0() * 13), .22, '#9fd8ff', .22, 'star'));
+  depthDust.add(dots(low ? 240 : 720, () => new THREE.Vector3((R0() - .5) * 76, (R0() - .5) * 44, -12 + R0() * 24), .12, '#b48cff', .28));
+  depthDust.add(dots(low ? 120 : 360, () => new THREE.Vector3((R0() - .5) * 120, (R0() - .5) * 68, -54 + R0() * 14), .07, '#d7eaff', .38));
+  scene.add(depthDust);
 
   /* ---------- planets ---------- */
   const world = new THREE.Group(); scene.add(world);
@@ -222,8 +229,9 @@ export function openUniverse(opts = {}) {
       // the small physical rebound visible in the reference interaction.
       const releaseTh = vth, releasePh = vph;
       vth = 0; vph = 0;
-      springVTh = clamp(-releaseTh * 1.6, -.042, .042);
-      springVPh = clamp(-releasePh * 1.3, -.030, .030);
+      const reverse = (v, gain, minimum) => Math.sign(-v || 1) * Math.max(Math.abs(v) * gain, minimum);
+      springVTh = clamp(reverse(releaseTh, 2.2, .06), -.10, .10);
+      springVPh = clamp(reverse(releasePh, 1.8, .045), -.075, .075);
     }
     downAt = null;   // 8 px: more is a drag, never an open
   };
@@ -727,15 +735,19 @@ export function openUniverse(opts = {}) {
       vth *= decay; vph *= decay;
       if (Math.abs(vth) < .00002) vth = 0;
       if (Math.abs(vph) < .00002) vph = 0;
-      const springDamp = low ? 24 : 10;
-      springVTh += (-springTh * 32 - springVTh * springDamp) * dt;
-      springVPh += (-springPh * 32 - springVPh * springDamp) * dt;
-      springTh = clamp(springTh + springVTh * dt, -.08, .08);
-      springPh = clamp(springPh + springVPh * dt, -.06, .06);
+      const springDamp = low ? 24 : 8.5;
+      springVTh += (-springTh * 34 - springVTh * springDamp) * dt;
+      springVPh += (-springPh * 34 - springVPh * springDamp) * dt;
+      springTh = clamp(springTh + springVTh * dt, -.16, .16);
+      springPh = clamp(springPh + springVPh * dt, -.12, .12);
     }
     tgt.lerp(tgtGo, low ? 1 : Math.min(1, dt * 5)); dist = lerp(dist, distGo, low ? 1 : Math.min(1, dt * 4.5));
     const drawTh = th + springTh, drawPh = clamp(ph + springPh, PH_MIN - .08, PH_MAX + .08);
     cam.position.set(Math.sin(drawPh) * Math.sin(drawTh), Math.cos(drawPh), Math.sin(drawPh) * Math.cos(drawTh)).multiplyScalar(dist).add(tgt); cam.lookAt(tgt);
+    const parX = Math.sin(drawTh), parY = Math.cos(drawPh);
+    depthDust.children[0].position.set(parX * .28, parY * .18, 0);
+    depthDust.children[1].position.set(parX * .12, parY * .08, 0);
+    depthDust.children[2].position.set(parX * .04, parY * .03, 0);
     if (mode === 'explore') { // a planet between the camera and the focused one steps out of the way
       const fwd = tgt.clone().sub(cam.position).normalize();
       planets.forEach(p => { let f = 1; if (focus && p !== focus) { const v = p.mesh.position.clone().sub(cam.position), dc = v.length(); if (dc < dist - focus.r && v.normalize().dot(fwd) > Math.cos(Math.atan((p.r + focus.r) / dc) + .05)) f = 0; } p.fade = lerp(p.fade, f, low ? 1 : Math.min(1, dt * 6)); });
