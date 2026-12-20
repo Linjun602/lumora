@@ -1,6 +1,6 @@
 // Real-time 3D bead renderer (Three.js, physically based materials).
 // Renders one image per material that has no photo, and hands back blob: URLs.
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import * as T from './three-170.min.js';
 
 const SIZE = 256;
 const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647;

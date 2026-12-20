@@ -1,5 +1,5 @@
 // Shared pieces of the two 3D scenes: renderer, bead materials, ring layout, overlay shell and clean-up.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import * as THREE from './three-170.min.js';
 export { THREE };
 
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,17 +11,21 @@ export const seg = (p, a, b) => clamp((p - a) / (b - a));
 export const lerp = (a, b, t) => a + (b - a) * t;
 
 export function webgl() {
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2')); } catch (e) { return false; }
 }
 
 export function loadCss() {
   if (document.getElementById('scnCss')) return;
-  const l = document.createElement('link'); l.id = 'scnCss'; l.rel = 'stylesheet'; l.href = 'scenes.css?v=1'; document.head.appendChild(l);
+  const l = document.createElement('link'); l.id = 'scnCss'; l.rel = 'stylesheet'; l.href = 'scenes.css?v=4'; document.head.appendChild(l);
 }
 
 export function makeRenderer(canvas) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  const mobile=matchMedia('(max-width: 600px)').matches;
+  const memory=Number(navigator.deviceMemory)||8;
+  const cap=mobile ? (memory<=4 ? 1 : 1.2) : (memory<=4 ? 1.25 : 1.5);
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, cap));
+  r.userData={pixelCap:cap, mobile, memory};
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   r.outputColorSpace = THREE.SRGBColorSpace;
   return r;
@@ -102,9 +106,8 @@ export function disposeTree(o) {
 export function shell({ cls, label, onClose }) {
   loadCss();
   const el = document.createElement('div'); el.className = 'scn ' + (cls || ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', label);
-  el.innerHTML = `<canvas tabindex="0" aria-hidden="true"></canvas><div class="top"><a class="brand" href="#home">OMGem!</a><button class="xb" aria-label="${label}">×</button></div><div class="live" role="status" aria-live="polite"></div>`;
-  document.body.appendChild(el); document.documentElement.classList.add('scn-on');
-  const back = document.activeElement;
+  el.innerHTML = `<canvas tabindex="0"></canvas><div class="top"><a class="brand" href="#home">OMGem!</a><button class="xb" aria-label="${label}">×</button></div><div class="live" role="status" aria-live="polite"></div>`;
+  const back = document.activeElement; document.body.appendChild(el); document.documentElement.classList.add('scn-on');
   requestAnimationFrame(() => el.classList.add('in'));
   let closed = false, pushed = false;
   try { history.pushState({ scn: 1 }, ''); pushed = true; } catch (e) { }
@@ -113,7 +116,7 @@ export function shell({ cls, label, onClose }) {
   addEventListener('popstate', pop); addEventListener('keydown', key);
   function done(fromPop) {
     if (closed) return; closed = true; removeEventListener('popstate', pop); removeEventListener('keydown', key);
-    onClose && onClose(); el.classList.remove('in'); document.documentElement.classList.remove('scn-on');
+    try { onClose?.(); } catch (error) { console.warn(error); } el.classList.remove('in'); document.documentElement.classList.remove('scn-on');
     setTimeout(() => el.remove(), 360); if (back && back.focus) try { back.focus(); } catch (e) { }
     if (!fromPop && pushed) try { history.back(); } catch (e) { }
   }

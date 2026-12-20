@@ -1809,7 +1809,8 @@ window.OMG={
   bead(id){const b=B[id];return b&&{id:b.id,m:b.m,name:nm(b),d:b.d,c:b.c,fx:b.fx,tone:b.tone,img:b.img||null,price:beadP(b)}},
   mat(m){const x=MAT[m];return x&&{id:x.id,name:nm(B[x.cur]),cur:x.cur,vs:x.vs.slice()}},
   /* materials a remix may swap in: real, stocked beads of one diameter */
-  swaps(d){return MLIST.filter(m=>!SOON.has(m.cat)&&m.vs.some(v=>B[v].d===d)).map(m=>m.vs.find(v=>B[v].d===d))},
+  swaps(d){return LIST.filter(b=>b.d===d&&!SOON.has(b.cat)&&b.img&&!b.r3&&
+    b.img.startsWith('beads/')&&PHOTOS.has(b.img.slice(6,-4))&&Number.isFinite(beadP(b))&&beadP(b)>0).map(b=>b.id)},
   price:s=>sumP(s),netCm:s=>netCm(s),
   get wrist(){return st.wrist},
   draft(){return {s:st.strand.slice(),closed:st.closed,from:st.from}},
@@ -1836,10 +1837,10 @@ window.OMG={
 /* real 3D renders (Three.js) for every material that has no photo yet; vector shapes stay as SVG */
 {const need=MLIST.map(m=>B[m.cur]).filter(b=>!b.img&&!VEC(b)&&!['flower','rondelle'].includes(b.fx));
   const redraw=()=>{try{drawTray();renderGrid();renderInspo();renderHome()}catch(e){}};
-  if(need.length)import('./bead3d.js?v=11').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
+  if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=1"></script>
+<script type="module" src="scenes.js?v=4"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 </body>
 </html>

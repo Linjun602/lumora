@@ -92,3 +92,66 @@ html:lang(ru) .scn .go,html:lang(uk) .scn .go{font-family:Inter,sans-serif}
   .scn .det .row{justify-content:flex-start}
   .scn .focus{bottom:40px}
 }
+.scn .planet-search,.scn .gem-info{display:block;width:fit-content;max-width:85vw;margin:10px auto 0;padding:10px 18px;font:500 15px/1.5 system-ui;color:#fff;background:rgba(22,12,52,.78);border:1px solid #fff5;border-radius:26px;backdrop-filter:blur(14px)}
+.scn .planet-search{pointer-events:auto;font-size:16px;width:min(270px,76vw);text-align:center}
+.scn .planet-search::placeholder{color:#e6daf7}
+.scn .uhead:has(.vseg[style*="hidden"]) .planet-search{display:none}
+.scn .planet-meta{margin:8px auto;color:#eadfff;font-size:15px}
+.scn .focus .ttl,.scn .planet-meta{max-width:78%;margin-inline:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 10px #100a29}
+.scn .focus .lnk{background:#180e36cf;border:1px solid #ffe59e88;border-radius:24px;padding:10px 20px;min-height:44px}
+.scn .sheet,.scn .sheet *{touch-action:pan-y}
+@media(max-height:680px){.scn .uhead .ttl{display:none}.scn .planet-search{margin-top:4px;padding-block:6px}.scn .focus .ttl{font-size:26px}}
+.scn.uni,.scn .sw,.scn .sw *{touch-action:pan-x}
+.scn.uni canvas{touch-action:none}
+.scn.gem .cap .ttl{font-weight:400}
+.scn.gem:has(#gBot [data-a=collect]) canvas,.scn.gem:has(#gBot [data-a=enter]) canvas{cursor:pointer}
+.scn.gem .gem-info{margin-top:0;border:0;background:rgba(22,9,47,.42);font-size:14px;padding:5px 14px}
+.scn.gem .bot{bottom:max(4vh,env(safe-area-inset-bottom))}
+.scn.gem.travelling #gBot .hint,.scn.gem.travelling:not(.manual) #gBot [data-a=enter]{visibility:hidden}
+.scn.gem.travelling::before{content:"";position:absolute;z-index:2;right:5%;top:43%;width:2px;height:14%;background:linear-gradient(to bottom,#fff 0%,#fff calc(var(--passage)*100%),#ffffff50 calc(var(--passage)*100%));pointer-events:none}
+.scn.gem.travelling .lnk{background:#140b2870;border-radius:26px;text-decoration:none}
+.scn.gem .top{padding: max(20px,env(safe-area-inset-top)) 6% 0}
+.scn.gem .brand{font:italic 600 32px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.05em}
+@media(min-height:720px){.scn.gem .bot[data-st="wait"],.scn.gem.light .bot{bottom:9vh}}
+@media(max-height:590px){.scn.gem .bot{bottom:8px;gap:4px}.scn.gem .bot .hint,.scn.gem .tag{display:none}.scn.gem .ttl.s{font-size:25px}}
+.scn.gem #gCap{bottom:calc(11vh + 36px)!important;transition:none;text-shadow:0 2px 10px #180728}
+.scn.gem #gCap .ttl{font-size:clamp(34px,min(7.5vh,12vw),72px)}
+.scn.gem #gCap .kick{font-size:12px}
+.scn.gem #gHead{top:max(66px,11vh)!important}
+.scn.gem #gHead .ttl{font-size:clamp(25px,min(5vh,8vw),47px)}
+.scn.gem #gHead .sub{color:#5d3981}
+.scn.gem .bot:not([data-st="wait"]):has(.hint){bottom:max(1.5vh,env(safe-area-inset-bottom));gap:4px}
+.scn.gem .lnk{padding:9px 10px}
+@media(min-aspect-ratio:1/1){
+  .scn.gem #gCap{bottom:max(106px,16vh)!important}
+  .scn.gem #gHead{top:6.5vh!important}
+  .scn.gem #gHead .ttl{font-size:min(5.5vh,42px)}
+}
+@media(max-height:590px){
+  .scn.gem #gCap{bottom:13vh!important}
+  .scn.gem #gCap .ttl{font-size:7vh}
+  .scn.gem #gHead{top:2vh!important}
+  .scn.gem .brand{font-size:22px}
+  .scn.gem .bot{gap:4px}
+  .scn.gem .go{min-height:44px}
+}
+.scn.uni.forming .planet-search,.scn.uni.forming .vseg{display:none}
+.scn.uni.forming .focus .ttl{font-size:clamp(28px,6.6vw,48px)}
+.scn.uni.forming .focus{bottom:max(12px,env(safe-area-inset-bottom))}
+@media(max-height:700px){.scn.uni.forming .focus .ttl{font-size:26px}.scn.uni.forming .uhead{top:22px}}
+
+/* The remix shelf shows the catalogue cutouts at a consistent scale. */
+.scn.uni .rack{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:4px;max-width:468px;margin:auto}
+.scn.uni .rackstep{color:#fff;font:300 28px/1 system-ui;cursor:pointer;background:#20133b99;border:1px solid #fff3;border-radius:50%;width:40px;height:40px;padding:0 0 5px}
+.scn.uni .rackstep:disabled{opacity:.28;cursor:default}
+.scn.uni .sw{gap:6px;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;mask-image:linear-gradient(to right,transparent,#000 5px,#000 calc(100% - 5px),transparent)}
+.scn.uni .sw button{padding:2px;display:grid;place-items:center}
+.scn.uni .sw img{display:block;object-fit:contain;pointer-events:none;border-radius:50%;box-shadow:0 3px 6px #0e072880}
+.scn.uni .rmx .name small{font:500 13px/1.5 system-ui;color:#ffe5a7;white-space:nowrap;margin-left:4px}
+.scn.uni .rmx .meta{font-size:13px;margin:3px 0}
+.scn.uni .rmx .name{font-size:clamp(21px,5.6vw,28px)}
+.scn.uni .rmx .lnk{padding-inline:6px}
+.scn.uni .rmx .go,.scn.uni .rmx .gh{min-height:46px;padding:8px 18px;font-size:15px}
+.scn.uni{touch-action:manipulation}
+.scn.uni .rmx,.scn.uni .det{touch-action:pan-y pan-x}
+.scn.uni .rmx .sw,.scn.uni .rmx .sw *{touch-action:pan-x}

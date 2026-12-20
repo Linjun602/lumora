@@ -3,7 +3,7 @@
 //    the back half hidden by an invisible "wrist" cylinder (depth-only occluder).
 //  - photo mode: the viewer's own wrist photo; auto-placed if a hand is found, then drag / pinch / sliders.
 // Everything runs on the device; no frame is uploaded anywhere.
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import * as T from './three-170.min.js';
 
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';

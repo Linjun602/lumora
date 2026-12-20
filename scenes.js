@@ -16,13 +16,13 @@ labels(); addEventListener('omg:lang', labels);
 
 let busy = false;
 async function load(file, fn, arg) {
-  if (busy) return; busy = true; const o = om(); const tm = setTimeout(() => o && o.toast(T(lang(), 'loading')), 250);
+  if (busy || document.querySelector('.scn.in')) return; busy = true; const o = om(); const tm = setTimeout(() => o && o.toast(T(lang(), 'loading')), 250);
   try { const m = await import(file); m[fn](arg); }
   catch (e) { console.warn(e); o && o.toast(T(lang(), 'netFail')); }
   finally { clearTimeout(tm); busy = false; }
 }
-const openGem = () => load('./gem.js?v=1', 'openGem');
-const openUni = o => load('./universe.js?v=1', 'openUniverse', o || {});
+const openGem = () => load('./gem.js?v=4', 'openGem');
+const openUni = o => load('./universe.js?v=4', 'openUniverse', o || {});
 
 /* the visible community cards, so their thumbnails can lift off into the sky */
 function visibleCards() {
@@ -47,3 +47,19 @@ addEventListener('omg:comm', () => {
   if (u) { q.delete('u'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + '#inspo'); } catch (e) { } if (location.hash !== '#inspo') location.hash = 'inspo'; return openUni({ focus: u }); }
   try { const r = JSON.parse(sessionStorage.getItem('omg_remix') || 'null'); if (r && Date.now() - (r.at || 0) < 20 * 60e3 && om() && om().signedIn) { location.hash = 'inspo'; openUni({ resume: true }); } } catch (e) { }
 });
+
+// Local review links leave production routing, shared designs and sign-in callbacks alone.
+if (['127.0.0.1','localhost'].includes(location.hostname)) {
+  const params=new URLSearchParams(location.search);
+  const scene=params.get('scene');
+  if(!params.has('u') && (scene==='gem'||scene==='universe')){
+    first=false;
+    params.delete("scene");
+    const query=params.toString();
+    history.replaceState(history.state,"",location.pathname+(query?"?"+query:"")+location.hash);
+    requestAnimationFrame(()=>{
+      if(scene==='gem' && ON.gem) openGem();
+      if(scene==='universe' && ON.uni) openUni({cards:visibleCards()});
+    });
+  }
+}
