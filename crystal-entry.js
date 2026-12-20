@@ -216,19 +216,21 @@ export function openCrystalEntry(opts = {}) {
   // While the film waits (collect, string, end) a rendered loop of the same moment plays on top:
   // the story stands still, the sea, clouds, petals, gold threads and satin keep moving.
   // It starts on the film's own frame, so it cuts in invisibly; leaving it fades for .4 s.
-  let holdK = -1, holdOn = false;
-  function armHold(k) {
-    const g = GEMS[idx]; if (low || holdK === k) return;
+  // Loops load only while the film is stopped and fully downloaded, and are released when it moves
+  // on, so they never take bandwidth or a decoder from the film itself (phones stuttered otherwise).
+  let holdK = -1;
+  function filmLoaded() { const b = vid.buffered; return b.length > 0 && b.end(b.length - 1) >= vid.duration - .3; }
+  function holdAt(k) {
+    if (low || holdK === k || !vid.paused || !filmLoaded()) return;
     holdK = k; holdV.classList.remove('on');
-    holdV.src = `entry/${wide ? 'w' : ''}hold-${g.film}-${k}-${res(wide)}.mp4?${V}`; holdV.preload = 'auto'; holdV.load();
+    holdV.src = `entry/${wide ? 'w' : ''}hold-${GEMS[idx].film}-${k}-${res(wide)}.mp4?${V}`; holdV.preload = 'auto';
+    holdV.addEventListener('playing', () => { if (holdK === k && vid.paused) holdV.classList.add('on'); }, { once: true });
+    holdV.play().catch(() => { });
   }
-  function showHold(k) {
-    if (holdOn || holdK !== k) return; holdOn = true;
-    try { holdV.currentTime = 0; } catch (e) { }
-    holdV.addEventListener('playing', () => { if (holdOn) holdV.classList.add('on'); }, { once: true });
-    holdV.play().catch(() => { holdOn = false; });
+  function hideHold() {
+    if (holdK < 0) return; holdK = -1; holdV.classList.remove('on');
+    setTimeout(() => { if (holdK < 0) { holdV.pause(); holdV.removeAttribute('src'); holdV.load(); } }, 450);
   }
-  function hideHold() { holdOn = false; holdV.classList.remove('on'); setTimeout(() => { if (!holdOn) holdV.pause(); }, 450); }
   function go(a) {
     hideHold();
     if (a === 'collect') { hold = HOLD_STRING; vid.play().catch(() => { }); ctas.collect.classList.remove('on'); }
@@ -238,17 +240,17 @@ export function openCrystalEntry(opts = {}) {
     raf = requestAnimationFrame(tick);
     const now = performance.now();
     // ambient fill for wide screens, sampled from whatever is visible
-    if (now - (tick.l || 0) > 120) {
+    if (now - (tick.m || 0) > 1000) { tick.m = now; measure(); } // layout settles after scenes.css loads
+    if (sides && now - (tick.l || 0) > 120) {
       tick.l = now;
-      const v = playing ? (holdOn && holdV.readyState >= 2 ? holdV : vid) : heroes.get(idx);
+      const v = playing ? (holdK >= 0 && holdV.readyState >= 2 ? holdV : vid) : heroes.get(idx);
       if (v && v.readyState >= 2) try { bgx.drawImage(v, 0, 0, bg.width, bg.height); } catch (e) { }
     }
     if (!playing) return;
     const t = vid.currentTime;
     const k = hold === HOLD_COLLECT ? 0 : hold === HOLD_STRING ? 1 : 2;
-    if (t > (k === 2 ? 17 : hold - 2)) armHold(k);
-    if (t >= hold - .02 && !vid.paused) { vid.pause(); try { vid.currentTime = hold; } catch (e) { } showHold(k); }
-    if (k === 2 && (vid.ended || t >= 18.93)) showHold(2);
+    if (t >= hold - .02 && !vid.paused) { vid.pause(); try { vid.currentTime = hold; } catch (e) { } }
+    if (vid.paused && (k < 2 ? t >= hold - .05 : vid.ended || t >= 18.93) && now - (tick.h || 0) > 500) { tick.h = now; holdAt(k); }
     ctas.collect.classList.toggle('on', t > CTA.collect[0] && hold === HOLD_COLLECT);
     ctas.string.classList.toggle('on', t > CTA.string[0] && hold === HOLD_STRING);
     const end = t > CTA.end;
@@ -299,10 +301,15 @@ export function openCrystalEntry(opts = {}) {
     alive = false; cancelAnimationFrame(raf); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
     [vid, holdV, ...heroes.values()].forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
   }
+  // the blurred fill behind the picture is only seen when the picture leaves bars (desktop, tablets)
+  let sides = true;
+  const measure = () => { const r = $('.stage').getBoundingClientRect(); sides = r.width < innerWidth - 2 || r.height < innerHeight - 2; bg.style.display = sides ? '' : 'none'; };
+  addEventListener('resize', () => alive && measure());
   const unlock = () => { const v = heroes.get(idx); if (!playing && v && v.paused && !low) v.play().catch(() => { }); };
   el.addEventListener('pointerdown', unlock); el.addEventListener('touchstart', unlock, { passive: true });
   setMode(true);
   show(idx, true);
+  measure();
   // the page showed the poster as a cover while this module loaded; the scene is now in front of it
   setTimeout(() => document.documentElement.classList.remove('cx-boot'), 450);
   tick();
