@@ -1,0 +1,34 @@
+# Opening films (entry/)
+
+The opening (crystal-entry.js) plays textless films rendered from the OMGem-Renderer project
+(C++, kept outside this public repo). All words and buttons are HTML on top of the video.
+
+## Two small patches to the renderer
+
+- `studio/main.cpp`: `scene.drawUI(buf);` becomes `if(!getenv("NOUI"))scene.drawUI(buf);`
+  so `NOUI=1` renders without the baked-in menu, titles and buttons (the plate's logo stays).
+- `studio/core.h`: a fourth palette (amethyst) after the golden one, used only for the amethyst hero loop:
+  `{rgb(0x0c0518),rgb(0x3b1466),rgb(0x8c4fd6),rgb(0xc9a4ff),rgb(0xf0e2ff),rgb(0xe2d6f2),rgb(0x8e74ab),rgb(0x2e1747),rgb(0xb57dff)}`
+
+## Render (Docker Desktop, about 4 minutes on a 6-core CPU)
+
+Copy `web-render.sh` and `web-encode.sh` into the renderer folder, then:
+
+```
+docker build -t omgem-render tools/omgem-renderer
+docker run --rm -v <renderer>:/work omgem-render bash web-render.sh build
+docker run --rm -v <renderer>:/work omgem-render bash -c "for i in 0 1 2; do bash web-render.sh film $i; done; for i in 0 1 2 3; do bash web-render.sh hero $i; done"
+docker run --rm -v <renderer>:/work -v <this repo>:/site omgem-render bash web-encode.sh /site/entry
+```
+
+Ids: 0 aquamarine, 1 rose quartz, 2 golden rutilated quartz, 3 amethyst (hero only, entering opens gem.js).
+The golden film is re-encoded at CRF 28 (720) and 27 (1080) to keep it near 7 MB on phones.
+After new renders bump `V` in crystal-entry.js so browsers fetch the new files.
+
+## Timeline used by crystal-entry.js
+
+- hero loop: t = -5.77 to 2.13 s, last second cross-faded into the first, the film starts at 2.13 s
+- holds at 10.88 s (Collect) and 14.72 s (String it), just before the taps of the reference (10.93, 14.76)
+- end line from 16.37 s, buttons Start designing and Home after it, the film ends on the plate at 19 s
+
+Fonts in entry/fonts are Cormorant Garamond, Jost and Manrope from the renderer, SIL Open Font License (OFL-*.txt).

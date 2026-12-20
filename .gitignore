@@ -13,3 +13,7 @@ desktop.ini
 *.mp4
 tools/reference-video-frame.png
 tools/video-local-4s.png
+
+_samples/
+!entry/*.mp4
+_renderer_tmp/

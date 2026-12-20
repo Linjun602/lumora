@@ -184,7 +184,7 @@ export function openGem(opts = {}) {
   const sparks = points(10, () => new THREE.Vector3(0, -9, 0), .32, '#ffe59e', 1, 'star'); sparks.material.opacity = 0; table.add(sparks);
 
   /* ---------- state ---------- */
-  let mode = 'night', p = 0, pT = 0, auto = 0, t0 = 0, raf = 0, last = performance.now(), paused = false, ringPos = null;
+  let mode = 'night', p = 0, pT = 0, auto = opts.auto && !low ? 1 : 0, t0 = 0, raf = 0, last = performance.now(), paused = false, ringPos = null;
   const tableCam = { pos: new THREE.Vector3(), at: new THREE.Vector3() };
   const topDistance=()=>2.10/(Math.tan(cam.fov*Math.PI/360)*Math.min(.63,cam.aspect))+.09;
   const topPos=()=>new THREE.Vector3(0,topDistance(),.01);

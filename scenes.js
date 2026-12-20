@@ -21,9 +21,9 @@ async function load(file, fn, arg) {
   catch (e) { console.warn(e); o && o.toast(T(lang(), 'netFail')); }
   finally { clearTimeout(tm); busy = false; }
 }
-const openGem = o => load('./gem.js?v=6', 'openGem', o || {});
+const openGem = o => load('./gem.js?v=7', 'openGem', o || {});
 const openUni = o => load('./universe.js?v=7', 'openUniverse', o || {});
-const openCrystalEntry = o => load('./crystal-entry.js?v=3', 'openCrystalEntry', o || {});
+const openCrystalEntry = o => load('./crystal-entry.js?v=4', 'openCrystalEntry', o || {});
 
 /* the visible community cards, so their thumbnails can lift off into the sky */
 function visibleCards() {
@@ -36,7 +36,7 @@ function visibleCards() {
 }
 
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-scene=gem]')) { e.preventDefault(); if (ON.gem) { let crystal = ''; try { crystal = sessionStorage.getItem('omg_crystal_choice') || ''; } catch (x) { } openGem(crystal ? { crystal } : {}); } return; }
+  if (e.target.closest('[data-scene=gem]')) { e.preventDefault(); if (ON.gem) openCrystalEntry(); return; }
   const v = e.target.closest('#viewSeg [data-view=uni]'); if (v && ON.uni) { e.preventDefault(); openUni({ cards: visibleCards() }); }
 });
 
