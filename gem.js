@@ -51,7 +51,14 @@ export function openGem() {
 
   // table world: lavender cloth, white plate with a gold rim, the preview beads
   const table = new THREE.Scene();
+  // Keep the crash-zoom frame filled while the plate is being pulled into
+  // view. Without an explicit scene background the off-screen blur target
+  // clears to black on mobile WebGL implementations.
+  table.background = new THREE.Color('#d9c8f5');
   table.environment = envFrom(renderer, [[0, '#ffffff'], [.45, '#efe6ff'], [.55, '#d9c8f5'], [1, '#b9a2e6']], [[140, 60, 80, 'rgba(255,255,255,1)']]);
+  // The focus pass renders the table into a texture. Keep a soft lavender
+  // backdrop in that target so the snap zoom never exposes a black clear.
+  table.background = new THREE.Color('#d9c8f5');
   table.add(new THREE.HemisphereLight('#ffffff', '#cbb6ea', 1.1));
   const sun = new THREE.DirectionalLight('#ffffff', 2.4); sun.position.set(-3, 9, 4); table.add(sun);
   const plateG = new THREE.Group(); table.add(plateG);
@@ -84,27 +91,58 @@ export function openGem() {
   const rt = new THREE.WebGLRenderTarget(16, 16);
   // A separate focal plane for the porcelain keeps the crystal in focus
   // as the camera withdraws, before focus settles onto the dish.
-  const background=new THREE.WebGLRenderTarget(1,1,{minFilter:THREE.LinearMipmapLinearFilter,generateMipmaps:true});
+  // This target is sampled directly during the mobile transition. Mipmapped
+  // render targets can be incomplete until their pyramid is generated and
+  // produce a black frame on WebKit, so use the base level explicitly.
+  const background=new THREE.WebGLRenderTarget(1,1,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});
   const focusPlane=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({
-    uniforms:{image:{value:background.texture},blur:{value:0}},depthTest:false,depthWrite:false,
+    // blur is the soft focus from the cave surface, radial is the short
+    // crash-zoom streak that throws the surrounding plate outwards.
+    uniforms:{image:{value:background.texture},blur:{value:0},radial:{value:0}},depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-    fragmentShader:`uniform sampler2D image;uniform float blur;varying vec2 v;
+    fragmentShader:`uniform sampler2D image;uniform float blur;uniform float radial;varying vec2 v;
       void main(){
-        gl_FragColor=textureLod(image,v,blur);
+        vec2 q=v-.5, dir=normalize(q+vec2(1e-5));
+        vec3 col=vec3(0.); float count=0.;
+        for(int i=-4;i<=4;i++){
+          float fi=float(i), w=1.-abs(fi)/5.;
+          float focus=blur*.008;
+          vec2 uv=clamp(v-dir*(radial*fi/4.+focus*fi/4.),.001,.999);
+          col += texture2D(image,uv).rgb*w;
+          count += w;
+        }
+        vec3 base=col/max(count,.001);
+        // A cleared mobile render target must never turn the hand-off black.
+        // Keep the lavender studio tone as a safe floor until the plate pass
+        // has produced its first valid sample.
+        float present=step(.008,max(base.r,max(base.g,base.b)));
+        base=mix(vec3(.86,.78,.95),base,present);
+        gl_FragColor=vec4(base,1.);
         #include <colorspace_fragment>
       }`
   }));
   focusPlane.frustumCulled=false;
+  const postScene=new THREE.Scene();
+  postScene.add(focusPlane);
   function renderStudio(t) {
     studio(phase,t,cam);
-    const blur=phase==='collect'?3.0*(1-ease(seg(t-t0,780,1500))):0;
-    if(blur<.05){renderer.render(table,cam);return;}
+    const s=(t-t0)*.001;
+    // Keep the cave legible, then snap the view away in a short half-second
+    // burst. The radial pass only lives during that snap and fades before
+    // the bead reaches the porcelain so the contact stays crisp.
+    const snap=ease(seg(s,1.38,1.62))*(1-ease(seg(s,1.62,2.28)));
+    const focusBlur=3.0*(1-ease(seg(t-t0,780,1320)));
+    const landingBlur=.82*(1-ease(seg(s,1.12,2.72)));
+    const blur=phase==='collect'?Math.max(focusBlur,landingBlur):0;
+    const radial=phase==='collect'?.105*snap:0;
+    if(blur<.05 && radial<.001){renderer.render(table,cam);return;}
     background.setSize(rt.width,rt.height);
     heroMesh.visible=false;
     renderer.setRenderTarget(background);renderer.render(table,cam);
     renderer.setRenderTarget(null);
     focusPlane.material.uniforms.blur.value=blur;
-    renderer.render(focusPlane,cam);
+    focusPlane.material.uniforms.radial.value=radial;
+    renderer.render(postScene,cam);
     heroMesh.visible=true;
     renderer.autoClear=false;
     renderer.render(heroMesh,cam);
@@ -250,10 +288,15 @@ export function openGem() {
     mode = 'table'; el.classList.add('light'); heroMesh.visible = true;
     heroMesh.position.set(0,1.43,.15);
     tableCam.at.copy(heroMesh.position);
-    tableCam.pos.copy(heroMesh.position).add(new THREE.Vector3(0,0,.43));
+    tableCam.pos.copy(heroMesh.position).add(new THREE.Vector3(0,0,.90));
   }
   function landNow() {
-    heroMesh.visible=false; tray[0].mesh.visible=true; heroShader.uniforms.uMix.value = 1; heroShader.uniforms.uFade.value = 1; heroSkin.material.opacity = 0; heroSkin.material.transparent = true;
+    // Hand the rendered crystal to the real bead at the exact contact point.
+    // Copying the transform prevents the old one-frame positional jump.
+    tray[0].mesh.position.copy(heroMesh.position);
+    tray[0].mesh.visible=true;
+    heroMesh.visible=false; heroShader.uniforms.uMix.value = 1; heroShader.uniforms.uFade.value = 1; heroSkin.material.opacity = 0; heroSkin.material.transparent = true;
+    shadowBlob.visible=false;
     [plate.material, rimGold.material, ...tray.map(x => x.mesh.material)].forEach(m => { m.opacity = 1; m.transparent = false; m.needsUpdate = true; }); mark.material.opacity = .55;
     tableCam.pos.copy(platePos()); tableCam.at.copy(tabletop); phase = 'plate'; t0 = performance.now(); plateUI();
   }
@@ -273,7 +316,7 @@ export function openGem() {
     if(mode!=='table') toTable();
     // Render the same viewpoint as the preceding full screen frame. Once it
     // has dissolved into the mineral skin the cave passes can stop entirely.
-    if(s<2.22) {
+    if(s<1.58) {
       // night.draw renders the cave into the crystal texture and also moves
       // the shared camera. Restore the studio camera state before the blend.
       const holdPos=cam.position.clone(), holdQuat=cam.quaternion.clone();
@@ -282,20 +325,34 @@ export function openGem() {
     }
     // Ease the pull-back into the plate so the camera and hero bead enter the
     // studio view with zero velocity at both ends of the move.
-    const k=ease(seg(s,1.02,2.56)), drop=s-2.14;
+    // The rendered cut reaches the porcelain quickly. The bead starts its
+    // physical fall as soon as the plate becomes readable.
+    const k=ease(seg(s,.92,1.55)), drop=s-1.05;
     // Hold the hero close enough to read its contact and rebound. The old
     // pull-back made it a thumbnail before it reached the porcelain.
-    const d=.50 + .55*k*Math.max(.78,.56/cam.aspect);
+    const d=.85 + .70*k*Math.max(.78,.56/cam.aspect);
     // Keep the sphere over the entire frame on wide displays at the cut.
     const pitch=.13+.22*k;
     // Finish the bounce first, then pull to the overhead plate view. This
     // keeps the landing visible instead of cutting through the impact.
-    const wide=ease(seg(s,2.70,3.70));
-    const dist=lerp(d,topDistance()*1.04,wide);
-    const angle=lerp(pitch,.07,wide);
-    const radius=lerp(heroR,BR,ease(seg(s,2.95,3.85)));
+    // Crash zoom. Pull past the final overhead distance first, then settle
+    // back onto the plate so the move has a photographic snap instead of a
+    // slow dolly.
+    const wide=ease(seg(s,1.28,2.45));
+    const settleCam=ease(seg(s,2.45,2.68));
+    const pulled=lerp(d,topDistance()*1.16,wide);
+    const dist=lerp(pulled,topDistance()*1.04,settleCam);
+    // The reference reveals the whole plate during the pull-back. In this
+    // coordinate system a near-zero angle is a side view, so the snap rises
+    // toward an overhead camera instead of flattening the porcelain edge-on.
+    const angle=lerp(lerp(pitch,1.18,wide),1.48,settleCam);
+    // Keep the hero bead large through the crash-zoom and first contact,
+    // then shrink into the exact tray bead during the settle.
+    // Keep the hero large through both contacts. It becomes the tray-sized
+    // bead only as the landing hand-off finishes.
+    const radius=lerp(heroR,BR,ease(seg(s,2.20,2.60)));
     heroMesh.scale.setScalar(radius/heroR);
-    const settle=ease(seg(s,2.14,3.24));
+    const settle=ease(seg(s,1.00,1.92));
     heroMesh.position.x=lerp(0,tray[0].home.x,settle);
     heroMesh.position.z=lerp(0,tray[0].home.z,settle);
     heroMesh.position.y=radius+bounceY(Math.max(0,drop))*(1.43-radius);
@@ -307,24 +364,27 @@ export function openGem() {
     plate.material.opacity=rimGold.material.opacity=vis;
     mark.material.opacity=vis*.64;
     tray.forEach((x,i)=>{
-      const first=i===0?ease(seg(s,2.42,3.06)):1;
+      const first=i===0?ease(seg(s,1.34,1.92)):1;
       if(i===0)x.mesh.visible=first>.001;
+      if(i===0 && first>.001)x.mesh.position.copy(heroMesh.position);
       x.mesh.material.opacity=vis*first;
     });
-    const sk=ease(seg(s,1.50,2.07));
+    const sk=ease(seg(s,.98,1.46));
     heroShader.uniforms.uFade.value=0; heroSkin.material.opacity=sk;
     const h=heroMesh.position.y-radius;
     shadowBlob.position.set(heroMesh.position.x,.006,heroMesh.position.z);
     shadowBlob.scale.setScalar(.52+h*.5);
     shadowBlob.material.opacity=clamp(.43-h*.4,0,.43)*vis;
-    if(drop>1.45) landNow();
+    // Let the first rebound finish before exposing String it.
+    if(drop>1.55) landNow();
   }
   // contact at 0.56 s, light bounces settling by ~1.15 s (the reference: 13.07 drop, 13.63 contact, 14.04 / 14.21 bounces)
   function bounceY(t) {
-    const smooth=x=>x*x*(3-2*x);
-    if (t < .56) { const k = smooth(t / .56); return 1 - k; }
-    if (t < .86) { const k = smooth((t - .56) / .3); return .06 * 4 * k * (1 - k); }
-    if (t < 1.06) { const k = smooth((t - .86) / .2); return .018 * 4 * k * (1 - k); }
+    // Gravity-like descent followed by two damped parabolic contacts.
+    // The first rebound is visibly soft and the second is only a small settle.
+    if (t < .56) { const k = clamp(t / .56, 0, 1); return 1 - k * k; }
+    if (t < .90) { const k = (t - .56) / .34; return .095 * 4 * k * (1 - k); }
+    if (t < 1.12) { const k = (t - .90) / .22; return .028 * 4 * k * (1 - k); }
     return 0;
   }
 

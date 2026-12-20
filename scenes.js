@@ -21,7 +21,7 @@ async function load(file, fn, arg) {
   catch (e) { console.warn(e); o && o.toast(T(lang(), 'netFail')); }
   finally { clearTimeout(tm); busy = false; }
 }
-const openGem = () => load('./gem.js?v=4', 'openGem');
+const openGem = () => load('./gem.js?v=5', 'openGem');
 const openUni = o => load('./universe.js?v=5', 'openUniverse', o || {});
 
 /* the visible community cards, so their thumbnails can lift off into the sky */
