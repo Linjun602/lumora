@@ -43,6 +43,11 @@ export function openUniverse(opts = {}) {
   const fallbackSky = makeSky(noise);
   scene.background = fallbackSky;
   const skyLoader = new THREE.TextureLoader();
+  function fitSky(tex = scene.background) {
+    if (!tex?.repeat || !tex?.image) return;
+    const portrait = tex.image.height > tex.image.width * 1.1;
+    tex.repeat.set(portrait ? 1 : Math.min(1, cam.aspect), portrait ? 1 : Math.min(1, 1 / cam.aspect));
+  }
   const applySky = tex => {
     if (!alive()) { tex.dispose(); return; }
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -50,14 +55,20 @@ export function openUniverse(opts = {}) {
     tex.wrapT = THREE.ClampToEdgeWrapping;
     tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy?.() || 1);
     tex.center.set(.5, .5);
-    tex.repeat.set(Math.min(1, cam.aspect), Math.min(1, 1 / cam.aspect));
+    fitSky(tex);
     scene.background = tex;
     fallbackSky.dispose();
   };
-  // WebP keeps the mobile transfer tiny. PNG remains as a browser fallback.
-  skyLoader.load('./bg/universe-cycles-agx.webp', applySky, undefined, () => {
-    skyLoader.load('./bg/universe-cycles-agx.png', applySky, undefined, () => { /* procedural fallback remains active */ });
-  });
+  // The first frame is extracted from the supplied reference video. Blender
+  // Cycles + AgX renders remain available as the next fallback tiers.
+  const skyPaths = ['./bg/universe-reference-frame.webp', './bg/universe-nebula-portrait-cycles-agx.webp', './bg/universe-reference-cycles.png', './bg/universe-cycles-agx.webp', './bg/universe-nebula-cycles-agx.webp', './bg/universe-cycles-agx.png'];
+  let skyIndex = 0;
+  const loadSky = () => {
+    const src = skyPaths[skyIndex++];
+    if (!src) return;
+    skyLoader.load(src, applySky, undefined, loadSky);
+  };
+  loadSky();
   el.insertAdjacentHTML('beforeend', `<style>
     .scn.uni .top,.scn.uni .uhead,.scn.uni .uctl{transition:opacity .42s}
     .scn.uni.breaking .top:focus-within,.scn.uni.breaking .top:hover{opacity:1!important}
@@ -149,7 +160,7 @@ export function openUniverse(opts = {}) {
   const PH_MIN = .35, PH_MAX = 2.8;
   let th = .4, ph = 1.25, dist = 34, distGo = 34, vth = 0, vph = 0;
   function resize() { renderer.setSize(W(), H(), false); cam.aspect = W() / H(); cam.fov = W() < H() ? 62 : 50; cam.updateProjectionMatrix();
-    scene.background.repeat.set(Math.min(1,cam.aspect),Math.min(1,1/cam.aspect));
+    fitSky();
     if (ready&&opened&&['detail','remix'].includes(mode)) fitDetail();
   }
   resize(); addEventListener('resize', resize); const ro = new ResizeObserver(() => resize()); ro.observe(el);
@@ -181,10 +192,12 @@ export function openUniverse(opts = {}) {
     if (mode !== 'explore') return;
     if (ptrs.size === 1) {
       moved += Math.abs(dx) + Math.abs(dy);
-      const gain = polarDragGain(dy), dxEff = dx * (.78 + .22 * gain), dyEff = dy * gain;
-      // Filter high-DPI pointer samples while preserving release velocity.
-      vth = lerp(vth, -dxEff * .005, .55);
-      vph = lerp(vph, -dyEff * .004, .55);
+      const gain = polarDragGain(dy), dragGain = .68 + .22 * gain;
+      const dxEff = dx * dragGain, dyEff = dy * gain * .78;
+      // The reference has a weighted camera. Filter high-DPI samples and
+      // keep some lag between the finger and the orbit before releasing.
+      vth = lerp(vth, -dxEff * .0042, .42);
+      vph = lerp(vph, -dyEff * .0032, .42);
       th += vth; ph = clamp(ph + vph, PH_MIN, PH_MAX); hint(false);
     } else if (ptrs.size === 2) {
       const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -696,7 +709,7 @@ export function openUniverse(opts = {}) {
       th += vth; ph = clamp(ph + vph, PH_MIN, PH_MAX);
       // Frame-rate independent friction gives the same resistance on 60 Hz,
       // 90 Hz and throttled mobile screens.
-      const decay = Math.exp(-dt * (low ? 24 : 8.5));
+      const decay = Math.exp(-dt * (low ? 24 : 10.5));
       vth *= decay; vph *= decay;
       if (Math.abs(vth) < .00002) vth = 0;
       if (Math.abs(vph) < .00002) vph = 0;

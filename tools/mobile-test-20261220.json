@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T19:29:09.896Z",
+  "date": "2026-12-20T19:53:25.754Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
@@ -22,33 +22,33 @@
   "results": [
     {
       "name": "gem-entry",
-      "frames": 1410,
-      "durationMs": 8208,
-      "fps": 171.7,
+      "frames": 1393,
+      "durationMs": 8181,
+      "fps": 170.2,
       "drawWidth": [
         468
       ],
       "p50": 6,
-      "p95": 7,
+      "p95": 8,
       "over100": 0
     },
     {
       "name": "gem-collect",
-      "frames": 456,
-      "durationMs": 2993,
-      "fps": 152,
+      "frames": 451,
+      "durationMs": 2997,
+      "fps": 150.1,
       "drawWidth": [
         468
       ],
       "p50": 6,
       "p95": 7,
-      "over100": 2
+      "over100": 3
     },
     {
       "name": "universe-crack",
-      "frames": 997,
-      "durationMs": 5663,
-      "fps": 175.9,
+      "frames": 994,
+      "durationMs": 5659,
+      "fps": 175.5,
       "drawWidth": [
         468
       ],
@@ -79,7 +79,9 @@
     },
     "universe": {
       "backgroundRequest": 200,
+      "referenceFrameRequest": 200,
       "dragChanged": true,
+      "releaseContinued": true,
       "touchAction": "none",
       "pageErrors": 0
     },
@@ -98,15 +100,15 @@
     "version": "Blender 5.0.1",
     "engine": "Cycles",
     "colorManagement": "AgX Medium High Contrast",
-    "background": "bg/universe-cycles-agx.webp",
-    "blend": "tools/blender-universe-cycles-agx.blend",
-    "fallback": "bg/universe-cycles-agx.png",
-    "mobileBytes": 15984,
-    "fallbackBytes": 687693
+    "referenceFrame": "bg/universe-reference-frame.webp",
+    "portraitFallback": "bg/universe-nebula-portrait-cycles-agx.webp",
+    "blend": "tools/blender-universe-nebula-portrait-cycles-agx.blend",
+    "referenceBytes": 19400,
+    "fallbackBytes": 15840
   },
   "notes": [
     "本地外部失败为 Cloudflare RUM，不是应用请求或页面错误。",
-    "水晶宇宙背景由 Cycles + AgX 预渲染为 WebP，PNG 作为兼容回退，实时星球层保持 Three.js 渲染。",
+    "主背景直接取用户参考视频3.0秒宇宙段关键帧，裁切并柔化界面文字，Blender Cycles + AgX 纵向星云渲染作为回退。",
     "当前性能结果来自 Edge 手机设备模拟，未接入实体 iPhone 或 Android。"
   ]
 }
