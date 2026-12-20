@@ -121,6 +121,7 @@ html:lang(ru) .scn .go,html:lang(uk) .scn .go{font-family:Inter,sans-serif}
 .scn.gem #gHead .ttl{font-size:clamp(25px,min(5vh,8vw),47px)}
 .scn.gem #gHead .sub{color:#5d3981}
 .scn.gem .bot:not([data-st="wait"]):has(.hint){bottom:max(1.5vh,env(safe-area-inset-bottom));gap:4px}
+.scn.gem .gem-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:min(100%,520px)}
 .scn.gem .lnk{padding:9px 10px}
 @media(min-aspect-ratio:1/1){
   .scn.gem #gCap{bottom:max(106px,16vh)!important}

@@ -21,8 +21,9 @@ async function load(file, fn, arg) {
   catch (e) { console.warn(e); o && o.toast(T(lang(), 'netFail')); }
   finally { clearTimeout(tm); busy = false; }
 }
-const openGem = () => load('./gem.js?v=5', 'openGem');
+const openGem = o => load('./gem.js?v=6', 'openGem', o || {});
 const openUni = o => load('./universe.js?v=7', 'openUniverse', o || {});
+const openCrystalEntry = o => load('./crystal-entry.js?v=3', 'openCrystalEntry', o || {});
 
 /* the visible community cards, so their thumbnails can lift off into the sky */
 function visibleCards() {
@@ -35,18 +36,32 @@ function visibleCards() {
 }
 
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-scene=gem]')) { e.preventDefault(); if (ON.gem) openGem(); return; }
+  if (e.target.closest('[data-scene=gem]')) { e.preventDefault(); if (ON.gem) { let crystal = ''; try { crystal = sessionStorage.getItem('omg_crystal_choice') || ''; } catch (x) { } openGem(crystal ? { crystal } : {}); } return; }
   const v = e.target.closest('#viewSeg [data-view=uni]'); if (v && ON.uni) { e.preventDefault(); openUni({ cards: visibleCards() }); }
 });
 
 /* a shared planet link (?u=<design id>) and a remix kept across a sign-in open the universe once the community has loaded */
 let first = true;
+const initialHash = location.hash;
+let entryFirst = true;
+function maybeOpenCrystalEntry() {
+  if (!entryFirst || !ON.gem) return;
+  const qEntry = new URLSearchParams(location.search);
+  if (qEntry.has('u') || qEntry.has('scene') || (initialHash !== '' && initialHash !== '#home')) return;
+  entryFirst = false;
+  openCrystalEntry();
+}
 addEventListener('omg:comm', () => {
+  // The crystal selector is the landing experience for a clean visit. Deep
+  // links and an explicit section hash keep their existing routing behavior.
+  maybeOpenCrystalEntry();
   if (!first || !ON.uni) return; first = false;
   const q = new URLSearchParams(location.search), u = q.get('u');
   if (u) { q.delete('u'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + '#inspo'); } catch (e) { } if (location.hash !== '#inspo') location.hash = 'inspo'; return openUni({ focus: u }); }
   try { const r = JSON.parse(sessionStorage.getItem('omg_remix') || 'null'); if (r && Date.now() - (r.at || 0) < 20 * 60e3 && om() && om().signedIn) { location.hash = 'inspo'; openUni({ resume: true }); } } catch (e) { }
 });
+// Cloud data is optional. Open the landing scene even when Supabase is off or slow.
+setTimeout(maybeOpenCrystalEntry, 700);
 
 // Local review links leave production routing, shared designs and sign-in callbacks alone.
 if (['127.0.0.1','localhost'].includes(location.hostname)) {

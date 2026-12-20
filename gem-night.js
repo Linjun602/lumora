@@ -15,7 +15,8 @@ function grainMap() {
 
 const common = `
 uniform sampler2D seedTex;
-uniform float time, inside, focus, strike;
+uniform float time, inside, focus, strike, theme;
+uniform vec3 toneA, toneB, toneC;
 float sat(float v){return clamp(v,0.,1.);}
 float sq(float v){return v*v;}
 float noise3(vec3 p){
@@ -32,7 +33,11 @@ vec3 sky(vec3 d){
   vec3 lake=vec3(.035,.014,.078)+vec3(.49,.34,.7)*lilac+vec3(.25,.07,.155)*rose;
   float day=exp(-1.3*sq(d.x)-4.5*sq(d.y-.13));
   vec3 vault=vec3(.08,.049,.18)+vec3(.485,.37,.57)*day;
-  return mix(lake,vault,inside);
+  vec3 base=mix(lake,vault,inside);
+  if(theme>2.5) return vec3(.018,.009,.002)+toneB*(.28+.32*inside)+toneC*exp(-16.*sq(d.x+.12)-8.*sq(d.y-.08));
+  if(theme>1.5) return vec3(.16,.018,.10)+toneB*(.28+.35*inside)+toneC*exp(-12.*sq(d.x-.18)-12.*sq(d.y+.03));
+  if(theme>.5) return vec3(.002,.025,.05)+toneB*(.22+.42*inside)+toneC*exp(-18.*sq(d.x+.08)-5.*sq(d.y-.2));
+  return base;
 }
 `;
 
@@ -115,9 +120,9 @@ void main(){
   vec3 mid=P+ray*l*.57;
   float clouds=silk(mid*3.1)+.32*silk(end*5.);
   float bands=.5+.5*cos(8.*mid.y+1.6*mid.x+clouds*4.);
-  vec3 core=mix(vec3(.41,.026,.81),vec3(1.,.67,1.),sat(.42*bands+clouds-.27));
+  vec3 core=mix(theme<.5?vec3(.41,.026,.81):toneB,theme<.5?vec3(1.,.67,1.):toneC,sat(.42*bands+clouds-.27));
   vec3 col=transmitted*absorption*.39+core*(.52+.22*bands)*(1.-.78*tir);
-  col+=vec3(.127,.023,.077)*smoothstep(.15,.82,clouds)*(1.-tir);
+  col+=(theme<.5?vec3(.127,.023,.077):toneA*.34)*smoothstep(.15,.82,clouds)*(1.-tir);
   // Fine internal veils are sampled at different points on the refracted path.
   float fissure=abs(silk((P+.22*l*ray)*vec3(5.,3.,5.))-.48);
   float vein=(1.-smoothstep(.001,.018,fissure))*smoothstep(.50,.75,silk(mid*8.));
@@ -159,7 +164,7 @@ void main(){
   float internal=abs(sin(dot(f.xz,localPos.zx)*2.1+.36*localPos.y+6.*tint));
   float sheen=pow(max(0.,1.-path),4.);
   float facet=.5+.5*sin(dot(n,vec3(21.3,17.8,14.2))+tint*2.);
-  vec3 base=mix(vec3(.067,.029,.142),vec3(.22,.088,.43),facet);
+  vec3 base=mix(theme<.5?vec3(.067,.029,.142):toneA*.3,theme<.5?vec3(.22,.088,.43):toneB,facet);
   base+=mix(vec3(.12,.01,.09),vec3(.005,.04,.22),tint)*internal;
   float cap=smoothstep(.04,.48,n.y);
   float lamp=exp(-15.*sq(r.y-.38)-4.*sq(r.x+.15));
@@ -185,7 +190,7 @@ void main(){
   a*=.78+.22*smoothstep(-.1,2.1,world.y);
   a=mix(a*.76,air,clamp(fog+veil*.72,0.,.94));
   a=mix(a,vec3(.30,.22,.47),.10*(1.-smoothstep(4.,24.,z)));
-  a+=vec3(.14,.08,.18)*smoothstep(.2,.8,sin(23.*tint+14.*n.x))*smoothstep(.6,.9,localPos.y/2.7)*(1.-fog);
+  a+=(theme<.5?vec3(.14,.08,.18):toneC*.18)*smoothstep(.2,.8,sin(23.*tint+14.*n.x))*smoothstep(.6,.9,localPos.y/2.7)*(1.-fog);
   gl_FragColor=vec4(a,1.);
 }`;
 
@@ -252,9 +257,10 @@ void main(){
   vec2 lookup=vec2(1.-uv.x,uv.y)+wave*vec2(.052,.136);
   vec3 reflected=texture2D(reflection,lookup).rgb;
   float glint=pow(sat(.45+wave.y*.69),6.);
-  vec3 col=reflected*mix(vec3(.278,.25,.36),vec3(.54,.48,.66),inside);
-  col+=vec3(.046,.016,.105)+vec3(.28,.2,.39)*glint*reflected;
-  col+=inside*vec3(.18,.06,.22)*exp(-sq((uv.x-.5+wave.x*.1)*7.))*(.4+glint);
+  vec3 waterTint=theme<.5?vec3(.54,.48,.66):theme<1.5?toneB*.72:theme<2.5?toneB*.58:toneB*.52;
+  vec3 col=reflected*mix(vec3(.278,.25,.36),waterTint,inside);
+  col+=(theme<.5?vec3(.046,.016,.105):toneA*.18)+vec3(.28,.2,.39)*glint*reflected;
+  col+=inside*(theme<.5?vec3(.18,.06,.22):toneC*.18)*exp(-sq((uv.x-.5+wave.x*.1)*7.))*(.4+glint);
   col*=mix(.4,1.,smoothstep(.0,.5,uv.y));
   float mid=exp(-sq((uv.x-.5)*5.));
   col+=vec3(.19,.11,.26)*mid*(.13+glint)*(.8+inside);
@@ -282,8 +288,8 @@ void main(){
   float a=silk(p), b=silk(p*2.35+a);
   float thread=abs(silk(p*1.3+b*.28)-.53);
   float ice=(1.-smoothstep(.0,.027,thread))*smoothstep(.35,.76,a);
-  vec3 col=mix(vec3(.235,.084,.43),vec3(.706,.478,.83),sat(.83*a+1.37*b-.64));
-  col+=vec3(.39,.26,.4)*ice;
+  vec3 col=mix(theme<.5?vec3(.235,.084,.43):toneB*.55,theme<.5?vec3(.706,.478,.83):toneC,sat(.83*a+1.37*b-.64));
+  col+=(theme<.5?vec3(.39,.26,.4):toneC*.48)*ice;
   col+=vec3(.21,.19,.19)*pow(sat(1.-k),1.25);
   vec3 r=reflect(-v,n);
   float box=exp(-22.*sq(r.x+.5)-53.*sq(r.y-.57));
@@ -321,6 +327,8 @@ function sprinkle(uniforms, tunnel) {
       alpha=smoothstep(.65,2.3,d)*(1.-smoothstep(8.,28.,d))*(.37+.21*sin(osc*2.)+.31*phase);
     }`,
     fragmentShader:`
+    uniform float theme;
+    uniform vec3 toneC;
     varying float alpha,star,heat;
     void main(){
       vec2 p=gl_PointCoord*2.-1.;
@@ -328,7 +336,12 @@ function sprinkle(uniforms, tunnel) {
       float shine=exp(-5.*r*r)*.34+exp(-58.*r*r);
       p=mat2(.96,-.28,.28,.96)*p;
       shine=mix(shine,exp(-r*7.)+exp(-min(abs(p.x),abs(p.y))*46.)*(1.-smoothstep(.0,1.,r)),star);
-      gl_FragColor=vec4(mix(vec3(1.,.71,.42),vec3(.8,.76,1.),heat),shine*alpha);
+      if(theme>1.5 && theme<2.5){
+        vec2 petal=p*vec2(.62,1.08);
+        shine=exp(-4.2*dot(petal,petal))*(1.-smoothstep(.68,1.,r));
+      }
+      vec3 ink=theme<.5?mix(vec3(1.,.71,.42),vec3(.8,.76,1.),heat):theme<1.5?mix(toneC,vec3(.72,.93,1.),heat):theme<2.5?mix(toneC,vec3(1.,.54,.78),heat):mix(toneC,vec3(1.,.62,.12),heat);
+      gl_FragColor=vec4(ink,shine*alpha);
     }`});
   return new T.Points(geo,mat);
 }
@@ -344,7 +357,8 @@ function shafts(uniforms){
       float a=(v.x-.5)/(.92-.53*v.y);
       float fan=exp(-6.*a*a)*(.42+.23*sin(a*22.+time*.13)+.2*cos(a*45.));
       float lim=smoothstep(0.,.36,v.y)*smoothstep(0.,3.4,z)*(1.-smoothstep(9.,19.,z));
-      gl_FragColor=vec4(.76,.67,1.,lim*fan*.11);
+    vec3 beam=theme<.5?vec3(.76,.67,1.):theme<1.5?vec3(.65,.92,1.):theme<2.5?vec3(1.,.62,.83):vec3(1.,.76,.28);
+    gl_FragColor=vec4(beam,lim*fan*.11);
     }`});
   const geo=new T.PlaneGeometry(6.6,15);
   for(let i=0;i<13;i++){
@@ -354,11 +368,28 @@ function shafts(uniforms){
   return g;
 }
 
-export function makeNight(renderer,cam,low){
+function goldThreads(uniforms, low){
+  const rand=seeded(7207), count=low?90:220, pts=[], phase=[];
+  for(let i=0;i<count;i++){
+    const x=(rand()-.5)*7.2, y=-.2+rand()*9.2, z=4-rand()*76, len=.8+rand()*3.8;
+    const x2=x+(rand()-.5)*1.5, z2=z+(rand()-.5)*1.2;
+    pts.push(x,y,z,x2,y+len,z2); phase.push(rand(),rand());
+  }
+  const geo=new T.BufferGeometry(); geo.setAttribute('position',new T.Float32BufferAttribute(pts,3)); geo.setAttribute('phase',new T.Float32BufferAttribute(phase,1));
+  const mat=new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+    vertexShader:`uniform float time;attribute float phase;varying float alpha;void main(){vec3 p=position;p.x+=sin(time*.35+phase*6.28)*.12;p.y+=cos(time*.27+phase*5.1)*.08;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;alpha=.35+.45*fract(phase*17.);}`,
+    fragmentShader:`uniform vec3 toneC;varying float alpha;void main(){gl_FragColor=vec4(toneC,alpha);}`});
+  return new T.LineSegments(geo,mat);
+}
+
+export function makeNight(renderer,cam,low,options={}){
+  const themeName=options.theme||'amethyst';
+  const theme=themeName==='aquamarine'?1:themeName==='rose'||themeName==='rose-quartz'?2:themeName==='rutile'||themeName==='golden-rutile'?3:0;
+  const palette=options.palette||['#140b2e','#5b1c91','#dca6ff'];
   const world=new T.Scene(), skyCam=new T.PerspectiveCamera();
   const target=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true});
   const reflection=new T.WebGLRenderTarget(1,1);
-  const u={time:{value:0},inside:{value:0},focus:{value:0},strike:{value:0},seedTex:{value:grainMap()},
+  const u={time:{value:0},inside:{value:0},focus:{value:0},strike:{value:0},theme:{value:theme},toneA:{value:new T.Color(palette[0])},toneB:{value:new T.Color(palette[1])},toneC:{value:new T.Color(palette[2])},seedTex:{value:grainMap()},
     height:{value:0},reflection:{value:reflection.texture},orientation:{value:new T.Matrix3()}};
   const lake=new T.Group(),cave=new T.Group();
   const skyBox=new T.Mesh(new T.SphereGeometry(130,24,16),new T.ShaderMaterial({uniforms:u,side:T.BackSide,depthWrite:false,
@@ -377,6 +408,7 @@ export function makeNight(renderer,cam,low){
   const bead=new T.Mesh(new T.SphereGeometry(.4,64,40),new T.ShaderMaterial({uniforms:u,vertexShader:beadVert,fragmentShader:beadFrag}));
   bead.position.set(0,1.64,-55.5);
   cave.add(rocks,shafts(u),sprinkle(u,true),bead);
+  if(theme===3) cave.add(goldThreads(u,low));
 
   const out={...u,frame:{value:target.texture},aspect:{value:1},centre:{value:new T.Vector2()},linear:{value:0},pulse:{value:0}};
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:out,depthTest:false,depthWrite:false,

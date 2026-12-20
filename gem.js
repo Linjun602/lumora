@@ -1,24 +1,29 @@
-import { makeNight } from './gem-night.js';
+import { makeNight } from './gem-night.js?v=2';
 import { finishTable } from './gem-table.js';
 // A · Inside the Gem. Hover an amethyst over night water, fly through the cave inside it, collect one bead,
 // watch the whole cave shrink into that bead, let it drop onto the white plate, string a preview and hand it to the design page.
 // Only window.OMG (index.html) is used to read beads and to change the design, and only after the customer confirms.
 import { THREE, reduced, seeded, ease, clamp, seg, lerp, webgl, makeRenderer, envFrom, spriteTex, beadMaterial, beadTexture, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
 import { T } from './scenes-i18n.js';
+import { crystalEntryById } from './crystal-entry-data.js';
 
 const O = () => window.OMG;
 const tr = (k, o) => T(O().lang, k, o);
 const HERO_MAT = 'amu', PREVIEW = 'HCLVCVLLCVCLVCVL', CODE = { H: 'amu', V: 'amu', L: 'lv', C: 'wq' };
 let token = 0;
 
-export function openGem() {
+export function openGem(opts = {}) {
   const my = ++token, om = O(), low = reduced();
+  let selected = opts.crystal;
+  if (!selected) try { selected = sessionStorage.getItem('omg_crystal_choice'); sessionStorage.removeItem('omg_crystal_choice'); } catch (e) { }
+  const crystal = crystalEntryById(selected || 'amethyst');
   const S = shell({ cls: 'gem', label: tr('close'), onClose: stop });
   const el = S.el, canvas = el.querySelector('canvas');
-  const heroMat = om.mat(HERO_MAT), variants = heroMat.vs.map(v => om.bead(v));
+  const heroBead = om.bead(crystal.hero), heroMat = om.mat(heroBead?.m || crystal.hero) || om.mat(HERO_MAT), variants = heroMat.vs.map(v => om.bead(v));
   let heroId = heroMat.cur;
   const alive = () => my === token && !S.closed;
-  const recipe = () => PREVIEW.split('').map(c => c === 'H' ? heroId : om.mat(CODE[c]).cur);
+  const customRecipe = crystal.id !== 'amethyst' && Array.isArray(crystal.beads) ? crystal.beads.slice() : null;
+  const recipe = () => customRecipe ? Array.from({ length: 16 }, (_, i) => { const id = customRecipe[i % customRecipe.length]; return id === crystal.hero ? heroId : id; }).filter(id => om.bead(id)) : PREVIEW.split('').map(c => c === 'H' ? heroId : om.mat(CODE[c]).cur);
   let phase = 'browse', simple = false;
   function beadInfo() {
     const b = om.bead(heroId);
@@ -28,13 +33,13 @@ export function openGem() {
   /* ---------- overlay UI ---------- */
   el.insertAdjacentHTML('beforeend', `
     <div class="ring"></div>
-    <div class="cap" id="gCap" style="bottom:calc(max(22px,env(safe-area-inset-bottom)) + 128px)"><div class="kick">${tr('inside')}</div><div class="ttl">${tr('amethyst')}</div></div>
+    <div class="cap" id="gCap" style="bottom:calc(max(22px,env(safe-area-inset-bottom)) + 128px)"><div class="kick">${tr('inside')}</div><div class="ttl">${om.esc(crystal.label?.[om.lang] || crystal.label?.en || tr('amethyst'))}</div></div>
     <div class="cap" id="gHead" style="top:calc(max(14px,env(safe-area-inset-top)) + 70px);opacity:0"><div class="ttl s"></div><div class="sub"></div></div>
     <div class="bot" id="gBot"></div>`);
   const bot = el.querySelector('#gBot'), cap = el.querySelector('#gCap'), head = el.querySelector('#gHead'), ringEl = el.querySelector('.ring');
   const touchy = matchMedia('(pointer:coarse)').matches;
   const enterUI = () => {
-    bot.innerHTML = `<button class="hint" data-a="enter"><span>${tr(touchy ? 'swipe' : 'scroll')}</span><i></i></button><div style="display:flex;gap:6px"><button class="lnk" data-a="enter">${tr('enter')}</button><button class="lnk" data-a="skip">${tr('skip')}</button><button class="lnk" data-a="diy">${om.t('ctaDiy')}</button></div>`;
+    bot.innerHTML = `<button class="hint" data-a="enter"><span>${tr(touchy ? 'swipe' : 'scroll')}</span><i></i></button><div class="gem-nav"><button class="lnk" data-a="enter">${tr('enter')}</button><button class="lnk" data-a="skip">${tr('skip')}</button><button class="lnk" data-a="diy">${om.t('ctaDiy')}</button><button class="lnk" data-a="home">${om.t('nav_home')}</button></div>`;
   };
   enterUI();
 
@@ -46,7 +51,7 @@ export function openGem() {
 
   const W = () => el.clientWidth, H = () => el.clientHeight;
   const cam = new THREE.PerspectiveCamera(50, W() / H(), .05, 200);
-  const night = makeNight(renderer,cam,low);
+  const night = makeNight(renderer,cam,low,{ theme: crystal.id, palette: crystal.palette });
   const caveBead = night.bead;
 
   // table world: lavender cloth, white plate with a gold rim, the preview beads
@@ -261,6 +266,7 @@ export function openGem() {
     if (a === 'enter') { if (low) pT = p = 1; else auto = 1; }
     else if (a === 'skip') { pT = p = 1; }
     else if (a === 'diy') { S.closeQuiet(); location.hash = 'diy'; }
+    else if (a === 'home') { S.closeQuiet(); location.hash = 'home'; }
     else if (a === 'collect') collect();
     else if (a === 'string') stringIt();
     else if (a === 'import') showImport();
