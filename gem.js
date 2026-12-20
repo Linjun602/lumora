@@ -380,13 +380,13 @@ export function openGem() {
     // Let the first rebound finish before exposing String it.
     if(drop>1.12) landNow();
   }
-  // contact at 0.56 s, light bounces settling by ~1.15 s (the reference: 13.27 contact, 13.40 / 13.50 rebounds)
+  // contact at 0.56 s, light bounces settling by ~1.08 s (the reference: 13.27 contact, 13.40 / 13.50 rebounds)
   function bounceY(t) {
     // Gravity-like descent followed by two damped parabolic contacts.
     // The first rebound is visibly soft and the second is only a small settle.
     if (t < .56) { const k = clamp(t / .56, 0, 1); return 1 - k * k; }
     if (t < .90) { const k = (t - .56) / .34; return .095 * 4 * k * (1 - k); }
-    if (t < 1.12) { const k = (t - .90) / .22; return .028 * 4 * k * (1 - k); }
+    if (t < 1.08) { const k = (t - .90) / .18; return .028 * 4 * k * (1 - k); }
     return 0;
   }
 
