@@ -126,11 +126,13 @@ export function openGem() {
     // Keep the cave legible, then snap the view away in a short half-second
     // burst. The radial pass only lives during that snap and fades before
     // the bead reaches the porcelain so the contact stays crisp.
-    const snap=ease(seg(s,1.38,1.62))*(1-ease(seg(s,1.62,2.28)));
-    const focusBlur=3.0*(1-ease(seg(t-t0,780,1320)));
+    const snap=ease(seg(s,1.22,1.46))*(1-ease(seg(s,1.46,2.40)));
+    // Keep the porcelain out of focus through the snap and the first landing.
+    // The reference holds the soft radial wash until the camera is overhead.
+    const focusBlur=3.0*(1-ease(seg(t-t0,920,2160)));
     const landingBlur=.82*(1-ease(seg(s,1.12,2.72)));
     const blur=phase==='collect'?Math.max(focusBlur,landingBlur):0;
-    const radial=phase==='collect'?.105*snap:0;
+    const radial=phase==='collect'?.12*snap:0;
     if(blur<.05 && radial<.001){renderer.render(table,cam);return;}
     background.setSize(rt.width,rt.height);
     heroMesh.visible=false;
