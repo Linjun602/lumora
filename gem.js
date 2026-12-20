@@ -63,13 +63,18 @@ export function openGem() {
   let tray = [], heroMesh = null, heroShader = null, shadowBlob = null;
   function buildTray() {
     tray.forEach(m => { m.mesh.material.dispose(); plateG.remove(m.mesh); }); tray.length = 0;
-    const ids = recipe();
-    // Reveal the finished recipe through the landing instead of showing a
-    // loose scatter that later jumps into a second layout.
-    const lay=ringLayout(ids.map(() => BR));
-    const spots=ids.map((_,i)=>new THREE.Vector3(Math.cos(lay.ang[i])*lay.R,BR,Math.sin(lay.ang[i])*lay.R));
+    const ids = recipe(), RR = seeded(77);
+    // The plate begins with the loose scatter from the reference render.
+    // stringIt() then carries these same beads into the closed ring.
+    const layout=[
+      [.18,.12],[-1.35,.78],[-.55,1.03],[.40,1.04],[1.23,.72],
+      [-1.58,.08],[-.85,.30],[.62,.28],[1.56,.04],
+      [-1.38,-.58],[-.55,-.45],[.42,-.54],[1.28,-.45],
+      [-.78,-1.03],[.30,-1.10],[1.03,-.94]
+    ];
+    const spots=layout.map(([x,z])=>new THREE.Vector3(x+(RR()-.5)*.06,BR,z+(RR()-.5)*.06));
     ids.forEach((id, i) => {
-      const b = om.bead(id), mesh = new THREE.Mesh(beadGeo, beadMaterial(b, { fade: true })); mesh.castShadow = true; mesh.position.copy(spots[i]); mesh.rotation.set(i*.37, i*.19, 0);
+      const b = om.bead(id), mesh = new THREE.Mesh(beadGeo, beadMaterial(b, { fade: true })); mesh.castShadow = true; mesh.position.copy(spots[i]); mesh.rotation.set(RR() * 6, RR() * 6, 0);
       if (i === 0) mesh.visible = false; plateG.add(mesh); tray.push({ id, mesh, home: spots[i].clone() });
     });
   }
