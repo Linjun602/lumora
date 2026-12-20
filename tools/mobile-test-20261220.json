@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T19:53:25.754Z",
+  "date": "2026-12-20T20:09:20.056Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
@@ -22,21 +22,21 @@
   "results": [
     {
       "name": "gem-entry",
-      "frames": 1393,
-      "durationMs": 8181,
-      "fps": 170.2,
+      "frames": 1418,
+      "durationMs": 8208,
+      "fps": 172.6,
       "drawWidth": [
         468
       ],
       "p50": 6,
-      "p95": 8,
+      "p95": 7,
       "over100": 0
     },
     {
       "name": "gem-collect",
-      "frames": 451,
-      "durationMs": 2997,
-      "fps": 150.1,
+      "frames": 452,
+      "durationMs": 2987,
+      "fps": 151,
       "drawWidth": [
         468
       ],
@@ -46,9 +46,9 @@
     },
     {
       "name": "universe-crack",
-      "frames": 994,
-      "durationMs": 5659,
-      "fps": 175.5,
+      "frames": 996,
+      "durationMs": 5664,
+      "fps": 175.7,
       "drawWidth": [
         468
       ],
@@ -79,9 +79,10 @@
     },
     "universe": {
       "backgroundRequest": 200,
-      "referenceFrameRequest": 200,
+      "realStarfieldRequest": 200,
       "dragChanged": true,
-      "releaseContinued": true,
+      "releaseRebound": true,
+      "returnToRest": true,
       "touchAction": "none",
       "pageErrors": 0
     },
@@ -100,15 +101,20 @@
     "version": "Blender 5.0.1",
     "engine": "Cycles",
     "colorManagement": "AgX Medium High Contrast",
-    "referenceFrame": "bg/universe-reference-frame.webp",
+    "realStarfield": "bg/universe-real-starfield.webp",
     "portraitFallback": "bg/universe-nebula-portrait-cycles-agx.webp",
     "blend": "tools/blender-universe-nebula-portrait-cycles-agx.blend",
-    "referenceBytes": 19400,
+    "realStarfieldBytes": 17710,
     "fallbackBytes": 15840
+  },
+  "sources": {
+    "nasa": "https://science.nasa.gov/svs/an-elsewhere-starfield/",
+    "referenceVideo": "e55d8f60b07b6802428d03b059175dd9.mp4"
   },
   "notes": [
     "本地外部失败为 Cloudflare RUM，不是应用请求或页面错误。",
-    "主背景直接取用户参考视频3.0秒宇宙段关键帧，裁切并柔化界面文字，Blender Cycles + AgX 纵向星云渲染作为回退。",
+    "主背景使用 NASA 官方随机星图并做移动端色彩处理，Blender Cycles + AgX 纵向星云渲染作为后备。",
+    "拖动释放后先产生微小反向位移，再回到释放位置。",
     "当前性能结果来自 Edge 手机设备模拟，未接入实体 iPhone 或 Android。"
   ]
 }

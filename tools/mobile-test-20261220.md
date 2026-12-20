@@ -17,28 +17,30 @@
 
 | 阶段 | 采样帧数 | 采样时长 | 平均 FPS | P50 帧间隔 | P95 帧间隔 | 超过 100ms 的帧 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 水晶入口 | 1393 | 8181ms | 170.2 | 6ms | 8ms | 0 |
-| 晶洞收集 | 451 | 2997ms | 150.1 | 6ms | 7ms | 3 |
-| 星球裂变 | 994 | 5659ms | 175.5 | 6ms | 6ms | 1 |
+| 水晶入口 | 1418 | 8208ms | 172.6 | 6ms | 7ms | 0 |
+| 晶洞收集 | 452 | 2987ms | 151.0 | 6ms | 7ms | 3 |
+| 星球裂变 | 996 | 5664ms | 175.7 | 6ms | 6ms | 1 |
 
-## 水晶宇宙交互
+## 释放回弹阻尼
 
-- canvas 使用 `touch-action: none`
-- 单指拖动加入更强的输入阻尼和边界缓冲，手指移动与镜头之间保留轻微重量感
-- 释放后的惯性使用基于时间的指数衰减，释放后仍有连续位移并逐渐停下
-- 双指缩放在最小和最大距离处加入边界阻尼
-- 专项测试中相机拖动前后位置发生变化，释放后继续位移，页面错误为 0
+- 单方向滑动时镜头跟随手指
+- 手指松开后停止继续长距离惯性滑行
+- 释放瞬间产生短促反向位移
+- 约 0.4–0.8 秒回到释放位置
+- 专项测试中 `dragChanged=true`、`releaseRebound=true`、`returnToRest=true`
+- canvas 使用 `touch-action: none`，页面滚动不会抢走手势
 
-## 参考视频背景与 Blender 回退
+## 真实宇宙背景
 
-- 主背景直接取用户参考视频 3.0 秒宇宙段关键帧
-- 关键帧裁掉界面区域并做轻度柔焦，保留参考片的深蓝紫星云、星尘、半透明星球和环带
-- Blender 5.0.1 使用 Cycles 和 AgX Medium High Contrast 重渲染纵向星云回退背景
-- Blender 回退加入体积雾、柔和云带、细密星尘和少量半透明晶体星球
-- 主文件为 `bg/universe-reference-frame.webp`，约 19 KB
-- Blender 回退为 `bg/universe-nebula-portrait-cycles-agx.webp`，约 16 KB
-- Blender 源文件为 `tools/blender-universe-nebula-portrait-cycles-agx.blend`
-- 星球与轨道继续使用实时 Three.js 渲染，拖动和点选保持可用
+- 主背景使用 NASA Scientific Visualization Studio 的随机星图
+- 页面将星图处理成深蓝紫色纵向 WebP，保留真实银河结构和星点分布
+- 来源页面为 [An Elsewhere Starfield](https://science.nasa.gov/svs/an-elsewhere-starfield/)
+- Blender 5.0.1 使用 Cycles 和 AgX Medium High Contrast 渲染纵向星云后备层
+- 后备层包含体积雾、柔和云带、细密星尘和少量半透明晶体星球
+- 主文件为 `bg/universe-real-starfield.webp`
+- Blender 后备为 `bg/universe-nebula-portrait-cycles-agx.webp`
+- Blender 工程为 `tools/blender-universe-nebula-portrait-cycles-agx.blend`
+- 业务星球和环带继续由 Three.js 实时渲染，保证点选和拖动交互
 
 ## 最后一幕逐帧对齐
 
@@ -62,9 +64,10 @@
 
 - 地址为 https://omgemshop.com/
 - HTTP 状态为 200
+- 主背景资源 HTTP 200
 - page error 为 0
 - request failed 为 0
 
 ## 结论
 
-本轮已用参考视频关键帧替换原先不符合参考片的锥体背景，并用 Blender Cycles + AgX 做纵向星云回退渲染。手机模拟性能保持稳定。测试来自桌面 Edge 的手机设备模拟，当前环境没有接入实体 iPhone 或 Android 手机，因此报告不能替代实体设备验收。
+本轮把释放后的手感改成了轻微反向回弹并回到释放位置，背景改为真实 NASA 星图，Blender Cycles + AgX 作为星云和晶体后备层。测试来自桌面 Edge 的手机设备模拟，当前环境没有接入实体 iPhone 或 Android 手机，因此报告不能替代实体设备验收。

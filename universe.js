@@ -61,7 +61,7 @@ export function openUniverse(opts = {}) {
   };
   // The first frame is extracted from the supplied reference video. Blender
   // Cycles + AgX renders remain available as the next fallback tiers.
-  const skyPaths = ['./bg/universe-reference-frame.webp', './bg/universe-nebula-portrait-cycles-agx.webp', './bg/universe-reference-cycles.png', './bg/universe-cycles-agx.webp', './bg/universe-nebula-cycles-agx.webp', './bg/universe-cycles-agx.png'];
+  const skyPaths = ['./bg/universe-real-starfield.webp', './bg/universe-reference-frame.webp', './bg/universe-nebula-portrait-cycles-agx.webp', './bg/universe-reference-cycles.png', './bg/universe-cycles-agx.webp', './bg/universe-nebula-cycles-agx.webp', './bg/universe-cycles-agx.png'];
   let skyIndex = 0;
   const loadSky = () => {
     const src = skyPaths[skyIndex++];
@@ -159,6 +159,7 @@ export function openUniverse(opts = {}) {
   const tgt = new THREE.Vector3(), tgtGo = new THREE.Vector3();
   const PH_MIN = .35, PH_MAX = 2.8;
   let th = .4, ph = 1.25, dist = 34, distGo = 34, vth = 0, vph = 0;
+  let springTh = 0, springPh = 0, springVTh = 0, springVPh = 0;
   function resize() { renderer.setSize(W(), H(), false); cam.aspect = W() / H(); cam.fov = W() < H() ? 62 : 50; cam.updateProjectionMatrix();
     fitSky();
     if (ready&&opened&&['detail','remix'].includes(mode)) fitDetail();
@@ -181,6 +182,7 @@ export function openUniverse(opts = {}) {
     if (ptrs.size === 1) {
       // Do not carry the previous release into a new finger drag.
       vth *= .25; vph *= .25;
+      springTh = springPh = springVTh = springVPh = 0;
       downAt = { x: e.clientX, y: e.clientY, n: 1 }; moved = 0;
     } else {
       downAt && (downAt.n = 2); const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y);
@@ -198,6 +200,7 @@ export function openUniverse(opts = {}) {
       // keep some lag between the finger and the orbit before releasing.
       vth = lerp(vth, -dxEff * .0042, .42);
       vph = lerp(vph, -dyEff * .0032, .42);
+      springTh = springPh = springVTh = springVPh = 0;
       th += vth; ph = clamp(ph + vph, PH_MIN, PH_MAX); hint(false);
     } else if (ptrs.size === 2) {
       const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -211,7 +214,16 @@ export function openUniverse(opts = {}) {
   });
   const up = e => {
     const was = ptrs.has(e.pointerId); ptrs.delete(e.pointerId); if (!was || ptrs.size) return;
-    if (downAt && downAt.n === 1 && moved < 8) tap(e.clientX, e.clientY); downAt = null;   // 8 px: more is a drag, never an open
+    if (downAt && downAt.n === 1 && moved < 8) tap(e.clientX, e.clientY);
+    else if (mode === 'explore' && moved >= 8) {
+      // A released one-way swipe has a short, damped counter-motion. This is
+      // the small physical rebound visible in the reference interaction.
+      const releaseTh = vth, releasePh = vph;
+      vth = 0; vph = 0;
+      springVTh = clamp(-releaseTh * 1.6, -.042, .042);
+      springVPh = clamp(-releasePh * 1.3, -.030, .030);
+    }
+    downAt = null;   // 8 px: more is a drag, never an open
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); downAt = null; });
   el.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'explore') distGo = clamp(distGo * Math.exp(e.deltaY * .0012), 4, 70); }, { passive: false });
@@ -713,9 +725,15 @@ export function openUniverse(opts = {}) {
       vth *= decay; vph *= decay;
       if (Math.abs(vth) < .00002) vth = 0;
       if (Math.abs(vph) < .00002) vph = 0;
+      const springDamp = low ? 24 : 10;
+      springVTh += (-springTh * 32 - springVTh * springDamp) * dt;
+      springVPh += (-springPh * 32 - springVPh * springDamp) * dt;
+      springTh = clamp(springTh + springVTh * dt, -.08, .08);
+      springPh = clamp(springPh + springVPh * dt, -.06, .06);
     }
     tgt.lerp(tgtGo, low ? 1 : Math.min(1, dt * 5)); dist = lerp(dist, distGo, low ? 1 : Math.min(1, dt * 4.5));
-    cam.position.set(Math.sin(ph) * Math.sin(th), Math.cos(ph), Math.sin(ph) * Math.cos(th)).multiplyScalar(dist).add(tgt); cam.lookAt(tgt);
+    const drawTh = th + springTh, drawPh = clamp(ph + springPh, PH_MIN - .08, PH_MAX + .08);
+    cam.position.set(Math.sin(drawPh) * Math.sin(drawTh), Math.cos(drawPh), Math.sin(drawPh) * Math.cos(drawTh)).multiplyScalar(dist).add(tgt); cam.lookAt(tgt);
     if (mode === 'explore') { // a planet between the camera and the focused one steps out of the way
       const fwd = tgt.clone().sub(cam.position).normalize();
       planets.forEach(p => { let f = 1; if (focus && p !== focus) { const v = p.mesh.position.clone().sub(cam.position), dc = v.length(); if (dc < dist - focus.r && v.normalize().dot(fwd) > Math.cos(Math.atan((p.r + focus.r) / dc) + .05)) f = 0; } p.fade = lerp(p.fade, f, low ? 1 : Math.min(1, dt * 6)); });
