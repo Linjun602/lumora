@@ -44,10 +44,15 @@ writes `entry/wfilm-*`, `entry/whero-*`. The page picks them when the window is 
 
 ## Amethyst (scene 3)
 
-`cave.h` (in this folder; drop it into `studio/`) is the amethyst world: a geode cave over
-still water, hexagonal crystal clusters on the walls, vault and waterline, light shafts, drifting
-shards, mirrored in the water. Hooked in with `else if(id==3)cave();`, `waves.setup()` for id 3,
-`void cave();` in `Scene`, palette 3 in `core.h`, and an `i==3` branch in `sound.py`.
+The live amethyst film is the "amethyst canyon" from the OMGem-Amethyst source package
+(`studio/canyon.h`, not in this repo). It is dropped into `studio/` with three changes so it
+follows the other gems: projections take `ox` and buffers are `iw` wide (landscape), and its
+water, light shafts, glints and motes run on `T = elapsed + A` (hold loops). Hooked in with
+`if(id==3){canyon();orb();}`, the canyon window `t<12.88` for id 3, `grotto::form()` at start,
+palette 3 from the package's `core.h`, no id-3 bloom override in `optics.h`; sound is the
+package's `sound.py` (its `mix.wav` becomes `build/sound3.wav`). Portrait frames match the
+package's clean film at 39-43 dB PSNR (its H.264 encode). `cave.h` here is the earlier geode
+cave, kept for reference only.
 
 ## Hold loops
 

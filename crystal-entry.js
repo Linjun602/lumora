@@ -9,7 +9,7 @@ import { T } from './scenes-i18n.js';
 const O = () => window.OMG;
 const lang = () => (O() && O().lang) || 'en';
 const tr = (k, o) => T(lang(), k, o);
-const V = 'v3';
+const V = 'v4';
 
 // order = swipe order. film: index of the rendered film.
 const GEMS = [
