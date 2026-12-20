@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T16:07:27.853Z",
+  "date": "2026-12-20T16:47:50.157Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
@@ -22,38 +22,38 @@
   "results": [
     {
       "name": "gem-entry",
-      "frames": 1314,
-      "durationMs": 8197,
-      "fps": 160.2,
+      "frames": 937,
+      "durationMs": 8345,
+      "fps": 112.2,
       "drawWidth": [
         468
       ],
-      "p50": 6,
-      "p95": 9,
+      "p50": 9,
+      "p95": 12,
       "over100": 0
     },
     {
       "name": "gem-collect",
-      "frames": 530,
-      "durationMs": 3516,
-      "fps": 150.4,
+      "frames": 535,
+      "durationMs": 4083,
+      "fps": 130.8,
+      "drawWidth": [
+        468
+      ],
+      "p50": 6,
+      "p95": 10,
+      "over100": 3
+    },
+    {
+      "name": "universe-crack",
+      "frames": 979,
+      "durationMs": 5749,
+      "fps": 170.1,
       "drawWidth": [
         468
       ],
       "p50": 6,
       "p95": 8,
-      "over100": 3
-    },
-    {
-      "name": "universe-crack",
-      "frames": 993,
-      "durationMs": 5669,
-      "fps": 175,
-      "drawWidth": [
-        468
-      ],
-      "p50": 6,
-      "p95": 6,
       "over100": 1
     }
   ],

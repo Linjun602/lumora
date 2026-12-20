@@ -63,18 +63,13 @@ export function openGem() {
   let tray = [], heroMesh = null, heroShader = null, shadowBlob = null;
   function buildTray() {
     tray.forEach(m => { m.mesh.material.dispose(); plateG.remove(m.mesh); }); tray.length = 0;
-    const ids = recipe(), RR = seeded(77);
-    // The reference plate is an airy 4-row scatter. Keep a generous centre
-    // gap for the maker mark and leave a clean rim around every bead.
-    const layout=[
-      [.18,.12],[-1.35,.78],[-.55,1.03],[.40,1.04],[1.23,.72],
-      [-1.58,.08],[-.85,.30],[.62,.28],[1.56,.04],
-      [-1.38,-.58],[-.55,-.45],[.42,-.54],[1.28,-.45],
-      [-.78,-1.03],[.30,-1.10],[1.03,-.94]
-    ];
-    const spots=layout.map(([x,z],i)=>new THREE.Vector3(x+(RR()-.5)*.06,BR,z+(RR()-.5)*.06));
+    const ids = recipe();
+    // Reveal the finished recipe through the landing instead of showing a
+    // loose scatter that later jumps into a second layout.
+    const lay=ringLayout(ids.map(() => BR));
+    const spots=ids.map((_,i)=>new THREE.Vector3(Math.cos(lay.ang[i])*lay.R,BR,Math.sin(lay.ang[i])*lay.R));
     ids.forEach((id, i) => {
-      const b = om.bead(id), mesh = new THREE.Mesh(beadGeo, beadMaterial(b, { fade: true })); mesh.castShadow = true; mesh.position.copy(spots[i]); mesh.rotation.set(RR() * 6, RR() * 6, 0);
+      const b = om.bead(id), mesh = new THREE.Mesh(beadGeo, beadMaterial(b, { fade: true })); mesh.castShadow = true; mesh.position.copy(spots[i]); mesh.rotation.set(i*.37, i*.19, 0);
       if (i === 0) mesh.visible = false; plateG.add(mesh); tray.push({ id, mesh, home: spots[i].clone() });
     });
   }
@@ -97,7 +92,7 @@ export function openGem() {
   focusPlane.frustumCulled=false;
   function renderStudio(t) {
     studio(phase,t,cam);
-    const blur=phase==='collect'?3.4*(1-ease(seg(t-t0,1860,2680))):0;
+    const blur=phase==='collect'?3.0*(1-ease(seg(t-t0,780,1500))):0;
     if(blur<.05){renderer.render(table,cam);return;}
     background.setSize(rt.width,rt.height);
     heroMesh.visible=false;
@@ -145,14 +140,14 @@ export function openGem() {
   const tableCam = { pos: new THREE.Vector3(), at: new THREE.Vector3() };
   const topDistance=()=>2.10/(Math.tan(cam.fov*Math.PI/360)*Math.min(.63,cam.aspect))+.09;
   const topPos=()=>new THREE.Vector3(0,topDistance(),.01);
-  const ovPos=()=>new THREE.Vector3(0,.733,.68).multiplyScalar(topDistance()*1.14);
+  const platePos=()=>new THREE.Vector3(0,topDistance()*1.04,.62);
   const tabletop = new THREE.Vector3(0,.16,0);
 
   function resize() {
     const w = Math.max(1,W()), h = Math.max(1,H()); renderer.setSize(w, h, false); cam.aspect = w / h;
     cam.fov = 56;
     night.resize(w,h);
-    if(phase==='plate') tableCam.pos.copy(ovPos());
+    if(phase==='plate') tableCam.pos.copy(platePos());
     if(phase==='strung'||phase==='import') tableCam.pos.copy(topPos());
     cam.updateProjectionMatrix();
     const scale=Math.min(renderer.getPixelRatio(),Math.sqrt(1000000/(w*h)));
@@ -253,9 +248,9 @@ export function openGem() {
     tableCam.pos.copy(heroMesh.position).add(new THREE.Vector3(0,0,.43));
   }
   function landNow() {
-    heroMesh.scale.setScalar(BR/heroR); heroMesh.position.copy(tray[0].home); heroShader.uniforms.uMix.value = 1; heroShader.uniforms.uFade.value = 1; heroSkin.material.opacity = 1; heroSkin.material.transparent = false;
+    heroMesh.visible=false; tray[0].mesh.visible=true; heroShader.uniforms.uMix.value = 1; heroShader.uniforms.uFade.value = 1; heroSkin.material.opacity = 0; heroSkin.material.transparent = true;
     [plate.material, rimGold.material, ...tray.map(x => x.mesh.material)].forEach(m => { m.opacity = 1; m.transparent = false; m.needsUpdate = true; }); mark.material.opacity = .55;
-    tableCam.pos.copy(ovPos()); tableCam.at.copy(tabletop); cam.position.copy(tableCam.pos); phase = 'plate'; t0 = performance.now(); plateUI();
+    tableCam.pos.copy(platePos()); tableCam.at.copy(tabletop); phase = 'plate'; t0 = performance.now(); plateUI();
   }
   function plateUI() {
     head.style.opacity = '0';
@@ -266,46 +261,58 @@ export function openGem() {
   function tickCollect(t) {
     const s = (t-t0)*.001;
     const burst = Math.exp(-34*(s-.39)**2);
-    if(s<.92){
-      night.draw(1,t,{empty:s>.39,burst});
+    if(s<.98){
+      night.draw(1,t,{empty:s>.92,burst});
       return;
     }
     if(mode!=='table') toTable();
     // Render the same viewpoint as the preceding full screen frame. Once it
     // has dissolved into the mineral skin the cave passes can stop entirely.
-    if(s<2.22) night.draw(1,t,{empty:true,to:rt});
+    if(s<2.22) {
+      // night.draw renders the cave into the crystal texture and also moves
+      // the shared camera. Restore the studio camera state before the blend.
+      const holdPos=cam.position.clone(), holdQuat=cam.quaternion.clone();
+      night.draw(1,t,{empty:true,to:rt});
+      cam.position.copy(holdPos); cam.quaternion.copy(holdQuat); cam.updateMatrixWorld();
+    }
     // Ease the pull-back into the plate so the camera and hero bead enter the
     // studio view with zero velocity at both ends of the move.
-    const k=ease(seg(s,.92,2.14)), drop=s-2.14;
-    const d=.375 + 2.67*k*Math.max(.78,.56/cam.aspect);
+    const k=ease(seg(s,1.02,2.56)), drop=s-2.14;
+    // Hold the hero close enough to read its contact and rebound. The old
+    // pull-back made it a thumbnail before it reached the porcelain.
+    const d=.50 + .55*k*Math.max(.78,.56/cam.aspect);
     // Keep the sphere over the entire frame on wide displays at the cut.
-    const pitch=.21+.28*k;
-    const wide=ease(seg(s,1.8,3.24));
-    const dist=lerp(d,topDistance()*1.14,wide);
-    const angle=lerp(pitch,.823,wide);
-    const radius=lerp(heroR,BR,ease(seg(s,1.72,2.66)));
+    const pitch=.13+.22*k;
+    // Finish the bounce first, then pull to the overhead plate view. This
+    // keeps the landing visible instead of cutting through the impact.
+    const wide=ease(seg(s,2.70,3.70));
+    const dist=lerp(d,topDistance()*1.04,wide);
+    const angle=lerp(pitch,.07,wide);
+    const radius=lerp(heroR,BR,ease(seg(s,2.95,3.85)));
     heroMesh.scale.setScalar(radius/heroR);
+    const settle=ease(seg(s,2.14,3.24));
+    heroMesh.position.x=lerp(0,tray[0].home.x,settle);
+    heroMesh.position.z=lerp(0,tray[0].home.z,settle);
     heroMesh.position.y=radius+bounceY(Math.max(0,drop))*(1.43-radius);
-    tableCam.at.copy(heroMesh.position).lerp(tabletop,wide);
+    const focus=ease(seg(s,1.05,1.75));
+    tableCam.at.copy(heroMesh.position).lerp(tabletop,focus);
     tableCam.pos.set(0,Math.sin(angle)*dist,Math.cos(angle)*dist).add(tableCam.at);
     heroShader.uniforms.uMix.value = ease(seg(s,.92,1.38));
-    const vis=ease(seg(s,1.06,1.61));
+    const vis=ease(seg(s,.98,1.52));
     plate.material.opacity=rimGold.material.opacity=vis;
     mark.material.opacity=vis*.64;
-    tray.forEach(x=>x.mesh.material.opacity=vis);
+    tray.forEach((x,i)=>{
+      const first=i===0?ease(seg(s,2.42,3.06)):1;
+      if(i===0)x.mesh.visible=first>.001;
+      x.mesh.material.opacity=vis*first;
+    });
     const sk=ease(seg(s,1.50,2.07));
     heroShader.uniforms.uFade.value=0; heroSkin.material.opacity=sk;
     const h=heroMesh.position.y-radius;
-    shadowBlob.position.set(0,.006,.15);
+    shadowBlob.position.set(heroMesh.position.x,.006,heroMesh.position.z);
     shadowBlob.scale.setScalar(.52+h*.5);
     shadowBlob.material.opacity=clamp(.43-h*.4,0,.43)*vis;
-    if(drop>.56){
-      for(const x of tray.slice(1)){
-        const dv=x.home.clone().sub(tray[0].home),r=dv.length();
-        if(r<1) x.mesh.position.copy(x.home).addScaledVector(dv,.14*(1-r)*Math.sin(seg(drop,.56,1.06)*Math.PI));
-      }
-    }
-    if(drop>1.10) landNow();
+    if(drop>1.45) landNow();
   }
   // contact at 0.56 s, light bounces settling by ~1.15 s (the reference: 13.07 drop, 13.63 contact, 14.04 / 14.21 bounces)
   function bounceY(t) {
@@ -321,14 +328,14 @@ export function openGem() {
     if (phase !== 'plate') return; phase = 'string'; t0 = performance.now(); bot.innerHTML = '';
     const ids = recipe(), lay = ringLayout(ids.map(() => BR));
     ringPos = ids.map((_, i) => new THREE.Vector3(Math.cos(lay.ang[i]) * lay.R, BR, Math.sin(lay.ang[i]) * lay.R));
-    tray[0].mesh.position.copy(heroMesh.position); tray[0].mesh.visible = true; heroMesh.visible = false; shadowBlob.visible = false;
+    tray[0].mesh.position.copy(tray[0].home); tray[0].mesh.visible = true; heroMesh.visible = false; shadowBlob.visible = false;
     tray[0].mesh.material.opacity = 1; tray[0].mesh.material.transparent = false; tray[0].mesh.scale.setScalar(1);
     tray.forEach(x => x.from = x.mesh.position.clone());
     if (low) { tray.forEach((x, i) => { x.mesh.position.copy(ringPos[i]); x.mesh.scale.setScalar(1); }); tableCam.pos.copy(topPos()); tableCam.at.set(0, 0, 0); return finishString(); }
   }
   function tickString(t) {
     const s = (t - t0) / 1000, kc = ease(seg(s, 0, 1.0));
-    tableCam.pos.lerpVectors(ovPos(), topPos(), kc); tableCam.at.copy(tabletop).multiplyScalar(1-kc);
+    tableCam.pos.lerpVectors(platePos(), topPos(), kc); tableCam.at.copy(tabletop).multiplyScalar(1-kc);
     let doneAll = true;
     tray.forEach((x, i) => {
       // the beads furthest out move first, so the ring closes without collisions
@@ -398,7 +405,9 @@ export function openGem() {
       tickCollect(t); if(mode==='night')return;
     } else if(phase==='string') tickString(t);
     if (!low && (phase === 'strung' || phase === 'import')) tickSparks(t);
-    const cameraBlend=phase==='collect' ? Math.min(1,dt*7) : (low ? 1 : Math.min(1,dt*12));
+    // The cave camera sits far behind the worktable. Blend quickly at the
+    // hand-off so the plate is already readable while the crystal dissolves.
+    const cameraBlend=phase==='collect' ? (mode==='table' ? 1 : Math.min(1,dt*28)) : (low ? 1 : Math.min(1,dt*12));
     cam.position.lerp(tableCam.pos,cameraBlend); cam.lookAt(tableCam.at);
     renderStudio(t);
   }
