@@ -14,11 +14,15 @@ const V = 'v4';
 
 // order = swipe order. film: index of the rendered film.
 const GEMS = [
-  { id: 'amethyst', hero: 3, film: 3, ink: '#2e1747' },
-  { id: 'aquamarine', hero: 0, film: 0, ink: '#103554' },
-  { id: 'rose', hero: 1, film: 1, ink: '#50203f' },
-  { id: 'golden-rutile', hero: 2, film: 2, ink: '#462311' }
+  { id: 'amethyst', hero: 3, film: 3, ink: '#2e1747', main: 'amu10', deep: 'amu10', light: 'lv10' },
+  { id: 'aquamarine', hero: 0, film: 0, ink: '#103554', main: 'lx08', deep: 'lx08', light: 'lx09' },
+  { id: 'rose', hero: 1, film: 1, ink: '#50203f', main: 'pq10', deep: 'pq10', light: 'lx01' },
+  { id: 'golden-rutile', hero: 2, film: 2, ink: '#462311', main: 'gr10', deep: 'lx11', light: 'gr10' }
 ];
+// The bracelet each film strings (studio/plate.h kinds, in ring order): the collected main stone,
+// then deep (0), light (1) and clear quartz (2) beads, all 10 mm shop beads.
+const RING = [2, 1, 1, 0, 2, 0, 1, 1, 2, 0, 2, 1, 1, 0, 2, 0, 1, 1, 2];
+const recipe = g => [g.main, ...RING.map(k => k === 0 ? g.deep : k === 1 ? g.light : 'wq10')];
 const NAMES = {
   en: ['Amethyst', 'Aquamarine', 'Rose Quartz', 'Golden Rutilated Quartz', 'Swipe to choose a crystal'],
   de: ['Amethyst', 'Aquamarin', 'Rosenquarz', 'Goldener Rutilquarz', 'Wische, um einen Kristall zu wählen'],
@@ -290,7 +294,11 @@ export function openCrystalEntry(opts = {}) {
     else if (a === 'next') show(idx + 1);
     else if (a === 'enter') enter();
     else if (a === 'skip' || a === 'home') { S.closeQuiet(); location.hash = 'home'; scrollTo(0, 0); }
-    else if (a === 'diy') { S.closeQuiet(); location.hash = 'diy'; }
+    else if (a === 'diy') {
+      // after a film, the design page opens with that film's bracelet (sized to the wrist if one is set)
+      if (playing && om.importBeads) { const ids = recipe(GEMS[idx]); om.importBeads(om.fitWrist ? om.fitWrist(ids, ids.length) : ids, 'new'); }
+      S.closeQuiet(); location.hash = 'diy';
+    }
     else go(a);
   });
   let sx = 0, sy = 0, st = 0;
