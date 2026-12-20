@@ -274,7 +274,9 @@ export function openGem() {
     // Render the same viewpoint as the preceding full screen frame. Once it
     // has dissolved into the mineral skin the cave passes can stop entirely.
     if(s<2.22) night.draw(1,t,{empty:true,to:rt});
-    const k=seg(s,.92,2.14), drop=s-2.14;
+    // Ease the pull-back into the plate so the camera and hero bead enter the
+    // studio view with zero velocity at both ends of the move.
+    const k=ease(seg(s,.92,2.14)), drop=s-2.14;
     const d=.375 + 2.67*k*Math.max(.78,.56/cam.aspect);
     // Keep the sphere over the entire frame on wide displays at the cut.
     const pitch=.21+.28*k;
@@ -307,9 +309,10 @@ export function openGem() {
   }
   // contact at 0.56 s, light bounces settling by ~1.15 s (the reference: 13.07 drop, 13.63 contact, 14.04 / 14.21 bounces)
   function bounceY(t) {
-    if (t < .56) { const k = t / .56; return 1 - k * k; }
-    if (t < .86) { const k = (t - .56) / .3; return .06 * 4 * k * (1 - k); }
-    if (t < 1.06) { const k = (t - .86) / .2; return .018 * 4 * k * (1 - k); }
+    const smooth=x=>x*x*(3-2*x);
+    if (t < .56) { const k = smooth(t / .56); return 1 - k; }
+    if (t < .86) { const k = smooth((t - .56) / .3); return .06 * 4 * k * (1 - k); }
+    if (t < 1.06) { const k = smooth((t - .86) / .2); return .018 * 4 * k * (1 - k); }
     return 0;
   }
 
@@ -395,7 +398,8 @@ export function openGem() {
       tickCollect(t); if(mode==='night')return;
     } else if(phase==='string') tickString(t);
     if (!low && (phase === 'strung' || phase === 'import')) tickSparks(t);
-    cam.position.lerp(tableCam.pos, phase === 'collect' || low ? 1 : Math.min(1, dt * 12)); cam.lookAt(tableCam.at);
+    const cameraBlend=phase==='collect' ? Math.min(1,dt*7) : (low ? 1 : Math.min(1,dt*12));
+    cam.position.lerp(tableCam.pos,cameraBlend); cam.lookAt(tableCam.at);
     renderStudio(t);
   }
   loop();
