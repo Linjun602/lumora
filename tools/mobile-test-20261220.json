@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T18:00:15.905Z",
+  "date": "2026-12-20T18:25:11.231Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
@@ -22,9 +22,9 @@
   "results": [
     {
       "name": "gem-entry",
-      "frames": 1397,
-      "durationMs": 8179,
-      "fps": 170.7,
+      "frames": 1378,
+      "durationMs": 8202,
+      "fps": 167.9,
       "drawWidth": [
         468
       ],
@@ -34,9 +34,9 @@
     },
     {
       "name": "gem-collect",
-      "frames": 462,
-      "durationMs": 3060,
-      "fps": 150.6,
+      "frames": 451,
+      "durationMs": 3050,
+      "fps": 147.6,
       "drawWidth": [
         468
       ],
@@ -47,8 +47,8 @@
     {
       "name": "universe-crack",
       "frames": 995,
-      "durationMs": 5687,
-      "fps": 174.8,
+      "durationMs": 5691,
+      "fps": 174.7,
       "drawWidth": [
         468
       ],
@@ -57,5 +57,38 @@
       "over100": 1
     }
   ],
-  "errors": []
+  "errors": [],
+  "landing": {
+    "referenceCollectToStringMs": 2650,
+    "measuredCollectToStringMs": 2680,
+    "whiteFlash": "0.1-0.3s",
+    "plateEdge": "~1.0s",
+    "radialZoom": "~0.96-2.34s",
+    "firstContact": "~2.12s",
+    "rebound": "first ~2.29s, second ~2.57s, settle ~2.68s",
+    "blackFrames": 0
+  },
+  "interaction": {
+    "local": {
+      "open": 1,
+      "enter": "ok",
+      "plate": 1,
+      "stringClicked": true,
+      "import": 1,
+      "pageErrors": 0,
+      "externalRequestFailed": 1
+    },
+    "online": {
+      "url": "https://omgemshop.com/",
+      "status": 200,
+      "gemOpen": 1,
+      "enter": "ok",
+      "plateScatter": "ok",
+      "stringClicked": "ok",
+      "motionImportEarly": 0,
+      "finalRing": "ok",
+      "pageErrors": 0,
+      "requestFailed": 0
+    }
+  }
 }

@@ -126,13 +126,13 @@ export function openGem() {
     // Keep the cave legible, then snap the view away in a short half-second
     // burst. The radial pass only lives during that snap and fades before
     // the bead reaches the porcelain so the contact stays crisp.
-    const snap=ease(seg(s,1.22,1.46))*(1-ease(seg(s,1.46,2.40)));
+    const snap=ease(seg(s,.96,1.28))*(1-ease(seg(s,1.28,2.34)));
     // Keep the porcelain out of focus through the snap and the first landing.
     // The reference holds the soft radial wash until the camera is overhead.
     const focusBlur=3.0*(1-ease(seg(t-t0,920,2160)));
     const landingBlur=.82*(1-ease(seg(s,1.12,2.72)));
     const blur=phase==='collect'?Math.max(focusBlur,landingBlur):0;
-    const radial=phase==='collect'?.12*snap:0;
+    const radial=phase==='collect'?.13*snap:0;
     if(blur<.05 && radial<.001){renderer.render(table,cam);return;}
     background.setSize(rt.width,rt.height);
     heroMesh.visible=false;
@@ -325,7 +325,7 @@ export function openGem() {
     // studio view with zero velocity at both ends of the move.
     // The rendered cut reaches the porcelain quickly. The bead starts its
     // physical fall as soon as the plate becomes readable.
-    const k=ease(seg(s,.92,1.55)), drop=s-1.05;
+    const k=ease(seg(s,.92,1.55)), drop=s-1.56;
     // Hold the hero close enough to read its contact and rebound. The old
     // pull-back made it a thumbnail before it reached the porcelain.
     const d=.85 + .70*k*Math.max(.78,.56/cam.aspect);
@@ -336,14 +336,18 @@ export function openGem() {
     // Crash zoom. Pull past the final overhead distance first, then settle
     // back onto the plate so the move has a photographic snap instead of a
     // slow dolly.
-    const wide=ease(seg(s,1.28,2.45));
+    // The reference pulls hard as soon as the plate appears, then lets the
+    // last half of the move coast instead of accelerating into the overhead.
+    const wideBase=ease(seg(s,1.08,2.45));
+    const wide=Math.pow(wideBase,.9);
     const settleCam=ease(seg(s,2.45,2.68));
-    const pulled=lerp(d,topDistance()*1.16,wide);
+    const pulled=lerp(d,topDistance()*1.04,wide);
     const dist=lerp(pulled,topDistance()*1.04,settleCam);
     // The reference reveals the whole plate during the pull-back. In this
     // coordinate system a near-zero angle is a side view, so the snap rises
     // toward an overhead camera instead of flattening the porcelain edge-on.
-    const angle=lerp(lerp(pitch,1.18,wide),1.48,settleCam);
+    const angleWide=ease(seg(s,1.42,2.58));
+    const angle=lerp(lerp(pitch,.72,angleWide),1.48,settleCam);
     // Keep the hero bead large through the crash-zoom and first contact,
     // then shrink into the exact tray bead during the settle.
     // Keep the hero large through both contacts. It becomes the tray-sized
@@ -354,7 +358,7 @@ export function openGem() {
     heroMesh.position.x=lerp(0,tray[0].home.x,settle);
     heroMesh.position.z=lerp(0,tray[0].home.z,settle);
     heroMesh.position.y=radius+bounceY(Math.max(0,drop))*(1.43-radius);
-    const focus=ease(seg(s,1.05,1.75));
+    const focus=ease(seg(s,1.30,2.18));
     tableCam.at.copy(heroMesh.position).lerp(tabletop,focus);
     tableCam.pos.set(0,Math.sin(angle)*dist,Math.cos(angle)*dist).add(tableCam.at);
     heroShader.uniforms.uMix.value = ease(seg(s,.92,1.38));
@@ -374,9 +378,9 @@ export function openGem() {
     shadowBlob.scale.setScalar(.52+h*.5);
     shadowBlob.material.opacity=clamp(.43-h*.4,0,.43)*vis;
     // Let the first rebound finish before exposing String it.
-    if(drop>1.55) landNow();
+    if(drop>1.12) landNow();
   }
-  // contact at 0.56 s, light bounces settling by ~1.15 s (the reference: 13.07 drop, 13.63 contact, 14.04 / 14.21 bounces)
+  // contact at 0.56 s, light bounces settling by ~1.15 s (the reference: 13.27 contact, 13.40 / 13.50 rebounds)
   function bounceY(t) {
     // Gravity-like descent followed by two damped parabolic contacts.
     // The first rebound is visibly soft and the second is only a small settle.
