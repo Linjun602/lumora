@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T20:32:56.342Z",
+  "date": "2026-12-20T20:40:22.879Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
@@ -26,33 +26,33 @@
   "results": [
     {
       "name": "gem-entry",
-      "frames": 1412,
-      "durationMs": 8158,
-      "fps": 173,
+      "frames": 1267,
+      "durationMs": 8204,
+      "fps": 154.3,
       "drawWidth": [
         468
       ],
       "p50": 6,
-      "p95": 7,
+      "p95": 10,
       "over100": 0
     },
     {
       "name": "gem-collect",
-      "frames": 444,
-      "durationMs": 3009,
-      "fps": 147.2,
+      "frames": 429,
+      "durationMs": 3017,
+      "fps": 141.9,
       "drawWidth": [
         468
       ],
       "p50": 6,
-      "p95": 7,
+      "p95": 9,
       "over100": 3
     },
     {
       "name": "universe-crack",
       "frames": 996,
-      "durationMs": 5676,
-      "fps": 175.3,
+      "durationMs": 5687,
+      "fps": 175,
       "drawWidth": [
         468
       ],
@@ -88,7 +88,11 @@
       "releaseRebound": true,
       "returnToRest": true,
       "touchAction": "none",
-      "pageErrors": 0
+      "pageErrors": 0,
+      "horizontalDamping": {
+        "mobile": 0.74,
+        "desktop": 0.84
+      }
     },
     "online": {
       "url": "https://omgemshop.com/",
@@ -127,34 +131,35 @@
     "主背景使用 NASA 官方随机星图并做移动端色彩处理，叠加三层近中远视差星尘，Blender Cycles + AgX 纵向星云渲染作为后备。",
     "拖动释放后先产生明显反向位移，再回到释放位置。",
     "当前性能结果来自 Edge 手机设备模拟，未接入实体 iPhone 或 Android。",
-    "本轮采样对应提交 2bd2f15，三层视差星尘与增强反向回弹已纳入。"
+    "本轮采样对应提交 2bd2f15，三层视差星尘与增强反向回弹已纳入。",
+    "左右拖拽增加独立阻尼，移动端横向跟手系数为 0.74，常规屏幕为 0.84。"
   ],
   "performance": [
     {
       "name": "gem-entry",
       "over100": 0,
       "p50": 6,
-      "frames": 1412,
-      "durationMs": 8158,
-      "fps": 173,
-      "p95": 7
+      "frames": 1267,
+      "durationMs": 8204,
+      "fps": 154.3,
+      "p95": 10
     },
     {
       "name": "gem-collect",
       "over100": 3,
       "p50": 6,
-      "frames": 444,
-      "durationMs": 3009,
-      "fps": 147.2,
-      "p95": 7
+      "frames": 429,
+      "durationMs": 3017,
+      "fps": 141.9,
+      "p95": 9
     },
     {
       "name": "universe-crack",
       "over100": 1,
       "p50": 6,
       "frames": 996,
-      "durationMs": 5676,
-      "fps": 175.3,
+      "durationMs": 5687,
+      "fps": 175,
       "p95": 6
     }
   ],

@@ -204,10 +204,13 @@ export function openUniverse(opts = {}) {
     if (ptrs.size === 1) {
       moved += Math.abs(dx) + Math.abs(dy);
       const gain = polarDragGain(dy), dragGain = .68 + .22 * gain;
-      const dxEff = dx * dragGain, dyEff = dy * gain * .78;
+      // Horizontal orbit has its own resistance so a one-way swipe follows the
+      // finger with a weighted lag instead of snapping to the raw dx sample.
+      const horizontalDamp = low ? .74 : .84;
+      const dxEff = dx * dragGain * horizontalDamp, dyEff = dy * gain * .78;
       // The reference has a weighted camera. Filter high-DPI samples and
       // keep some lag between the finger and the orbit before releasing.
-      vth = lerp(vth, -dxEff * .0042, .42);
+      vth = lerp(vth, -dxEff * .0042, low ? .34 : .38);
       vph = lerp(vph, -dyEff * .0032, .42);
       springTh = springPh = springVTh = springVPh = 0;
       th += vth; ph = clamp(ph + vph, PH_MIN, PH_MAX); hint(false);
