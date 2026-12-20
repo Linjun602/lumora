@@ -16,7 +16,7 @@ export function webgl() {
 
 export function loadCss() {
   if (document.getElementById('scnCss')) return;
-  const l = document.createElement('link'); l.id = 'scnCss'; l.rel = 'stylesheet'; l.href = 'scenes.css?v=4'; document.head.appendChild(l);
+  const l = document.createElement('link'); l.id = 'scnCss'; l.rel = 'stylesheet'; l.href = 'scenes.css?v=5'; document.head.appendChild(l);
 }
 
 export function makeRenderer(canvas) {

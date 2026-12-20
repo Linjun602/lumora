@@ -33,7 +33,7 @@ const CSS = `
 .to-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) 14px 12px;background:linear-gradient(#0009,#0000)}
 .to-top b{font-size:15px}
 .to-btn{border:0;border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;font:700 15px/1 inherit;background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
-.to-btn.main{background:#f4d35e;color:#24113f}
+.to-btn.main{background:#c8a25a;color:#0f2b24}
 .to-bot{position:absolute;left:0;right:0;bottom:0;padding:12px 14px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center;background:linear-gradient(#0000,#000a)}
 .to-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
 .to-hint{font-size:14px;text-align:center;max-width:420px;text-shadow:0 1px 3px #000}
