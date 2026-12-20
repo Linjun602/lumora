@@ -51,10 +51,6 @@ export function openGem() {
 
   // table world: lavender cloth, white plate with a gold rim, the preview beads
   const table = new THREE.Scene();
-  // Keep the crash-zoom frame filled while the plate is being pulled into
-  // view. Without an explicit scene background the off-screen blur target
-  // clears to black on mobile WebGL implementations.
-  table.background = new THREE.Color('#d9c8f5');
   table.environment = envFrom(renderer, [[0, '#ffffff'], [.45, '#efe6ff'], [.55, '#d9c8f5'], [1, '#b9a2e6']], [[140, 60, 80, 'rgba(255,255,255,1)']]);
   // The focus pass renders the table into a texture. Keep a soft lavender
   // backdrop in that target so the snap zoom never exposes a black clear.
