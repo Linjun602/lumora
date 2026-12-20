@@ -2,7 +2,8 @@
 // Aquamarine, rose quartz and golden rutilated quartz play the textless films rendered from
 // OMGem-Renderer (tools/omgem-renderer.md). Every word and button on top is real HTML, in the
 // shop's nine languages. The film holds where the customer has to act (collect, string) and ends
-// on the plate with "Start designing" and "Home". Amethyst's world is the renderer's geode cave (studio/cave.h).
+// on the plate with "Start designing" and "Home". Amethyst's world is the canyon from the OMGem-Amethyst source.
+// The top bar has its own language picker; it switches the whole shop and relabels this screen in place.
 import { shell, reduced } from './scene-kit.js';
 import { T } from './scenes-i18n.js';
 
@@ -84,6 +85,10 @@ const CSS = `
 .scn.cx .homel.on{opacity:.9;pointer-events:auto}
 .scn.cx .snd{position:absolute;right:calc(18px + 46px + 10px);top:max(14px,env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:rgba(16,10,41,.25);color:inherit;display:grid;place-items:center;cursor:pointer;pointer-events:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .scn.cx .snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.scn.cx .lng{position:absolute;right:calc(18px + 2*(46px + 10px));top:max(14px,env(safe-area-inset-top));height:46px;display:flex;align-items:center;gap:6px;padding:0 13px;border-radius:23px;border:1px solid currentColor;background:rgba(16,10,41,.25);color:inherit;pointer-events:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 14px/1 "OMG Jost","Jost",Inter,sans-serif;letter-spacing:.06em}
+.scn.cx .lng svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.scn.cx .lng select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px;width:100%}
+.scn.cx .lng:focus-within{box-shadow:0 0 0 2px #ffe471}
 .scn.cx .snd .x{display:none}.scn.cx .snd[aria-pressed=false] .x{display:inline}.scn.cx .snd[aria-pressed=false] .w{display:none}
 .scn.cx .chooser,.scn.cx .filmui{pointer-events:none}
 .scn.cx.wide .stage{aspect-ratio:auto;width:min(100%,calc(100dvh*16/9))}
@@ -131,7 +136,7 @@ export function openCrystalEntry(opts = {}) {
     <video class="film" playsinline muted preload="none"></video>
     <video class="film holdv" playsinline muted loop preload="none"></video>
     <div class="ui chooser">
-      <div class="dots">${GEMS.map((g, i) => `<button data-i="${i}" aria-label="${name(i)}"></button>`).join('')}</div>
+      <div class="dots">${GEMS.map((g, i) => `<button data-g="${i}" aria-label="${name(i)}"></button>`).join('')}</div>
       <button class="arrow p" data-a="prev" aria-label="${tr('prev')}">‹</button><button class="arrow n" data-a="next" aria-label="${tr('next')}">›</button>
       <div class="kick">${tr('inside')}</div><h1 class="ttl"></h1>
       <button class="hint" data-a="enter"><span>${tr(matchMedia('(pointer:coarse)').matches ? 'swipe' : 'scroll')}</span><i></i></button>
@@ -147,8 +152,24 @@ export function openCrystalEntry(opts = {}) {
   </div>`);
   const top = el.querySelector('.top');
   top.insertAdjacentHTML('beforeend', `<button class="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="m17 9 5 6m0-6-5 6"/></svg></button>`);
+  const LANGS = [['en', 'English'], ['de', 'Deutsch'], ['zh', '中文'], ['fr', 'Français'], ['it', 'Italiano'], ['es', 'Español'], ['pl', 'Polski'], ['ru', 'Русский'], ['uk', 'Українська']];
+  top.insertAdjacentHTML('beforeend', `<label class="lng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b></b><select aria-label="Language / Sprache / 语言">${LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>`);
   const $ = s => el.querySelector(s), slides = $('.slides'), vid = $('video.film:not(.holdv)'), holdV = $('video.holdv'), ttl = $('.ttl');
   const ctas = { collect: $('.c1'), string: $('.c2'), diy: $('.c3') }, endl = $('.endl'), homel = $('.homel');
+  const lngSel = $('.lng select'), lngCode = $('.lng b');
+  // Every word on the opening is rewritten in place, so switching language never interrupts the film.
+  function relabel() {
+    const l = lang(); lngSel.value = l; lngCode.textContent = l === 'zh' ? '中文' : l.toUpperCase();
+    el.querySelectorAll('.dots button').forEach((b, i) => b.setAttribute('aria-label', name(i)));
+    $('.arrow.p').setAttribute('aria-label', tr('prev')); $('.arrow.n').setAttribute('aria-label', tr('next'));
+    $('.kick').textContent = tr('inside'); $('.hint span').textContent = tr(matchMedia('(pointer:coarse)').matches ? 'swipe' : 'scroll');
+    $('.foot span').textContent = name(4); $('.foot button').textContent = tr('skip');
+    ctas.collect.innerHTML = `${tr('collect')} ${PLUS}`; ctas.string.innerHTML = `${tr('stringIt')} ${ARROW}`;
+    endl.textContent = om.t('heroH'); ctas.diy.innerHTML = `${om.esc(om.t('ctaDiy'))} ${ARROW}`; homel.textContent = om.t('nav_home');
+    ttl.textContent = name(idx); if (typeof fitTitle === 'function') fitTitle();
+  }
+  lngSel.addEventListener('change', () => { if (om.switchLang) om.switchLang(lngSel.value); relabel(); });
+  relabel();
 
   // one looping hero video per slide, created on demand and kept only for the visible one
   const heroes = new Map();
@@ -264,7 +285,7 @@ export function openCrystalEntry(opts = {}) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('snd')) { muted = !muted; b.setAttribute('aria-pressed', String(!muted)); vid.muted = muted; if (!muted && playing && vid.paused && hold > vid.currentTime + .05) vid.play().catch(() => { }); return; }
     const a = b.dataset.a;
-    if (b.dataset.i) show(+b.dataset.i);
+    if (b.dataset.g) show(+b.dataset.g);
     else if (a === 'prev') show(idx - 1);
     else if (a === 'next') show(idx + 1);
     else if (a === 'enter') enter();
