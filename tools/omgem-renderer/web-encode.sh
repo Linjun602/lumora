@@ -19,3 +19,17 @@ for id in 0 1 2 3; do
   ffmpeg -y -v error -i "$D/hero-$id-1080.mp4" -frames:v 1 -vf "scale=540:-2:flags=lanczos" -c:v libwebp -quality 74 "$D/hero-$id.webp"
 done
 ls -l "$D"
+# landscape (desktop): 1080p and 720p, same loop treatment
+for id in 0 1 2; do
+  for r in 1080 720; do
+    crf=$([ $id = 2 ] && echo 28 || echo 24)
+    ffmpeg -y -v error -i out/wfilm-$id.mp4 -vf "scale=-2:$r:flags=lanczos" $X -crf $crf -g 15 -c:a aac -b:a 96k -ac 2 "$D/wfilm-$id-$r.mp4"
+  done
+done
+for id in 0 1 2 3; do
+  for r in 1080 720; do
+    ffmpeg -y -v error -i out/whero-$id.mp4 -filter_complex "[0]split[x][y];[x]trim=start_frame=30,setpts=PTS-STARTPTS[a];[y]trim=end_frame=30,setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=1:offset=5.9,scale=-2:$r:flags=lanczos" $X -crf 24 -g 30 -an "$D/whero-$id-$r.mp4"
+  done
+  ffmpeg -y -v error -i "$D/whero-$id-1080.mp4" -frames:v 1 -vf "scale=960:-2:flags=lanczos" -c:v libwebp -quality 74 "$D/whero-$id.webp"
+done
+ls -l "$D"/w*

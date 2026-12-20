@@ -2,18 +2,18 @@
 // Aquamarine, rose quartz and golden rutilated quartz play the textless films rendered from
 // OMGem-Renderer (tools/omgem-renderer.md). Every word and button on top is real HTML, in the
 // shop's nine languages. The film holds where the customer has to act (collect, string) and ends
-// on the plate with "Start designing" and "Home". Amethyst enters the live 3D scene (gem.js).
+// on the plate with "Start designing" and "Home". Amethyst's film (supplied, portrait only) has its words and buttons drawn in; the page lays invisible buttons over them.
 import { shell, reduced } from './scene-kit.js';
 import { T } from './scenes-i18n.js';
 
 const O = () => window.OMG;
 const lang = () => (O() && O().lang) || 'en';
 const tr = (k, o) => T(lang(), k, o);
-const V = 'v1';
+const V = 'v2';
 
-// order = swipe order. film: index of the rendered film, null = live scene.
+// order = swipe order. film: index of the rendered film, baked: text and buttons are in the picture, portrait only.
 const GEMS = [
-  { id: 'amethyst', hero: 3, film: null, ink: '#2e1747' },
+  { id: 'amethyst', hero: 3, film: 3, baked: true, ink: '#2e1747' },
   { id: 'aquamarine', hero: 0, film: 0, ink: '#103554' },
   { id: 'rose', hero: 1, film: 1, ink: '#50203f' },
   { id: 'golden-rutile', hero: 2, film: 2, ink: '#462311' }
@@ -66,7 +66,7 @@ const CSS = `
 .scn.cx .dots button{width:8px;height:8px;padding:0;border:0;border-radius:9px;background:#fff6;cursor:pointer;transition:width .3s,background .3s}
 .scn.cx .dots button[aria-current=true]{width:24px;background:#ffe471}
 .scn.cx .arrow{top:44cqh;width:46px;height:46px;border-radius:50%;border:1px solid #fff8;background:#0003;color:#fff;font-size:26px;line-height:1;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);left:auto;right:auto}
-.scn.cx .arrow.p{left:3cqw}.cx .arrow.n{right:3cqw}
+.scn.cx .arrow.p{left:3cqw}.scn.cx .arrow.n{right:3cqw}
 .scn.cx .arrow[hidden]{display:none}
 .scn.cx .foot{bottom:max(1.6cqh,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;align-items:center;font:400 3.3cqw/1 "OMG Jost",Inter,sans-serif;color:#fffc}
 .scn.cx .foot button{background:none;border:0;color:inherit;font:inherit;padding:10px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -76,15 +76,23 @@ const CSS = `
 .scn.cx .cta:not(.on){--dy:2cqw}
 .scn.cx .cta svg{width:3.6cqw;height:3.6cqw;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .scn.cx .cta:active{transform:translate(-50%,-50%) scale(.93)}
-.scn.cx .c1{top:85.1cqh}.cx .c2{top:85.2cqh}.cx .c3{top:84.3cqh}
+.scn.cx .c1{top:85.1cqh}.scn.cx .c2{top:85.2cqh}.scn.cx .c3{top:84.3cqh}
 .scn.cx .endl{top:13.4cqh;font:italic 400 8.9cqw/1.05 "OMG Cormorant","Cormorant Garamond","Noto Serif SC",Georgia,serif;color:var(--ink);opacity:0;transform:translateY(2cqw);transition:opacity .6s,transform .6s;padding:0 5cqw}
 .scn.cx .endl.on{opacity:1;transform:none}
 .scn.cx .homel{top:91.5cqh;margin:auto;width:max-content;background:none;border:0;color:var(--ink);font:400 3.4cqw/1 "OMG Jost",Inter,sans-serif;letter-spacing:.06em;padding:10px 14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;opacity:0;pointer-events:none;transition:opacity .6s}
 .scn.cx .homel.on{opacity:.9;pointer-events:auto}
 .scn.cx .snd{position:absolute;right:calc(18px + 46px + 10px);top:max(14px,env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:rgba(16,10,41,.25);color:inherit;display:grid;place-items:center;cursor:pointer;pointer-events:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .scn.cx .snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.scn.cx .snd .x{display:none}.cx .snd[aria-pressed=false] .x{display:inline}.cx .snd[aria-pressed=false] .w{display:none}
+.scn.cx .snd .x{display:none}.scn.cx .snd[aria-pressed=false] .x{display:inline}.scn.cx .snd[aria-pressed=false] .w{display:none}
 .scn.cx .chooser,.scn.cx .filmui{pointer-events:none}
+.scn.cx.wide .stage{aspect-ratio:auto;width:min(100%,calc(100dvh*16/9))}
+.scn.cx.wide .ui{width:min(100%,calc(100dvh*9/16))}
+.scn.cx.wide .arrow.p{left:-8cqw}.scn.cx.wide .arrow.n{right:-8cqw}
+.scn.cx.wide.baked.playing .stage{aspect-ratio:9/16;width:auto}
+.scn.cx.baked .filmui>*{opacity:0!important;transition:none}
+.scn.cx.baked.playing .top .brand{opacity:0}
+.scn.cx.baked .filmui>.homel{top:96.6cqh;padding:4px 14px}.scn.cx.baked .filmui>.homel.on{opacity:.9!important}
+@media (max-aspect-ratio:9/16){.scn.cx.baked.playing .stage{height:auto;width:100%;top:50%;bottom:auto;transform:translate(-50%,-50%)}}
 .scn.cx .filmui{opacity:0;transition:opacity .4s}
 .scn.cx.playing .filmui{opacity:1}
 @media (min-aspect-ratio:9/16){.scn.cx .arrow{display:block}}
@@ -100,14 +108,20 @@ function css() {
   if (document.getElementById('cxCss')) return;
   const s = document.createElement('style'); s.id = 'cxCss'; s.textContent = CSS; document.head.appendChild(s);
 }
-// 720p on phones and small screens, 1080p where the stage is drawn large
-function res() {
-  const c = navigator.connection || {};
+// Landscape screens get the 16:9 render (same scene, world extended to the sides), portrait the 9:16 one.
+const isWide = () => innerWidth > innerHeight * 1.05;
+// 720p on phones, small windows and data saver, 1080p where the picture is drawn large
+function res(wide) {
+  const c = navigator.connection || {}, d = Math.min(devicePixelRatio || 1, 2);
   if (c.saveData || /2g/.test(c.effectiveType || '')) return 720;
-  const w = Math.min(innerWidth, innerHeight * 9 / 16) * Math.min(devicePixelRatio || 1, 2);
-  return matchMedia('(pointer:coarse)').matches || w < 820 ? 720 : 1080;
+  if (wide) return innerHeight * d < 760 ? 720 : 1080;
+  return matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight * 9 / 16) * d < 820 ? 720 : 1080;
 }
-const src = (kind, n) => `entry/${kind}-${n}-${res()}.mp4?${V}`;
+let wide = false;
+const src = (kind, n) => `entry/${wide ? 'w' : ''}${kind}-${n}-${res(wide)}.mp4?${V}`;
+const poster = n => `entry/${wide ? 'w' : ''}hero-${n}.webp?${V}`;
+// a film with its UI baked in exists only in portrait
+const filmSrc = g => g.baked ? `entry/film-${g.film}-${res(false)}.mp4?${V}` : src('film', g.film);
 
 export function openCrystalEntry(opts = {}) {
   css();
@@ -118,7 +132,7 @@ export function openCrystalEntry(opts = {}) {
   let idx = Math.max(0, GEMS.findIndex(g => g.id === opts.crystal)), alive = true, playing = false, hold = 0, film = null, raf = 0, muted = true;
 
   el.insertAdjacentHTML('beforeend', `<div class="stage">
-    <div class="slides">${GEMS.map(g => `<div class="slide"><img class="post" alt="" src="entry/hero-${g.hero}.webp?${V}"></div>`).join('')}</div>
+    <div class="slides">${GEMS.map(g => `<div class="slide"><img class="post" alt=""></div>`).join('')}</div>
     <video class="film" playsinline muted preload="none"></video>
     <div class="ui chooser">
       <div class="dots">${GEMS.map((g, i) => `<button data-i="${i}" aria-label="${name(i)}"></button>`).join('')}</div>
@@ -154,6 +168,16 @@ export function openCrystalEntry(opts = {}) {
     }
     return v;
   }
+  // orientation: posters, hero loops and the film follow it (a film already playing keeps its shape)
+  function setMode(first) {
+    const w2 = isWide(); if (!first && (w2 === wide || playing)) return;
+    wide = w2; el.classList.toggle('wide', wide);
+    bg.width = wide ? 64 : 36; bg.height = wide ? 36 : 64;
+    slides.querySelectorAll('img.post').forEach((im, k) => { im.src = poster(GEMS[k].hero); });
+    heroes.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }); heroes.clear();
+    if (!first) show(idx, true);
+  }
+  addEventListener('resize', () => alive && setMode());
   // one line, as large as the frame allows (15cqw like the film, smaller for long names)
   function fitTitle() {
     ttl.style.removeProperty("--ts");
@@ -176,20 +200,16 @@ export function openCrystalEntry(opts = {}) {
     const v = heroVideo(idx);
     if (!low) v.play().catch(() => { });
     // warm the film of this crystal so entering starts without a wait
-    if (g.film != null && !low) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'video'; l.href = src('film', g.film); document.head.appendChild(l); setTimeout(() => l.remove(), 4000); }
+    if (g.film != null && !low) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'video'; l.href = filmSrc(g); document.head.appendChild(l); setTimeout(() => l.remove(), 4000); }
   }
 
   /* ---------- the film ---------- */
   function enter() {
     if (playing) return;
     const g = GEMS[idx];
-    if (g.film == null) { // amethyst: the live 3D scene, already entering
-      S.closeQuiet();
-      import('./gem.js?v=7').then(m => m.openGem({ crystal: 'amethyst', auto: true })).catch(() => { location.hash = 'diy'; });
-      return;
-    }
     playing = true; hold = HOLD_COLLECT;
-    vid.preload = 'auto'; vid.muted = muted; vid.src = src('film', g.film);
+    el.classList.toggle('baked', !!g.baked);
+    vid.preload = 'auto'; vid.muted = muted; vid.src = filmSrc(g);
     const play = () => vid.play().catch(() => { vid.muted = true; vid.play().catch(() => { }); });
     vid.addEventListener('loadedmetadata', () => { vid.addEventListener('seeked', play, { once: true }); try { vid.currentTime = ENTER_AT; } catch (e) { play(); } }, { once: true });
     vid.addEventListener('playing', () => { el.classList.add('playing'); heroes.forEach(v => v.pause()); }, { once: true });
@@ -205,7 +225,7 @@ export function openCrystalEntry(opts = {}) {
     if (now - (tick.l || 0) > 120) {
       tick.l = now;
       const v = playing ? vid : heroes.get(idx);
-      if (v && v.readyState >= 2) try { bgx.drawImage(v, 0, 0, 36, 64); } catch (e) { }
+      if (v && v.readyState >= 2) try { bgx.drawImage(v, 0, 0, bg.width, bg.height); } catch (e) { }
     }
     if (!playing) return;
     const t = vid.currentTime;
@@ -260,6 +280,7 @@ export function openCrystalEntry(opts = {}) {
     alive = false; cancelAnimationFrame(raf); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
     [vid, ...heroes.values()].forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
   }
+  setMode(true);
   show(idx, true);
   tick();
   return S;

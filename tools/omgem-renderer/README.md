@@ -32,3 +32,18 @@ After new renders bump `V` in crystal-entry.js so browsers fetch the new files.
 - end line from 16.37 s, buttons Start designing and Home after it, the film ends on the plate at 19 s
 
 Fonts in entry/fonts are Cormorant Garamond, Jost and Manrope from the renderer, SIL Open Font License (OFL-*.txt).
+
+## Landscape (desktop) renders
+
+The scenes take an image width `IW` larger than the composition width `w` (env var `IW`):
+the middle `w` columns are the portrait shot, the sides extend the same world
+(`Scene::iw`, `ox=(iw-w)/2`, `sx(i)`; `Lens::ox` shifts projections). `IW=w` gives the
+portrait output unchanged (PSNR ~70 dB vs before, float rounding only).
+`web-render.sh wfilm N` / `whero N` render 1920x1080 masters (w=608); `web-encode.sh`
+writes `entry/wfilm-*`, `entry/whero-*`. The page picks them when the window is wider than tall.
+
+## Amethyst film
+
+`entry/film-3-*.mp4` is a supplied 810x1440 film (amethyst cave) with its text and buttons
+drawn into the picture and the same timeline as the other three. The page hides its own
+labels on it and lays invisible buttons over the drawn ones; it plays portrait on every screen.

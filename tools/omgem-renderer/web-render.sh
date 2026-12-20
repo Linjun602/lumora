@@ -33,3 +33,18 @@ hero)
     -c:v libx264 -preset slow -crf 14 -g 30 -color_primaries bt709 -colorspace bt709 -color_trc bt709 -an out/hero-$id.mp4
   ;;
 esac
+# landscape still: wframe ID T  -> out/wide-ID-T.png (1920 wide, portrait composition in the middle)
+if [[ "$cmd" == wframe ]]; then
+  id=$2; f=$(python3 -c "print(round($3*30))")
+  IW=1920 NOUI=1 build/render "$id" 608 "$f" "$((f+1))" | ffmpeg -y -v error -f rawvideo -pix_fmt bgra -s 1920x1081 -i - -frames:v 1 "out/wide-$id-$3.png"
+fi
+# landscape masters: wfilm ID / whero ID -> out/wfilm-ID.mp4, out/whero-ID.mp4 (1920x1080)
+if [[ "$cmd" == wfilm || "$cmd" == whero ]]; then
+  id=$2; V='scale=1920:1080:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p'
+  E='-c:v libx264 -preset slow -crf 14 -g 30 -color_primaries bt709 -colorspace bt709 -color_trc bt709'
+  if [[ "$cmd" == wfilm ]]; then
+    IW=1920 NOUI=1 build/render "$id" 608 0 570 2>build/wfilm$id.log | ffmpeg -y -v error -f rawvideo -framerate 30 -pixel_format bgra -s 1920x1081 -i - -i build/sound$id.wav -map 0:v:0 -map 1:a:0 -vf "$V" $E -c:a aac -b:a 192k -ar 48000 -t 19 out/wfilm-$id.mp4
+  else
+    IW=1920 NOUI=1 build/render "$id" 608 -173 65 2>build/whero$id.log | ffmpeg -y -v error -f rawvideo -framerate 30 -pixel_format bgra -s 1920x1081 -i - -vf "$V" $E -an out/whero-$id.mp4
+  fi
+fi
