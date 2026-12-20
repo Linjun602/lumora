@@ -1,83 +1,61 @@
 {
-  "date": "2026-12-20T18:43:00+01:00",
+  "date": "2026-12-20T18:00:15.905Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
     "deviceScaleFactor": 3,
-    "touch": true,
     "cpuThrottle": 4,
     "latencyMs": 80,
     "downlinkMbps": 2,
-    "upLinkMbps": 0.75,
+    "upLinkMbps": 0.75
+  },
+  "device": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "devicePixelRatio": 3,
     "canvas": [
       468,
       1012
-    ]
+    ],
+    "renderer": "WebKit WebGL"
   },
-  "performance": [
+  "results": [
     {
       "name": "gem-entry",
-      "over100": 0,
-      "p50": 9,
-      "frames": 937,
-      "durationMs": 8345,
-      "fps": 112.2,
-      "p95": 12
+      "frames": 1397,
+      "durationMs": 8179,
+      "fps": 170.7,
+      "drawWidth": [
+        468
+      ],
+      "p50": 6,
+      "p95": 8,
+      "over100": 0
     },
     {
       "name": "gem-collect",
-      "over100": 3,
+      "frames": 462,
+      "durationMs": 3060,
+      "fps": 150.6,
+      "drawWidth": [
+        468
+      ],
       "p50": 6,
-      "frames": 535,
-      "durationMs": 4083,
-      "fps": 130.8,
-      "p95": 10
+      "p95": 8,
+      "over100": 3
     },
     {
       "name": "universe-crack",
-      "over100": 1,
+      "frames": 995,
+      "durationMs": 5687,
+      "fps": 174.8,
+      "drawWidth": [
+        468
+      ],
       "p50": 6,
-      "frames": 979,
-      "durationMs": 5749,
-      "fps": 170.1,
-      "p95": 8
+      "p95": 6,
+      "over100": 1
     }
   ],
-  "landing": {
-    "referenceCollectToStringMs": 2650,
-    "measuredCollectToStringMs": 2687,
-    "whiteFlash": "0.1-0.3s",
-    "plateEdge": "~1.1s",
-    "radialZoom": "~1.3-2.2s",
-    "rebound": "two damped rebounds",
-    "blackFrames": 0
-  },
-  "interaction": {
-    "local": {
-      "open": 1,
-      "enter": "ok",
-      "plate": 1,
-      "stringClicked": true,
-      "import": 1,
-      "pageErrors": 0,
-      "externalRequestFailed": 1
-    },
-    "online": {
-      "url": "https://omgemshop.com/",
-      "status": 200,
-      "gemOpen": 1,
-      "enter": "ok",
-      "plateScatter": "ok",
-      "stringClicked": "ok",
-      "motionImportEarly": 0,
-      "finalRing": "ok",
-      "pageErrors": 0,
-      "requestFailed": 0
-    }
-  },
-  "notes": [
-    "本地外部失败为 Cloudflare RUM，不是应用请求或页面错误。",
-    "Shader 使用 texture2D 多采样和 LinearFilter。",
-    "未接入实体手机。"
-  ]
+  "errors": []
 }
