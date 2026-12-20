@@ -98,12 +98,15 @@
     "version": "Blender 5.0.1",
     "engine": "Cycles",
     "colorManagement": "AgX Medium High Contrast",
-    "background": "bg/universe-cycles-agx.png",
-    "blend": "tools/blender-universe-cycles-agx.blend"
+    "background": "bg/universe-cycles-agx.webp",
+    "blend": "tools/blender-universe-cycles-agx.blend",
+    "fallback": "bg/universe-cycles-agx.png",
+    "mobileBytes": 15984,
+    "fallbackBytes": 687693
   },
   "notes": [
     "本地外部失败为 Cloudflare RUM，不是应用请求或页面错误。",
-    "水晶宇宙背景由 Cycles + AgX 预渲染为 768x768 PNG，程序化背景作为加载回退。",
+    "水晶宇宙背景由 Cycles + AgX 预渲染为 WebP，PNG 作为兼容回退，实时星球层保持 Three.js 渲染。",
     "当前性能结果来自 Edge 手机设备模拟，未接入实体 iPhone 或 Android。"
   ]
 }

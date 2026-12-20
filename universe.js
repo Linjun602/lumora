@@ -43,7 +43,7 @@ export function openUniverse(opts = {}) {
   const fallbackSky = makeSky(noise);
   scene.background = fallbackSky;
   const skyLoader = new THREE.TextureLoader();
-  skyLoader.load('./bg/universe-cycles-agx.png', tex => {
+  const applySky = tex => {
     if (!alive()) { tex.dispose(); return; }
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.wrapS = THREE.RepeatWrapping;
@@ -53,7 +53,11 @@ export function openUniverse(opts = {}) {
     tex.repeat.set(Math.min(1, cam.aspect), Math.min(1, 1 / cam.aspect));
     scene.background = tex;
     fallbackSky.dispose();
-  }, undefined, () => { /* procedural fallback remains active */ });
+  };
+  // WebP keeps the mobile transfer tiny. PNG remains as a browser fallback.
+  skyLoader.load('./bg/universe-cycles-agx.webp', applySky, undefined, () => {
+    skyLoader.load('./bg/universe-cycles-agx.png', applySky, undefined, () => { /* procedural fallback remains active */ });
+  });
   el.insertAdjacentHTML('beforeend', `<style>
     .scn.uni .top,.scn.uni .uhead,.scn.uni .uctl{transition:opacity .42s}
     .scn.uni.breaking .top:focus-within,.scn.uni.breaking .top:hover{opacity:1!important}

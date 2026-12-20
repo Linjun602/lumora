@@ -34,9 +34,9 @@
 - Blender 5.0.1
 - Cycles 渲染器
 - AgX Medium High Contrast 色彩管理
-- 768 × 768 PNG 预渲染背景
+- 768 × 768 WebP 预渲染背景，约 16 KB，PNG 兼容回退约 688 KB
 - 使用紫蓝晶体、体积雾、湿润反射地面、景深和多色区域光
-- 文件为 `bg/universe-cycles-agx.png`
+- 主文件为 `bg/universe-cycles-agx.webp`，兼容回退为 `bg/universe-cycles-agx.png`
 - Blender 源文件为 `tools/blender-universe-cycles-agx.blend`
 - 页面首次显示时保留程序化背景作为回退，纹理加载完成后自动替换
 - 星球与轨道仍使用实时 Three.js 渲染，保证拖动和点选可以继续响应
@@ -69,3 +69,4 @@
 ## 结论
 
 本轮完成水晶宇宙背景的 Cycles + AgX 重渲染和拖动阻力优化，手机模拟性能保持稳定。测试来自桌面 Edge 的手机设备模拟，包含触控、DPR3、CPU 限速和网络延迟。当前环境没有接入实体 iPhone 或 Android 手机，因此报告不能替代实体设备验收。
+
