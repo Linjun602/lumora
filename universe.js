@@ -2,7 +2,7 @@
 // Tap a planet: it cracks along gold seams, the shards round into the bracelet's beads in their real order.
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
 import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
-import { crystalMaterial, shellParts, mineral, makeSky, haloSprite, orbit } from './planet-optics.js?v=5';
+import { crystalMaterial, shellParts, mineral, makeSky, haloSprite, orbit } from './planet-optics.js?v=6';
 import { T } from './scenes-i18n.js';
 
 const O = () => window.OMG;
@@ -17,6 +17,9 @@ export function openUniverse(opts = {}) {
   let ready = false;
   const S = shell({ cls: 'uni', label: tr('close'), onClose: stop });
   const el = S.el, canvas = el.querySelector('canvas');
+  // Keep the browser from taking over the gesture. The orbit drag needs the
+  // complete pointer stream on touch devices, including a drag against a limit.
+  canvas.style.touchAction = 'none';
   const alive = () => my === token && !S.closed;
   el.insertAdjacentHTML('beforeend', `
     <div class="uhead"><div class="ttl">${tr('universe')}</div>
@@ -33,7 +36,24 @@ export function openUniverse(opts = {}) {
   const cam = new THREE.PerspectiveCamera(55, W() / H(), .1, 600);
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#100a29');
   const R0 = seeded(2026);
-  scene.background=makeSky(noise);
+  // Keep the procedural sky as an immediate fallback, then swap in the
+  // Blender Cycles + AgX cave render once its small mobile texture is ready.
+  // This avoids a blank frame on slow connections while giving the universe
+  // a depth-rich, physically lit backdrop in the normal path.
+  const fallbackSky = makeSky(noise);
+  scene.background = fallbackSky;
+  const skyLoader = new THREE.TextureLoader();
+  skyLoader.load('./bg/universe-cycles-agx.png', tex => {
+    if (!alive()) { tex.dispose(); return; }
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy?.() || 1);
+    tex.center.set(.5, .5);
+    tex.repeat.set(Math.min(1, cam.aspect), Math.min(1, 1 / cam.aspect));
+    scene.background = tex;
+    fallbackSky.dispose();
+  }, undefined, () => { /* procedural fallback remains active */ });
   el.insertAdjacentHTML('beforeend', `<style>
     .scn.uni .top,.scn.uni .uhead,.scn.uni .uctl{transition:opacity .42s}
     .scn.uni.breaking .top:focus-within,.scn.uni.breaking .top:hover{opacity:1!important}
@@ -121,7 +141,9 @@ export function openUniverse(opts = {}) {
   function emptyUI() { focusEl.innerHTML = `<p class="sub" style="color:#fbf6ff">${tr('empty')}</p><div class="row" style="display:flex;gap:10px;justify-content:center"><button class="gh" data-a="clear">${tr('clear')}</button><button class="go" data-a="create">${tr('create')}</button></div>`; }
 
   /* ---------- camera: orbit a target, drag / pinch / wheel, inertia ---------- */
-  const tgt = new THREE.Vector3(), tgtGo = new THREE.Vector3(); let th = .4, ph = 1.25, dist = 34, distGo = 34, vth = 0, vph = 0;
+  const tgt = new THREE.Vector3(), tgtGo = new THREE.Vector3();
+  const PH_MIN = .35, PH_MAX = 2.8;
+  let th = .4, ph = 1.25, dist = 34, distGo = 34, vth = 0, vph = 0;
   function resize() { renderer.setSize(W(), H(), false); cam.aspect = W() / H(); cam.fov = W() < H() ? 62 : 50; cam.updateProjectionMatrix();
     scene.background.repeat.set(Math.min(1,cam.aspect),Math.min(1,1/cam.aspect));
     if (ready&&opened&&['detail','remix'].includes(mode)) fitDetail();
@@ -129,13 +151,46 @@ export function openUniverse(opts = {}) {
   resize(); addEventListener('resize', resize); const ro = new ResizeObserver(() => resize()); ro.observe(el);
   if (location.hostname === 'localhost') window.__uni = { cam, get draft() { return draft; }, get dist() { return dist; }, get focus() { return focus; }, get planets() { return planets; } };
   const ptrs = new Map(); let downAt = null, moved = 0, pinch0 = 0;
-  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 1) { downAt = { x: e.clientX, y: e.clientY, n: 1 }; moved = 0; } else { downAt && (downAt.n = 2); const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); } });
+  // So the polar camera eases into a limit instead of hitting an invisible wall.
+  function polarDragGain(dy) {
+    const dph = -dy * .004;
+    const outward = (ph <= PH_MIN + 1e-5 && dph < 0) || (ph >= PH_MAX - 1e-5 && dph > 0);
+    if (outward) return .18;
+    const edge = Math.min(ph - PH_MIN, PH_MAX - ph);
+    const inward = (ph <= PH_MIN + .18 && dph > 0) || (ph >= PH_MAX - .18 && dph < 0);
+    if (inward) return 1;
+    return edge >= .18 ? 1 : .42 + .58 * clamp(edge / .18);
+  }
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) {
+      // Do not carry the previous release into a new finger drag.
+      vth *= .25; vph *= .25;
+      downAt = { x: e.clientX, y: e.clientY, n: 1 }; moved = 0;
+    } else {
+      downAt && (downAt.n = 2); const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  });
   canvas.addEventListener('pointermove', e => {
     const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (mode === 'remix') moved += Math.abs(dx) + Math.abs(dy);
     if (mode !== 'explore') return;
-    if (ptrs.size === 1) { moved += Math.abs(dx) + Math.abs(dy); vth = -dx * .005; vph = -dy * .004; th += vth; ph = clamp(ph + vph, .35, 2.8); hint(false); }
-    else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) distGo = clamp(distGo * pinch0 / d, 4, 70); pinch0 = d; moved = 99; }
+    if (ptrs.size === 1) {
+      moved += Math.abs(dx) + Math.abs(dy);
+      const gain = polarDragGain(dy), dxEff = dx * (.78 + .22 * gain), dyEff = dy * gain;
+      // Filter high-DPI pointer samples while preserving release velocity.
+      vth = lerp(vth, -dxEff * .005, .55);
+      vph = lerp(vph, -dyEff * .004, .55);
+      th += vth; ph = clamp(ph + vph, PH_MIN, PH_MAX); hint(false);
+    } else if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch0 && d > 0) {
+        const target = clamp(distGo * pinch0 / d, 4, 70);
+        const outward = (distGo <= 4.001 && target < distGo) || (distGo >= 69.999 && target > distGo);
+        distGo = lerp(distGo, target, outward ? .16 : .72);
+      }
+      pinch0 = d; moved = 99;
+    }
   });
   const up = e => {
     const was = ptrs.has(e.pointerId); ptrs.delete(e.pointerId); if (!was || ptrs.size) return;
@@ -633,7 +688,15 @@ export function openUniverse(opts = {}) {
   function loop() {
     if (!alive() || paused) return; raf = requestAnimationFrame(loop);
     const t = performance.now(), dt = Math.min(.05, (t - last) / 1000); last = t;
-    if (mode === 'explore' && !ptrs.size) { th += vth; ph = clamp(ph + vph, .35, 2.8); vth *= .93; vph *= .93; }
+    if (mode === 'explore' && !ptrs.size) {
+      th += vth; ph = clamp(ph + vph, PH_MIN, PH_MAX);
+      // Frame-rate independent friction gives the same resistance on 60 Hz,
+      // 90 Hz and throttled mobile screens.
+      const decay = Math.exp(-dt * (low ? 24 : 8.5));
+      vth *= decay; vph *= decay;
+      if (Math.abs(vth) < .00002) vth = 0;
+      if (Math.abs(vph) < .00002) vph = 0;
+    }
     tgt.lerp(tgtGo, low ? 1 : Math.min(1, dt * 5)); dist = lerp(dist, distGo, low ? 1 : Math.min(1, dt * 4.5));
     cam.position.set(Math.sin(ph) * Math.sin(th), Math.cos(ph), Math.sin(ph) * Math.cos(th)).multiplyScalar(dist).add(tgt); cam.lookAt(tgt);
     if (mode === 'explore') { // a planet between the camera and the focused one steps out of the way

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T19:04:58.882Z",
+  "date": "2026-12-20T19:29:09.896Z",
   "profile": {
     "device": "Chrome mobile emulation",
     "viewport": "390x844 CSS px",
@@ -22,33 +22,33 @@
   "results": [
     {
       "name": "gem-entry",
-      "frames": 1283,
-      "durationMs": 8169,
-      "fps": 156.9,
+      "frames": 1410,
+      "durationMs": 8208,
+      "fps": 171.7,
       "drawWidth": [
         468
       ],
       "p50": 6,
-      "p95": 10,
+      "p95": 7,
       "over100": 0
     },
     {
       "name": "gem-collect",
-      "frames": 434,
-      "durationMs": 3002,
-      "fps": 144.2,
+      "frames": 456,
+      "durationMs": 2993,
+      "fps": 152,
       "drawWidth": [
         468
       ],
       "p50": 6,
-      "p95": 9,
-      "over100": 3
+      "p95": 7,
+      "over100": 2
     },
     {
       "name": "universe-crack",
-      "frames": 991,
-      "durationMs": 5659,
-      "fps": 174.9,
+      "frames": 997,
+      "durationMs": 5663,
+      "fps": 175.9,
       "drawWidth": [
         468
       ],
@@ -60,14 +60,12 @@
   "errors": [],
   "landing": {
     "referenceCollectToStringMs": 2650,
-    "measuredCollectToStringMs": 2800,
-    "whiteFlash": "0.1-1.1s with blur",
+    "measuredCollectToStringMs": 2687,
+    "whiteFlash": "0.1-0.3s",
     "plateEdge": "~1.1s",
-    "radialZoom": "~0.90-2.48s",
-    "firstContact": "~2.24s after slowed drop",
-    "rebound": "first ~2.41s, second ~2.67s, settle ~2.76s",
-    "blackFrames": 0,
-    "slowMotion": "slightly stretched handoff and fall"
+    "radialZoom": "~1.3-2.2s",
+    "rebound": "two damped rebounds",
+    "blackFrames": 0
   },
   "interaction": {
     "local": {
@@ -77,30 +75,35 @@
       "stringClicked": true,
       "import": 1,
       "pageErrors": 0,
-      "externalRequestFailed": 1
+      "externalRequestFailed": "Cloudflare RUM only"
+    },
+    "universe": {
+      "backgroundRequest": 200,
+      "dragChanged": true,
+      "touchAction": "none",
+      "pageErrors": 0
     },
     "online": {
       "url": "https://omgemshop.com/",
       "status": 200,
-      "gemOpen": 1,
-      "enter": "ok",
-      "plateScatter": "ok",
-      "stringClicked": "ok",
-      "motionImportEarly": 0,
-      "finalRing": "ok",
       "pageErrors": 0,
       "requestFailed": 0
     }
   },
   "rotation": {
     "bracelet": "counter-clockwise",
-    "beads": "individual self-rotation",
-    "speed": "0.36 rad/s ring, 0.48-0.70 rad/s bead"
+    "beads": "independent self-rotation"
   },
   "blender": {
-    "version": "5.0.1",
-    "engine": "CYCLES",
-    "colorManagement": "AgX",
-    "artifact": "tools/blender-cycles-drop.blend"
-  }
+    "version": "Blender 5.0.1",
+    "engine": "Cycles",
+    "colorManagement": "AgX Medium High Contrast",
+    "background": "bg/universe-cycles-agx.png",
+    "blend": "tools/blender-universe-cycles-agx.blend"
+  },
+  "notes": [
+    "本地外部失败为 Cloudflare RUM，不是应用请求或页面错误。",
+    "水晶宇宙背景由 Cycles + AgX 预渲染为 768x768 PNG，程序化背景作为加载回退。",
+    "当前性能结果来自 Edge 手机设备模拟，未接入实体 iPhone 或 Android。"
+  ]
 }
