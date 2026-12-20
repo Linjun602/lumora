@@ -132,9 +132,9 @@ export function openGem() {
     // Keep the porcelain out of focus through the snap and the first landing.
     // The reference holds the soft radial wash until the camera is overhead.
     const focusBlur=3.0*(1-ease(seg(t-t0,920,2300)));
-    const landingBlur=.82*(1-ease(seg(s,1.12,2.72)));
+    const landingBlur=.82*(1-ease(seg(s,1.25,2.95)));
     const blur=phase==='collect'?Math.max(focusBlur,landingBlur):0;
-    const radial=phase==='collect'?.115*snap:0;
+    const radial=phase==='collect'?.105*snap:0;
     if(blur<.05 && radial<.001){renderer.render(table,cam);return;}
     background.setSize(rt.width,rt.height);
     heroMesh.visible=false;
@@ -308,15 +308,18 @@ export function openGem() {
 
   function tickCollect(t) {
     const s = (t-t0)*.001;
-    const burst = Math.exp(-34*(s-.39)**2);
-    if(s<.98){
-      night.draw(1,t,{empty:s>.92,burst});
+    const burst = Math.exp(-18*(s-.46)**2);
+    if(s<1.10){
+      const flashBlur=1.8*(1-ease(seg(s,.10,1.10)));
+      canvas.style.filter=`blur(${flashBlur.toFixed(2)}px)`;
+      night.draw(1,t,{empty:s>1.05,burst});
       return;
     }
+    canvas.style.filter='none';
     if(mode!=='table') toTable();
     // Render the same viewpoint as the preceding full screen frame. Once it
     // has dissolved into the mineral skin the cave passes can stop entirely.
-    if(s<1.58) {
+    if(s<1.72) {
       // night.draw renders the cave into the crystal texture and also moves
       // the shared camera. Restore the studio camera state before the blend.
       const holdPos=cam.position.clone(), holdQuat=cam.quaternion.clone();
@@ -327,7 +330,7 @@ export function openGem() {
     // studio view with zero velocity at both ends of the move.
     // The rendered cut reaches the porcelain quickly. The bead starts its
     // physical fall as soon as the plate becomes readable.
-    const k=ease(seg(s,.92,1.55)), drop=s-1.56;
+    const k=ease(seg(s,.98,1.75)), drop=s-1.68;
     // Hold the hero close enough to read its contact and rebound. The old
     // pull-back made it a thumbnail before it reached the porcelain.
     const d=.85 + .70*k*Math.max(.78,.56/cam.aspect);
@@ -360,11 +363,16 @@ export function openGem() {
     heroMesh.position.x=lerp(0,tray[0].home.x,settle);
     heroMesh.position.z=lerp(0,tray[0].home.z,settle);
     heroMesh.position.y=radius+bounceY(Math.max(0,drop))*(1.43-radius);
+    // Let the falling crystal carry a small rolling inertia into the impact.
+    const fall=Math.max(0,drop);
+    heroMesh.rotation.x=fall*1.15;
+    heroMesh.rotation.y=fall*.38;
+    heroMesh.rotation.z=-fall*.72;
     const focus=ease(seg(s,1.30,2.18));
     tableCam.at.copy(heroMesh.position).lerp(tabletop,focus);
     tableCam.pos.set(0,Math.sin(angle)*dist,Math.cos(angle)*dist).add(tableCam.at);
-    heroShader.uniforms.uMix.value = ease(seg(s,.92,1.38));
-    const vis=ease(seg(s,.98,1.52));
+    heroShader.uniforms.uMix.value = ease(seg(s,.92,1.62));
+    const vis=ease(seg(s,.98,1.72));
     plate.material.opacity=rimGold.material.opacity=vis;
     mark.material.opacity=vis*.64;
     tray.forEach((x,i)=>{
@@ -373,7 +381,7 @@ export function openGem() {
       if(i===0 && first>.001)x.mesh.position.copy(heroMesh.position);
       x.mesh.material.opacity=vis*first;
     });
-    const sk=ease(seg(s,.98,1.46));
+    const sk=ease(seg(s,.98,1.70));
     heroShader.uniforms.uFade.value=0; heroSkin.material.opacity=sk;
     const h=heroMesh.position.y-radius;
     shadowBlob.position.set(heroMesh.position.x,.006,heroMesh.position.z);
@@ -489,7 +497,9 @@ export function openGem() {
     else if (!low && phase === 'import') tickSparks(t);
     // The cave camera sits far behind the worktable. Blend quickly at the
     // hand-off so the plate is already readable while the crystal dissolves.
-    const cameraBlend=phase==='collect' ? (mode==='table' ? 1 : Math.min(1,dt*28)) : (low ? 1 : Math.min(1,dt*12));
+    // Keep the collect hand-off smooth even after the table scene is ready.
+    // A one-frame blend here made the bead appear to blink out and drop.
+    const cameraBlend=phase==='collect' ? Math.min(1,dt*22) : (low ? 1 : Math.min(1,dt*12));
     cam.position.lerp(tableCam.pos,cameraBlend); cam.lookAt(tableCam.at);
     renderStudio(t);
   }
