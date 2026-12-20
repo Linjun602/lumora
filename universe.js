@@ -59,11 +59,12 @@ export function openUniverse(opts = {}) {
     scene.background = tex;
     fallbackSky.dispose();
   };
-  // The first frame is extracted from the supplied reference video. Blender
-  // Cycles + AgX renders remain available as the next fallback tiers.
+  // Original Blender Cycles render (tools/render-universe-crystal-sky.py):
+  // nebula + stars only, square so fitSky crops it without distortion.
+  // Never use frames from the brief's reference videos here.
   const skyPaths = cam.aspect > 1.15
-    ? ['./bg/nasa-starmap.jpg', './bg/universe-real-starfield.webp', './bg/universe-reference-frame.webp', './bg/universe-nebula-portrait-cycles-agx.webp', './bg/universe-reference-cycles.png', './bg/universe-cycles-agx.webp', './bg/universe-nebula-cycles-agx.webp', './bg/universe-cycles-agx.png']
-    : ['./bg/universe-real-starfield.webp', './bg/universe-reference-frame.webp', './bg/universe-nebula-portrait-cycles-agx.webp', './bg/universe-reference-cycles.png', './bg/universe-cycles-agx.webp', './bg/universe-nebula-cycles-agx.webp', './bg/universe-cycles-agx.png'];
+    ? ['./bg/universe-crystal-sky.webp', './bg/nasa-starmap.jpg']
+    : ['./bg/universe-crystal-sky.webp', './bg/universe-real-starfield.webp'];
   let skyIndex = 0;
   const loadSky = () => {
     const src = skyPaths[skyIndex++];

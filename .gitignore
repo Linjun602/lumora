@@ -8,3 +8,8 @@ desktop.ini
 后台方案.md
 采购/
 图片/
+
+# reference material from the brief, never pushed
+*.mp4
+tools/reference-video-frame.png
+tools/video-local-4s.png
