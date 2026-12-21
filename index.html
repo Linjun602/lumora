@@ -528,7 +528,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
   <div class="wrap">
     <h2 class="title"><span data-i="inspoT">Inspiration</span><em data-i="inspoS">string it, wear it</em></h2>
     <div class="cbar">
-      <div class="seg" id="inspoSeg"><button class="on" data-t="" data-i="all">All</button><button data-t="off" data-i="fOff">Official</button><button data-t="cert" data-i="fCert">Verified</button><button data-t="draft" data-i="fDraft">Drafts</button><button data-t="mine" data-i="fMine">Mine</button></div>
+      <div class="seg" id="inspoSeg"><button class="on" data-t="" data-i="all">All</button><button data-t="cert" data-i="fCert">Verified</button><button data-t="draft" data-i="fDraft">Drafts</button><button data-t="mine" data-i="fMine">Mine</button></div>
       <div class="seg" id="viewSeg"><button class="on" data-view="list" data-sc="list">List</button><button data-view="uni" data-sc="uni">Universe</button></div>
       <div class="seg" id="sortSeg"><button class="on" data-s="hot" data-i="sHot">Popular</button><button data-s="new" data-i="sNew">Newest</button></div>
     </div>
@@ -1521,7 +1521,7 @@ $('acct').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
   if('delacct'in ds){if(!confirm(t('delAcctQ')))return;const uid=CLOUD.user.id;
     const ls=await sb.storage.from('photos').list(uid,{limit:1000});if(ls.data&&ls.data.length)await sb.storage.from('photos').remove(ls.data.map(f=>uid+'/'+f.name));
     const r=await sb.rpc('delete_me');if(r.error)return toast(t('saveFail'));await sb.auth.signOut();toast(t('acctGone'))}};
-const badge=d=>d.st==='off'?`<span class="badge off">${t('bOff')}</span>`:d.st==='cert'?`<span class="badge cert">${t('bCert')}</span>`:`<span class="badge draft">${t('bDraft')}</span>`;
+const badge=d=>d.st==='off'?'':/* the studio's sample designs show as ordinary community designs */d.st==='cert'?`<span class="badge cert">${t('bCert')}</span>`:`<span class="badge draft">${t('bDraft')}</span>`;
 function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.reported.has(d.id):st.reports.some(r=>r.id===d.id);
   return `<div class="work glass"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
