@@ -2,7 +2,7 @@
 // Tap a planet: it cracks along gold seams, the shards round into the bracelet's beads in their real order.
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
 import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
-import { crystalMaterial, shellParts, mineral, makeSky, haloSprite, orbit } from './planet-optics.js?v=6';
+import { crystalMaterial, shellParts, mineral, makeSky, haloSprite, orbit } from './planet-optics.js?v=7';
 import { T } from './scenes-i18n.js';
 
 const O = () => window.OMG;
@@ -299,7 +299,7 @@ export function openUniverse(opts = {}) {
   });
 
   /* ---------- continuous planet → split geode → bracelet ---------- */
-  let shards=[], ringG=null, opened=null, t0=0, ringInfo=null, fx=null;
+  let shards=[], ringG=null, opened=null, t0=0, ringInfo=null, fx=null, turnT=0;
   // Swatches and bracelet surfaces use the exact same SKU assets as the DIY grid.
   // Cache only images that have actually been seen on a bracelet.
   const gemMaps=new Map(), loader=new THREE.TextureLoader(), unavailable=new Set();
@@ -389,7 +389,7 @@ export function openUniverse(opts = {}) {
         .add(new THREE.Vector3(0,0,pl.r*(rand()-.5)*.8).applyQuaternion(view));
       return {id:s[i],m,axis:axis.clone().applyQuaternion(q0),start:m.position.clone(),slot,out,across,
         spin:new THREE.Vector3(rand()-.5,rand()-.5,rand()-.5).normalize(),twist:rand()*1.4+1.6,
-        delay:rand()*.42, r:beadR[i],size:beadR[i]*unit*2};
+        delay:rand()*.42, r:beadR[i],size:beadR[i]*unit*2, a, roll:rand()*6.283, rollV:(.75+rand()*.5)*(rand()<.5?-1:1)};
     });
     pl.mesh.visible=false;
     t0=performance.now();say(pl.d.name);
@@ -445,14 +445,14 @@ export function openUniverse(opts = {}) {
     const d = opened.d, mats = [...new Set(d.s.map(id => om.bead(id)?.name).filter(Boolean))].slice(0, 5).join(' · ');
     det?.remove(); det = document.createElement('div'); det.className = 'det';
     det.innerHTML = `<div class="kick">${tr('commDesign')}</div><div class="ttl">${om.esc(d.name)}</div><div class="sub">${om.esc(tr('by', { a: d.author }))}</div><div class="mats">${om.esc(mats)} · ${om.fmt(om.price(om.sized(d.s)))}</div>
-      <div class="row"><button class="gh" data-d="try">${tr('tryOn')}</button><button class="go" data-d="remix">${tr('remix')}</button><button class="gh" data-d="shop">${tr('shop')}</button></div>
+      <div class="row"><button class="gh" data-d="try">${tr('tryOn')}</button><button class="go" data-d="copy">${om.esc(om.t('copyIt'))}</button><button class="gh" data-d="shop">${tr('shop')}</button></div>
       <button class="lnk" data-d="back" style="margin-top:6px;color:#fbf6ff">← ${tr('back')}</button>`;
     el.appendChild(det); requestAnimationFrame(() => det.classList.add('in')); det.querySelector('.go').focus();
     det.onclick = e => {
       const b = e.target.closest('[data-d]'); if (!b) return; const a = b.dataset.d;
       if (a === 'try') om.tryOn(d.s, d.name);
       else if (a === 'shop') shopUI(d);
-      else if (a === 'remix') startRemix(d);
+      else if (a === 'copy') { if (om.copyDesign && om.copyDesign(d.id)) S.closeQuiet(); }
       else if (a === 'back') backToSky();
     };
   }
@@ -480,7 +480,7 @@ export function openUniverse(opts = {}) {
   }
   function clearRing() {
     if(ringG){scene.remove(ringG);disposeTree(ringG);}
-    ringG=null;shards=[];fx=null;swapAnim=null;
+    ringG=null;shards=[];fx=null;swapAnim=null;turnT=0;
   }
 
   /* ---------- remix: an independent draft, one group of identical beads swapped at a time ---------- */
@@ -596,6 +596,17 @@ export function openUniverse(opts = {}) {
     if (!draft.before) return; const b = draft.before; draft.s = b.s; draft.src = b.src; draft.before = null; draft.to = null;
     shards.forEach((x, i) => { changeGem(x,draft.s[i]); });
     renderRemix();
+  }
+  // On show: the strung bracelet turns slowly counter-clockwise and every bead rolls on the cord.
+  const zAxis = new THREE.Vector3();
+  function tickTurn(dt) {
+    if (low || !fx || !shards.length) return; turnT += dt;
+    const th = turnT * .14; zAxis.set(0, 0, 1).applyQuaternion(fx.view);
+    shards.forEach(x => {
+      x.m.position.copy(x.slot).applyAxisAngle(zAxis, th);
+      const u = x.m.material.uniforms, a = x.a - th;
+      u.tangent.value.set(-Math.sin(a), -Math.cos(a)); u.spin.value = x.roll + turnT * x.rollV;
+    });
   }
   function tickSwap(t) {
     if (!swapAnim) return; const s = (t - swapAnim.t) / 1000;
@@ -762,6 +773,7 @@ export function openUniverse(opts = {}) {
       cam.lookAt(tgt);
     }
     if (mode==='remix'||mode==='detail') tickSwap(t);
+    if (mode==='detail') tickTurn(dt);
     if(mode==='birth'&&!born.done){
       tickBirth(t);
       cam.position.set(Math.sin(ph)*Math.sin(th),Math.cos(ph),Math.sin(ph)*Math.cos(th)).multiplyScalar(dist).add(tgt);

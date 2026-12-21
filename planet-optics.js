@@ -127,7 +127,7 @@ const vert=`
 const frag=`
   varying vec3 vNorm,vEye,vDir,vLocal;
   varying vec2 vEdge;
-  uniform float morph,alpha,heat,wave,glow;
+  uniform float morph,alpha,heat,wave,glow,spin;
   uniform sampler2D mineralTex, beadTex;
   uniform vec3 origin,center;
   uniform vec2 tangent;
@@ -162,7 +162,9 @@ const frag=`
       // Project the catalogue photo onto the visible spherical cap. The
       // drill axis follows the two neighbouring beads, including after a swap.
       vec2 q=n.xy-v.xy*ndv;
-      vec2 cap=vec2(dot(tangent,q),dot(vec2(-tangent.y,tangent.x),q));
+      // spin turns the bead about its drill axis (the cord): the cap coordinate across the cord rolls over the sphere
+      float across=dot(vec2(-tangent.y,tangent.x),q),toward=sqrt(max(0.,1.-dot(q,q)));
+      vec2 cap=vec2(dot(tangent,q),across*cos(spin)+toward*sin(spin));
       vec2 photoUV=.5+cap*(.474-.012*ndv);
       vec4 photo=texture2D(beadTex,photoUV);
       float depth=1.-ndv;
@@ -216,7 +218,7 @@ export function crystalMaterial(tex,center=null,beadTex=tex) {
   return new T.ShaderMaterial({
     defines:center?{SHARD:1}:{}, transparent:!center,
     uniforms:{center:{value:center||new V()},mineralTex:{value:tex},beadTex:{value:beadTex},
-      tangent:{value:new T.Vector2(1,0)},hasPhoto:{value:0},origin:{value:new V(0,0,1)},alpha:{value:1},morph:{value:0},heat:{value:0},wave:{value:-1},glow:{value:0}},
+      tangent:{value:new T.Vector2(1,0)},hasPhoto:{value:0},origin:{value:new V(0,0,1)},alpha:{value:1},morph:{value:0},heat:{value:0},wave:{value:-1},glow:{value:0},spin:{value:0}},
     vertexShader:vert,fragmentShader:frag
   });
 }

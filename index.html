@@ -1835,6 +1835,8 @@ window.OMG={
   tryOn(s,name){const u=unitOf(s);if(u.length<s.length)s=fit(u,null,(st.wrist||16)*10+Math.PI*avgD(u)+6);tryDlg(s,name)},
   /* Shop: the design at the customer's wrist into the cart, through the normal cart line */
   cartAdd(s,ref,name){if(s.length<8)return toast(t('order8'));st.cart.push({n:name||null,s:s.slice(),q:1,ref:ref||null});save();cartBadge();toast(t('addedCart'))},
+  /* one-click copy (一键同款) of a community design into the designer, as on the list */
+  copyDesign(id){const d=COMM.byId(id);if(!d)return false;copyDesign(d);return true},
   sized(s){const u=unitOf(s);return u.length<s.length&&st.wrist?fit(u,null,st.wrist*10+Math.PI*avgD(u)+6):s.slice()},
   publish(s,fromId,name,cb){if(s.length<8)return toast(t('pubNeed'));if(needLogin(t('loginWhyPub')))return;pubDlg(s.slice(),fromId,cb,name)},
   openDesign(s,fromId){push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=s.length>=8;sel=null;st.from=fromId||null;save();location.hash='diy'}

@@ -22,7 +22,7 @@ async function load(file, fn, arg) {
   finally { clearTimeout(tm); busy = false; }
 }
 const openGem = o => load('./gem.js?v=7', 'openGem', o || {});
-const openUni = o => load('./universe.js?v=7', 'openUniverse', o || {});
+const openUni = o => load('./universe.js?v=8', 'openUniverse', o || {});
 const openCrystalEntry = o => load('./crystal-entry.js?v=12', 'openCrystalEntry', o || {});
 
 /* the visible community cards, so their thumbnails can lift off into the sky */
