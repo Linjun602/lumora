@@ -10,7 +10,7 @@ import { T } from './scenes-i18n.js';
 const O = () => window.OMG;
 const lang = () => (O() && O().lang) || 'en';
 const tr = (k, o) => T(lang(), k, o);
-const V = 'v4';
+const V = 'v5';
 
 // order = swipe order. film: index of the rendered film.
 const GEMS = [
@@ -40,7 +40,7 @@ const name = i => (NAMES[lang()] || NAMES.en)[i];
 const ENTER_AT = 2.13;            // the loop's crystal hands over to the push-in here
 const HOLD_COLLECT = 10.88;       // just before the customer's tap in the reference (10.93)
 const HOLD_STRING = 14.72;        // just before the tap at 14.76
-const CTA = { collect: [8.78, 11.05], string: [13.5, 14.93], end: 16.37 };
+const CTA = { collect: [8.78, 11.05], string: [13.5, 14.93], end: 16.75 };
 
 const CSS = `
 @font-face{font-family:"OMG Cormorant";src:url(entry/fonts/CormorantGaramond-Italic.ttf) format("truetype");font-style:italic;font-weight:400 700;font-display:swap}
@@ -55,12 +55,17 @@ const CSS = `
 .scn.cx .film{position:absolute;inset:0;opacity:0;pointer-events:none}
 .scn.cx.playing .film{opacity:1}
 .scn.cx video.holdv{opacity:0;transition:opacity .4s ease}.scn.cx.playing video.holdv.on{opacity:1;transition:none}
-.scn.cx.playing .slides,.scn.cx.playing .chooser{opacity:0;pointer-events:none;transition:opacity .45s}
+/* the crystal stays behind the film, so a film that is slow to show a picture never leaves a black screen */
+.scn.cx.playing .slides{pointer-events:none}.scn.cx.playing .chooser{opacity:0;pointer-events:none;transition:opacity .45s}
 .scn.cx .ui{position:absolute;top:0;bottom:0;left:50%;width:min(100%,100vw);transform:translateX(-50%);container-type:size;pointer-events:none;color:#fff;text-align:center}
 .scn.cx .ui>*{position:absolute;left:0;right:0}
 .scn.cx .ui button{pointer-events:auto}
 .scn.cx .ui .cta:not(.on),.scn.cx .ui .homel:not(.on),.scn.cx.playing .chooser button,.scn.cx:not(.playing) .filmui button{pointer-events:none}
 .scn.cx .top{z-index:5}
+.scn.cx .freeze{width:100%;height:100%;object-fit:cover}.scn.cx .freeze:not(.on){display:none}
+.scn.cx .busy{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;border:2px solid #fff3;border-top-color:#ffe471;opacity:0;transition:opacity .3s;pointer-events:none}
+.scn.cx .busy.on{opacity:1;animation:cxSpin .9s linear infinite}
+@keyframes cxSpin{to{transform:rotate(1turn)}}
 .scn.cx .brand{font:italic 700 clamp(26px,7.8cqw,44px)/1 "OMG Cormorant","Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;transition:color .5s}
 .scn.cx.ink .top{color:var(--ink)}
 .scn.cx .kick{top:74.4cqh;font:400 2.75cqw/1 "OMG Jost",Inter,sans-serif;letter-spacing:.28em;color:#ffebb5;text-transform:uppercase}
@@ -95,8 +100,14 @@ const CSS = `
 .scn.cx .lng:focus-within{box-shadow:0 0 0 2px #ffe471}
 .scn.cx .snd .x{display:none}.scn.cx .snd[aria-pressed=false] .x{display:inline}.scn.cx .snd[aria-pressed=false] .w{display:none}
 .scn.cx .chooser,.scn.cx .filmui{pointer-events:none}
-.scn.cx.wide .stage{aspect-ratio:auto;width:min(100%,calc(100dvh*16/9))}
-.scn.cx.wide .ui{width:min(100%,calc(100dvh*9/16))}
+.scn.cx.wide .stage{aspect-ratio:auto;width:min(100%,calc(100dvh*2.05));box-shadow:none}
+/* browser windows are wider than 16:9: the film fills them and loses a little at the top and bottom; only ultra-wide ones keep soft sides */
+.scn.cx.wide.bars .stage{-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+.scn.cx.wide .c1,.scn.cx.wide .c2,.scn.cx.wide .c3{top:89.4cqh}.scn.cx.wide .homel{top:93.6cqh;padding-block:8px}.scn.cx.wide .endl{top:10.5cqh}
+.scn.cx.wide .ui{width:min(100%,max(300px,calc(100dvh*9/16)))}
+.scn.cx.wide .endl{font-size:min(8.9cqw,6cqh)}
+@media (max-height:480px){.scn.cx.wide .hint i{display:none}}
+.scn.cx.wide .ttl{font-size:min(var(--ts,15cqw),8.6cqh)}
 .scn.cx.wide .arrow.p{left:-8cqw}.scn.cx.wide .arrow.n{right:-8cqw}
 .scn.cx .filmui{opacity:0;transition:opacity .4s}
 .scn.cx.playing .filmui{opacity:1}
@@ -115,12 +126,21 @@ function css() {
 }
 // Landscape screens get the 16:9 render (same scene, world extended to the sides), portrait the 9:16 one.
 const isWide = () => innerWidth > innerHeight * 1.05;
-// 720p on phones, small windows and data saver, 1080p where the picture is drawn large
+// Films are 60 fps: 1440p on large sharp screens that decode it in hardware, else 1080p, 720p for small
+// windows, data saver and slow lines. A device that dropped frames last time gets one step less.
+let can1440 = false, slow = 0;
+try { const [n, at] = (localStorage.getItem('omg_film_slow') || '').split('@'); if (Date.now() - at < 2592e5) slow = +n || 0; } catch (e) { }
+try {
+  navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="avc1.640033"', width: 2560, height: 1440, bitrate: 12e6, framerate: 60 } })
+    .then(i => { can1440 = i.supported && i.smooth && i.powerEfficient; }, () => { });
+} catch (e) { }
 function res(wide) {
-  const c = navigator.connection || {}, d = Math.min(devicePixelRatio || 1, 2);
-  if (c.saveData || /2g/.test(c.effectiveType || '')) return 720;
-  if (wide) return innerHeight * d < 760 ? 720 : 1080;
-  return matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight * 9 / 16) * d < 820 ? 720 : 1080;
+  const c = navigator.connection || {}, d = Math.min(devicePixelRatio || 1, 3);
+  if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return 720;
+  const px = (wide ? Math.max(innerHeight, Math.min(innerWidth, innerHeight * 2.05) * 9 / 16) : innerHeight * 9 / 16) * d; // the picture always fills the stage height
+  let k = wide ? (px > 1120 && can1440 && !(c.downlink < 1) ? 2 : px > 740 ? 1 : 0) : px > 760 ? 1 : 0;
+  if (c.downlink < .8) k--; // the browser's guess is often far too low, so the film's own speed decides (enter, tick)
+  return [720, 1080, 1440][Math.max(0, k - slow)];
 }
 let wide = false;
 const src = (kind, n) => `entry/${wide ? 'w' : ''}${kind}-${n}-${res(wide)}.mp4?${V}`;
@@ -134,11 +154,16 @@ export function openCrystalEntry(opts = {}) {
   const el = S.el, bg = el.querySelector('canvas'), bgx = bg.getContext('2d');
   bg.width = 36; bg.height = 64;
   let idx = Math.max(0, GEMS.findIndex(g => g.id === opts.crystal)), alive = true, playing = false, hold = 0, film = null, raf = 0, muted = true;
+  // The film itself is always silent. Its sound is a separate track that follows it, so switching sound on
+  // (or a sound device that takes its time) can never stop or blank the picture.
+  const snd = new Audio(); snd.preload = 'none';
 
   el.insertAdjacentHTML('beforeend', `<div class="stage">
     <div class="slides">${GEMS.map(g => `<div class="slide"><img class="post" alt=""></div>`).join('')}</div>
+    <canvas class="film freeze"></canvas>
     <video class="film" playsinline muted preload="none"></video>
     <video class="film holdv" playsinline muted loop preload="none"></video>
+    <div class="busy" role="status"></div>
     <div class="ui chooser">
       <div class="dots">${GEMS.map((g, i) => `<button data-g="${i}" aria-label="${name(i)}"></button>`).join('')}</div>
       <button class="arrow p" data-a="prev" aria-label="${tr('prev')}">‹</button><button class="arrow n" data-a="next" aria-label="${tr('next')}">›</button>
@@ -158,7 +183,7 @@ export function openCrystalEntry(opts = {}) {
   top.insertAdjacentHTML('beforeend', `<button class="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="m17 9 5 6m0-6-5 6"/></svg></button>`);
   const LANGS = [['en', 'English'], ['de', 'Deutsch'], ['zh', '中文'], ['fr', 'Français'], ['it', 'Italiano'], ['es', 'Español'], ['pl', 'Polski'], ['ru', 'Русский'], ['uk', 'Українська']];
   top.insertAdjacentHTML('beforeend', `<label class="lng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b></b><select aria-label="Language / Sprache / 语言">${LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>`);
-  const $ = s => el.querySelector(s), slides = $('.slides'), vid = $('video.film:not(.holdv)'), holdV = $('video.holdv'), ttl = $('.ttl');
+  const $ = s => el.querySelector(s), slides = $('.slides'), vid = $('video.film:not(.holdv)'), holdV = $('video.holdv'), freeze = $('canvas.freeze'), ttl = $('.ttl');
   const ctas = { collect: $('.c1'), string: $('.c2'), diy: $('.c3') }, endl = $('.endl'), homel = $('.homel');
   const lngSel = $('.lng select'), lngCode = $('.lng b');
   // Every word on the opening is rewritten in place, so switching language never interrupts the film.
@@ -176,7 +201,7 @@ export function openCrystalEntry(opts = {}) {
   relabel();
 
   // one looping hero video per slide, created on demand and kept only for the visible one
-  const heroes = new Map();
+  const heroes = new Map(); let warmT = 0;
   function heroVideo(i) {
     let v = heroes.get(i);
     if (!v) {
@@ -189,14 +214,17 @@ export function openCrystalEntry(opts = {}) {
     }
     return v;
   }
-  // orientation: posters, hero loops and the film follow it (a film already playing keeps its shape)
+  // orientation: posters, hero loops and the film follow it; a running film goes on from the same moment in the other shape
   function setMode(first) {
-    const w2 = isWide(); if (!first && (w2 === wide || playing)) return;
+    const w2 = isWide(); if (!first && w2 === wide) return;
     wide = w2; el.classList.toggle('wide', wide);
     bg.width = wide ? 64 : 36; bg.height = wide ? 36 : 64;
     slides.querySelectorAll('img.post').forEach((im, k) => { im.src = poster(GEMS[k].hero); });
     heroes.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }); heroes.clear();
-    if (!first) show(idx, true);
+    if (first) return;
+    if (!playing) return show(idx, true);
+    slides.style.transition = 'none'; slides.style.transform = `translateX(${-idx * 100}%)`;
+    hideHold(); tries--; again(false);
   }
   addEventListener('resize', () => alive && setMode());
   // one line, as large as the frame allows (15cqw like the film, smaller for long names)
@@ -221,22 +249,80 @@ export function openCrystalEntry(opts = {}) {
     const v = heroVideo(idx);
     if (!low) v.play().catch(() => { });
     // warm the film of this crystal so entering starts without a wait
-    if (g.film != null && !low) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'video'; l.href = filmSrc(g); document.head.appendChild(l); setTimeout(() => l.remove(), 4000); }
+    clearTimeout(warmT); if (!low && !(navigator.connection || {}).saveData) warmT = setTimeout(() => alive && !playing && load(g), instant ? 1200 : 700);
   }
 
   /* ---------- the film ---------- */
   // play() is called inside the tap/swipe itself: iOS refuses a play started later (after metadata
   // or a seek), and in Low Power Mode it refuses even muted autoplay. #t= starts at the entry point.
+  function load(g, at) {
+    const u = filmSrc(g), now = performance.now(); if (vid.dataset.u === u && at === undefined) return;
+    if (at === undefined) delete vid.dataset.at; else vid.dataset.at = 1;
+    vid.dataset.u = u; net = { t: now, from: at || ENTER_AT, end: 0, grew: now }; over = 0;
+    vid.preload = 'auto'; vid.src = u + '#t=' + (at || ENTER_AT).toFixed(2); vid.load();
+    const a = `entry/film-${g.film}.m4a?${V}`; if (snd.dataset.u !== a) { snd.dataset.u = a; snd.preload = muted ? 'none' : 'auto'; snd.src = a; }
+  }
+  function unload() { delete vid.dataset.u; delete vid.dataset.at; vid.removeAttribute('src'); vid.load(); freeze.classList.remove('on'); }
+  /* A slow or broken line: net watches how fast the film arrives (seconds of film per second).
+     Too slow: one size smaller, from the same moment, with the last picture kept on screen.
+     Otherwise it gathers enough to reach the next stop in one go, instead of moving in jerks. */
+  let net = { t: 0, from: 0, end: 0, grew: 0 }, filling = 0, stall = 0, tries = 0, moved = 0, lastT = -1, fills = 0, jerks = 0, jerkAt = 0, over = 0; // over: how far the browser's own figure was ahead of the truth when the film ran dry
+  function bufEnd() { const b = vid.buffered, t = vid.currentTime; for (let i = 0; i < b.length; i++) if (b.start(i) <= t + .3 && b.end(i) >= t) return b.end(i); return 0; }
+  function watch(now) { const e = bufEnd(); if (e > net.end + .01) { net.end = e; net.grew = now; } }
+  const known = now => net.end > net.from + .1 || now - net.t > 2500;           // enough seen to judge the line
+  const speed = () => Math.max(0, net.end - net.from) / Math.max(.25, (net.grew - net.t) / 1000);
+  function enough(now) {
+    if (vid.seeking || vid.readyState < 2) return false;
+    const t = vid.currentTime, all = bufEnd() >= (vid.duration || 19) - .2, e = bufEnd() - over, g = Math.min(hold, vid.duration || 19);
+    return all || e >= g - .15 || (e - t > 1.2 && (g - e) / Math.max(.01, speed()) < (g - t) * [.6, .6, .3][fills]) /* a third stop gathers all of it */ || (e - t > 1 && now - net.grew > 2500); // the last: browsers that stop loading while paused
+  }
+  function keepPicture() { if (!vid.videoWidth || vid.readyState < 2) return; freeze.width = vid.videoWidth / 2; freeze.height = vid.videoHeight / 2; try { freeze.getContext('2d').drawImage(vid, 0, 0, freeze.width, freeze.height); freeze.classList.add('on'); } catch (e) { } }
+  // load again from the same moment, one size smaller if there is one; after three tries the shop goes on without the film
+  function again(smaller) {
+    if (++tries > 3) { leave(); return design(); }
+    const at = Math.min(18.9, Math.max(ENTER_AT, vid.currentTime || 0)), g = GEMS[idx];
+    if (el.classList.contains('playing')) keepPicture();
+    if (smaller) slow = Math.min(2, slow + 1);
+    load(g, at); moved = filling = performance.now(); stall = 0;
+    vid.play().catch(() => { });
+  }
+  vid.addEventListener('loadedmetadata', () => { if (!vid.dataset.at && vid.currentTime < ENTER_AT - .2) try { vid.currentTime = ENTER_AT; } catch (e) { } });
+  // sound follows the picture: same start and stop, pulled back when it drifts
+  function sync() {
+    const run = playing && !muted && !vid.paused && !vid.ended && vid.readyState > 2 && el.classList.contains('playing');
+    if (!run) { if (!snd.paused) snd.pause(); sync.at = -1e4; return; }
+    const now = performance.now();
+    if (Math.abs(snd.currentTime - vid.currentTime) > .15 && !snd.seeking && now - (sync.at || -1e4) > 900) { sync.at = now; try { snd.currentTime = vid.currentTime + .03; } catch (e) { } }
+    if (snd.paused && !(snd.ended && vid.currentTime > 18)) snd.play().catch(() => { });
+  }
+  function unlockSound() { if (muted) return; snd.preload = 'auto'; const p = snd.play(); if (p) p.then(sync, () => { }); } // inside a tap: phones allow later starts only after this
+  let busyT = 0; const busy = $('.busy');
   function enter() {
     if (playing) return;
-    const g = GEMS[idx];
-    playing = true; hold = HOLD_COLLECT;
-    vid.preload = 'auto'; vid.muted = muted; vid.src = filmSrc(g) + '#t=' + ENTER_AT;
-    vid.addEventListener('loadedmetadata', () => { if (vid.currentTime < ENTER_AT - .2) try { vid.currentTime = ENTER_AT; } catch (e) { } }, { once: true });
-    const shown = () => { if (vid.currentTime < ENTER_AT - .2) return; vid.removeEventListener('timeupdate', shown); el.classList.add('playing'); heroes.forEach(v => v.pause()); };
-    vid.addEventListener('timeupdate', shown);
-    const failed = () => { vid.removeEventListener('timeupdate', shown); vid.removeAttribute('src'); vid.load(); playing = false; };
-    vid.play().catch(() => { if (vid.muted) return failed(); vid.muted = true; vid.play().catch(failed); });
+    const g = GEMS[idx], now = performance.now(); clearTimeout(warmT);
+    playing = true; tries = filling = stall = fills = jerks = 0; busyT = moved = now; hold = HOLD_COLLECT;
+    if (vid.dataset.u && now - net.t > 600) { watch(now); if (net.end > net.from + .1 && net.end < HOLD_COLLECT && speed() < .9) slow = Math.min(2, slow + 1); } // it arrived too slowly so far: take the smaller one at once
+    load(g); unlockSound();
+    const shown = () => { if (!playing || el.classList.contains('playing')) return; el.classList.add('playing'); setTimeout(() => playing && heroes.forEach(v => v.pause()), 500); };
+    const wait = () => { // only when a frame of the film is really on screen
+      if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback((n, m) => (m.mediaTime >= ENTER_AT - .2 ? shown() : wait()));
+      else { const f = () => { if (vid.currentTime < ENTER_AT + .05) return; vid.removeEventListener('timeupdate', f); shown(); }; vid.addEventListener('timeupdate', f); }
+    };
+    wait();
+    vid.play().catch(e => { if (e.name === 'NotAllowedError') leave(); }); // a missing file is handled by 'error' below
+  }
+  function leave() { playing = false; busy.classList.remove('on'); el.classList.remove('playing', 'ink'); hideHold(); unload(); const v = heroes.get(idx); if (v && !low) v.play().catch(() => { }); }
+  vid.addEventListener('error', () => {
+    if (!vid.dataset.u) return;
+    if (playing) return again(true);
+    const was = filmSrc(GEMS[idx]); delete vid.dataset.u; slow = Math.min(2, slow + 1);
+    if (filmSrc(GEMS[idx]) !== was) load(GEMS[idx]);
+  });
+  // too many dropped frames: remember, the next film comes one size smaller
+  let judged = false;
+  function judge() {
+    if (judged || !vid.getVideoPlaybackQuality || vid.currentTime < 8) return; judged = true;
+    const q = vid.getVideoPlaybackQuality(); if (q.totalVideoFrames > 120 && q.droppedVideoFrames / q.totalVideoFrames > .2 && !document.hidden) { slow = Math.min(2, slow + 1); try { localStorage.setItem('omg_film_slow', slow + '@' + Date.now()); } catch (e) { } }
   }
   // While the film waits (collect, string, end) a rendered loop of the same moment plays on top:
   // the story stands still, the sea, clouds, petals, gold threads and satin keep moving.
@@ -261,6 +347,17 @@ export function openCrystalEntry(opts = {}) {
     if (a === 'collect') { hold = HOLD_STRING; vid.play().catch(() => { }); ctas.collect.classList.remove('on'); }
     else if (a === 'string') { hold = 99; vid.play().catch(() => { }); ctas.string.classList.remove('on'); }
   }
+  // the stops also hold when the page is not being drawn (tick sleeps then, the film would run on)
+  function stopHere() { if (playing && !vid.seeking && vid.currentTime >= hold - .02 && !vid.paused) { vid.pause(); try { vid.currentTime = hold; } catch (e) { } } }
+  vid.addEventListener('timeupdate', stopHere);
+  // a call, the control centre or a headset can pause a video behind the page's back: go on by itself, or at the next tap
+  let idle = 0;
+  function resume(now) {
+    const film = !filling && !document.hidden && vid.paused && !vid.ended && !vid.seeking && vid.currentTime < Math.min(hold, 18.9) - .1;
+    const loop = holdK >= 0 && !document.hidden && holdV.paused && holdV.readyState > 1;
+    if (!film && !loop) { idle = 0; return; }
+    if (!idle) idle = now; else if (now - idle > 700) { idle = now; (film ? vid : holdV).play().catch(() => { }); }
+  }
   function tick() {
     raf = requestAnimationFrame(tick);
     const now = performance.now();
@@ -271,10 +368,29 @@ export function openCrystalEntry(opts = {}) {
       const v = playing ? (holdK >= 0 && holdV.readyState >= 2 ? holdV : vid) : heroes.get(idx);
       if (v && v.readyState >= 2) try { bgx.drawImage(v, 0, 0, bg.width, bg.height); } catch (e) { }
     }
+    sync();
     if (!playing) return;
+    const on = el.classList.contains('playing'); watch(now);
+    if (vid.paused || vid.readyState > 2) stall = 0; else if (!stall) { stall = now; if (on) { jerks = now - jerkAt < 2500 ? jerks + 1 : 1; jerkAt = now; } } // short stops in a row count as one long one
+    if (!filling && stall && (now - stall > (on ? 250 : 900) || jerks > 2) && known(now)) {
+      if (speed() < 1.1 && !filmSrc(GEMS[idx]).includes('-720.')) again(true); else { filling = now; fills++; jerks = 0; if (on) { over = Math.max(0, bufEnd() - vid.currentTime); vid.pause(); } }
+    }
+    if (!playing) return;
+    if (filling && !document.hidden) {
+      if (enough(now)) { filling = 0; freeze.classList.remove('on'); vid.play().catch(() => { }); }
+      else if (now - Math.max(net.grew, filling) > 5000) again(true);
+      else if (on && !vid.paused && vid.readyState > 1) vid.pause();
+    }
+    if (!playing) return;
+    // the browser says it has the film but the picture does not move (a line cut half way): fetch it again
+    if (vid.currentTime !== lastT || vid.paused || filling || document.hidden) { lastT = vid.currentTime; moved = now; } else if (now - moved > 4000) again(true);
+    if (!playing) return;
+    if (filling || stall || !on) { if (now - busyT > 500) busy.classList.add('on'); } else { busyT = now; busy.classList.remove('on'); }
+    if (!on || filling) return;
+    judge(); resume(now);
     const t = vid.currentTime;
     const k = hold === HOLD_COLLECT ? 0 : hold === HOLD_STRING ? 1 : 2;
-    if (t >= hold - .02 && !vid.paused) { vid.pause(); try { vid.currentTime = hold; } catch (e) { } }
+    stopHere();
     if (vid.paused && (k < 2 ? t >= hold - .05 : vid.ended || t >= 18.93) && now - (tick.h || 0) > 500) { tick.h = now; holdAt(k); }
     ctas.collect.classList.toggle('on', t > CTA.collect[0] && hold === HOLD_COLLECT);
     ctas.string.classList.toggle('on', t > CTA.string[0] && hold === HOLD_STRING);
@@ -287,7 +403,7 @@ export function openCrystalEntry(opts = {}) {
   /* ---------- input ---------- */
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.classList.contains('snd')) { muted = !muted; b.setAttribute('aria-pressed', String(!muted)); vid.muted = muted; if (!muted && playing && vid.paused && hold > vid.currentTime + .05) vid.play().catch(() => { }); return; }
+    if (b.classList.contains('snd')) { muted = !muted; b.setAttribute('aria-pressed', String(!muted)); if (!snd.dataset.u) { snd.dataset.u = `entry/film-${GEMS[idx].film}.m4a?${V}`; snd.src = snd.dataset.u; } unlockSound(); sync(); return; }
     const a = b.dataset.a;
     if (b.dataset.g) show(+b.dataset.g);
     else if (a === 'prev') show(idx - 1);
@@ -296,11 +412,14 @@ export function openCrystalEntry(opts = {}) {
     else if (a === 'skip' || a === 'home') { S.closeQuiet(); location.hash = 'home'; scrollTo(0, 0); }
     else if (a === 'diy') {
       // after a film, the design page opens with that film's bracelet (sized to the wrist if one is set)
-      if (playing && om.importBeads) { const ids = recipe(GEMS[idx]); om.importBeads(om.fitWrist ? om.fitWrist(ids, ids.length) : ids, 'new'); }
-      S.closeQuiet(); location.hash = 'diy';
+      design();
     }
     else go(a);
   });
+  function design() {
+    if (om.importBeads) { const ids = recipe(GEMS[idx]); om.importBeads(om.fitWrist ? om.fitWrist(ids, ids.length) : ids, 'new'); }
+    S.closeQuiet(); location.hash = 'diy';
+  }
   let sx = 0, sy = 0, st = 0;
   el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = performance.now(); });
   el.addEventListener('pointerup', e => {
@@ -323,18 +442,20 @@ export function openCrystalEntry(opts = {}) {
     else if (!playing && (e.key === 'Enter' || e.key === 'ArrowDown') && !e.target.closest?.('button')) enter();
   };
   addEventListener('keydown', key);
-  const vis = () => { const v = playing ? null : heroes.get(idx); if (document.hidden) heroes.forEach(h => h.pause()); else if (v && !low) v.play().catch(() => { }); };
+  let away = false; // the film waits while the tab is in the background (its stops are timed by the page)
+  const vis = () => { net.grew = performance.now(); if (filling) filling = net.grew; if (playing) { if (document.hidden) { away = !vid.paused; vid.pause(); snd.pause(); } else if (away) { away = false; vid.play().catch(() => { }); } }
+    const v = playing ? null : heroes.get(idx); if (document.hidden) heroes.forEach(h => h.pause()); else if (v && !low) v.play().catch(() => { }); };
   document.addEventListener('visibilitychange', vis);
 
   function stop() {
-    alive = false; cancelAnimationFrame(raf); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
+    alive = false; cancelAnimationFrame(raf); clearTimeout(warmT); delete vid.dataset.u; snd.pause(); snd.removeAttribute('src'); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
     [vid, holdV, ...heroes.values()].forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
   }
   // the blurred fill behind the picture is only seen when the picture leaves bars (desktop, tablets)
   let sides = true;
-  const measure = () => { const r = $('.stage').getBoundingClientRect(); sides = r.width < innerWidth - 2 || r.height < innerHeight - 2; bg.style.display = sides ? '' : 'none'; };
+  const measure = () => { const r = $('.stage').getBoundingClientRect(); sides = r.width < innerWidth - 2 || r.height < innerHeight - 2; bg.style.display = sides ? '' : 'none'; el.classList.toggle('bars', sides); };
   addEventListener('resize', () => alive && measure());
-  const unlock = () => { const v = heroes.get(idx); if (!playing && v && v.paused && !low) v.play().catch(() => { }); };
+  const unlock = () => { if (idle && playing) { idle = 1; resume(performance.now()); } const v = heroes.get(idx); if (!playing && v && v.paused && !low) v.play().catch(() => { }); };
   el.addEventListener('pointerdown', unlock); el.addEventListener('touchstart', unlock, { passive: true });
   setMode(true);
   show(idx, true);

@@ -60,3 +60,10 @@ cave, kept for reference only.
 (`Scene::A`, `ta`, `Lens::time`). `web-hold.sh` renders 8 s loops for the three waits
 (frames 326, 441, 569), starting on the film's own frame and crossfading the last second into
 ambient -1..0 s: `entry/hold-<id>-<k>-*.mp4`, landscape `whold-*`.
+
+## v5 films (60 fps, path-traced plate)
+
+- `plate_blender.py`: the plate part (11.87 s to the end) in Blender Cycles: drilled glass beads, porcelain plate, satin, gold cord. Resumable; writes 16-bit frames and `pos.txt` (screen position of every bead).
+- `plate_film.h`: lays the shrinking crystal world over the bead and adds the glints; included by the `studio60` copy of the renderer (story time `q/60`).
+- `web-film60.sh`: encodes everything: 2560x1440 / 1080 / 720 wide and 1080x1920 / 720x1280 tall, silent, with the sound as `film-<id>.m4a`.
+- `crystal-entry.js` picks the size, plays the sound as its own track and holds on the loops `hold-<id>-<k>`. Raise `V` there (and the posters in index.html) when films change.
