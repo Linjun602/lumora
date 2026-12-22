@@ -3,7 +3,7 @@
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
 import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
 import { crystalMaterial, shellParts, mineral, makeSky, haloSprite, orbit } from './planet-optics.js?v=7';
-import { T } from './scenes-i18n.js';
+import { T } from './scenes-i18n.js?v=2';
 
 const O = () => window.OMG;
 const tr = (k, o) => T(O().lang, k, o);
@@ -85,7 +85,14 @@ export function openUniverse(opts = {}) {
     .scn.uni .go,.scn.uni .gh{text-shadow:none}
     @media(min-width:900px){.scn.uni .rmx{width:412px;left:auto;right:26px;bottom:50%;transform:translateY(50%)}}
     @media(max-height:590px) and (max-width:899px){.scn.uni .det,.scn.uni .rmx{max-height:42%;overflow-y:auto}.scn.uni .det .ttl{font-size:27px}.scn.uni .det .mats{margin-bottom:5px}}
-    @media(prefers-reduced-motion:reduce){.scn.uni .top,.scn.uni .uhead,.scn.uni .uctl{transition:none}}
+    .scn.uni .pl-lbl{position:absolute;left:0;top:0;z-index:1;pointer-events:none;white-space:nowrap;text-align:center;font:500 15px/1.25 "Jost","Noto Sans SC",sans-serif;color:#fbf6ff;text-shadow:0 1px 4px #100a29,0 0 12px #100a29}
+    .scn.uni .pl-lbl small{display:block;font-size:14px;color:#e9d3a0}
+    .scn.uni .pl-lbl.on{color:#ffe59e}
+    .scn.uni .bead-tip{position:absolute;left:0;top:0;z-index:3;text-align:center;pointer-events:none;color:#fbf6ff;font:500 15px/1.35 "Jost","Noto Sans SC",sans-serif;text-shadow:0 2px 8px #100a29;transition:opacity .25s}
+    .scn.uni .bead-tip b{display:block;font:italic 600 24px/1.1 "Cormorant Garamond","Noto Sans SC",Georgia,serif;margin-bottom:4px;text-wrap:balance}
+    .scn.uni .bead-tip a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#ffe59e;text-underline-offset:3px}
+    .scn.uni canvas.can{cursor:pointer}.scn.uni canvas.grab{cursor:grab}.scn.uni canvas.grab.can{cursor:pointer}.scn.uni canvas.grabbing{cursor:grabbing!important}
+    @media(prefers-reduced-motion:reduce){.scn.uni .bead-tip{transition:none}.scn.uni .top,.scn.uni .uhead,.scn.uni .uctl{transition:none}}
   </style>`);
   scene.add(dots(low ? 900 : 2200, () => { const v = new THREE.Vector3(R0() - .5, R0() - .5, R0() - .5).normalize().multiplyScalar(60 + R0() * 200); return v; }, .5, '#ffffff', .85));
   scene.add(dots(500, () => new THREE.Vector3((R0() - .5) * 70, (R0() - .5) * 40, (R0() - .5) * 70), .16, '#ffe59e', .5, 'star'));
@@ -128,7 +135,7 @@ export function openUniverse(opts = {}) {
   }
   let orbits;
   function build() {
-    planets.forEach(pl => { world.remove(pl.mesh, pl.g); disposeTree(pl.mesh); disposeTree(pl.g); }); planets = [];
+    planets.forEach(pl => { pl.lbl?.remove(); world.remove(pl.mesh, pl.g); disposeTree(pl.mesh); disposeTree(pl.g); }); planets = [];
     list.slice(0, shown).forEach((d, i) => planets.push(makePlanet(d, i)));
     // Fine orbit arcs recede as the camera moves into the selected planet.
     const arcs=[];
@@ -175,7 +182,7 @@ export function openUniverse(opts = {}) {
     if (ready&&opened&&['detail','remix'].includes(mode)) fitDetail();
   }
   resize(); addEventListener('resize', resize); const ro = new ResizeObserver(() => resize()); ro.observe(el);
-  if (location.hostname === 'localhost') window.__uni = { cam, get draft() { return draft; }, get dist() { return dist; }, get focus() { return focus; }, get planets() { return planets; } };
+  if (location.hostname === 'localhost') window.__uni = { cam, get mode() { return mode; }, get turn() { return { a: turnA, v: turnV, picked, c: ringG && ringCentre() }; }, get shards() { return shards; }, get draft() { return draft; }, get dist() { return dist; }, get focus() { return focus; }, get planets() { return planets; } };
   const ptrs = new Map(); let downAt = null, moved = 0, pinch0 = 0;
   // So the polar camera eases into a limit instead of hitting an invisible wall.
   function polarDragGain(dy) {
@@ -189,6 +196,7 @@ export function openUniverse(opts = {}) {
   }
   canvas.addEventListener('pointerdown', e => {
     canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (mode === 'detail' && ptrs.size === 1) { turnV = 0; turnAt = performance.now(); canvas.classList.add('grabbing'); }
     if (ptrs.size === 1) {
       // Do not carry the previous release into a new finger drag.
       vth *= .25; vph *= .25;
@@ -199,8 +207,9 @@ export function openUniverse(opts = {}) {
     }
   });
   canvas.addEventListener('pointermove', e => {
-    const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    const p = ptrs.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse') hover(e.clientX, e.clientY); return; } const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (mode === 'remix') moved += Math.abs(dx) + Math.abs(dy);
+    if (mode === 'detail') { moved += Math.abs(dx) + Math.abs(dy); if (ptrs.size === 1 && moved >= 8) turnBy(e.clientX, e.clientY, dx, dy); return; }
     if (mode !== 'explore') return;
     if (ptrs.size === 1) {
       moved += Math.abs(dx) + Math.abs(dy);
@@ -226,7 +235,8 @@ export function openUniverse(opts = {}) {
     }
   });
   const up = e => {
-    const was = ptrs.has(e.pointerId); ptrs.delete(e.pointerId); if (!was || ptrs.size) return;
+    const was = ptrs.has(e.pointerId); ptrs.delete(e.pointerId); if (!was || ptrs.size) return; canvas.classList.remove('grabbing');
+    if (mode === 'detail' && performance.now() - turnAt > 90) turnV = 0; // held still before letting go: no fling
     if (downAt && downAt.n === 1 && moved < 8) tap(e.clientX, e.clientY);
     else if (mode === 'explore' && moved >= 8) {
       // A released one-way swipe has a short, damped counter-motion. This is
@@ -239,29 +249,23 @@ export function openUniverse(opts = {}) {
     }
     downAt = null;   // 8 px: more is a drag, never an open
   };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); downAt = null; });
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); downAt = null; canvas.classList.remove('grabbing'); });
+  canvas.addEventListener('pointerleave', () => { hot = null; canvas.classList.remove('can'); });
   el.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'explore') distGo = clamp(distGo * Math.exp(e.deltaY * .0012), 4, 70); }, { passive: false });
   canvas.addEventListener('keydown', e => {
+    if (mode === 'crack' && !e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); skipCrack(); return; }
+    if (mode === 'detail' && shards.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); const n = shards.length; pick(picked < 0 ? 0 : (picked + (e.key === 'ArrowRight' ? 1 : n - 1)) % n); return; }
     if (mode !== 'explore') return;
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     else if (e.key === 'Enter' && focus) { e.preventDefault(); crack(focus); }
   });
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function tap(x, y) {
-    if (!['explore','remix'].includes(mode)) return; const r = canvas.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1);
-    ray.setFromCamera(ndc, cam);
+    if (mode === 'crack') { skipCrack(); return; }
+    if (!['explore','remix','detail'].includes(mode)) return;
+    if (mode === 'detail') { const i = beadAt(x, y); pick(i === picked ? -1 : i); return; }
     if (mode === 'remix') {
-      // The final sphere exists in the vertex shader. Intersect its exact analytic
-      // bounds, not the unrounded shell used as the base geometry.
-      let i=-1, nearest=Infinity;
-      const hit=new THREE.Vector3(), sphere=new THREE.Sphere();
-      shards.forEach((x,index)=>{
-        x.m.getWorldPosition(sphere.center); sphere.radius=x.m.scale.x*.51;
-        if(ray.ray.intersectSphere(sphere,hit)){
-          const d=hit.distanceToSquared(cam.position);
-          if(d<nearest){nearest=d;i=index;}
-        }
-      });
+      const i = beadAt(x, y);
       if(i<0)return;
       draft.src = draft.s[i];
       draft.to = null;
@@ -269,12 +273,38 @@ export function openUniverse(opts = {}) {
       say(om.bead(draft.src).name);
       return;
     }
-    const hit = ray.intersectObjects(planets.filter(p => p.fade > .5).map(p => p.mesh), false)[0];
-    if (!hit) return; const pl = planets.find(p => p.mesh === hit.object);
-    if (pl === focus && arrived()) crack(pl); else setFocus(pl);      // first tap focuses, the next one opens
+    const pl = planetAt(x, y); if (!pl) return;
+    setFocus(pl); crack(pl);   // the name and price are already on the planet, so one tap opens it
+  }
+  function aim(x, y) { const r = canvas.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam); }
+  // A planet, its name, or a finger's width around it.
+  function planetAt(x, y) {
+    aim(x, y);
+    const open = planets.filter(p => p.fade > .5), hit = ray.intersectObjects(open.map(p => p.mesh), false)[0];
+    if (hit) return open.find(p => p.mesh === hit.object);
+    return open.find(p => p.box && x > p.box.x - 8 && x < p.box.x + p.box.w + 8 && y > p.box.y - 6 && y < p.box.y + p.box.h + 6)
+      || open.filter(p => p.scr && Math.hypot(p.scr.x - x, p.scr.y - y) < Math.max(26, p.scr.r + 6)).sort((a, b) => a.scr.z - b.scr.z)[0] || null;
+  }
+  // The final sphere exists in the vertex shader. Intersect its exact analytic
+  // bounds, not the unrounded shell used as the base geometry.
+  function beadAt(x, y) {
+    aim(x, y);
+    let i = -1, nearest = Infinity;
+    const hit = new THREE.Vector3(), sphere = new THREE.Sphere();
+    shards.forEach((b, index) => {
+      b.m.getWorldPosition(sphere.center); sphere.radius = b.m.scale.x * .51;
+      if (ray.ray.intersectSphere(sphere, hit)) { const d = hit.distanceToSquared(cam.position); if (d < nearest) { nearest = d; i = index; } }
+    });
+    return i;
+  }
+  let hot = null;
+  function hover(x, y) {
+    let can = false;
+    if (mode === 'explore') { hot = planetAt(x, y); can = !!hot; }
+    else { hot = null; if (mode === 'detail' || mode === 'remix') can = beadAt(x, y) >= 0; }
+    canvas.classList.toggle('can', can);
   }
   let focus = null, mode = 'explore', hinted = false;
-  const arrived = () => focus && tgt.distanceTo(focus.mesh.position) < .3;
   function setFocus(pl, snap) {
     focus = pl; if (!pl) { focusEl.innerHTML = ''; return; }
     vth=vph=0; tgtGo.copy(pl.mesh.position); distGo = approach(pl.r,.375); if (snap || low) { tgt.copy(tgtGo); dist = distGo; }
@@ -299,7 +329,7 @@ export function openUniverse(opts = {}) {
   });
 
   /* ---------- continuous planet → split geode → bracelet ---------- */
-  let shards=[], ringG=null, opened=null, t0=0, ringInfo=null, fx=null, turnT=0;
+  let shards=[], ringG=null, opened=null, t0=0, ringInfo=null, fx=null, turnA=0, turnV=0, turnAt=0, rollT=0, picked=-1, turned=false;
   // Swatches and bracelet surfaces use the exact same SKU assets as the DIY grid.
   // Cache only images that have actually been seen on a bracelet.
   const gemMaps=new Map(), loader=new THREE.TextureLoader(), unavailable=new Set();
@@ -337,11 +367,20 @@ export function openUniverse(opts = {}) {
   const span = () => Math.min(1,cam.aspect)*Math.tan(cam.fov*Math.PI/360);
   const approach = (r,size) => r*Math.hypot(1,1/(size*span()));
   const ramp=(t,a,b)=>{ const x=seg(t,a,b); return x*x*(3-2*x); };
+  // The full opening plays once per browser; after that it runs in a bit over two seconds. A tap finishes it.
+  const CRACK=5.08, crackS=t=>(t-t0)/1000*rate;
+  let rate=1;
+  function skipCrack(){
+    const now=performance.now(), s=crackS(now); if(mode!=='crack'||s*1000/rate<350)return;
+    rate=Math.max(rate,(CRACK-s)/.4); t0=now-s*1000/rate;
+  }
   function crack(pl) {
     if(mode!=='explore') return;
-    mode='crack';
+    mode='crack'; hot=null; canvas.classList.remove('can'); pl.mesh.scale.setScalar(1);
+    let seen=false; try{seen=!!localStorage.getItem('omg_uni_seen');localStorage.setItem('omg_uni_seen','1');}catch(e){}
+    rate=seen?2.2:1;
     opened={pl,d:{...pl.d,s:pl.d.s.slice()}};
-    focusEl.innerHTML=''; uhead.inert=true;uhead.style.opacity='0';uctl.inert=true;uctl.style.opacity='0';uctl.style.pointerEvents='none';
+    focusEl.innerHTML=seen||low?'':`<div class="sub" style="color:#fbf6ff">${tr('skipTap')}</div>`; uhead.inert=true;uhead.style.opacity='0';uctl.inert=true;uctl.style.opacity='0';uctl.style.pointerEvents='none';
     el.querySelector('#uMore')?.remove();
     el.querySelector('.top').style.opacity='.0';
     el.classList.add('breaking');
@@ -397,7 +436,7 @@ export function openUniverse(opts = {}) {
   }
 
   function tickCrack(t) {
-    const s=(t-t0)/1000,pl=opened.pl;
+    const s=crackS(t),pl=opened.pl;
     const surge=ramp(s,.05,1.98), split=ramp(s,1.44,2.12), resolve=ramp(s,3.8,5.08);
     const unit=span();
     const {dia,offset}=detailFrame();
@@ -431,8 +470,8 @@ export function openUniverse(opts = {}) {
       x.m.quaternion.setFromAxisAngle(x.spin,x.twist*push*(1-.18*settle)).multiply(g.q0);
       x.m.scale.setScalar(lerp(1-.24*push,x.size,round));
     });
-    if(s>=5.08) {
-      mode='detail';el.classList.remove('breaking'); el.querySelector('.top').style.opacity='1';
+    if(s>=CRACK) {
+      mode='detail'; focusEl.innerHTML=''; canvas.classList.add('grab');el.classList.remove('breaking'); el.querySelector('.top').style.opacity='1';
       g.dust.visible=g.core.visible=false;
       detailUI();
     }
@@ -480,7 +519,7 @@ export function openUniverse(opts = {}) {
   }
   function clearRing() {
     if(ringG){scene.remove(ringG);disposeTree(ringG);}
-    ringG=null;shards=[];fx=null;swapAnim=null;turnT=0;
+    ringG=null;shards=[];fx=null;swapAnim=null;turnA=turnV=rollT=0;picked=-1;tip.style.opacity='0';tip.innerHTML='';tipFor=null;canvas.classList.remove('grab','can');
   }
 
   /* ---------- remix: an independent draft, one group of identical beads swapped at a time ---------- */
@@ -598,15 +637,48 @@ export function openUniverse(opts = {}) {
     renderRemix();
   }
   // On show: the strung bracelet turns slowly counter-clockwise and every bead rolls on the cord.
-  const zAxis = new THREE.Vector3();
+  // A finger turns it directly, a flick keeps it going, then it settles back to its own pace.
+  const zAxis = new THREE.Vector3(), ctr = new THREE.Vector3();
+  function ringCentre() { ctr.copy(ringG.position).project(cam); return { x: (ctr.x + 1) / 2 * W(), y: (1 - ctr.y) / 2 * H() }; }
+  function turnBy(x, y, dx, dy) {
+    if (!ringG) return; const c = ringCentre(), ax = x - dx - c.x, ay = y - dy - c.y, bx = x - c.x, by = y - c.y;
+    // near the middle the angle is meaningless, so a minimum lever keeps the turn calm there
+    const d = clamp(-(ax * by - ay * bx) / Math.max(ax * ax + ay * ay, 60 * 60), -.5, .5), now = performance.now();
+    turnA += d; rollT += Math.abs(d) * 4; turned = true;
+    turnV = lerp(turnV, clamp(d / Math.max(.008, (now - turnAt) / 1000), -9, 9), .4); turnAt = now;
+  }
   function tickTurn(dt) {
-    if (low || !fx || !shards.length) return; turnT += dt;
-    const th = turnT * .14; zAxis.set(0, 0, 1).applyQuaternion(fx.view);
-    shards.forEach(x => {
-      x.m.position.copy(x.slot).applyAxisAngle(zAxis, th);
-      const u = x.m.material.uniforms, a = x.a - th;
-      u.tangent.value.set(-Math.sin(a), -Math.cos(a)); u.spin.value = x.roll + turnT * x.rollV;
+    if (!fx || !shards.length) return;
+    if (!ptrs.size) {
+      const own = low || picked >= 0 ? 0 : .14;
+      turnV = own + (turnV - own) * Math.exp(-dt * (low ? 12 : 2.2)); turnA += turnV * dt;
+      rollT += dt * Math.min(6, Math.abs(turnV) / .14);
+    }
+    zAxis.set(0, 0, 1).applyQuaternion(fx.view);
+    shards.forEach((x, i) => {
+      x.pop = lerp(x.pop || 0, i === picked ? 1 : 0, low ? 1 : Math.min(1, dt * 9));
+      x.m.position.copy(x.slot).multiplyScalar(1 + .06 * x.pop).applyAxisAngle(zAxis, turnA).addScaledVector(zAxis, x.size * .7 * x.pop);
+      x.m.scale.setScalar(x.size * (1 + .24 * x.pop));
+      const u = x.m.material.uniforms, a = x.a - turnA;
+      u.tangent.value.set(-Math.sin(a), -Math.cos(a)); u.spin.value = x.roll + rollT * x.rollV;
     });
+  }
+  // The middle of the bracelet is free, so the bead's name, price and crystal page appear there.
+  const tip = document.createElement('div'); tip.className = 'bead-tip'; tip.setAttribute('aria-live', 'polite'); tip.style.opacity = '0'; el.appendChild(tip);
+  let tipFor = null;
+  function pick(i) { picked = i; if (i >= 0) turned = true; }
+  function tickTip() {
+    const show = mode === 'detail' && ringG && det?.style.visibility !== 'hidden';
+    const key = !show ? null : picked >= 0 ? shards[picked].id : turned ? null : 'hint';
+    if (key !== tipFor) {
+      tipFor = key; tip.style.opacity = key ? '1' : '0'; tip.style.visibility = key ? '' : 'hidden';
+      if (key === 'hint') tip.textContent = tr('turnHint');
+      else if (key) { const b = om.bead(key), url = om.crystalUrl?.(key); tip.innerHTML = `<b>${om.esc(b.name)}</b>${b.d} mm · ${om.fmt(b.price)}${url ? `<br><a href="${om.esc(url)}" target="_blank" rel="noopener">${tr('aboutStone')}</a>` : ''}`; }
+    }
+    if (!key) return; const c = ringCentre();
+    // widest text that stays inside the beads
+    const inner = 2 * ringInfo.R * fx.unit / (dist * Math.tan(cam.fov * Math.PI / 360)) * H() / 2;
+    tip.style.width = Math.round(clamp(inner * .62, 120, 240)) + 'px'; tip.style.transform = `translate(${c.x}px,${c.y}px) translate(-50%,-50%)`;
   }
   function tickSwap(t) {
     if (!swapAnim) return; const s = (t - swapAnim.t) / 1000;
@@ -720,6 +792,34 @@ export function openUniverse(opts = {}) {
 
   /* ---------- labels and live text ---------- */
   let lblFor = null;
+  // Name and price under every planet in view, the nearest first; a name that would cover another one waits.
+  const v3 = new THREE.Vector3(), NAMED = 24;
+  function names() {
+    const on = mode === 'explore' && !lblFor, taken = [], f = Math.tan(cam.fov * Math.PI / 360);
+    planets.forEach(p => {
+      p.box = p.scr = null; if (!on) return;
+      const z = p.mesh.position.distanceTo(cam.position); v3.copy(p.mesh.position).project(cam); if (v3.z > 1) return;
+      p.scr = { x: (v3.x + 1) / 2 * W(), y: (1 - v3.y) / 2 * H(), r: p.r / (z * f) * H() / 2, z };
+    });
+    const near = on ? planets.filter(p => p.scr && p !== focus && p.fade > .5).sort((a, b) => a.scr.z - b.scr.z).slice(0, NAMED) : [];
+    const floor = H() - (focus ? 190 : 84), ur = on ? uctl.getBoundingClientRect() : null, er = on ? el.getBoundingClientRect() : null;
+    const keep = on ? { x: ur.left - er.left - 6, y: ur.top - er.top - 6, h: ur.height + 12 } : null;   // the zoom buttons
+    near.forEach(p => {
+      if (!p.lbl) {
+        p.lbl = document.createElement('div'); p.lbl.className = 'pl-lbl'; p.lbl.setAttribute('aria-hidden', 'true');
+        p.lbl.innerHTML = `${om.esc(p.d.name)}<small>${om.fmt(om.price(om.sized(p.d.s)))}</small>`; el.insertBefore(p.lbl, lbls); p.lw = p.lbl.offsetWidth; p.lh = p.lbl.offsetHeight;
+      }
+      const b = { x: p.scr.x - p.lw / 2, y: p.scr.y + p.scr.r + 10, w: p.lw, h: p.lh };
+      if (b.y < keep.y + keep.h && b.y + b.h > keep.y && b.x + b.w > keep.x) { if (b.x + b.w - keep.x > 30 || p.scr.x > keep.x) return; b.x = keep.x - b.w; }
+      if (b.x < 4 || b.x + b.w > W() - 4 || b.y < 60 || b.y + b.h > floor) return;
+      if (taken.some(o => b.x < o.x + o.w + 6 && b.x + b.w + 6 > o.x && b.y < o.y + o.h + 2 && b.y + b.h + 2 > o.y)) return;
+      taken.push(b); p.box = b;
+      p.lbl.style.transform = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px)`;
+      p.lbl.style.opacity = (clamp(1.25 - (p.scr.z - 12) / 46, .5, 1) * (focus ? .6 : 1)).toFixed(2);
+      p.lbl.classList.toggle('on', p === hot);
+    });
+    planets.forEach(p => { if (p.lbl) p.lbl.style.display = p.box ? '' : 'none'; });
+  }
   function labels() {
     const want = lblFor || (focus && mode === 'explore' ? [[focus, focus.d.author, focus.d.mine]] : []);
     lbls.innerHTML = want.map(([pl, txt, me]) => { const v = pl.mesh.position.clone(); v.y -= pl.r * 1.25; v.project(cam); if (v.z > 1) return ''; return `<div class="lbl${me ? ' me' : ''}" style="left:${(v.x + 1) / 2 * W()}px;top:${(1 - v.y) / 2 * H() + 8}px">${om.esc(txt)}</div>`; }).join('');
@@ -795,8 +895,10 @@ export function openUniverse(opts = {}) {
       p.mesh.material.depthWrite=p.mesh.material.uniforms.alpha.value>.94;
       p.mesh.visible=f>.02&&(!active||mode==='birth'&&p.mesh.material.uniforms.alpha.value>.02);
       p.g.visible=!p.hideG&&f>.02;
-      p.halo.material.opacity=.30*f;
-      if(p.ring) p.ring.children.forEach((o,j)=>o.material.opacity=f*[.72,.38,.53][j]*(active&&mode==='crack'?1-ramp((t-t0)/1000,1.1,1.65):1));
+      p.lift=lerp(p.lift||0,p===hot&&mode==='explore'?1:0,low?1:Math.min(1,dt*9));
+      if(!active){p.mesh.scale.setScalar(1+.09*p.lift);}
+      p.halo.material.opacity=(.30+.34*p.lift)*f;
+      if(p.ring) p.ring.children.forEach((o,j)=>o.material.opacity=f*[.72,.38,.53][j]*(active&&mode==='crack'?1-ramp(crackS(t),1.1,1.65):1));
     });
     if(shards.length){
       for(const x of shards){
@@ -804,7 +906,7 @@ export function openUniverse(opts = {}) {
         u.hasPhoto.value=u.beadTex.value.userData.loaded?1:0;
       }
     }
-    renderer.render(scene, cam); labels();
+    renderer.render(scene, cam); names(); labels(); tickTip();
   }
 
   /* ---------- open: cards lift off the list and gather into planets ---------- */
