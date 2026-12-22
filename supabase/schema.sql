@@ -84,7 +84,7 @@ create table if not exists public.designs (
   id            uuid primary key default gen_random_uuid(),
   author        uuid not null default auth.uid() references public.profiles on delete cascade,
   name          text not null check (char_length(name) between 1 and 20),
-  story         text not null default '' check (char_length(story) <= 120),
+  story         text not null default '' check (char_length(story) <= 1000),
   beads         text[] not null check (cardinality(beads) between 8 and 120),
   canon         text not null unique,
   from_id       text check (from_id is null or char_length(from_id) <= 40),

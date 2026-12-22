@@ -171,6 +171,8 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .work .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
 .work .fig .badge{position:absolute;left:8px;top:8px}
 .work .by{font-size:13px;color:#3f584c;display:flex;gap:6px;flex-wrap:wrap}
+.work .story,.work .stm,.work .more{color:#3f584c}.work .story{margin:0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.work .story.all{display:block}
+.stm{border:0;background:none;color:inherit;font-size:20px;line-height:1;min-height:32px;width:100%;margin:-6px 0;cursor:pointer}.stm[aria-expanded=true]{transform:rotate(180deg)}.stn{display:block;text-align:right;font-size:12px;opacity:.65}
 .work .acts2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .work .acts2 .ghost{flex:1 1 auto;padding-inline:12px}
 .work .acts2 .heart{margin-left:auto;white-space:nowrap}
@@ -1484,7 +1486,7 @@ async function cloudLoad(){const sb=CLOUD.sb;if(!sb)return;CLOUD.at=Date.now();
   renderInspo();if(document.body.className==='v-me')renderMe();dispatchEvent(new Event('omg:comm'))}
 /* designs and likes made in this browser before signing in move into the account */
 async function migrateLocal(){let n=0;const sb=CLOUD.sb;
-  for(const d of st.mine.slice()){const r=await sb.from('designs').insert({name:String(d.n).slice(0,20),story:(d.story||'').slice(0,120),beads:d.s,from_id:d.from||null});
+  for(const d of st.mine.slice()){const r=await sb.from('designs').insert({name:String(d.n).slice(0,20),story:(d.story||'').slice(0,STORY),beads:d.s,from_id:d.from||null});
     if(!r.error||r.error.code==='23505'){if(!r.error)n++;st.mine=st.mine.filter(x=>x!==d)}}
   for(const id of st.likes)await sb.from('likes').insert({design_id:id});
   st.likes=[];save();if(n)toast(t('migrated',{n}))}
@@ -1535,9 +1537,12 @@ function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.r
   return `<div class="work glass"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
   <div class="by"><span>${esc(d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
-  ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note" style="margin:0">${esc(d.story)}</p>`:''}
+  ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note story">${esc(d.story)}</p>${d.story.length>90||d.story.split('\n').length>4?`<button class="stm" aria-expanded="false" aria-label="${t('pubStory').replace(/\s*[(（].*/,'')}">⌄</button>`:''}`:''}
   <div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div>
   ${d.by==='me'||d.st==='off'?'':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}</div>`}
+/* a design's story: at most this many characters (same limit in supabase/schema.sql); long ones open on a tap */
+const STORY=1000;
+document.addEventListener('click',e=>{const p=e.target.closest('.stm,.story');if(!p)return;const w=p.closest('.work'),b=w&&w.querySelector('.stm');if(!b)return;const on=w.querySelector('.story').classList.toggle('all');b.setAttribute('aria-expanded',on)});
 let itag='',isort='hot';
 function renderInspo(){let L=COMM.list();
   if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
@@ -1573,18 +1578,18 @@ function pubDlg(S,fromId,cb,name){
   if(needLogin(t('loginWhyPub')))return;
   const dup=COMM.dupOf(S);if(dup)return okDlg(t('pubH'),`<p>${esc(t('pubDup',{n:dName(dup)}))}</p>`);
   const from=fromId&&COMM.byId(fromId);
-  $('dlgBody').innerHTML=`<h3>${t('pubH')}</h3>${svgOf(S)}<label class="fld"><span>${t('pubName')}</span><input id="pn" maxlength="20" value="${esc(name||'')}"></label><label class="fld"><span>${t('pubStory')}</span><textarea id="ps" maxlength="120"></textarea></label><label class="fld"><span>${t('pubFrom')}</span><select id="pf"><option value="">${t('pubNone')}</option>${from?`<option value="${from.id}" selected>${esc(dName(from))}</option>`:''}</select></label>${CLOUD.on&&!CLOUD.name?`<label class="fld"><span>${t('dispName')}</span><input id="pdn" maxlength="30" placeholder="${esc(t('dispNameP'))}"></label>`:''}<div class="dlgacts"><button class="pill" data-go>${t('pubGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
-  $('dlgBody').querySelector('svg').style.cssText='width:150px;display:block;margin:8px auto';
+  $('dlgBody').innerHTML=`<h3>${t('pubH')}</h3>${svgOf(S)}<label class="fld"><span>${t('pubName')}</span><input id="pn" maxlength="20" value="${esc(name||'')}"></label><label class="fld"><span>${t('pubStory')}</span><textarea id="ps" maxlength="${STORY}" rows="5"></textarea><small class="stn" id="psn">0 / ${STORY}</small></label><label class="fld"><span>${t('pubFrom')}</span><select id="pf"><option value="">${t('pubNone')}</option>${from?`<option value="${from.id}" selected>${esc(dName(from))}</option>`:''}</select></label>${CLOUD.on&&!CLOUD.name?`<label class="fld"><span>${t('dispName')}</span><input id="pdn" maxlength="30" placeholder="${esc(t('dispNameP'))}"></label>`:''}<div class="dlgacts"><button class="pill" data-go>${t('pubGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  $('dlgBody').querySelector('svg').style.cssText='width:150px;display:block;margin:8px auto';$('ps').oninput=()=>{$('psn').textContent=$('ps').value.length+' / '+STORY};
   $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(!e.target.closest('[data-go]'))return;const n=$('pn').value.trim();if(!n){$('pn').focus();return toast(t('pubNameNeed'))}
     const done=()=>okDlg(t('pubOk'),`<p><b>${t('certH')}</b></p><p class="note">${t('certP')}</p><ol class="steps3">${tl('certL').map(x=>`<li>${x}</li>`).join('')}</ol>`);
     if(CLOUD.on){const go=e.target.closest('[data-go]'),dn=$('pdn');if(dn&&!dn.value.trim()){dn.focus();return toast(t('needName'))}go.disabled=true;
       (async()=>{const sb=CLOUD.sb;
         if(dn){const nn=dn.value.trim().slice(0,30);const u=await sb.from('profiles').update({name:nn}).eq('id',CLOUD.user.id);if(!u.error)CLOUD.name=nn}
-        const r=await sb.from('designs').insert({name:n.slice(0,20),story:$('ps').value.trim().slice(0,120),beads:S.slice(),from_id:$('pf').value||null}).select('id').single();
+        const r=await sb.from('designs').insert({name:n.slice(0,20),story:$('ps').value.trim().slice(0,STORY),beads:S.slice(),from_id:$('pf').value||null}).select('id').single();
         go.disabled=false;
         if(r.error){if(r.error.code==='23505'){dlg.close();return okDlg(t('pubH'),`<p>${esc(t('pubDupAny'))}</p>`)}return toast(t('saveFail'))}
         dlg.close();await cloudLoad();renderMe();cb?cb(r.data.id):done()})();return}
-    const o={id:'m'+Date.now().toString(36),n:n.slice(0,20),story:$('ps').value.trim().slice(0,120),s:S.slice(),from:$('pf').value||null,st:'draft',at:Date.now(),likes:0};
+    const o={id:'m'+Date.now().toString(36),n:n.slice(0,20),story:$('ps').value.trim().slice(0,STORY),s:S.slice(),from:$('pf').value||null,st:'draft',at:Date.now(),likes:0};
     COMM.publish(o);dlg.close();renderInspo();renderMe();
     cb?cb(o.id):done()};
   dlg.showModal();setTimeout(()=>$('pn').focus(),50)}
