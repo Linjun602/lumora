@@ -131,7 +131,8 @@ const frag=`
   uniform sampler2D mineralTex, beadTex;
   uniform vec3 origin,center;
   uniform vec2 tangent;
-  uniform float hasPhoto;
+  uniform float hasPhoto,seeThru,skyOn;
+  uniform sampler2D sky;
   vec2 sphereUV(vec3 d){
     return vec2(atan(d.x,d.z)*.15915494+.5,asin(clamp(d.y,-1.,1.))*.31830989+.5);
   }
@@ -142,7 +143,7 @@ const frag=`
     float border=pow(1.-ndv,2.4);
     vec2 uv=sphereUV(d);
     vec3 col=texture2D(mineralTex,uv).rgb;
-    float edgeLight=0.,pool=0.,wall=0.;
+    float edgeLight=0.,pool=0.,wall=0.,thr=0.;
     #ifdef SHARD
       float travel=1.-dot(origin,d);
       float on=smoothstep(travel-.26,travel+.1,wave)*(1.-morph);
@@ -167,28 +168,40 @@ const frag=`
       vec2 cap=vec2(dot(tangent,q),across*cos(spin)+toward*sin(spin));
       vec2 photoUV=.5+cap*(.474-.012*ndv);
       vec4 photo=texture2D(beadTex,photoUV);
+      thr=seeThru*skyOn;
       float depth=1.-ndv;
       vec3 transmitted=texture2D(beadTex,.5+cap*(.32-.09*depth),.65).rgb;
       vec3 body=mix(photo.rgb,transmitted,.1+.19*depth);
-      body+=.035*vec3(.76,.67,.95)*(1.-body);
+      body*=body/(body+.022)*1.02; // no veil in the dark parts
+      // Clear stones were photographed on white, which reads as grey out here: let the nebula through instead,
+      // upside down as in any glass ball, tinted by the stone, with the photo's drill hole and flaws kept.
+      vec3 r1=refract(-v,n,1./1.53), p2=normalize(n-2.*dot(n,r1)*r1), r2=refract(r1,-p2,1.53);
+      if(dot(r2,r2)<.1) r2=reflect(r1,-p2);
+      vec3 wd=normalize(transpose(mat3(viewMatrix))*r2);
+      vec3 back=pow(texture2D(sky,vec2(atan(wd.z,wd.x)*.15915494+.5,asin(clamp(wd.y,-1.,1.))*.31830989+.5)).rgb,vec3(.4545));
+      float lum=dot(body,vec3(.30,.59,.11));
+      vec3 tint=body/max(.05,max(body.r,max(body.g,body.b)));
+      vec3 clear=back*tint*(.42+1.25*lum)+tint*.34*smoothstep(.62,1.,lum)+tint*.05;
+      body=mix(body,clear,thr);
       col=mix(col,body,smoothstep(.02,.85,morph)*hasPhoto);
       // Keep the catalogue pigment readable. A restrained glass lift gives
       // the render its translucent edge without turning every recipe cyan.
-      float pastelGrade=.10+.18*morph;
+      float pastelGrade=.10*(1.-morph);
       vec3 pastel=col*vec3(.92,1.02,1.06)+vec3(.018,.028,.04);
       vec3 opalHue=mix(vec3(.60,.84,.96),vec3(.85,.70,1.0),
         .5+.5*sin(vLocal.x*3.2+vLocal.y*1.7+vLocal.z*2.6));
       col=mix(col,pastel,clamp(pastelGrade,0.,.60));
-      col=mix(col,opalHue,.025+.04*morph);
+      col=mix(col,opalHue,.025*(1.-morph));
     #endif
-    col=mix(vec3(dot(col,vec3(.30,.59,.11))),col,1.35);
+    col=mix(vec3(dot(col,vec3(.30,.59,.11))),col,mix(1.35,1.24,morph));
     float scatter=mix(.74+.21*dot(n,l)+.08*pow(ndv,3.),.88+.09*dot(n,l),morph);
     vec3 h=normalize(l+v);
     float spec=pow(max(0.,dot(n,h)),130.);
     float flare=pow(max(0.,dot(n,h)),18.);
     float caustic=pow(max(0.,dot(n,normalize(vec3(.4,-.78,.40)))),12.);
-    vec3 lit=col*scatter+vec3(.055,.025,.115)*(1.-ndv)+vec3(.05,.038,.064)*morph;
-    lit+=vec3(.96,.91,1.)*(spec*.54+flare*.16+border*.38);
+    vec3 lit=col*scatter+vec3(.055,.025,.115)*(1.-ndv)*(1.-.85*morph);
+    lit+=vec3(.96,.91,1.)*(spec*.54*(1.-morph)+flare*mix(.16,.025,morph)+border*mix(.38,.07+.22*thr,morph));
+    lit*=1.-.34*morph*pow(1.-ndv,3.); // the edge of a glass ball bends the dark sky in
     lit+=col*(.20*caustic+.15*pow(1.-abs(ndv-.44),12.));
     lit+=pool+vec3(1.,.78,.42)*glow;
     lit=mix(lit,lit*.82+vec3(.11,.08,.19)+.13*border,wall);
@@ -201,16 +214,16 @@ const frag=`
     float key=pow(max(0.,dot(shine,normalize(vec3(-.69,.75,.23)))),58.);
     float pin=pow(max(0.,dot(shine,normalize(vec3(-.54,.87,.23)))),230.);
     float kicker=pow(max(0.,dot(shine,normalize(vec3(.61,-.87,-.10)))),88.);
-    lit=mix(lit,vec3(1.,.992,1.),clamp((.36+.64*morph)*(key+.92*pin+.84*kicker),0.,1.));
+    lit=mix(lit,vec3(1.,.992,1.),clamp(.36*(1.-morph)*(key+.92*pin+.84*kicker),0.,1.));
     #ifdef SHARD
       vec2 uvEye=n.xy-.65*v.xy;
-      float shineTop=length((uvEye-vec2(-.26,.39))*vec2(.91,1.));
-      float shineLow=length(uvEye-vec2(-.28,-.19));
-      float softbox=abs(length(uvEye-vec2(-.13,.14))-.65);
-      float streak=exp(-1060.*softbox*softbox)*smoothstep(.03,.46,uvEye.x);
-      float rim=exp(-220.*pow(abs(ndv-.33),2.));
-      float specular=.9*exp(-65.*shineTop*shineTop)+.54*exp(-100.*shineLow*shineLow)+.4*streak+.18*rim;
-      lit=mix(lit,vec3(1.,.99,1.),morph*clamp(specular,0.,1.));
+      // a window with four panes and its faint counter-light: they stay put while the stone turns under them
+      vec2 win=(uvEye-vec2(-.30,.36))*mat2(.94,-.34,.34,.94);
+      vec2 pane=abs(abs(win)-vec2(.062,.078));
+      vec2 ew=fwidth(win)*1.3+.012;
+      float panes=smoothstep(.050+ew.x,.050-ew.x,pane.x)*smoothstep(.066+ew.y,.066-ew.y,pane.y);
+      float low=smoothstep(.10,.0,abs(length(uvEye)-.70))*smoothstep(.25,.95,dot(normalize(uvEye+1e-4),vec2(.62,-.78)));
+      lit+=morph*(vec3(1.,.985,.96)*panes*.80+col*low*.55+vec3(.10)*low);
     #endif
     gl_FragColor=vec4(lit,alpha);
   }`;
@@ -218,7 +231,7 @@ export function crystalMaterial(tex,center=null,beadTex=tex) {
   return new T.ShaderMaterial({
     defines:center?{SHARD:1}:{}, transparent:!center,
     uniforms:{center:{value:center||new V()},mineralTex:{value:tex},beadTex:{value:beadTex},
-      tangent:{value:new T.Vector2(1,0)},hasPhoto:{value:0},origin:{value:new V(0,0,1)},alpha:{value:1},morph:{value:0},heat:{value:0},wave:{value:-1},glow:{value:0},spin:{value:0}},
+      tangent:{value:new T.Vector2(1,0)},hasPhoto:{value:0},origin:{value:new V(0,0,1)},alpha:{value:1},morph:{value:0},heat:{value:0},wave:{value:-1},glow:{value:0},spin:{value:0},seeThru:{value:0},sky:{value:null},skyOn:{value:0}},
     vertexShader:vert,fragmentShader:frag
   });
 }

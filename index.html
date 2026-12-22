@@ -4,7 +4,7 @@
 <!-- Clean visits open on the crystal opening: cover the page with its first frame until the scene is up -->
 <style>html.cx-boot body{overflow:hidden}html.cx-boot::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#05030c url(entry/hero-3.webp?v5) 50% 50%/cover no-repeat}@media (min-aspect-ratio:21/20){html.cx-boot::after{background-image:url(entry/whero-3.webp?v5)}}</style>
 <script>(function(){var q=new URLSearchParams(location.search),h=location.hash;if(!q.has('u')&&!q.has('scene')&&(h===''||h==='#home')){var d=document.documentElement;d.classList.add('cx-boot');setTimeout(function(){d.classList.remove('cx-boot')},6000)}})()</script>
-<link rel="modulepreload" href="scenes.js?v=19"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-kit.js"><link rel="modulepreload" href="crystal-entry.js?v=14">
+<link rel="modulepreload" href="scenes.js?v=20"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-kit.js"><link rel="modulepreload" href="crystal-entry.js?v=15">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
@@ -153,7 +153,7 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .step .note{color:#2c5a52}
 .step b{display:block;font:600 26px/1.05 var(--serif);text-transform:none;margin:12px 0 6px}
 .steps .title span{color:#123c31}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.item svg{overflow:visible}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .work{padding:14px;display:flex;flex-direction:column;gap:8px}
 .work svg{width:100%;aspect-ratio:1;display:block}
 .work .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -1045,7 +1045,7 @@ const fit=(p,x,t=162)=>{const o=[];let i=0;while(sumD(o)<t-2&&o.length<90){o.pus
 DESIGNS.forEach(d=>d.s=d.p.slice());
 
 /* gradients */
-document.getElementById('defs').innerHTML=LIST.map(b=>`<radialGradient id="g_${b.id}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${b.c[0]}"/><stop offset=".55" stop-color="${b.c[1]}"/><stop offset="1" stop-color="${b.c[2]}"/></radialGradient>`).join('')+`<radialGradient id="plateG" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="var(--plate1)"/><stop offset=".85" stop-color="var(--plate1)"/><stop offset="1" stop-color="var(--plate2)"/></radialGradient><linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--plate1)"/><stop offset="1" stop-color="var(--plate2)"/></linearGradient><clipPath id="cc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>`;
+document.getElementById('defs').innerHTML=LIST.map(b=>`<radialGradient id="g_${b.id}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${b.c[0]}"/><stop offset=".55" stop-color="${b.c[1]}"/><stop offset="1" stop-color="${b.c[2]}"/></radialGradient>`).join('')+`<radialGradient id="plateG" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="var(--plate1)"/><stop offset=".85" stop-color="var(--plate1)"/><stop offset="1" stop-color="var(--plate2)"/></radialGradient><linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--plate1)"/><stop offset="1" stop-color="var(--plate2)"/></linearGradient><radialGradient id="beadSh"><stop offset="0" stop-color="#2e2012" stop-opacity=".62"/><stop offset=".6" stop-color="#2e2012" stop-opacity=".36"/><stop offset="1" stop-color="#2e2012" stop-opacity="0"/></radialGradient><clipPath id="cc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>`;
 /* real photos: drop beads/<id>.png or .jpg next to index.html */
 
 const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -1062,7 +1062,7 @@ function bead(b,r,seed,th){
   else if(b.fx==='flower'){let d='';for(let i=0;i<5;i++){const a=i/5*6.283-1.571,x=Math.cos(a)*r*.52,y=Math.sin(a)*r*.52;d+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r*.5)}" fill="${g}"/>`}body=d+`<circle r="${f(r*.32)}" fill="${b.k||b.c[2]}" opacity=".45"/>`}
   else body=`<circle r="${f(r)}" fill="${g}"/>`;
   const sh=`<ellipse cx="${f(r*.18)}" cy="${f(r*.3)}" rx="${f(r)}" ry="${f(r*.85)}" fill="#000" opacity=".16"/>`;
-  if(b.img&&!VEC(b))return `<ellipse cx="${f(r*.08)}" cy="${f(r*.2)}" rx="${f(r*.9)}" ry="${f(r*.82)}" fill="#000" opacity=".1"/><image href="${b.img}" x="${f(-r)}" y="${f(-r)}" width="${f(2*r)}" height="${f(2*r)}" preserveAspectRatio="xMidYMid meet"/>`;
+  if(b.img&&!VEC(b))return `<ellipse cx="${f(r*.34)}" cy="${f(r*.42)}" rx="${f(r*1.22)}" ry="${f(r*1.1)}" fill="url(#beadSh)"/><image href="${b.img}" x="${f(-r)}" y="${f(-r)}" width="${f(2*r)}" height="${f(2*r)}" preserveAspectRatio="xMidYMid meet"/>`;
   s+=sh+body;
   const fx=b.fx;
   if(fx==='clear'||fx==='nugget')s+=`<ellipse cx="${f(r*.22)}" cy="${f(r*.36)}" rx="${f(r*.46)}" ry="${f(r*.28)}" fill="${b.c[0]}" opacity=".6"/>`;
@@ -1085,7 +1085,7 @@ function bead(b,r,seed,th){
   return s}
 function layout(s,R,km=6.4,rm=150){const L=sumD(s);let k=Math.min(km,2*Math.PI*rm/Math.max(L,1));const S=L*k;R=R??S/(2*Math.PI);let c=0;
   return {k,R,pos:s.map(id=>{const d=B[id].d*k,l=B[id].L*k,th=-Math.PI/2+(c+l/2)/R;c+=l;return{x:200+Math.cos(th)*R,y:200+Math.sin(th)*R,r:d/2,th}})}}
-function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="200" cy="210" r="193" fill="#000" opacity=".08"/><circle cx="200" cy="200" r="191" fill="url(#rimG)"/><circle cx="200" cy="200" r="172" fill="url(#plateG)"/><circle cx="200" cy="200" r="172" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="2"/><circle cx="200" cy="201" r="171" fill="none" stroke="#fff" stroke-opacity=".5"/>`;
+function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="203" cy="207" r="193" fill="#000" opacity=".07"/><image href="bg/plate-800.webp" width="400" height="400"/>`;
   if(o.mark!==false){const ff=lang==='zh'?'font-size="22" font-weight="700" font-family="Noto Sans SC,sans-serif"':'font-size="30" font-style="italic" font-weight="600" font-family="Cormorant Garamond,Georgia,serif"',bt=t('brand');h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
   if(!s.length)h+=`<text x="200" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${o.empty||''}</text>`;
   else if(o.closed!==false)h+=`<circle cx="200" cy="200" r="${f(lay.R)}" fill="none" stroke="#bfb8aa" stroke-width="1"/>`;
@@ -1150,7 +1150,10 @@ const finish=id=>{const b=B[id];return b.cat==='crystal'?'clear':b.cat==='wood'?
 const clarity=id=>{const b=B[id];if(b.cat!=='crystal')return 0;const h=(b.c&&b.c[1])||'#888',n=parseInt(h.slice(1),16),L=((n>>16&255)+(n>>8&255)+(n&255))/765;return Math.max(.25,Math.min(1,L*1.25))};
 const SHADE=mkC(128,g=>{let r=g.createRadialGradient(64,64,42,64,64,64);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(20,10,0,.17)');g.fillStyle=r;circ(g,64,64,64);g.fill();
   r=g.createRadialGradient(44,38,0,44,38,30);r.addColorStop(0,'rgba(255,255,255,.42)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;circ(g,64,64,64);g.fill()});
+/* the porcelain plate is a rendered picture (tools/omgem-renderer/plate_top.py); drawn by hand below until it has loaded, and for the dark look */
+const PLIMG=new Image();PLIMG.onload=()=>{PLATE=null;kick()};PLIMG.src='bg/plate-1600.webp';
 function buildPlate(px){const dk=document.documentElement.classList.contains('diyH');/* look H: dark slate plate */
+  if(!dk&&PLIMG.complete&&PLIMG.naturalWidth){PLATE=mkC(px,g=>{g.imageSmoothingQuality='high';g.drawImage(PLIMG,0,0,px,px)});return}
   const P=dk?{sh:'20,24,22',base:'#2a2f2d',lip:['#6a706c','#3a403d','#151917'],wall:['#121514','#262b29','#4a504c'],fl:['#343a37','#2a2f2c','#1c201e'],sp:[150,155,150],gl:.28,hi:.35,br:['rgba(0,0,0,.35)','rgba(255,255,255,.16)']}:{sh:'40,26,14',base:'#e9e3d8',lip:['#fffefb','#f0ebe3','#c9c0b1'],wall:['#bdb3a3','#ddd6ca','#fbf8f3'],fl:['#f8f5f0','#efe9e0','#ddd5c8'],sp:[110,90,70],gl:.85,hi:.95,br:['rgba(255,255,255,.8)','rgba(165,150,130,.32)']};
   PLATE=mkC(px,g=>{g.scale(px/400,px/400);
   /* light comes from the top-left. Layers: cast shadow → outer lip (bevel) → sloped inner wall → floor with rim shadow */
@@ -1861,7 +1864,7 @@ window.OMG={
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=19"></script>
+<script type="module" src="scenes.js?v=20"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 </body>
 </html>

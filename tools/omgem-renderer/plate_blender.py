@@ -2,6 +2,10 @@
 # veils and rutile needles like the shop photos), porcelain plate with a gold rim, satin cloth.
 #   blender -b -P plate_blender.py -- <gem 0..3> <wide|tall> <outdir> <frames> [scale%] [samples] [variant]
 #   frames: "712-870,887-1020" at 60 fps (t = frame / 60 s of the film's story clock)
+#   frames 1021-1618: the finished bracelet turns on the plate (the film ends at 1139, the end loop goes on to 1618)
+#   frames 2000-2479: the collected beads turn where they lie, one turn in 8 s (loop while waiting for "string")
+#   both write only the inside of the plate (<frame>.png, cropped) for plate_film.h to lay over the cloth pictures
+#   frames 3000-3012 / 3100-3112: 13 stages of the satin moving, for those two loops, and mask-1/-2.png
 #   variant 1/2: the same frame under slightly shifted window light, mixed into the living hold loops
 # Next to the frames it writes pos.txt: per frame, screen x y r (pixels) of every bead, for the overlay step.
 import bpy, sys, math, os, random
@@ -130,6 +134,10 @@ def orientations():
         prev = P
     return T
 TURN = orientations()
+OMEGA = math.pi / 8     # the bracelet's pattern repeats after half a turn: 8 s
+def ring_turn(f):       # rest at 17.05 s, full speed from 17.95 s
+    s = f / 60 - 17.05; u = min(1, max(0, s / .9)); return OMEGA * (.9 * (u ** 3 - u ** 4 / 2) + max(0, s - .9))
+def bead_turn(n): a = n / 480; return tau * (a - .55 * math.sin(tau * a) / tau)     # starts gently, whole turn
 
 # ---------- scene ----------
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -173,19 +181,22 @@ if FONT:   # white-on-black picture of the word, printed on the glaze
     im = n.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(FONT); im.image.colorspace_settings.name = 'Non-Color'; l.new(im.outputs['Color'], b.inputs['Alpha'])
     me = mesh('logo', [(-.32, -.1, 0), (.32, -.1, 0), (.32, .1, 0), (-.32, .1, 0)], [(0, 1, 2, 3)], mm); uv = me.uv_layers.new(); uv.data.foreach_set('uv', [0, 0, 1, 0, 1, 1, 0, 1]); lo = put(me, 'logo'); lo.location = (0, -.01, .0012); lo.rotation_euler.z = math.radians(4)
 # satin: broad soft folds, flattened under the plate
-S = 640; ex = 15.; rnd = random.Random(8 + gem); v = []
+S = 640; ex = 15.
 def ridge(u): u = u % 1; u = abs(2 * u - 1); return (1 - u) ** 1.7
-for j in range(S + 1):
-    for i in range(S + 1):
-        x, y = (i / S - .5) * ex, (j / S - .5) * ex + 3.6
-        wx = noise.noise(Vector((x * .42, y * .42, 3.1 + gem))) ; wy = noise.noise(Vector((x * .5 + 9, y * .36, 7.7)))
-        c = .78 * y - .62 * x + 1.0 * wx + .5 * wy
-        amp = .5 + .5 * noise.noise(Vector((x * .55 + 4, y * .55, 1.3)))
-        z = .34 * amp * (.5 + .5 * math.sin(c * 3.3)) ** 1.8 + .10 * math.sin(c * 6.1 + 2.4 * wy) * amp + .035 * math.sin(c * 12 + 3 * wx) * amp * amp + .018 * noise.noise(Vector((x * 2, y * 2, 5)))
-        d = math.hypot(x, y); v.append((x, y, -.047 - .10 * (1 - sm(.6, 1.1, d)) * 0 + (z - .02) * sm(.93, 1.55, d) - .004))
+def satin(ph=0.):
+    v = []
+    for j in range(S + 1):
+        for i in range(S + 1):
+            x, y = (i / S - .5) * ex, (j / S - .5) * ex + 3.6
+            wx = noise.noise(Vector((x * .42, y * .42, 3.1 + gem))) ; wy = noise.noise(Vector((x * .5 + 9, y * .36, 7.7)))
+            c = .78 * y - .62 * x + 1.0 * wx + .5 * wy
+            amp = .5 + .5 * noise.noise(Vector((x * .55 + 4, y * .55, 1.3)))
+            z = .34 * amp * (.5 + .5 * math.sin(c * 3.3 + ph)) ** 1.8 + .10 * math.sin(c * 6.1 + 2.4 * wy + 1.5 * ph) * amp + .035 * math.sin(c * 12 + 3 * wx + 2 * ph) * amp * amp + .018 * noise.noise(Vector((x * 2, y * 2, 5)))
+            d = math.hypot(x, y); v.append((x, y, -.047 - .10 * (1 - sm(.6, 1.1, d)) * 0 + (z - .02) * sm(.93, 1.55, d) - .004))
+    return v
 f = [(j * (S + 1) + i, j * (S + 1) + i + 1, (j + 1) * (S + 1) + i + 1, (j + 1) * (S + 1) + i) for j in range(S) for i in range(S)]
 m, n, l = mat('satin'); b = n['Principled BSDF']; b.inputs['Base Color'].default_value = srgb(CLOTH); b.inputs['Roughness'].default_value = .40; b.inputs['Specular IOR Level'].default_value = .55; b.inputs['Sheen Weight'].default_value = .35; b.inputs['Sheen Roughness'].default_value = .35; b.inputs['Sheen Tint'].default_value = srgb(CLOTH); b.inputs['Anisotropic'].default_value = .6
-put(mesh('cloth', v, f, m), 'cloth')
+cloth = put(mesh('cloth', satin(), f, m), 'cloth')
 
 # beads. look: absorption colour + density, cloud (milky body), veils (healed cracks), needles (rutile)
 LOOK = {
@@ -270,8 +281,23 @@ os.makedirs(out, exist_ok=True); log = open(os.path.join(out, 'pos.txt'), 'a')
 for f in frames:
     if os.path.exists(os.path.join(out, f'{f:04d}{"abc"[variant] if variant else ""}.png')): continue   # resumable
     cy.samples = spp * 2 if f < 800 else spp
-    t = f / 60; P = beads(t); eye, rot, cyy = camera(t); cam.location = eye; cam.rotation_quaternion = rot; ca.shift_y = cyy - .5
-    T = TURN[min(1021, max(760, f))]
+    inner = 1020 < f < 3000; stage = f - 3000 if f >= 3000 else -1; first = 2000 <= f < 3100      # which of the two moments
+    t = f / 60 if f <= 1020 else 870 / 60 if first else 1020 / 60; P = beads(t); eye, rot, cyy = camera(t); cam.location = eye; cam.rotation_quaternion = rot; ca.shift_y = cyy - .5
+    T = [q.copy() for q in TURN[min(1021, max(760, round(t * 60)))]]
+    if 1020 < f < 2000:
+        th = ring_turn(f); Z = Quaternion((0, 0, 1), th); P = [Z @ p for p in P]; T = [Z @ q @ Quaternion((1, 0, 0), 2 * th) for q in T]
+    if 2000 <= f < 3000: T = [Quaternion((.25 * math.sin(i * 2.1), .25 * math.cos(i * 1.7), 1), bead_turn(f - 2000) * (1 if i % 3 else -1)) @ q for i, q in enumerate(T)]
+    sc.render.use_border = sc.render.use_crop_to_border = inner
+    if inner or stage >= 0:
+        ring = [project((.955 * math.cos(a), .955 * math.sin(a), 0), t) for a in np.linspace(0, tau, 90)]; xs = [p[0] / W for p in ring]; ys = [1 - p[1] / H for p in ring]
+        b_ = (max(0, min(xs)), min(1, max(xs)), max(0, min(ys)), min(1, max(ys)))
+        sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = b_
+    if stage >= 0:
+        ph = ((stage % 100) - 6) / 6 * .75; v_ = satin(ph); cloth.data.vertices.foreach_set('co', [c for p in v_ for c in p]); cloth.data.update()
+        if stage % 100 == 0:       # how much of the inner picture shows, by distance from the middle of the plate
+            gx, gy = np.meshgrid((np.arange(W) + .5), (np.arange(H) + .5)); R_ = np.array(rot.to_matrix()); d = R_ @ np.stack([(gx - .5 * W).ravel() / (H / 2) * TANV, (cyy * H - gy).ravel() / (H / 2) * TANV, -np.ones(W * H)])
+            k_ = -eye.z / d[2]; rr_ = np.hypot(eye.x + k_ * d[0], eye.y + k_ * d[1]); u = np.clip((.945 - rr_) / .07, 0, 1); u = (u * u * (3 - 2 * u)).reshape(H, W)
+            open(os.path.join(out, f'mask-{1 if first else 2}.pgm'), 'wb').write(b'P5 %d %d 255\n' % (W, H) + (u * 255 + .5).astype(np.uint8).tobytes())
     for i, o in enumerate(OBJ): o.location = P[i]; o.rotation_quaternion = T[i]
     if t < 14.2: OBJ[0].rotation_quaternion = Quaternion((.3, 1, .2), (t - 13.63) * 3.2 * (1 - sm(13.3, 14.2, t))) @ T[0]
     vis = t > 12.36

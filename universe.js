@@ -2,9 +2,9 @@
 // Tap a planet: it cracks along gold seams, the shards round into the bracelet's beads in their real order.
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
 import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
-import { crystalMaterial, shellParts, mineral, haloSprite, orbit } from './planet-optics.js?v=7';
+import { crystalMaterial, shellParts, mineral, haloSprite, orbit } from './planet-optics.js?v=8';
 import { T } from './scenes-i18n.js?v=2';
-import { panoSky } from './sky-pano.js?v=1';
+import { panoSky } from './sky-pano.js?v=2';
 
 const O = () => window.OMG;
 const tr = (k, o) => T(O().lang, k, o);
@@ -49,6 +49,8 @@ export function openUniverse(opts = {}) {
     .scn.uni .uctl button{background:#14043765;border-color:#ffffff40;box-shadow:none}
     .scn.uni .uctl{right:6px}
     .scn.uni .go,.scn.uni .gh{text-shadow:none}
+    .scn.uni .det .row button{white-space:nowrap;max-width:100%}
+    @media(min-width:900px){.scn.uni .det{width:min(400px,calc(100% - 80px))}}
     @media(min-width:900px){.scn.uni .rmx{width:412px;left:auto;right:26px;bottom:50%;transform:translateY(50%)}}
     @media(max-height:590px) and (max-width:899px){.scn.uni .det,.scn.uni .rmx{max-height:42%;overflow-y:auto}.scn.uni .det .ttl{font-size:27px}.scn.uni .det .mats{margin-bottom:5px}}
     .scn.uni .pl-lbl{position:absolute;left:0;top:0;z-index:1;pointer-events:none;white-space:nowrap;text-align:center;font:500 15px/1.25 "Jost","Noto Sans SC",sans-serif;color:#fbf6ff;text-shadow:0 1px 4px #100a29,0 0 12px #100a29}
@@ -310,9 +312,11 @@ export function openUniverse(opts = {}) {
     gemMaps.set(id,texture);
     return texture;
   }
+  const seeThrough=id=>({clear:.9,needle:.55,facet:.8,cloud:.22})[om.bead(id)?.fx]||0;
   function changeGem(x,id) {
     x.id=id;
     x.m.material.uniforms.beadTex.value=gemMap(id);
+    x.m.material.uniforms.seeThru.value=seeThrough(id);
     x.m.material.uniforms.glow.value=0;
   }
   function candidates(id) {
@@ -378,6 +382,7 @@ export function openUniverse(opts = {}) {
     fx={unit,view,q0,light,core,dust,startDist:dist,startTgt:tgt.clone(),maxR};
     shards=parts.map(({g,center,axis},i)=>{
       const material=crystalMaterial(pl.mesh.material.uniforms.mineralTex.value,center,gemMap(s[i]));
+      material.uniforms.sky=sky.map; material.uniforms.skyOn=sky.on; material.uniforms.seeThru.value=seeThrough(s[i]);
       material.uniforms.origin.value.copy(origin);
       const m=new THREE.Mesh(g,material);
       m.frustumCulled=false;
@@ -472,7 +477,7 @@ export function openUniverse(opts = {}) {
   }
   function detailFrame() {
     const wide=W()>=900;
-    const dia=wide ? Math.min(.60,(W()-490)/H()*.90) : Math.min(.78,Math.max(.35,(H()-362)/Math.min(W(),H())));
+    const dia=wide ? Math.min(.60,(W()-490)/H()*.90) : Math.min(.78,Math.max(.35,(H()-392)/Math.min(W(),H())));
     const offset=wide?new THREE.Vector3(Math.min(228,W()*.23)*2/H(),0,0):new THREE.Vector3(0,-Math.min(.25,174/H()),0);
     return {dia,offset};
   }

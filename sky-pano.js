@@ -53,7 +53,7 @@ export function panoSky(cam, renderer, still) {
     u.map.value = t; from = performance.now();
   });
   return {
-    group: g,
+    group: g, map: u.map, on: u.mixv, // shared with the clear beads, which show the sky through them
     tick(t) { g.position.copy(cam.position); su.pr.value = renderer.getPixelRatio(); if (!still) u.time.value = t / 1000 % 3600; if (from) u.mixv.value = still ? 1 : Math.min(1, (t - from) / 700); },
     dispose() { dead = true; u.map.value?.dispose(); }
   };

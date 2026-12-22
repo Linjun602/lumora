@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 60 fps web films (v5): textless, silent, 2560x1440 / 1080x1920 masters straight from build/render60
 # (studio60 = studio + plate_film.h, story time q/60), sound as its own file.
-#   web-film60.sh hero ID | hold ID K | film ID (filmw / filmt: one shape) | sound     out: $D
+#   web-film60.sh hero ID | hold ID K (holdw / holdt: one shape) | film ID (filmw / filmt: one shape) | sound     out: $D
 # film and hold 1/2 need the Blender frames in $FR/<id>-wide and $FR/<id>-tall
 set -euo pipefail
 cd "$(dirname "$0")"; D=${D:-/o}; FR=${FR:-/fr}; mkdir -p "$D"; export OMP_NUM_THREADS=${OMP_NUM_THREADS:-10} NOUI=1
@@ -18,16 +18,17 @@ wide(){ local pre=$2 n=$3; IW=2560 build/render60 $1 2>/dev/null | ffmpeg -y -v 
   -map '[x]' $C $L2 -crf $((23+Q)) "$D/w$n-1440.mp4" -map '[y]' $C $L1 -crf $((22+Q)) "$D/w$n-1080.mp4" -map '[z]' $C $L0 -crf $((23+Q)) "$D/w$n-720.mp4"; }
 tall(){ local pre=$2 n=$3; build/render60 $1 2>/dev/null | ffmpeg -y -v error $(raw 1080x1920) -filter_complex "[0]${pre}split=2[a][b];[a]scale=1080:1920:$Y[x];[b]scale=720:1280:$Y[y]" \
   -map '[x]' $C $L1 -crf $((22+Q)) "$D/$n-1080.mp4" -map '[y]' $C $L0 -crf $((23+Q)) "$D/$n-720.mp4"; }
-frames(){ local d=/tmp/plate-$1; mkdir -p $d; for f in $FR/$1/${2:-*}.png; do echo $f; done | xargs -P 8 -I{} sh -c 'o='$d'/$(basename {} .png).ppm; [ -s $o ] || ffmpeg -y -v error -i {} -pix_fmt rgb48be $o'; cp $FR/$1/pos.txt $d/; export PLATE=$d; }
-id=${2:-0}; Q=0; [ "$id" = 2 ] && [ "$1" != hold ] && Q=4   # thousands of gold threads: a little more compression, but not in the loops (their seam would show)
+frames(){ local d=/tmp/plate-$1; mkdir -p $d; (cd $FR/$1; ls | grep -E "^(${2:-0...|10..|11[0-3].})\.png\$" | sed "s|^|$FR/$1/|") | xargs -P 8 -I{} sh -c 'o='$d'/$(basename {} .png).ppm; [ -s $o ] || ffmpeg -y -v error -i {} -pix_fmt rgb48be $o'; cp $FR/$1/pos.txt $FR/$1/mask-*.pgm $FR/$1/crop-*.txt $d/; export PLATE=$d; }
+id=${2:-0}; Q=0; [ "$id" = 2 ] && [[ "$1" != hold* ]] && Q=4   # thousands of gold threads: a little more compression, but not in the loops (their seam would show)
 LOOP(){ echo "split[p][q];[p]trim=start_frame=60,setpts=PTS-STARTPTS[r];[q]trim=end_frame=60,setpts=PTS-STARTPTS[s];[r][s]xfade=transition=fade:duration=1:offset=$1,"; }
 case $1 in
 hero) L=$(LOOP 5.9); wide "$id 810 -346 130" "$L" hero-$id; tall "$id 1080 -346 130" "$L" hero-$id
   ffmpeg -y -v error -i "$D/whero-$id-1440.mp4" -frames:v 1 -vf scale=1600:-2:flags=lanczos -c:v libwebp -quality 80 "$D/whero-$id.webp"
   ffmpeg -y -v error -i "$D/hero-$id-1080.mp4" -frames:v 1 -vf scale=810:-2:flags=lanczos -c:v libwebp -quality 80 "$D/hero-$id.webp";;
-hold) k=$3; H=$(python3 -c "print([652,883,1139][$k]/60)"); L=$(LOOP 7); export HOLD=$H
-  [ $k = 0 ] || frames $id-wide '0870*'; [ $k = 0 ] || frames $id-wide '1020*'; wide "$id 810 -60 480" "$L" hold-$id-$k
-  [ $k = 0 ] || frames $id-tall '0870*'; [ $k = 0 ] || frames $id-tall '1020*'; tall "$id 1080 -60 480" "$L" hold-$id-$k;;
+hold) $0 holdw $id $3; $0 holdt $id $3;;
+holdw|holdt) k=$3; H=$(python3 -c "print([652,883,1139][$k]/60)"); L=$(LOOP 7); export HOLD=$H; P=(- '0870|2...|30..' '1020|10[78].|1[1-6]..|31..')
+  if [ $1 = holdw ]; then [ $k = 0 ] || frames $id-wide "${P[$k]}"; wide "$id 810 -60 480" "$L" hold-$id-$k
+  else [ $k = 0 ] || frames $id-tall "${P[$k]}"; tall "$id 1080 -60 480" "$L" hold-$id-$k; fi;;
 film) $0 filmw $id; $0 filmt $id;;
 filmw) frames $id-wide; wide "$id 810 0 1140" "" film-$id;;
 filmt) frames $id-tall; tall "$id 1080 0 1140" "" film-$id;;
