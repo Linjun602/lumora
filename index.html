@@ -4,7 +4,7 @@
 <!-- Clean visits open on the crystal opening: cover the page with its first frame until the scene is up -->
 <style>html.cx-boot body{overflow:hidden}html.cx-boot::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#05030c url(entry/hero-3.webp?v5) 50% 50%/cover no-repeat}@media (min-aspect-ratio:21/20){html.cx-boot::after{background-image:url(entry/whero-3.webp?v5)}}</style>
 <script>(function(){var q=new URLSearchParams(location.search),h=location.hash;if(!q.has('u')&&!q.has('scene')&&(h===''||h==='#home')){var d=document.documentElement;d.classList.add('cx-boot');setTimeout(function(){d.classList.remove('cx-boot')},6000)}})()</script>
-<link rel="modulepreload" href="scenes.js?v=18"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-kit.js"><link rel="modulepreload" href="crystal-entry.js?v=13">
+<link rel="modulepreload" href="scenes.js?v=19"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-kit.js"><link rel="modulepreload" href="crystal-entry.js?v=14">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
@@ -1861,7 +1861,7 @@ window.OMG={
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=18"></script>
+<script type="module" src="scenes.js?v=19"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 </body>
 </html>

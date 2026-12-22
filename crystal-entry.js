@@ -302,7 +302,7 @@ export function openCrystalEntry(opts = {}) {
     const g = GEMS[idx], now = performance.now(); clearTimeout(warmT);
     playing = true; tries = filling = stall = fills = jerks = 0; busyT = moved = now; hold = HOLD_COLLECT;
     if (vid.dataset.u && now - net.t > 600) { watch(now); if (net.end > net.from + .1 && net.end < HOLD_COLLECT && speed() < .9) slow = Math.min(2, slow + 1); } // it arrived too slowly so far: take the smaller one at once
-    load(g); unlockSound();
+    load(g); unlockSound(); holdV.play().catch(() => { }); holdV.pause(); // inside the tap: from now on the phone lets the loop start by itself
     const shown = () => { if (!playing || el.classList.contains('playing')) return; el.classList.add('playing'); setTimeout(() => playing && heroes.forEach(v => v.pause()), 500); };
     const wait = () => { // only when a frame of the film is really on screen
       if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback((n, m) => (m.mediaTime >= ENTER_AT - .2 ? shown() : wait()));
@@ -327,14 +327,17 @@ export function openCrystalEntry(opts = {}) {
   // While the film waits (collect, string, end) a rendered loop of the same moment plays on top:
   // the story stands still, the sea, clouds, petals, gold threads and satin keep moving.
   // It starts on the film's own frame, so it cuts in invisibly; leaving it fades for .4 s.
-  // Loops load only while the film is stopped and fully downloaded, and are released when it moves
-  // on, so they never take bandwidth or a decoder from the film itself (phones stuttered otherwise).
-  let holdK = -1;
-  function filmLoaded() { const b = vid.buffered; return b.length > 0 && b.end(b.length - 1) >= vid.duration - .3; }
+  // Loops load only while the film is stopped, and are released when it moves on, so they never take
+  // bandwidth or a decoder from the film itself (phones stuttered otherwise). They must not wait for the
+  // whole film: iPhones stop downloading a paused one, and the picture stood still for good.
+  let holdK = -1, holdT = 0, stopT = 0;
+  function holdMay(now) { return bufEnd() - vid.currentTime > 1.5 || vid.ended || vid.currentTime > 18.5 || now - net.grew > 300 || now - stopT > 800; }
   function holdAt(k) {
-    if (low || holdK === k || !vid.paused || !filmLoaded()) return;
-    holdK = k; holdV.classList.remove('on');
-    holdV.src = `entry/${wide ? 'w' : ''}hold-${GEMS[idx].film}-${k}-${res(wide)}.mp4?${V}`; holdV.preload = 'auto';
+    const now = performance.now();
+    if (holdK === k && !holdV.classList.contains('on') && now - holdT > 5000) holdK = -1; // it did not start: once more
+    if (holdK === k || !vid.paused || !holdMay(now)) return;
+    holdK = k; holdT = now; holdV.classList.remove('on');
+    holdV.src = `entry/${wide ? 'w' : ''}hold-${GEMS[idx].film}-${k}-${res(wide)}.mp4?${V}b`; holdV.preload = 'auto';
     holdV.addEventListener('playing', () => { if (holdK === k && vid.paused) holdV.classList.add('on'); }, { once: true });
     holdV.play().catch(() => { });
   }
@@ -348,7 +351,7 @@ export function openCrystalEntry(opts = {}) {
     else if (a === 'string') { hold = 99; vid.play().catch(() => { }); ctas.string.classList.remove('on'); }
   }
   // the stops also hold when the page is not being drawn (tick sleeps then, the film would run on)
-  function stopHere() { if (playing && !vid.seeking && vid.currentTime >= hold - .02 && !vid.paused) { vid.pause(); try { vid.currentTime = hold; } catch (e) { } } }
+  function stopHere() { if (playing && !vid.seeking && vid.currentTime >= hold - .02 && !vid.paused) { vid.pause(); stopT = performance.now(); try { vid.currentTime = hold; } catch (e) { } } }
   vid.addEventListener('timeupdate', stopHere);
   // a call, the control centre or a headset can pause a video behind the page's back: go on by itself, or at the next tap
   let idle = 0;
@@ -391,7 +394,7 @@ export function openCrystalEntry(opts = {}) {
     const t = vid.currentTime;
     const k = hold === HOLD_COLLECT ? 0 : hold === HOLD_STRING ? 1 : 2;
     stopHere();
-    if (vid.paused && (k < 2 ? t >= hold - .05 : vid.ended || t >= 18.93) && now - (tick.h || 0) > 500) { tick.h = now; holdAt(k); }
+    if (vid.paused && (k < 2 ? t >= hold - .05 : vid.ended || t >= 18.93) && now - (tick.h || 0) > 100) { tick.h = now; holdAt(k); }
     ctas.collect.classList.toggle('on', t > CTA.collect[0] && hold === HOLD_COLLECT);
     ctas.string.classList.toggle('on', t > CTA.string[0] && hold === HOLD_STRING);
     const end = t > CTA.end;
