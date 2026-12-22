@@ -32,7 +32,7 @@ for row in re.findall(r"^\[('.*')\]", shop[shop.index('const MATS='):shop.index(
                   price=max(P['min'], math.floor((prices[0] / P['fx'] * P['k'] + P['a']) * 20 + .5) / 20),
                   img=vid if vid in PHOTOS else f[12])
 BYVID = {b['id']: b for b in M.values()}
-DESIGNS = [(n, re.findall(r"'([^']+)'", p)) for n, p in re.findall(r"\{n:'([^']+)',t:'[^']*',author:'[^']*',likes:\d+,p:\[(.*?)\]\}", shop)]
+DESIGNS = [(n, re.findall(r"'([^']+)'", p)) for n, p in re.findall(r"\{n:'([^']+)',t:'[^']*',p:\[(.*?)\]\}", shop)]
 assert len(DESIGNS) == 3
 
 def money(v, l):

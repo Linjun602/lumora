@@ -4,7 +4,7 @@
 <!-- Clean visits open on the crystal opening: cover the page with its first frame until the scene is up -->
 <style>html.cx-boot body{overflow:hidden}html.cx-boot::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#05030c url(entry/hero-3.webp?v4) 50% 50%/cover no-repeat}@media (min-aspect-ratio:21/20){html.cx-boot::after{background-image:url(entry/whero-3.webp?v4)}}</style>
 <script>(function(){var q=new URLSearchParams(location.search),h=location.hash;if(!q.has('u')&&!q.has('scene')&&(h===''||h==='#home')){var d=document.documentElement;d.classList.add('cx-boot');setTimeout(function(){d.classList.remove('cx-boot')},6000)}})()</script>
-<link rel="modulepreload" href="scenes.js?v=11"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-kit.js"><link rel="modulepreload" href="crystal-entry.js?v=12">
+<link rel="modulepreload" href="scenes.js?v=12"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-kit.js"><link rel="modulepreload" href="crystal-entry.js?v=12">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
@@ -718,7 +718,7 @@ usePhoto:'用照片',snap:'拍照',flip:'切换镜头',share:'分享',save:'保�
 Object.assign(I18N.en,{nav_inspo:'Community',inspoT:'Community',inspoS:'designed by wearers',ctaInspo:'See the community',galS:'from the community',
 fOff:'Official',fCert:'Verified',fDraft:'Drafts',fMine:'Mine',sHot:'Popular',sNew:'Newest',
 commNote:'Natural stones vary – every copy has its own markings, so yours will look a little different from the photo.',commProto:'Prototype: community posts, orders and coins are stored in this browser only. A shared backend comes at launch.',
-bOff:'Official',bCert:'✓ Real photo',bDraft:'Draft',byStudio:'Studio',byMe:'You',fromX:'Inspired by “{n}”',
+bOff:'Official',bCert:'✓ Real photo',bDraft:'Draft',byStudio:'Example',byMe:'You',fromX:'Inspired by “{n}”',
 copyIt:'Copy this design',copied:'Loaded “{n}” sized to your {w} wrist – {c} beads',copiedNo:'Loaded “{n}”. Set your wrist size and the bead count adapts.',copiedIrr:'Loaded “{n}” at its original length (no repeating pattern to resize)',
 report:'Report',reported:'Reported',pubD:'Publish to community',pubT:'My published designs',noPub:'Nothing published yet. String a design and tap the upload icon on the design page.',
 pubH:'Publish to the community',pubName:'Name',pubStory:'Story (optional)',pubFrom:'Inspired by',pubNone:'None – my own idea',pubGo:'Publish',pubNeed:'String it first (at least 8 beads), then publish',pubNameNeed:'Give your design a name',
@@ -731,7 +731,7 @@ checkoutGo:'Place order (demo)',orderOk:'Order placed – prototype, no payment 
 Object.assign(I18N.de,{nav_inspo:'Community',inspoT:'Community',inspoS:'von Träger:innen gestaltet',ctaInspo:'Zur Community',galS:'aus der Community',
 fOff:'Offiziell',fCert:'Verifiziert',fDraft:'Entwürfe',fMine:'Meine',sHot:'Beliebt',sNew:'Neueste',
 commNote:'Natursteine variieren – jede Kopie hat ihre eigene Zeichnung und sieht etwas anders aus als auf dem Foto.',commProto:'Prototyp: Beiträge, Bestellungen und Münzen werden nur in diesem Browser gespeichert. Zum Start kommt ein gemeinsames Backend.',
-bOff:'Offiziell',bCert:'✓ Echtes Foto',bDraft:'Entwurf',byStudio:'Studio',byMe:'Du',fromX:'Inspiriert von „{n}“',
+bOff:'Offiziell',bCert:'✓ Echtes Foto',bDraft:'Entwurf',byStudio:'Beispiel',byMe:'Du',fromX:'Inspiriert von „{n}“',
 copyIt:'Design übernehmen',copied:'„{n}“ für dein Handgelenk ({w}) geladen – {c} Perlen',copiedNo:'„{n}“ geladen. Lege dein Handgelenk fest, dann passt sich die Perlenzahl an.',copiedIrr:'„{n}“ in Originallänge geladen (kein Muster zum Anpassen)',
 report:'Melden',reported:'Gemeldet',pubD:'In der Community veröffentlichen',pubT:'Meine Veröffentlichungen',noPub:'Noch nichts veröffentlicht. Fädle ein Design auf und tippe auf der Gestalten-Seite auf das Upload-Symbol.',
 pubH:'In der Community veröffentlichen',pubName:'Name',pubStory:'Geschichte (optional)',pubFrom:'Inspiriert von',pubNone:'Keins – meine eigene Idee',pubGo:'Veröffentlichen',pubNeed:'Erst auffädeln (mind. 8 Perlen), dann veröffentlichen',pubNameNeed:'Gib deinem Design einen Namen',
@@ -744,7 +744,7 @@ checkoutGo:'Bestellen (Demo)',orderOk:'Bestellt – Prototyp, keine Zahlung',ord
 Object.assign(I18N.zh,{nav_inspo:'社区',inspoT:'灵感社区',inspoS:'由戴它的人设计',ctaInspo:'逛逛社区',galS:'来自社区',
 fOff:'官方',fCert:'实拍认证',fDraft:'设计稿',fMine:'我的',sHot:'最受欢迎',sNew:'最新',
 commNote:'天然石纹理各异，同款不同样：你收到的每颗珠子都会和照片略有不同。',commProto:'原型阶段：社区作品、订单和晶币只保存在当前浏览器，正式上线时接入后台后所有人共享。',
-bOff:'官方',bCert:'✓ 实拍认证',bDraft:'设计稿',byStudio:'官方',byMe:'我',fromX:'灵感来自「{n}」',
+bOff:'官方',bCert:'✓ 实拍认证',bDraft:'设计稿',byStudio:'示例',byMe:'我',fromX:'灵感来自「{n}」',
 copyIt:'一键同款',copied:'已按你的手围（{w}）载入「{n}」，共 {c} 颗',copiedNo:'已载入「{n}」。设置手围后，颗数会自动按手围调整。',copiedIrr:'已按原长度载入「{n}」（没有重复规律，无法按手围调整）',
 report:'举报',reported:'已举报',pubD:'发布到社区',pubT:'我的发布',noPub:'还没有发布作品。在 DIY 页收拢成串后，点上传图标即可发布。',
 pubH:'发布到社区',pubName:'作品名',pubStory:'设计故事（选填）',pubFrom:'灵感来源',pubNone:'无，原创',pubGo:'发布',pubNeed:'先收拢成串（至少 8 颗）再发布',pubNameNeed:'给作品起个名字吧',
@@ -1025,9 +1025,9 @@ const TONES=[['白','#eef0f2'],['粉','#f4b6c6'],['紫','#a57ad6'],['黄','#f0cc
 /* The public render uses three editorial designs. Keep their recipe explicit so
    the card, planet and fracture all resolve to the same stocked beads. */
 const DESIGNS=[
-{n:'Aurora',t:'设计师款',author:'Mira · Oslo',likes:128,p:['lv10','lx09','wq10','lv10','lx09','lx09','wq10','lv10','lx09','wq10','lv10','lx09','lx09','wq10','lv10','lx09','wq10','lv10']},
-{n:'Tidal Pool',t:'设计师款',author:'Kai · Tokyo',likes:96,p:['ln03','ln02','wq10','ln03','ln02','ln03','wq10','ln02','ln03','ln02','wq10','ln03','ln02','ln03','wq10','ln02','ln03','ln02']},
-{n:'Honeylight',t:'设计师款',author:'Sofia · Lisbon',likes:84,p:['lx10','pq10','wq10','lx10','lx10','pq10','wq10','lx10','pq10','lx10','wq10','lx10','lx10','pq10','wq10','lx10','pq10','lx10']}];
+{n:'Aurora',t:'设计师款',p:['lv10','lx09','wq10','lv10','lx09','lx09','wq10','lv10','lx09','wq10','lv10','lx09','lx09','wq10','lv10','lx09','wq10','lv10']},
+{n:'Tidal Pool',t:'设计师款',p:['ln03','ln02','wq10','ln03','ln02','ln03','wq10','ln02','ln03','ln02','wq10','ln03','ln02','ln03','wq10','ln02','ln03','ln02']},
+{n:'Honeylight',t:'设计师款',p:['lx10','pq10','wq10','lx10','lx10','pq10','wq10','lx10','pq10','lx10','wq10','lx10','lx10','pq10','wq10','lx10','pq10','lx10']}];
 const AL={sd:'lw01',ag:'lw01',nan:'lw01',vgs:'lw01',san:'lw01',s925:'sp4s',sgf:'sp4g',srh:'sp4s',cap:'sp4g',la21:'la18',la25:'la23',plb:'pl',pls:'pl',shp:'pl',mop:'pl',la24:'la81',la26:'la81',la84:'la81',la29:'la22',la55:'la22',la92:'la22',la99:'la22',la94:'la95',nu1:'lf19',nu2:'lf18',nu3:'lf03',nu4:'lf16',nu5:'lf21',nu6:'lf43',nu7:'ms',nu8:'gms',nu9:'lf46',cfl:'lf62',fam:'lf18',fwq:'lf63',fpq:'lf03',rms:'ms',pms:'sun',lb:'gms',ob:'ln07',rob:'ln07',ony:'ln07',hem:'ln07',aq:'lx09',lp:'ln03',sod:'ln03',apa:'tq',lar:'tq',tqs:'tq',ga:'ny',car:'ny',rho:'lx02',rhq:'lx15',smt:'te',nep:'ln01',mal:'ln09',ave:'ln11',flu:'ln04',gtm:'ln09',rtm:'ln10',how:'wq',wch:'lx21',wqc:'wa',pqm:'lx01',pqs:'pq',am:'lx06',ame:'lx05',ct:'lx10',ti:'lx28',bkr:'lx29',gru:'lx33',gp:'lx19',fsp:'lx20',gdq:'lx13'};/* crystals no longer sold -> closest 灵感石 bead */
 /* crystal page for each material: English and German address per guide key, written by tools/pages/build_pages.py (run it after changing a price or a bead) */
 const CPAGE={"quarz":["clear-quartz","bergkristall"],"rose":["rose-quartz","rosenquarz"],"amethyst":["amethyst","amethyst"],"citrin":["citrine","citrin"],"rutil":["rutilated-quartz","rutilquarz"],"rauch":["smoky-quartz","rauchquarz"],"phantom":["phantom-quartz","phantomquarz"],"super7":["super-seven","super-seven"],"garten":["garden-quartz","gartenquarz"],"mond":["moonstone","mondstein"],"obsidian":["obsidian","obsidian"],"aqua":["aquamarine","aquamarin"],"kyanit":["kyanite","kyanit"],"achat":["southern-red-agate","suedroter-achat"],"sonne":["sunstone","sonnenstein"],"tiger":["tigers-eye","tigerauge"],"amazonit":["amazonite","amazonit"],"prehnit":["prehnite","prehnit"],"kunzit":["kunzite","kunzit"],"lepidolith":["lepidolite","lepidolith"],"fluorit":["fluorite","fluorit"],"seraphinit":["seraphinite","seraphinit"],"jade":["xiuyan-jade","xiuyan-jade"],"zinnober":["cinnabar","zinnober"],"holz":["agarwood","adlerholz"],"pflege":["care","pflege"]};
@@ -1451,7 +1451,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function unitOf(s){const n=s.length;for(let p=1;p<=n/2;p++){if(n%p)continue;let ok=true;for(let i=0;i<n&&ok;i++)ok=s[i]===s[(i+p)%n];if(ok)return s.slice(0,p)}return s.slice()}
 function canon(s){const u=unitOf(s),n=u.length,r=u.slice().reverse();let best=null;
   for(const a of [u,r])for(let i=0;i<n;i++){const k=a.slice(i).concat(a.slice(0,i)).join(',');if(best===null||k<best)best=k}return best}
-const OFF=DESIGNS.map((d,i)=>({id:'o'+i,n:d.n,s:d.s,st:'off',by:'studio',author:d.author,byline:d.author,at:0,likes:d.likes}));
+const OFF=DESIGNS.map((d,i)=>({id:'o'+i,n:d.n,s:d.s,st:'off',by:'studio',at:0,likes:0}));
 window.LUMORA_OFFICIAL=OFF.map(d=>({id:d.id,s:d.s}));   /* public data, used to seed the backend's copy check */
 /* Shared backend (Supabase) when config.js names a project; otherwise everything stays in this browser. */
 const CFG=window.LUMORA_CFG||{};
@@ -1530,7 +1530,7 @@ const badge=d=>d.st==='off'?'':/* the studio's sample designs show as ordinary c
 function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.reported.has(d.id):st.reports.some(r=>r.id===d.id);
   return `<div class="work glass"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
-  <div class="by"><span>${esc(d.byline||(d.by==='studio'?t('brand')+' · '+t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser')))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
+  <div class="by"><span>${esc(d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
   ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note" style="margin:0">${esc(d.story)}</p>`:''}
   <div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div>
   ${d.by==='me'||d.st==='off'?'':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}</div>`}
@@ -1841,7 +1841,7 @@ window.OMG={
   /* community: the same filtered set the list shows, newest data from the backend */
   designs(){let L=COMM.list();if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
     L.sort(isort==='new'?(a,b)=>b.at-a.at:(a,b)=>likeN(b)-likeN(a)||b.at-a.at);return L.map(this.design)},
-  design(d){if(typeof d==='string')d=COMM.byId(d);if(!d)return null;return {id:d.id,name:dName(d),author:d.author||d.byline||(d.by==='studio'?t('brand'):d.by==='me'?t('byMe'):(d.an||t('anonUser'))),mine:d.by==='me',st:d.st,s:d.s.slice(),from:d.from||null,likes:likeN(d),at:d.at}},
+  design(d){if(typeof d==='string')d=COMM.byId(d);if(!d)return null;return {id:d.id,name:dName(d),author:d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):(d.an||t('anonUser')),sample:d.by==='studio',mine:d.by==='me',st:d.st,s:d.s.slice(),from:d.from||null,likes:likeN(d),at:d.at}},
   get filter(){return {tag:itag,sort:isort}},
   reload:()=>CLOUD.on?cloudLoad():Promise.resolve(),
   tryOn(s,name){const u=unitOf(s);if(u.length<s.length)s=fit(u,null,(st.wrist||16)*10+Math.PI*avgD(u)+6);tryDlg(s,name)},
@@ -1859,7 +1859,7 @@ window.OMG={
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=11"></script>
+<script type="module" src="scenes.js?v=12"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 </body>
 </html>

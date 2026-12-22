@@ -444,7 +444,7 @@ export function openUniverse(opts = {}) {
   function detailUI() {
     const d = opened.d, mats = [...new Set(d.s.map(id => om.bead(id)?.name).filter(Boolean))].slice(0, 5).join(' · ');
     det?.remove(); det = document.createElement('div'); det.className = 'det';
-    det.innerHTML = `<div class="kick">${tr('commDesign')}</div><div class="ttl">${om.esc(d.name)}</div><div class="sub">${om.esc(tr('by', { a: d.author }))}</div><div class="mats">${om.esc(mats)} · ${om.fmt(om.price(om.sized(d.s)))}</div>
+    det.innerHTML = `<div class="kick">${tr('commDesign')}</div><div class="ttl">${om.esc(d.name)}</div><div class="sub">${om.esc(d.sample ? d.author : tr('by', { a: d.author }))}</div><div class="mats">${om.esc(mats)} · ${om.fmt(om.price(om.sized(d.s)))}</div>
       <div class="row"><button class="gh" data-d="try">${tr('tryOn')}</button><button class="go" data-d="copy">${om.esc(om.t('copyIt'))}</button><button class="gh" data-d="shop">${tr('shop')}</button></div>
       <button class="lnk" data-d="back" style="margin-top:6px;color:#fbf6ff">← ${tr('back')}</button>`;
     el.appendChild(det); requestAnimationFrame(() => det.classList.add('in')); det.querySelector('.go').focus();
@@ -707,7 +707,7 @@ export function openUniverse(opts = {}) {
   }
   function liveUI(b) {
     const src = opened.d, link = location.origin + location.pathname + '?u=' + encodeURIComponent(b.nd.id) + '#inspo';
-    focusEl.innerHTML = `<div class="ttl">${tr('live')}</div><div class="sub">${om.esc(src.author ? tr('inspired', { a: src.author, n: src.name }) : tr('inspiredNoA', { n: src.name }))}</div>
+    focusEl.innerHTML = `<div class="ttl">${tr('live')}</div><div class="sub">${om.esc(src.author && !src.sample ? tr('inspired', { a: src.author, n: src.name }) : tr('inspiredNoA', { n: src.name }))}</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="go" data-l="view">${tr('view')}</button><button class="gh" data-l="copy">${tr('copy')}</button><button class="gh" data-l="more">${tr('explore2')}</button></div>`;
     lblFor = [[b.src, src.author, false], [b.pl, tr('you'), true]]; say(tr('live'));
     focusEl.onclick = e => { const c = e.target.closest('[data-l]'); if (!c) return;
