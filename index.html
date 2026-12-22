@@ -783,6 +783,7 @@ const tagN=s=>s==='设计师款'?t('tagD'):t('tagC');
 /* k: which bead price to use; craft: stringing fee per bracelet (free now); gift: optional gift box per bracelet; free: free-shipping threshold */
 /* euro price per bead = max(min, 灵感石 yuan / fx * k + a), rounded to 5 cents; in one order every bracelet after the dearest one costs disc less.
    Set 2026-12-18 from real costs (YunExpress THPHR + €3 EU duty + €2 handling per parcel, import VAT via IOSS): ≥ ~20% margin after all costs.
+   Beads repriced 2026-12-22 carry a worked-back yuan figure in MATS and catalog.csv, (euro - a) / k * fx, so this one formula still gives their euro price.
    The shop function (supabase/functions/shop) reads this PRICE line and the de entry of CUR, so keep their shape. */
 const PRICE={fx:7.4,k:2,a:.6,min:1.1,disc:.15};
 const CUR={de:{r:.13,free:120,fee:9.9,craft:0,gift:3.5,k:'pe'}};CUR.en=CUR.zh=CUR.de;for(const k in XL)CUR[k]=CUR.de;/* every language sees and pays euros */
@@ -807,7 +808,7 @@ const brandFont=px=>lang==='zh'?`700 ${px*1.05}px "Noto Sans SC",sans-serif`:`it
 ['lv','水晶','紫水晶','薰衣草','Lavender amethyst','Lavendel-Amethyst','10','12','紫','#f3ecff #cbb6ea #9579c0','cloud','','lv8'],
 ['amu','水晶','紫水晶','乌拉圭紫水晶','Uruguay amethyst','Uruguay-Amethyst','10','25','紫','#d9c2ff #7a3fc4 #3a1470','clear','','amu'],
 ['lq','水晶','黄水晶','柠檬黄水晶','Lemon quartz','Zitronenquarz','10','15','黄','#fbffd8 #e8ea78 #a8ad2a','clear','','lq'],
-['gr','水晶','发晶','金发晶','Golden rutilated quartz','Goldrutilquarz','10','28','黄','#fffdf3 #efe8d2 #c5b68a','needle','#c79a2e','gr8'],
+['gr','水晶','发晶','金发晶','Golden rutilated quartz','Goldrutilquarz','10','48.84','黄','#fffdf3 #efe8d2 #c5b68a','needle','#c79a2e','gr8'],
 ['sm','水晶','茶水晶','深茶晶','Smoky quartz','Rauchquarz','10','10','棕','#ead9c7 #9a785b #553f2e','clear','','sm8'],
 ['sml','水晶','茶水晶','浅茶晶','Light smoky quartz','Heller Rauchquarz','10','10','棕','#f4ebe0 #c8ad92 #8a6d52','clear','','sml'],
 ['ms','天然石','月光石','月光石','Moonstone','Mondstein','10','22','白','#ffffff #eef1f5 #c5cdd9','sheen','#8fb7ff','ms8'],
@@ -822,25 +823,25 @@ const brandFont=px=>lang==='zh'?`700 ${px*1.05}px "Noto Sans SC",sans-serif`:`it
 ['sp4s','配饰','隔珠','银色隔珠','Silver spacer','Silberne Zwischenperle','3/4','1/2','白','#ffffff #c9ced3 #7d858c','metal','','sp4s'],
 ['sp4g','配饰','隔珠','金色隔珠','Gold spacer','Goldene Zwischenperle','3/4','2/3','黄','#fff4c8 #e0b553 #9a6d17','metal','','sp4g'],
 ['pl','配饰','珍珠','淡水珍珠','Freshwater pearl','Süßwasserperle','6/8','6/9','白','#ffffff #f5efe8 #d5c9bc','pearl','#ffd9e3','pl8'],
-['lx01','水晶','粉水晶','莫粉','Morganite-pink quartz','Morganit-Rosenquarz','10','17','粉','#ffe8ee #f4b6c6 #d0849b','clear','','lx01'],
+['lx01','水晶','粉水晶','莫粉','Morganite-pink quartz','Morganit-Rosenquarz','10','24.98','粉','#ffe8ee #f4b6c6 #d0849b','clear','','lx01'],
 ['lx02','水晶','粉水晶','紫马粉','Purple-horse rose quartz','Violetter Rosenquarz','10','17','粉','#ffe8ee #f4b6c6 #d0849b','cloud','','lx02'],
 ['lx03','水晶','粉水晶','浅色草莓晶','Light strawberry quartz','Heller Erdbeerquarz','10','7','粉','#ffe8ee #f4b6c6 #d0849b','dots','','lx03'],
-['lx04','水晶','紫水晶','巴西紫水晶','Brazilian amethyst','Brasilianischer Amethyst','10','25','紫','#eadbff #a57ad6 #5b3790','clear','','lx04'],
+['lx04','水晶','紫水晶','巴西紫水晶','Brazilian amethyst','Brasilianischer Amethyst','10','38.67','紫','#eadbff #a57ad6 #5b3790','clear','','lx04'],
 ['lx05','水晶','紫水晶','高品玻利维亚紫晶','Premium Bolivian amethyst','Bolivianischer Amethyst Premium','10','45','紫','#eadbff #a57ad6 #5b3790','clear','','lx05'],
 ['lx06','水晶','紫水晶','玻利维亚紫水晶','Bolivian amethyst','Bolivianischer Amethyst','10','20','紫','#eadbff #a57ad6 #5b3790','clear','','lx06'],
 ['lx07','水晶','海蓝宝','魔鬼蓝海蓝宝','Deep blue aquamarine','Tiefblauer Aquamarin','10','81','蓝','#e6f4fb #8cc4e0 #3f7fa6','clear','','lx07'],
-['lx08','水晶','海蓝宝','冰川蓝海蓝宝','Glacier aquamarine','Gletscher-Aquamarin','10','30','蓝','#e6f4fb #8cc4e0 #3f7fa6','cloud','','lx08'],
-['lx09','水晶','海蓝宝','蓝天白云海蓝宝','Sky-and-cloud aquamarine','Himmel-und-Wolken-Aquamarin','10','16','蓝','#e6f4fb #8cc4e0 #3f7fa6','cloud','','lx09'],
+['lx08','水晶','海蓝宝','冰川蓝海蓝宝','Glacier aquamarine','Gletscher-Aquamarin','10','38.67','蓝','#e6f4fb #8cc4e0 #3f7fa6','cloud','','lx08'],
+['lx09','水晶','海蓝宝','蓝天白云海蓝宝','Sky-and-cloud aquamarine','Himmel-und-Wolken-Aquamarin','10','18.13','蓝','#e6f4fb #8cc4e0 #3f7fa6','cloud','','lx09'],
 ['lx10','水晶','黄水晶','高透黄水晶','Clear citrine','Klarer Citrin','10','25','黄','#fff5d2 #f0cc66 #c48f22','clear','','lx10'],
-['lx11','水晶','黄水晶','黄塔晶','Golden tower quartz','Goldener Turmquarz','10','12','黄','#fff5d2 #f0cc66 #c48f22','needle','','lx11'],
+['lx11','水晶','黄水晶','黄塔晶','Golden tower quartz','Goldener Turmquarz','10','14.8','黄','#fff5d2 #f0cc66 #c48f22','needle','','lx11'],
 ['lx12','水晶','其他','绿水晶','Green quartz','Grüner Quarz','9','8','绿','#e8f3e2 #9cc48e #4f7f45','clear','','lx12'],
 ['lx13','水晶','胶花','浅色透体黄胶花','Light clear yellow garden quartz','Heller gelber Gartenquarz','10','25','黄','#fff5d2 #f0cc66 #c48f22','dots','','lx13'],
 ['lx14','水晶','胶花','浅色透体红胶花','Light clear red garden quartz','Heller roter Gartenquarz','12','25','红','#f6a07c #c8442b #7a1d10','dots','','lx14'],
-['lx15','水晶','胶花','牛血红胶花','Oxblood garden quartz','Ochsenblut-Gartenquarz','10','19','红','#f6a07c #c8442b #7a1d10','dots','','lx15'],
+['lx15','水晶','胶花','牛血红胶花','Oxblood garden quartz','Ochsenblut-Gartenquarz','10','31.82','红','#f6a07c #c8442b #7a1d10','dots','','lx15'],
 ['lx16','水晶','胶花','浅色红胶花','Light red garden quartz','Hellroter Gartenquarz','12','25','红','#f6a07c #c8442b #7a1d10','dots','','lx16'],
-['lx17','水晶','胶花','黄胶花','Yellow garden quartz','Gelber Gartenquarz','10','14','黄','#fff5d2 #f0cc66 #c48f22','dots','','lx17'],
+['lx17','水晶','胶花','黄胶花','Yellow garden quartz','Gelber Gartenquarz','10','14.8','黄','#fff5d2 #f0cc66 #c48f22','dots','','lx17'],
 ['lx18','水晶','胶花','芬达色胶花','Orange garden quartz','Oranger Gartenquarz','10','14','红','#f6a07c #c8442b #7a1d10','dots','','lx18'],
-['lx19','水晶','幽灵','满天星绿幽灵','Starry green phantom','Sternen-Grünphantom','10','17','绿','#e8f3e2 #9cc48e #4f7f45','dots','','lx19'],
+['lx19','水晶','幽灵','满天星绿幽灵','Starry green phantom','Sternen-Grünphantom','10','31.82','绿','#e8f3e2 #9cc48e #4f7f45','dots','','lx19'],
 ['lx20','水晶','幽灵','千层彩幽灵','Layered rainbow phantom','Schicht-Regenbogenphantom','12','31','棕','#ead9c7 #9a785b #553f2e','stripe','','lx20'],
 ['lx21','水晶','幽灵','奶油体雪花幽灵','Creamy snowflake phantom','Cremiges Schneeflockenphantom','10','11','白','#ffffff #e4eaee #aab6bd','cloud','','lx21'],
 ['lx22','水晶','幽灵','半盆绿幽灵','Half-bowl green phantom','Halbschalen-Grünphantom','10','55','绿','#e8f3e2 #9cc48e #4f7f45','needle','','lx22'],
@@ -853,19 +854,19 @@ const brandFont=px=>lang==='zh'?`700 ${px*1.05}px "Noto Sans SC",sans-serif`:`it
 ['lx29','水晶','发晶','黑发晶浅色','Light black rutile','Heller Schwarzrutil','10','23','黑','#5b5e68 #1d1e23 #060608','needle','','lx29'],
 ['lx30','水晶','发晶','透体黑发晶','Clear black rutile','Klarer Schwarzrutil','10','75','黑','#5b5e68 #1d1e23 #060608','needle','','lx30'],
 ['lx31','水晶','发晶','满发绿发晶','Dense green rutile','Dichter Grünrutil','10','12','绿','#e8f3e2 #9cc48e #4f7f45','needle','','lx31'],
-['lx32','水晶','发晶','黑发晶深色','Dark black rutile','Dunkler Schwarzrutil','10','23','黑','#5b5e68 #1d1e23 #060608','needle','','lx32'],
+['lx32','水晶','发晶','黑发晶深色','Dark black rutile','Dunkler Schwarzrutil','10','58.83','黑','#5b5e68 #1d1e23 #060608','needle','','lx32'],
 ['lx33','水晶','发晶','浅色绿发晶','Light green rutile','Heller Grünrutil','10','24','绿','#e8f3e2 #9cc48e #4f7f45','needle','','lx33'],
 ['lx34','水晶','其他','闪灵','Shimmer quartz','Schimmerquarz','12','30','黑','#5b5e68 #1d1e23 #060608','dots','','lx34'],
 ['kun','天然石','紫色系','紫锂辉','Kunzite','Kunzit','10','18','紫','#fbeaf6 #e2bde0 #a986b4','stripe','#ffffff','kun'],
 ['ln01','天然石','绿色系','岫玉','Xiuyan jade','Xiuyan-Jade','10','9','绿','#e8f3e2 #9cc48e #4f7f45','opaque','','ln01'],
 ['ln02','天然石','绿色系','青提奶盖','Green-grape jade','Grüntrauben-Jade','10','10','绿','#e8f3e2 #9cc48e #4f7f45','cloud','','ln02'],
-['ln03','天然石','蓝色系','蓝虎眼','Blue tiger\'s eye','Blaues Tigerauge','10','14','蓝','#e6f4fb #8cc4e0 #3f7fa6','stripe','','ln03'],
+['ln03','天然石','蓝色系','蓝虎眼','Blue tiger\'s eye','Blaues Tigerauge','10','14.8','蓝','#e6f4fb #8cc4e0 #3f7fa6','stripe','','ln03'],
 ['ln04','天然石','黄色系','黄萤石','Yellow fluorite','Gelber Fluorit','10','12','黄','#fff5d2 #f0cc66 #c48f22','cloud','','ln04'],
-['ln05','天然石','红色系','金太阳','Golden sunstone','Goldener Sonnenstein','8','27','红','#f6a07c #c8442b #7a1d10','dots','','ln05'],
+['ln05','天然石','红色系','金太阳','Golden sunstone','Goldener Sonnenstein','8','44.59','红','#f6a07c #c8442b #7a1d10','dots','','ln05'],
 ['ln06','天然石','月光石','透体灰月光','Clear grey moonstone','Klarer grauer Mondstein','10','30','黑','#5b5e68 #1d1e23 #060608','sheen','','ln06'],
 ['ln07','天然石','黑色系','双眼银曜石','Silver sheen obsidian','Silberobsidian','10','6','黑','#5b5e68 #1d1e23 #060608','sheen','','ln07'],
 ['ln08','天然石','黑色系','高透冰曜石','Ice obsidian','Eis-Obsidian','8','4','黑','#5b5e68 #1d1e23 #060608','clear','','ln08'],
-['ln09','天然石','绿色系','绿龙晶','Seraphinite','Seraphinit','10','16','绿','#e8f3e2 #9cc48e #4f7f45','stripe','','ln09'],
+['ln09','天然石','绿色系','绿龙晶','Seraphinite','Seraphinit','10','16.1','绿','#e8f3e2 #9cc48e #4f7f45','stripe','','ln09'],
 ['ln10','天然石','紫色系','紫云母','Lepidolite','Lepidolith','10','20','紫','#eadbff #a57ad6 #5b3790','dots','','ln10'],
 ['ln11','天然石','绿色系','绿英石','Green quartzite','Grüner Quarzit','10','4','绿','#e8f3e2 #9cc48e #4f7f45','opaque','','ln11'],
 ['ln12','天然石','红色系','朱砂（压制）','Reconstituted cinnabar','Zinnober (gepresst)','10','8','红','#f6a07c #c8442b #7a1d10','opaque','','ln12'],
@@ -1005,7 +1006,7 @@ const brandFont=px=>lang==='zh'?`700 ${px*1.05}px "Noto Sans SC",sans-serif`:`it
 ['lf68','随型','切面','茶晶切面珠','Faceted smoky quartz','Facettierter Rauchquarz','15','21','棕','#ead9c7 #9a785b #553f2e','clear','','lf68'],
 ['lf69','随型','切面','白水晶弧形切面','Curved-cut clear quartz','Bergkristall Bogenschliff','12','17','白','#ffffff #e4eaee #aab6bd','clear','','lf69'],
 ['lf70','随型','切面','黄水晶切面珠','Faceted citrine','Facettierter Citrin','12','21','黄','#fff5d2 #f0cc66 #c48f22','clear','','lf70'],
-['lw01','文玩','木珠','沉香奇楠','Kynam agarwood','Kynam-Adlerholz','10','28','棕','#ead9c7 #9a785b #553f2e','wood','','lw01']];
+['lw01','文玩','木珠','沉香奇楠','Kynam agarwood','Kynam-Adlerholz','10','35.52','棕','#ead9c7 #9a785b #553f2e','wood','','lw01']];
 const PHOTOS=new Set(['kun','amu','gms','gob','gr8','kya','la18','la19','la20','la22','la23','la27','la31','la32','la33','la34','la35','la36','la37','la38','la39','la40','la41','la42','la43','la44','la45','la46','la47','la48','la49','la50','la51','la52','la53','la54','la56','la57','la58','la59','la60','la61','la62','la63','la64','la65','la66','la67','la68','la69','la70','la71','la72','la74','la75','la76','la79','la80','la81','la82','la85','la86','la87','la88','la89','la90','la91','la93','la95','la96','la97','la98','lf01','lf02','lf03','lf04','lf05','lf06','lf07','lf08','lf09','lf10','lf11','lf12','lf13','lf14','lf15','lf16','lf17','lf18','lf19','lf20','lf21','lf22','lf23','lf24','lf25','lf26','lf27','lf28','lf29','lf30','lf31','lf32','lf33','lf34','lf35','lf36','lf37','lf38','lf39','lf40','lf41','lf42','lf43','lf44','lf45','lf46','lf47','lf48','lf49','lf50','lf51','lf52','lf53','lf54','lf55','lf56','lf57','lf58','lf59','lf60','lf61','lf62','lf63','lf64','lf65','lf66','lf67','lf68','lf69','lf70','ln01','ln02','ln03','ln04','ln05','ln06','ln07','ln08','ln09','ln10','ln11','ln12','lq','lv8','lw01','lx01','lx02','lx03','lx04','lx05','lx06','lx07','lx08','lx09','lx10','lx11','lx12','lx13','lx14','lx15','lx16','lx17','lx18','lx19','lx20','lx21','lx22','lx23','lx24','lx25','lx26','lx27','lx28','lx29','lx30','lx31','lx32','lx33','lx34','ms8','ny8','pl8','pq10','pr8','sb8','sm8','sml','sp4g','sp4s','sun','te8','tq8','wa14','wph','wq10','wqp']);/*END MATS*/
 const CK={'水晶':'crystal','天然石':'stone','配饰':'acc','随型':'free','文玩':'wood'};
 const CATS=[];const B={},LIST=[],MAT={},MLIST=[];
