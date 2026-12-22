@@ -131,8 +131,7 @@ const frag=`
   uniform sampler2D mineralTex, beadTex;
   uniform vec3 origin,center;
   uniform vec2 tangent;
-  uniform float hasPhoto,seeThru,skyOn;
-  uniform sampler2D sky;
+  uniform float hasPhoto,clarity,piece;
   vec2 sphereUV(vec3 d){
     return vec2(atan(d.x,d.z)*.15915494+.5,asin(clamp(d.y,-1.,1.))*.31830989+.5);
   }
@@ -143,7 +142,7 @@ const frag=`
     float border=pow(1.-ndv,2.4);
     vec2 uv=sphereUV(d);
     vec3 col=texture2D(mineralTex,uv).rgb;
-    float edgeLight=0.,pool=0.,wall=0.,thr=0.;
+    float edgeLight=0.,pool=0.,wall=0.,flat_=0.; vec4 whole=vec4(0.);
     #ifdef SHARD
       float travel=1.-dot(origin,d);
       float on=smoothstep(travel-.26,travel+.1,wave)*(1.-morph);
@@ -168,21 +167,17 @@ const frag=`
       vec2 cap=vec2(dot(tangent,q),across*cos(spin)+toward*sin(spin));
       vec2 photoUV=.5+cap*(.474-.012*ndv);
       vec4 photo=texture2D(beadTex,photoUV);
-      thr=seeThru*skyOn;
+      // tubes, hearts, metal caps: not a ball, so the finished part shows its photo as it is, with its own outline
+      flat_=piece*hasPhoto*smoothstep(.55,.95,morph);
+      if(piece>.5) whole=texture2D(beadTex,.5+vec2(dot(tangent,q),across)*.49);
       float depth=1.-ndv;
       vec3 transmitted=texture2D(beadTex,.5+cap*(.32-.09*depth),.65).rgb;
       vec3 body=mix(photo.rgb,transmitted,.1+.19*depth);
       body*=body/(body+.022)*1.02; // no veil in the dark parts
-      // Clear stones were photographed on white, which reads as grey out here: let the nebula through instead,
-      // upside down as in any glass ball, tinted by the stone, with the photo's drill hole and flaws kept.
-      vec3 r1=refract(-v,n,1./1.53), p2=normalize(n-2.*dot(n,r1)*r1), r2=refract(r1,-p2,1.53);
-      if(dot(r2,r2)<.1) r2=reflect(r1,-p2);
-      vec3 wd=normalize(transpose(mat3(viewMatrix))*r2);
-      vec3 back=pow(texture2D(sky,vec2(atan(wd.z,wd.x)*.15915494+.5,asin(clamp(wd.y,-1.,1.))*.31830989+.5)).rgb,vec3(.4545));
+      // the stone keeps its own colour: nothing of the violet sky goes into it, so a white bead stays white
+      // clear stones were photographed on grey card: more contrast (same hue) turns that grey into bright glass
       float lum=dot(body,vec3(.30,.59,.11));
-      vec3 tint=body/max(.05,max(body.r,max(body.g,body.b)));
-      vec3 clear=back*tint*(.42+1.25*lum)+tint*.34*smoothstep(.62,1.,lum)+tint*.05;
-      body=mix(body,clear,thr);
+      body*=mix(1.,max(.94,(.04+1.02*smoothstep(.20,.90,lum))/max(lum,.05)),clarity);
       col=mix(col,body,smoothstep(.02,.85,morph)*hasPhoto);
       // Keep the catalogue pigment readable. A restrained glass lift gives
       // the render its translucent edge without turning every recipe cyan.
@@ -193,14 +188,14 @@ const frag=`
       col=mix(col,pastel,clamp(pastelGrade,0.,.60));
       col=mix(col,opalHue,.025*(1.-morph));
     #endif
-    col=mix(vec3(dot(col,vec3(.30,.59,.11))),col,mix(1.35,1.24,morph));
+    col=mix(vec3(dot(col,vec3(.30,.59,.11))),col,mix(1.35,1.13,morph));
     float scatter=mix(.74+.21*dot(n,l)+.08*pow(ndv,3.),.88+.09*dot(n,l),morph);
     vec3 h=normalize(l+v);
     float spec=pow(max(0.,dot(n,h)),130.);
     float flare=pow(max(0.,dot(n,h)),18.);
     float caustic=pow(max(0.,dot(n,normalize(vec3(.4,-.78,.40)))),12.);
-    vec3 lit=col*scatter+vec3(.055,.025,.115)*(1.-ndv)*(1.-.85*morph);
-    lit+=vec3(.96,.91,1.)*(spec*.54*(1.-morph)+flare*mix(.16,.025,morph)+border*mix(.38,.07+.22*thr,morph));
+    vec3 lit=col*scatter+vec3(.055,.025,.115)*(1.-ndv)*(1.-morph);
+    lit+=mix(vec3(.96,.91,1.),vec3(.97),morph)*(spec*.54*(1.-morph)+flare*mix(.16,.025,morph)+border*mix(.38,.07,morph));
     lit*=1.-.34*morph*pow(1.-ndv,3.); // the edge of a glass ball bends the dark sky in
     lit+=col*(.20*caustic+.15*pow(1.-abs(ndv-.44),12.));
     lit+=pool+vec3(1.,.78,.42)*glow;
@@ -225,15 +220,30 @@ const frag=`
       float low=smoothstep(.10,.0,abs(length(uvEye)-.70))*smoothstep(.25,.95,dot(normalize(uvEye+1e-4),vec2(.62,-.78)));
       lit+=morph*(vec3(1.,.985,.96)*panes*.80+col*low*.55+vec3(.10)*low);
     #endif
-    gl_FragColor=vec4(lit,alpha);
+    float a=alpha*mix(1.,whole.a,flat_);
+    if(a<.01) discard;
+    gl_FragColor=vec4(mix(lit,whole.rgb,flat_),a);
   }`;
 export function crystalMaterial(tex,center=null,beadTex=tex) {
   return new T.ShaderMaterial({
     defines:center?{SHARD:1}:{}, transparent:!center,
     uniforms:{center:{value:center||new V()},mineralTex:{value:tex},beadTex:{value:beadTex},
-      tangent:{value:new T.Vector2(1,0)},hasPhoto:{value:0},origin:{value:new V(0,0,1)},alpha:{value:1},morph:{value:0},heat:{value:0},wave:{value:-1},glow:{value:0},spin:{value:0},seeThru:{value:0},sky:{value:null},skyOn:{value:0}},
+      tangent:{value:new T.Vector2(1,0)},hasPhoto:{value:0},origin:{value:new V(0,0,1)},alpha:{value:1},morph:{value:0},heat:{value:0},wave:{value:-1},glow:{value:0},spin:{value:0},clarity:{value:0},piece:{value:0}},
     vertexShader:vert,fragmentShader:frag
   });
+}
+
+// Is this catalogue picture a round bead, or something with an outline of its own (tube, heart, metal cap)?
+// Read from the picture itself, so beads added later need no extra setting.
+export function isPiece(img) {
+  const n=48,c=document.createElement('canvas');c.width=c.height=n;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);
+  const p=x.getImageData(0,0,n,n).data;let gap=0,all=0;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    if(Math.hypot(i+.5-n/2,j+.5-n/2)>n*.455)continue;
+    all++;if(p[4*(j*n+i)+3]<128)gap++;
+  }
+  return gap/all>.02;
 }
 
 // A fixed aspect-correct background plus the world-space point clouds in universe.js

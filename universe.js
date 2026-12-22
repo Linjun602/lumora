@@ -2,7 +2,7 @@
 // Tap a planet: it cracks along gold seams, the shards round into the bracelet's beads in their real order.
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
 import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
-import { crystalMaterial, shellParts, mineral, haloSprite, orbit } from './planet-optics.js?v=8';
+import { crystalMaterial, shellParts, mineral, haloSprite, orbit, isPiece } from './planet-optics.js?v=10';
 import { T } from './scenes-i18n.js?v=2';
 import { panoSky } from './sky-pano.js?v=2';
 
@@ -304,6 +304,7 @@ export function openUniverse(opts = {}) {
     const b=om.bead(id);
     const texture=loader.load(b.img,tex=>{
       if(!alive()){tex.dispose();return;}
+      tex.userData.piece=isPiece(tex.image);
       tex.userData.loaded=true;
     },undefined,()=>{
       unavailable.add(id);
@@ -312,11 +313,11 @@ export function openUniverse(opts = {}) {
     gemMaps.set(id,texture);
     return texture;
   }
-  const seeThrough=id=>({clear:.9,needle:.55,facet:.8,cloud:.22})[om.bead(id)?.fx]||0;
+  const clarity=id=>om.bead(id)?.fx==='clear'?1:0;
   function changeGem(x,id) {
     x.id=id;
     x.m.material.uniforms.beadTex.value=gemMap(id);
-    x.m.material.uniforms.seeThru.value=seeThrough(id);
+    x.m.material.uniforms.clarity.value=clarity(id);
     x.m.material.uniforms.glow.value=0;
   }
   function candidates(id) {
@@ -382,8 +383,7 @@ export function openUniverse(opts = {}) {
     fx={unit,view,q0,light,core,dust,startDist:dist,startTgt:tgt.clone(),maxR};
     shards=parts.map(({g,center,axis},i)=>{
       const material=crystalMaterial(pl.mesh.material.uniforms.mineralTex.value,center,gemMap(s[i]));
-      material.uniforms.sky=sky.map; material.uniforms.skyOn=sky.on; material.uniforms.seeThru.value=seeThrough(s[i]);
-      material.uniforms.origin.value.copy(origin);
+      material.uniforms.origin.value.copy(origin); material.uniforms.clarity.value=clarity(s[i]);
       const m=new THREE.Mesh(g,material);
       m.frustumCulled=false;
       m.position.copy(center).applyQuaternion(q0);m.quaternion.copy(q0);ringG.add(m);
@@ -872,6 +872,7 @@ export function openUniverse(opts = {}) {
       for(const x of shards){
         const u=x.m.material.uniforms;
         u.hasPhoto.value=u.beadTex.value.userData.loaded?1:0;
+        const piece=!!u.beadTex.value.userData.piece; u.piece.value=piece?1:0; x.m.material.transparent=piece;
       }
     }
     renderer.render(scene, cam); names(); labels(); tickTip();
