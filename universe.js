@@ -2,8 +2,9 @@
 // Tap a planet: it cracks along gold seams, the shards round into the bracelet's beads in their real order.
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
 import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
-import { crystalMaterial, shellParts, mineral, makeSky, haloSprite, orbit } from './planet-optics.js?v=7';
+import { crystalMaterial, shellParts, mineral, haloSprite, orbit } from './planet-optics.js?v=7';
 import { T } from './scenes-i18n.js?v=2';
+import { panoSky } from './sky-pano.js?v=1';
 
 const O = () => window.OMG;
 const tr = (k, o) => T(O().lang, k, o);
@@ -36,42 +37,7 @@ export function openUniverse(opts = {}) {
   const cam = new THREE.PerspectiveCamera(55, W() / H(), .1, 600);
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#100a29');
   const R0 = seeded(2026);
-  // Keep the procedural sky as an immediate fallback, then swap in the
-  // Blender Cycles + AgX cave render once its small mobile texture is ready.
-  // This avoids a blank frame on slow connections while giving the universe
-  // a depth-rich, physically lit backdrop in the normal path.
-  const fallbackSky = makeSky(noise);
-  scene.background = fallbackSky;
-  const skyLoader = new THREE.TextureLoader();
-  function fitSky(tex = scene.background) {
-    if (!tex?.repeat || !tex?.image) return;
-    const portrait = tex.image.height > tex.image.width * 1.1;
-    tex.repeat.set(portrait ? 1 : Math.min(1, cam.aspect), portrait ? 1 : Math.min(1, 1 / cam.aspect));
-  }
-  const applySky = tex => {
-    if (!alive()) { tex.dispose(); return; }
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy?.() || 1);
-    tex.center.set(.5, .5);
-    fitSky(tex);
-    scene.background = tex;
-    fallbackSky.dispose();
-  };
-  // Original Blender Cycles render (tools/render-universe-crystal-sky.py):
-  // nebula + stars only, square so fitSky crops it without distortion.
-  // Never use frames from the brief's reference videos here.
-  const skyPaths = cam.aspect > 1.15
-    ? ['./bg/universe-crystal-sky.webp', './bg/nasa-starmap.jpg']
-    : ['./bg/universe-crystal-sky.webp', './bg/universe-real-starfield.webp'];
-  let skyIndex = 0;
-  const loadSky = () => {
-    const src = skyPaths[skyIndex++];
-    if (!src) return;
-    skyLoader.load(src, applySky, undefined, loadSky);
-  };
-  loadSky();
+  const sky = panoSky(cam, renderer, low); scene.add(sky.group);
   el.insertAdjacentHTML('beforeend', `<style>
     .scn.uni .top,.scn.uni .uhead,.scn.uni .uctl{transition:opacity .42s}
     .scn.uni.breaking .top:focus-within,.scn.uni.breaking .top:hover{opacity:1!important}
@@ -94,7 +60,6 @@ export function openUniverse(opts = {}) {
     .scn.uni canvas.can{cursor:pointer}.scn.uni canvas.grab{cursor:grab}.scn.uni canvas.grab.can{cursor:pointer}.scn.uni canvas.grabbing{cursor:grabbing!important}
     @media(prefers-reduced-motion:reduce){.scn.uni .bead-tip{transition:none}.scn.uni .top,.scn.uni .uhead,.scn.uni .uctl{transition:none}}
   </style>`);
-  scene.add(dots(low ? 900 : 2200, () => { const v = new THREE.Vector3(R0() - .5, R0() - .5, R0() - .5).normalize().multiplyScalar(60 + R0() * 200); return v; }, .5, '#ffffff', .85));
   scene.add(dots(500, () => new THREE.Vector3((R0() - .5) * 70, (R0() - .5) * 40, (R0() - .5) * 70), .16, '#ffe59e', .5, 'star'));
   // Three depth bands add real parallax over the NASA star map. The near
   // lavender dust moves more than the distant pinpoints during orbit drag.
@@ -178,7 +143,6 @@ export function openUniverse(opts = {}) {
   let th = .4, ph = 1.25, dist = 34, distGo = 34, vth = 0, vph = 0;
   let springTh = 0, springPh = 0, springVTh = 0, springVPh = 0;
   function resize() { renderer.setSize(W(), H(), false); cam.aspect = W() / H(); cam.fov = W() < H() ? 62 : 50; cam.updateProjectionMatrix();
-    fitSky();
     if (ready&&opened&&['detail','remix'].includes(mode)) fitDetail();
   }
   resize(); addEventListener('resize', resize); const ro = new ResizeObserver(() => resize()); ro.observe(el);
@@ -880,8 +844,7 @@ export function openUniverse(opts = {}) {
       cam.lookAt(tgt);
     }
     orbits.visible=mode==='explore';orbits.material.opacity=focus ? .045 : .14;
-    const yaw=cam.rotation.y;
-    scene.background.offset.x=.06*Math.sin(yaw)*(1-scene.background.repeat.x);
+    sky.tick(t);
     planets.forEach((p,i)=>{
       if((!opened||opened.pl!==p)&&(!born||born.pl!==p||born.done)) p.mesh.rotation.y+=dt*(low?0:.092);
       if (p.ring) {
@@ -956,7 +919,7 @@ export function openUniverse(opts = {}) {
 
   function stop() {
     token++; if (!ready) return; cancelAnimationFrame(raf); removeEventListener('resize', resize); ro.disconnect(); document.removeEventListener('visibilitychange', onVis);
-    try { disposeTree(scene);scene.background.dispose();planets.forEach(p=>p.mesh.material.uniforms.mineralTex.value.dispose());gemMaps.forEach(t=>t.dispose()); disposeTextures(); renderer.dispose(); renderer.forceContextLoss(); } catch (e) { }
+    try { disposeTree(scene);sky.dispose();planets.forEach(p=>p.mesh.material.uniforms.mineralTex.value.dispose());gemMaps.forEach(t=>t.dispose()); disposeTextures(); renderer.dispose(); renderer.forceContextLoss(); } catch (e) { }
   }
 
   function hex(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
