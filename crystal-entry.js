@@ -327,45 +327,19 @@ export function openCrystalEntry(opts = {}) {
   // While the film waits (collect, string, end) a rendered loop of the same moment plays on top:
   // the story stands still, the sea, clouds, petals, gold threads and satin keep moving.
   // It starts on the film's own frame, so it cuts in invisibly; leaving it fades for .4 s.
-  // It is fetched shortly before the stop, but only when the film itself is safely there (phones on a slow line
-  // stuttered otherwise), and set going a moment early, so the picture never stands still at the stop.
-  // It must not wait for the whole film: iPhones stop downloading a paused one, and the picture stood still for good.
-  // How early depends on the device: iPhones need longer to start a video, so the start is measured and used from then on.
-  let lead = .1, warm = 0;
-  let holdK = -1, holdT = 0, stopT = 0, seen = false, run = false;
+  // Loops load only while the film is stopped, and are released when it moves on, so they never take
+  // bandwidth or a decoder from the film itself (phones stuttered otherwise). They must not wait for the
+  // whole film: iPhones stop downloading a paused one, and the picture stood still for good.
+  let holdK = -1, holdT = 0, stopT = 0;
   function holdMay(now) { return bufEnd() - vid.currentTime > 1.5 || vid.ended || vid.currentTime > 18.5 || now - net.grew > 300 || now - stopT > 800; }
-  function holdLoad(k) {
-    holdK = k; holdT = performance.now(); seen = run = false; warm = 0; holdV.classList.remove('on');
-    holdV.src = `entry/${wide ? 'w' : ''}hold-${GEMS[idx].film}-${k}-${res(wide)}.mp4?${V}b`; holdV.preload = 'auto';
-    const src = holdV.src, ok = () => { if (holdK === k && holdV.src === src) { seen = true; holdShow(); } };
-    if (holdV.requestVideoFrameCallback) holdV.requestVideoFrameCallback(ok); else holdV.addEventListener('playing', ok, { once: true });
-    holdV.load();
-  }
-  // start it once and stop it at its first picture: the second start is quicker, and the first tells how slow this device is
-  function holdWarm(k) {
-    const at = warm = performance.now(), ok = () => { if (holdK !== k || run) return; seen = true; holdV.pause(); if (holdV.currentTime > .05) holdV.currentTime = 0; lead = Math.min(.25, Math.max(.05, (performance.now() - at) / 1500)); };
-    holdV.play().then(() => { if (!holdV.requestVideoFrameCallback) ok(); }, () => { });
-    if (holdV.requestVideoFrameCallback) holdV.requestVideoFrameCallback(ok);
-  }
-  function holdRun() {
-    run = true; const at = holdT = performance.now(), k = holdK; holdV.play().catch(() => { });
-    if (seen && holdV.requestVideoFrameCallback) holdV.requestVideoFrameCallback(() => { if (holdK === k) lead = Math.min(.35, Math.max(.05, (performance.now() - at) / 1000)); });
-  }
-  function holdShow() { if (holdK >= 0 && seen && run && vid.paused && !filling) holdV.classList.add('on'); }
-  // while the film runs towards stop k
-  function holdAhead(k) {
-    const t = vid.currentTime, stop = Math.min(hold, 18.98); if (vid.paused || vid.seeking || t < stop - 2.5) return;
-    if (holdK !== k && bufEnd() - over >= Math.min(stop + .5, (vid.duration || 19) - .1)) holdLoad(k);
-    if (holdK === k && !warm && !run && holdV.readyState > 1) holdWarm(k);
-    if (holdK === k && !run && t >= stop - lead && holdV.readyState > 1) holdRun();
-  }
   function holdAt(k) {
     const now = performance.now();
-    if (!vid.paused) return;
     if (holdK === k && !holdV.classList.contains('on') && now - holdT > 5000) holdK = -1; // it did not start: once more
-    if (holdK !== k) { if (!holdMay(now)) return; holdLoad(k); }
-    if (!run) holdRun();
-    holdShow();
+    if (holdK === k || !vid.paused || !holdMay(now)) return;
+    holdK = k; holdT = now; holdV.classList.remove('on');
+    holdV.src = `entry/${wide ? 'w' : ''}hold-${GEMS[idx].film}-${k}-${res(wide)}.mp4?${V}b`; holdV.preload = 'auto';
+    holdV.addEventListener('playing', () => { if (holdK === k && vid.paused) holdV.classList.add('on'); }, { once: true });
+    holdV.play().catch(() => { });
   }
   function hideHold() {
     if (holdK < 0) return; holdK = -1; holdV.classList.remove('on');
@@ -377,13 +351,13 @@ export function openCrystalEntry(opts = {}) {
     else if (a === 'string') { hold = 99; vid.play().catch(() => { }); ctas.string.classList.remove('on'); }
   }
   // the stops also hold when the page is not being drawn (tick sleeps then, the film would run on)
-  function stopHere() { if (playing && !vid.seeking && vid.currentTime >= hold - .02 && !vid.paused) { vid.pause(); stopT = performance.now(); if (vid.currentTime > hold + .05 || !(run && seen)) try { vid.currentTime = hold; } catch (e) { } holdShow(); } }
+  function stopHere() { if (playing && !vid.seeking && vid.currentTime >= hold - .02 && !vid.paused) { vid.pause(); stopT = performance.now(); try { vid.currentTime = hold; } catch (e) { } } }
   vid.addEventListener('timeupdate', stopHere);
   // a call, the control centre or a headset can pause a video behind the page's back: go on by itself, or at the next tap
   let idle = 0;
   function resume(now) {
     const film = !filling && !document.hidden && vid.paused && !vid.ended && !vid.seeking && vid.currentTime < Math.min(hold, 18.9) - .1;
-    const loop = holdK >= 0 && run && vid.paused && !document.hidden && holdV.paused && holdV.readyState > 1;
+    const loop = holdK >= 0 && !document.hidden && holdV.paused && holdV.readyState > 1;
     if (!film && !loop) { idle = 0; return; }
     if (!idle) idle = now; else if (now - idle > 700) { idle = now; (film ? vid : holdV).play().catch(() => { }); }
   }
@@ -394,7 +368,7 @@ export function openCrystalEntry(opts = {}) {
     if (now - (tick.m || 0) > 1000) { tick.m = now; measure(); } // layout settles after scenes.css loads
     if (sides && now - (tick.l || 0) > 120) {
       tick.l = now;
-      const v = playing ? (holdV.classList.contains('on') ? holdV : vid) : heroes.get(idx);
+      const v = playing ? (holdK >= 0 && holdV.readyState >= 2 ? holdV : vid) : heroes.get(idx);
       if (v && v.readyState >= 2) try { bgx.drawImage(v, 0, 0, bg.width, bg.height); } catch (e) { }
     }
     sync();
@@ -419,8 +393,8 @@ export function openCrystalEntry(opts = {}) {
     judge(); resume(now);
     const t = vid.currentTime;
     const k = hold === HOLD_COLLECT ? 0 : hold === HOLD_STRING ? 1 : 2;
-    holdAhead(k); stopHere();
-    if (vid.paused && (k < 2 ? t >= hold - .05 : vid.ended || t >= 18.93) && (!run || now - (tick.h || 0) > 100)) { tick.h = now; holdAt(k); }
+    stopHere();
+    if (vid.paused && (k < 2 ? t >= hold - .05 : vid.ended || t >= 18.93) && now - (tick.h || 0) > 100) { tick.h = now; holdAt(k); }
     ctas.collect.classList.toggle('on', t > CTA.collect[0] && hold === HOLD_COLLECT);
     ctas.string.classList.toggle('on', t > CTA.string[0] && hold === HOLD_STRING);
     const end = t > CTA.end;
