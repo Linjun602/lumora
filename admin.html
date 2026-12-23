@@ -90,16 +90,47 @@ const OST = { pending: '未付款', paid: '待发货', shipped: '已发货', del
 const addr = o => { const a = o.address || {}; return [o.name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.state, a.country].filter(Boolean).map(esc).join('<br>'); };
 // a bracelet is a ring: list the beads in order, and group runs so the sheet is easy to string from
 const sheet = (s, N) => { const out = []; for (let i = 0; i < s.length; ) { let j = i; while (j < s.length && s[j] === s[i]) j++; out.push((N.get(s[i]) || s[i]) + (j - i > 1 ? ' ×' + (j - i) : '')); i = j; } return out.join(' → '); };
+// ---- QR card for the parcel: friends scan it and get the same bracelet. A published design links by id (the designer gets the share);
+// any other bracelet links by its beads, and the shop page finds the design if it is published later.
+const CARD = {"en": ["Your friends love it?", "Scan for the same bracelet.", "Your own design? Publish it on omgemshop.com. Once verified, you earn a share each time someone orders it.", "Designed by {n}"], "de": ["Gefällt es deinen Freunden?", "Scannen und das gleiche Armband bestellen.", "Dein eigenes Design? Veröffentliche es auf omgemshop.com. Nach der Verifizierung verdienst du an jeder Bestellung mit.", "Entworfen von {n}"], "zh": ["朋友也喜欢？", "扫码就能买同款。", "这是你自己设计的？到 omgemshop.com 发布，通过认证后，每次有人下单你都能拿佣金。", "设计者：{n}"], "fr": ["Il plaît à tes amis ?", "Scanne pour le même bracelet.", "C’est ta création ? Publie-la sur omgemshop.com. Une fois vérifiée, tu touches une part de chaque commande.", "Création de {n}"], "es": ["¿Les gusta a tus amigos?", "Escanea y pide la misma pulsera.", "¿Es tu propio diseño? Publícalo en omgemshop.com. Una vez verificado, ganas una parte de cada pedido.", "Diseño de {n}"], "it": ["Piace ai tuoi amici?", "Scansiona per lo stesso bracciale.", "È un tuo design? Pubblicalo su omgemshop.com. Dopo la verifica guadagni una quota su ogni ordine.", "Design di {n}"], "pl": ["Podoba się znajomym?", "Zeskanuj i zamów taką samą.", "To Twój projekt? Opublikuj go na omgemshop.com. Po weryfikacji zarabiasz na każdym zamówieniu.", "Projekt: {n}"], "ru": ["Нравится друзьям?", "Сканируй и закажи такой же браслет.", "Это твой дизайн? Опубликуй его на omgemshop.com. После проверки ты получаешь долю с каждого заказа.", "Автор дизайна: {n}"], "uk": ["Подобається друзям?", "Скануй і замов такий самий браслет.", "Це твій дизайн? Опублікуй його на omgemshop.com. Після перевірки ти отримуєш частку з кожного замовлення.", "Автор дизайну: {n}"]};
+const runs = s => { const o = []; for (let i = 0; i < s.length; ) { let j = i; while (j < s.length && s[j] === s[i]) j++; o.push(j - i > 1 ? s[i] + '*' + (j - i) : s[i]); i = j; } return o.join('.'); };
+let ORD = [], qrLib = null;
+const loadQR = () => qrLib || (qrLib = new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; x.onload = () => ok(window.qrcode); x.onerror = () => { qrLib = null; no(new Error('二维码组件加载失败，请检查网络后再试。')); }; document.head.appendChild(x); }));
+const cardUrl = (it, lang, D) => `https://omgemshop.com/?lang=${lang}#m=${D ? D.id : runs(it.s)}`;
+async function printCards(list) {
+  const w = window.open('', '_blank'); if (!w) { alert('浏览器拦截了打印窗口，请允许弹出窗口后再试。'); return; }
+  w.document.write('<p style="font:16px sans-serif;padding:24px">正在生成小卡…</p>');
+  try {
+    const Q = await loadQR(), ids = [...new Set(list.flatMap(o => o.items.map(it => it.ref)).filter(x => /^[0-9a-f-]{36}$/.test(x || '')))], D = new Map();
+    if (ids.length) { const r = await sb.from('designs').select('id,name,status,author_p:profiles(name)').in('id', ids); if (r.error) throw r.error; for (const d of r.data) if (d.status !== 'hidden') D.set(d.id, d); }
+    const cards = list.flatMap(o => o.items.flatMap((it, i) => { const l = CARD[o.lang] ? o.lang : 'en', T = CARD[l], d = D.get(it.ref), g = Q(0, 'M'); g.addData(cardUrl(it, l, d)); g.make();
+      const by = d && d.author_p?.name ? T[3].replace('{n}', d.author_p.name) : '';
+      return Array(it.q).fill(`<section><div class="t"><b class="lg">OMGem!</b><h2>${esc(T[0])}</h2><p class="s">${esc(T[1])}</p>${d ? `<p class="d"><b>${esc(d.name)}</b>${by ? '<br>' + esc(by) : ''}</p>` : `<p class="d">${esc(T[2])}</p>`}</div><div class="q">${g.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}<small>omgemshop.com</small></div><i>${esc(o.no)}-${i + 1}</i></section>`); }));
+    w.document.open(); w.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>包裹小卡 ${cards.length} 张</title><style>
+      *{box-sizing:border-box;margin:0}body{font-family:Arial,"Microsoft YaHei",sans-serif;color:#12382f;background:#eee}
+      .bar{padding:12px;background:#fff;margin-bottom:12px;font-size:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bar button,.bar select{font:inherit;padding:7px 14px}
+      main{display:grid;grid-template-columns:repeat(2,90mm);justify-content:center}
+      section{position:relative;width:90mm;height:54mm;padding:5mm;background:#fff;outline:.2mm dashed #bbb;display:flex;gap:4mm;align-items:center;break-inside:avoid;overflow:hidden}
+      .t{flex:1;min-width:0;overflow-wrap:anywhere}.lg{font:italic 700 17pt Georgia,serif}h2{font-size:11pt;line-height:1.2;margin:2mm 0 1mm}.s{font-size:9pt;line-height:1.3}.d{font-size:7pt;line-height:1.35;margin-top:2mm;color:#444}
+      .q{width:32mm;flex:none;text-align:center}.q svg{display:block;width:32mm;height:32mm}.q small{font-size:7pt;display:block;margin-top:1mm}
+      i{position:absolute;left:5mm;bottom:1.5mm;font:6pt Arial;color:#777}
+      body.one main{grid-template-columns:90mm}
+      @media print{.bar{display:none}body{background:#fff}body.one section{outline:0;break-after:page}}</style><style id="pg">@page{size:A4;margin:10mm 0}</style></head><body>
+      <div class="bar"><b>${cards.length} 张小卡</b><select id="sz"><option value="">A4 纸，每页 10 张，沿虚线剪开</option><option value="one">单张卡纸 90 × 54 mm</option></select><button onclick="print()">打印</button><span>打印时缩放选 100%。左下角小字是订单号，方便配对装包。</span></div><main>${cards.join('')}</main>
+      <script>document.getElementById('sz').onchange=function(e){var o=e.target.value;document.body.className=o;document.getElementById('pg').textContent=o?'@page{size:90mm 54mm;margin:0}':'@page{size:A4;margin:10mm 0}'}<\/script></body></html>`); w.document.close();
+  } catch (e) { w.close(); alert('小卡生成失败：' + (e.message || e)); }
+}
 async function orders(V) {
   const N = await beads();
   let q = sb.from('orders').select('*').order('created_at', { ascending: false }).limit(200);
   q = ordF === 'all' ? q.neq('status', 'pending') : q.eq('status', ordF);
   const r = await q;
+  ORD = r.data || [];
   const month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
   const m = await sb.from('orders').select('total,status').gte('paid_at', month.toISOString());
   const sum = (m.data || []).filter(o => o.status !== 'refunded' && o.status !== 'cancelled').reduce((a, o) => a + o.total, 0);
   const F = [['paid', '待发货'], ['shipped', '已发货'], ['delivered', '已收货'], ['all', '全部'], ['pending', '未付款']];
-  V.innerHTML = `<div class="row" style="margin-bottom:12px">${F.map(([k, l]) => `<button class="btn ${k === ordF ? 'go' : ''}" data-of="${k}">${l}</button>`).join('')}<span class="mute" style="margin-left:auto">本月销售 ${eur(sum)} · ${(m.data || []).length} 单</span></div>` +
+  V.innerHTML = `<div class="row" style="margin-bottom:12px">${F.map(([k, l]) => `<button class="btn ${k === ordF ? 'go' : ''}" data-of="${k}">${l}</button>`).join('')}${ordF === 'paid' && ORD.length ? '<button class="btn" data-cards="all">🖨 打印全部待发货小卡</button>' : ''}<span class="mute" style="margin-left:auto">本月销售 ${eur(sum)} · ${(m.data || []).length} 单</span></div>` +
     (r.error ? `<p class="mute">读取失败：${esc(r.error.message)}（订单表建好了吗？见 supabase/支付设置.md）</p>` : !r.data.length ? '<p class="mute">这里没有订单。</p>' :
     r.data.map(o => `<div class="card" style="margin-bottom:14px">
       <div class="row"><b style="font-size:18px">${esc(o.no)}</b><span class="pill2">${OST[o.status] || o.status}</span><span class="mute">${when(o.paid_at || o.created_at)}</span><b style="margin-left:auto">${eur(o.total)}</b><span class="mute">（含运费 ${eur(o.shipping)}）</span></div>
@@ -107,7 +138,7 @@ async function orders(V) {
       ${o.items.map((it, i) => `<div style="border-top:1px solid #eee;padding-top:8px"><b>第 ${i + 1} 条：${esc(it.n || '自定义')}</b> × ${it.q} · ${it.s.length} 颗 · ${eur(it.unit)}${it.qd ? `（其中 ${it.qd} 条打折价 ${eur(it.unitD)}）` : ''}${it.g ? ' · <b style="color:#b0306a">🎁 要礼盒</b>' : ''}${it.ref ? ` <span class="mute">来自设计 ${esc(it.ref)}</span>` : ''}<div style="font-size:14px">${esc(sheet(it.s, N))}</div></div>`).join('')}
       ${o.note ? `<div class="mute">备注：${esc(o.note)}</div>` : ''}
       ${o.status === 'paid' || o.status === 'shipped' ? `<div class="row"><input data-carrier="${o.id}" value="${esc(o.carrier || '云途')}" style="max-width:120px" placeholder="物流公司"><input data-track="${o.id}" value="${esc(o.tracking || '')}" placeholder="物流单号"><button class="btn go" data-ship="${o.id}">${o.status === 'shipped' ? '改单号并重发邮件' : '发货并通知顾客'}</button></div>` : ''}
-      <div class="row">${o.status === 'shipped' ? `<button class="btn" data-ost="${o.id}" data-to="delivered">标为已收货</button>` : ''}${o.status === 'paid' ? `<button class="btn bad" data-ost="${o.id}" data-to="cancelled">标为已取消</button><span class="mute">退款请在 Stripe 后台操作，退款后这里会自动变成「已退款」。</span>` : ''}</div>
+      <div class="row">${o.status === 'paid' || o.status === 'shipped' ? `<button class="btn" data-cards="${o.id}">🖨 打印小卡</button>` : ''}${o.status === 'shipped' ? `<button class="btn" data-ost="${o.id}" data-to="delivered">标为已收货</button>` : ''}${o.status === 'paid' ? `<button class="btn bad" data-ost="${o.id}" data-to="cancelled">标为已取消</button><span class="mute">退款请在 Stripe 后台操作，退款后这里会自动变成「已退款」。</span>` : ''}</div>
     </div>`).join(''));
 }
 
@@ -195,6 +226,7 @@ async function show() {
 $('view').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let r;
   if (d.of) { ordF = d.of; return show(); }
+  if (d.cards) return printCards(d.cards === 'all' ? ORD : ORD.filter(o => o.id === d.cards));
   b.disabled = true;
   if (d.ship) {
     const tracking = document.querySelector(`[data-track="${d.ship}"]`).value.trim(), carrier = document.querySelector(`[data-carrier="${d.ship}"]`).value.trim();

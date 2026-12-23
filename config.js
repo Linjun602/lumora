@@ -5,5 +5,7 @@ window.LUMORA_CFG = {
   url: 'https://fxspzkpexdqffalmslof.supabase.co',
   key: 'sb_publishable_XguDMdazkuKVw4l-I5fglQ_nxcV-Q-x',
   // true once Stripe and the shop Edge Function are set up (supabase/支付设置.md); false keeps the demo checkout
-  pay: true
+  pay: true,
+  // customer service on WhatsApp Business: country code + number, digits only (e.g. '49301234567'). Empty hides every WhatsApp button.
+  whatsapp: ''
 };
