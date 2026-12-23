@@ -19,6 +19,8 @@ const FROM = Deno.env.get('SHOP_FROM') || 'OMGem! <noreply@omgemshop.com>';
 const REPLY = Deno.env.get('SHOP_REPLY_TO') || 'hello@omgemshop.com';
 const ORIGINS = [SITE, 'https://www.omgemshop.com', 'http://localhost:8765', 'http://127.0.0.1:8765'];
 const EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','HU'];
+// also delivered to (2026-12-23): USA, mainland China, East and Southeast Asia; the shop pays import duties and taxes everywhere. Same list in agb.html and versand.html.
+const SHIP_TO = [...EU, 'US', 'CN','HK','MO','TW','JP','KR','SG','MY','TH','VN','PH','ID','BN','KH','LA'];
 const LANGS = ['de','en','zh','fr','it','es'];
 
 // ---------------------------------------------------------------- helpers
@@ -115,10 +117,12 @@ async function prices() {
 // ---------------------------------------------------------------- texts
 const T: Record<string, Record<string, string>> = {
   de: {
+    shipInfo: 'Fertigung 3–5 Werktage, danach Versand: Europa höchstens 20 Tage, USA höchstens 15 Tage, Festlandchina und Asien 7 Tage. Einfuhrabgaben übernehmen wir.',
+    vatX: 'Der Preis ist endgültig: Zölle und Einfuhrsteuern übernehmen wir; bei der Zustellung zahlst du nichts mehr.',
     custom: 'Eigenes Design', item: 'Armband „{n}“', beads: '{n} Perlen', ship: 'Versand', shipFree: 'Kostenloser Versand', gift: 'Geschenkbox', disc: 'Mehrfachrabatt', coinsUsed: 'Kristallmünzen',
-    submit: 'Mit „Bezahlen“ bestellst du zahlungspflichtig. Es gelten unsere [AGB]({s}/agb.html) und die [Widerrufsbelehrung]({s}/widerruf.html); für Armbänder nach eigenem oder verändertem Entwurf besteht kein Widerrufsrecht. Alle Preise inkl. MwSt. [Datenschutz]({s}/datenschutz.html)',
+    submit: 'Mit „Bezahlen“ bestellst du zahlungspflichtig. Es gelten unsere [AGB]({s}/agb.html) und die [Widerrufsbelehrung]({s}/widerruf.html); für Armbänder nach eigenem oder verändertem Entwurf besteht kein Widerrufsrecht. Alle Preise inkl. MwSt.; Einfuhrabgaben übernehmen wir. [Datenschutz]({s}/datenschutz.html)',
     subjPaid: 'Deine Bestellung {no} bei OMGem!', hi: 'Hallo {n},', paid1: 'danke für deine Bestellung! Wir haben deine Zahlung erhalten. Diese E-Mail ist deine Bestellbestätigung; damit ist der Kaufvertrag zustande gekommen.',
-    paid2: 'Wir fädeln dein Armband jetzt von Hand. Das dauert 3–5 Werktage; der Versand innerhalb Europas danach höchstens 20 Tage. Sobald es unterwegs ist, bekommst du eine E-Mail mit der Sendungsnummer.',
+    paid2: 'Wir fädeln dein Armband jetzt von Hand. Das dauert 3–5 Werktage; der Versand dauert danach innerhalb Europas höchstens 20 Tage, in die USA höchstens 15 Tage, nach Festlandchina und Asien 7 Tage. Sobald es unterwegs ist, bekommst du eine E-Mail mit der Sendungsnummer.',
     order: 'Bestellung', qty: 'Anzahl', sub: 'Zwischensumme', total: 'Gesamt', vat: 'Alle Preise inkl. Umsatzsteuer (abgeführt über IOSS); bei der Zustellung fallen keine weiteren Steuern oder Zölle an.', addr: 'Lieferadresse',
     legal: 'Es gelten unsere AGB: {s}/agb.html · Widerrufsbelehrung und Muster-Widerrufsformular: {s}/widerruf.html (Armbänder nach eigenem oder verändertem Entwurf sind vom Widerrufsrecht ausgenommen; für sie gilt unsere freiwillige 7-Tage-Rückgabe).',
     seller: 'Verkäufer', q: 'Fragen? Antworte einfach auf diese E-Mail.',
@@ -126,10 +130,12 @@ const T: Record<string, Record<string, string>> = {
     ship2: 'Bitte prüfe dein Armband nach Erhalt. Wenn etwas nicht stimmt, antworte einfach auf diese E-Mail.',
   },
   en: {
+    shipInfo: 'Strung in 3–5 working days, then shipping: Europe 20 days at most, USA 15 days at most, mainland China and Asia 7 days. We cover import duties and taxes.',
+    vatX: 'The price is final: we cover import duties and taxes, so there is nothing more to pay on delivery.',
     custom: 'Own design', item: 'Bracelet “{n}”', beads: '{n} beads', ship: 'Shipping', shipFree: 'Free shipping', gift: 'gift box', disc: 'multi-bracelet discount', coinsUsed: 'Crystal coins',
-    submit: 'By clicking “Pay” you place a binding order. Our [terms]({s}/agb.html?lang=en) and [withdrawal notice]({s}/widerruf.html?lang=en) apply; bracelets made to your own or a changed design cannot be withdrawn from. All prices include VAT. [Privacy]({s}/datenschutz.html?lang=en)',
+    submit: 'By clicking “Pay” you place a binding order. Our [terms]({s}/agb.html?lang=en) and [withdrawal notice]({s}/widerruf.html?lang=en) apply; bracelets made to your own or a changed design cannot be withdrawn from. All prices include VAT where it applies; we cover import charges. [Privacy]({s}/datenschutz.html?lang=en)',
     subjPaid: 'Your OMGem! order {no}', hi: 'Hi {n},', paid1: 'thank you for your order! We have received your payment. This email is your order confirmation; the purchase contract is now in place.',
-    paid2: 'We are now stringing your bracelet by hand. This takes 3–5 working days; shipping within Europe then takes at most 20 days. Once it ships, you get an email with the tracking number.',
+    paid2: 'We are now stringing your bracelet by hand. This takes 3–5 working days; shipping then takes at most 20 days within Europe, at most 15 days to the USA, and 7 days to mainland China and Asia. Once it ships, you get an email with the tracking number.',
     order: 'Order', qty: 'Qty', sub: 'Subtotal', total: 'Total', vat: 'All prices include VAT (paid through IOSS); no further taxes or duties on delivery.', addr: 'Delivery address',
     legal: 'Our terms apply: {s}/agb.html?lang=en · Withdrawal notice and model form: {s}/widerruf.html?lang=en (bracelets made to your own or a changed design are excluded from withdrawal; our voluntary 7-day return applies to them).',
     seller: 'Seller', q: 'Questions? Just reply to this email.',
@@ -137,10 +143,12 @@ const T: Record<string, Record<string, string>> = {
     ship2: 'Please check your bracelet when it arrives. If anything is wrong, just reply to this email.',
   },
   zh: {
+    shipInfo: '3–5 个工作日串制，发货后：欧洲最长 20 天，美国最长 15 天，中国大陆及亚洲 7 天。进口税费由我们承担。',
+    vatX: '价格为最终价格：关税和进口税由我们承担，收货时无需再付任何费用。',
     custom: '自定义手串', item: '手串「{n}」', beads: '{n} 颗珠子', ship: '运费', shipFree: '包邮', gift: '礼盒', disc: '多条优惠', coinsUsed: '晶币抵扣',
-    submit: '点击「支付」即确认付费下单。适用我们的[服务条款]({s}/agb.html?lang=zh)和[撤销须知]({s}/widerruf.html?lang=zh)；按你自己的或改动过的设计制作的手串不适用撤销权。所有价格均已含增值税。[隐私政策]({s}/datenschutz.html?lang=zh)',
+    submit: '点击「支付」即确认付费下单。适用我们的[服务条款]({s}/agb.html?lang=zh)和[撤销须知]({s}/widerruf.html?lang=zh)；按你自己的或改动过的设计制作的手串不适用撤销权。所有价格均已含税，进口税费由我们承担。[隐私政策]({s}/datenschutz.html?lang=zh)',
     subjPaid: '你在 OMGem! 的订单 {no}', hi: '{n}，你好：', paid1: '谢谢你的订单！我们已经收到付款。这封邮件就是订单确认，买卖合同已经成立。',
-    paid2: '我们现在开始手工串制你的手串，需要 3–5 个工作日；欧洲境内发货后最长 20 天送达。发货后你会收到一封带物流单号的邮件。',
+    paid2: '我们现在开始手工串制你的手串，需要 3–5 个工作日；发货后欧洲最长 20 天、美国最长 15 天、中国大陆及亚洲 7 天送达。发货后你会收到一封带物流单号的邮件。',
     order: '订单', qty: '数量', sub: '商品小计', total: '合计', vat: '所有价格均已含增值税（通过 IOSS 缴纳），收货时无需再付税费或关税。', addr: '收货地址',
     legal: '适用我们的服务条款：{s}/agb.html?lang=zh · 撤销须知和撤销表格：{s}/widerruf.html?lang=zh（按你自己的或改动过的设计制作的手串不适用撤销权，适用我们的 7 天自愿退货）。',
     seller: '卖家', q: '有问题？直接回复这封邮件即可。',
@@ -210,14 +218,13 @@ async function checkout(req: Request) {
         },
       },
     }))),
-    shipping_address_collection: { allowed_countries: EU },
+    shipping_address_collection: { allowed_countries: SHIP_TO },
     shipping_options: [{ shipping_rate_data: {
       type: 'fixed_amount', display_name: shipping ? tr(lang, 'ship') : tr(lang, 'shipFree'),
       fixed_amount: { amount: shipping, currency: 'eur' },
-      delivery_estimate: { minimum: { unit: 'week', value: 2 }, maximum: { unit: 'week', value: 4 } },
     } }],
     phone_number_collection: { enabled: true },
-    custom_text: { submit: { message: tr(lang, 'submit') } },
+    custom_text: { shipping_address: { message: tr(lang, 'shipInfo') }, submit: { message: tr(lang, 'submit') } },
     success_url: `${SITE}/?paid=${order.no}#me`,
     cancel_url: `${SITE}/#cart`,
     metadata: { order_id: order.id, order_no: order.no },
@@ -338,7 +345,7 @@ async function mailPaid(o: any) {
     <tr><td style="padding:2px 0">${esc(tr(L, 'ship'))}</td><td style="text-align:right">${eur(o.shipping, L)}</td></tr>${o.coins ? `
     <tr><td style="padding:2px 0">${esc(tr(L, 'coinsUsed'))}</td><td style="text-align:right">−${eur(o.coins, L)}</td></tr>` : ''}
     <tr><td style="padding:6px 0"><b>${esc(tr(L, 'total'))}</b></td><td style="text-align:right"><b>${eur(o.total, L)}</b></td></tr></table>
-    <p style="color:#6b5a80;font-size:13px">${esc(tr(L, 'vat'))}</p>
+    <p style="color:#6b5a80;font-size:13px">${esc(tr(L, EU.includes(o.address?.country) ? 'vat' : 'vatX'))}</p>
     <h3 style="margin:22px 0 6px;color:#24113f">${esc(tr(L, 'addr'))}</h3><p>${addrHtml(o)}</p>
     <p>${esc(tr(L, 'q'))}</p>
     <hr style="border:0;border-top:1px solid #eee;margin:22px 0">

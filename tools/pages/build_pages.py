@@ -78,20 +78,20 @@ UI = {
   ex='Example: {n} beads, {p}. Open it in the designer, then swap, add or remove beads until it is yours.', open='Open this design', blank='Open the designer',
   how='How your bracelet is made', more='More crystals', allc='All crystals', natural='Every natural bead looks slightly different from the photo.',
   steps=['Choose beads on the virtual plate and set your wrist size; the plate tells you how many you need.', 'We string your bracelet by hand once you order. Stringing takes 3–5 working days, then shipping within Europe takes at most 20 days.',
-         'We ship to all EU countries: {fee}, free from {free}. Prices include VAT, with no customs duties for you.'],
+         'We ship to the EU, the USA, mainland China, East and Southeast Asia: {fee}, free from {free}. We cover import duties and taxes.'],
   legal=('Shipping &amp; returns', 'Withdrawal', 'Terms', 'Privacy', 'Imprint')),
 'de': dict(home='OMGem!', nav=('Gestalten', 'Kristalle', 'Community'), crystals='Kristall-Lexikon', care='Pflege', origin='Herkunft und Bedeutung', facts='Auf einen Blick',
   fam='Material', hard='Mohshärte', size='Perlengröße', from_='Preis pro Perle', upto='ab {a}', beads='Diese Perlen kannst du wählen', with_='Armband mit {n} selbst gestalten',
   ex='Beispiel: {n} Perlen, {p}. Öffne es im Designer und tausche, ergänze oder entferne Perlen, bis es deins ist.', open='Dieses Design öffnen', blank='Designer öffnen',
   how='So entsteht dein Armband', more='Weitere Kristalle', allc='Alle Kristalle', natural='Jede Naturperle sieht etwas anders aus als auf dem Foto.',
   steps=['Wähle Perlen auf dem virtuellen Teller und gib deinen Handgelenkumfang an; der Teller zeigt dir, wie viele du brauchst.', 'Nach deiner Bestellung fädeln wir dein Armband von Hand. Das dauert 3–5 Werktage, der Versand innerhalb Europas danach höchstens 20 Tage.',
-         'Wir liefern in alle EU-Länder: {fee}, ab {free} kostenlos. Alle Preise inkl. MwSt., Zölle fallen für dich nicht an.'],
+         'Wir liefern in die EU, die USA, nach Festlandchina, Ost- und Südostasien: {fee}, ab {free} kostenlos. Alle Preise inkl. MwSt., Einfuhrabgaben übernehmen wir.'],
   legal=('Versand &amp; Rückgabe', 'Widerruf', 'AGB', 'Datenschutz', 'Impressum')),
 'zh': dict(home='噢！我的水晶！', nav=('定制手串', '水晶百科', '灵感社区'), crystals='水晶百科', care='保养', origin='来历与寓意', facts='基本信息',
   fam='材质', hard='莫氏硬度', size='珠子尺寸', from_='单颗价格', upto='{a} 起', beads='可选的珠子', with_='定制一条{n}手串',
   ex='示例：{n} 颗，{p}。在定制台打开后，可以随意换珠、加珠、减珠，改成你自己的。', open='打开这个设计', blank='打开定制台',
   how='你的手串怎么做出来', more='更多水晶', allc='全部水晶', natural='天然珠子每颗都和照片略有不同。',
-  steps=['在虚拟托盘上选珠子，填好手围，托盘会告诉你需要几颗。', '下单后由我们手工串制，需要 3–5 个工作日；欧洲境内发货后最长 20 天送达。', '配送欧盟所有国家：运费 {fee}，满 {free} 包邮。价格含增值税，你无需另付关税。'],
+  steps=['在虚拟托盘上选珠子，填好手围，托盘会告诉你需要几颗。', '下单后由我们手工串制，需要 3–5 个工作日；欧洲境内发货后最长 20 天送达。', '配送欧盟、美国、中国大陆、东亚和东南亚：运费 {fee}，满 {free} 包邮。进口税费由我们承担。'],
   legal=('配送与退换', '撤销须知', '服务条款', '隐私政策', '公司信息')),
 }
 
@@ -221,13 +221,13 @@ for l in LANGS:
     page('crystals', l, None, t + ' | OMGem!', d, f'<h1>{u["crystals"]}</h1><p class="lead">{TXT[l]["intro"]}</p><div class="tiles">{"".join(tile(s, l) for s in S + [CARE])}</div><p class="note">{TXT[l]["note"]}</p>', [home, hub], 'amu')
     # design
     t, h1, d, lead, pick, sizes, gift = {
-      'en': ('Design your own crystal bracelet online', 'Design your own crystal bracelet', 'Choose from over 60 crystals and natural stones, see your bracelet as you build it and set your wrist size. Strung by hand and shipped across the EU.',
+      'en': ('Design your own crystal bracelet online', 'Design your own crystal bracelet', 'Choose from over 60 crystals and natural stones, see your bracelet as you build it and set your wrist size. Strung by hand and shipped to the EU, the USA and Asia.',
              'Put real crystal and stone beads on a virtual plate, move them around and see the price as you go. There is no minimum of any stone and no fixed pattern.', 'Start with a stone', 'Which bead size?',
              'Most of our beads are 10 mm, the size most people find easy to wear. 8 mm looks finer, 12 mm bolder. The designer shows how each one looks on your wrist.'),
-      'de': ('Edelstein-Armband selbst gestalten – online zusammenstellen', 'Edelstein-Armband selbst gestalten', 'Stelle dein Armband aus über 60 Kristallen und Natursteinen selbst zusammen, passend zu deinem Handgelenk. Von Hand gefädelt, Versand in alle EU-Länder.',
+      'de': ('Edelstein-Armband selbst gestalten – online zusammenstellen', 'Edelstein-Armband selbst gestalten', 'Stelle dein Armband aus über 60 Kristallen und Natursteinen selbst zusammen, passend zu deinem Handgelenk. Von Hand gefädelt, Versand in die EU, die USA und nach Asien.',
              'Lege Kristall- und Natursteinperlen auf einen virtuellen Teller, verschiebe sie und sieh sofort den Preis. Es gibt keine Mindestmenge pro Stein und kein festes Muster.', 'Beginne mit einem Stein', 'Welche Perlengröße?',
              'Die meisten unserer Perlen haben 10 mm, eine gut tragbare Größe. 8 mm wirken feiner, 12 mm kräftiger. Der Designer zeigt dir, wie sie an deinem Handgelenk aussehen.'),
-      'zh': ('在线定制水晶手串', '定制你自己的水晶手串', '从 60 多种水晶和天然石里挑选，边搭配边看效果，按手围定制。手工串制，配送欧盟全境。',
+      'zh': ('在线定制水晶手串', '定制你自己的水晶手串', '从 60 多种水晶和天然石里挑选，边搭配边看效果，按手围定制。手工串制，配送欧盟、美国和亚洲。',
              '把水晶和天然石珠子放到虚拟托盘上，随意移动，价格实时显示。每种珠子没有起订量，也没有固定款式。', '从一种石头开始', '选多大的珠子？',
              '我们的珠子大多是 10 mm，日常好戴。8 mm 更秀气，12 mm 更有存在感。定制台会显示它们在你手腕上的效果。')}[l]
     main = DESIGNS[0][1]
