@@ -9,6 +9,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
     try { const hit = await caches.default.match(request); if (hit) return hit; } catch { /* no cache: cut it below */ }
   }
   const asset = await env.ASSETS.fetch(new Request(url, { headers: media ? {} : request.headers }));
+  if (asset.status !== 200 && asset.status !== 304) return asset;
   const h = new Headers(asset.headers); h.set('Cache-Control', LONG);
   if (!media || asset.status !== 200) return new Response(asset.body, { status: asset.status, headers: h });
   h.set('Accept-Ranges', 'bytes');

@@ -630,9 +630,9 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://omgemshop.com/zh/community/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://omgemshop.com/community/"/>
   </url>
-  <url><loc>https://omgemshop.com/versand.html</loc></url>
-  <url><loc>https://omgemshop.com/agb.html</loc></url>
-  <url><loc>https://omgemshop.com/widerruf.html</loc></url>
-  <url><loc>https://omgemshop.com/datenschutz.html</loc></url>
-  <url><loc>https://omgemshop.com/impressum.html</loc></url>
+  <url><loc>https://omgemshop.com/versand</loc></url>
+  <url><loc>https://omgemshop.com/agb</loc></url>
+  <url><loc>https://omgemshop.com/widerruf</loc></url>
+  <url><loc>https://omgemshop.com/datenschutz</loc></url>
+  <url><loc>https://omgemshop.com/impressum</loc></url>
 </urlset>

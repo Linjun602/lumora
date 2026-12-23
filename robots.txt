@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /admin.html
+Disallow: /admin
 Disallow: /supabase/
 Disallow: /tools/
 
