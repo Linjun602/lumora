@@ -4,7 +4,7 @@
 <!-- Clean visits open on the crystal opening: cover the page with its first frame until the scene is up -->
 <style>html.cx-boot body{overflow:hidden}html.cx-boot::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#05030c url(entry/hero-3.webp?v5) 50% 50%/cover no-repeat}@media (min-aspect-ratio:21/20){html.cx-boot::after{background-image:url(entry/whero-3.webp?v5)}}</style>
 <script>(function(){var q=new URLSearchParams(location.search),h=location.hash;if(!q.has('u')&&!q.has('scene')&&(h===''||h==='#home')){var d=document.documentElement;d.classList.add('cx-boot');setTimeout(function(){d.classList.remove('cx-boot')},6000)}})()</script>
-<link rel="modulepreload" href="scenes.js?v=24"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-kit.js"><link rel="modulepreload" href="crystal-entry.js?v=17">
+<link rel="modulepreload" href="scenes.js?v=25"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-shell.js"><link rel="modulepreload" href="crystal-entry.js?v=18">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
@@ -33,7 +33,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"OMGem!","alternateName":"噢！我的水晶！","url":"https://omgemshop.com/","email":"hello@omgemshop.com","address":{"@type":"PostalAddress","streetAddress":"Jiefangxi Road 74-1, Danghu Subdistrict","postalCode":"314200","addressLocality":"Pinghu","addressRegion":"Zhejiang","addressCountry":"CN"},"areaServed":["EU","US","CN","HK","MO","TW","JP","KR","SG","MY","TH","VN","PH","ID","BN","KH","LA"],"currenciesAccepted":"EUR"}</script>
 <meta name="claude:search" content="A crystal bead bracelet shop prototype in English, German and Chinese. Visitors toss and roll real-looking crystal, stone and charm beads on a ceramic plate with physics, string them into a bracelet sized to their wrist, save designs and add them to a cart. Bold condensed headlines, colour that shifts while scrolling, glass cards and category tiles. A bead designer, bracelet configurator or jewellery customiser.">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="image" href="bg/plate-800.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/ln09.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/lx11.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/lx33.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/wph.webp" fetchpriority="high">
+<link rel="stylesheet" href="fonts/fonts.css?v=2"><link rel="stylesheet" href="fonts/cjk.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="fonts/brand.css">
 <style>
 /* VOICE bold, sunny studio talking straight to you, big words, few of them
@@ -42,11 +43,11 @@
    COLOUR deep forest green #0f2b24 / #123c31, warm cream #f5efe3, antique gold #c8a25a accent; the beads bring the colour; white glass cards; dark amethyst marker chips
    TYPE Cormorant Garamond (serif; italic for the logo and big titles) for headings, Jost for text, buttons and numbers; Noto Sans SC for Chinese. Was: Dancing Script, Fredoka, ZCOOL KuaiLe, Inter for text, Noto Sans SC for Chinese
    LAYOUT floating menu button + glass slide-out menu, vertical side tab, language pill, back-to-top; full-bleed bands, 2x2 tiles; phone: design view is an app screen with a pull-up material drawer */
-:root{color-scheme:light;--bg:#0f2b24;--ink:#f5efe3;--ac:#c8a25a;--deep:#123c31;--gold:#c8a25a;--price:#123c31;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Jost","Noto Sans SC",system-ui,sans-serif;--serif:"Cormorant Garamond","Noto Sans SC",Georgia,serif;--script:"Cormorant Garamond","Noto Sans SC",Georgia,serif}
+:root{color-scheme:light;--bg:#0f2b24;--ink:#f5efe3;--ac:#c8a25a;--deep:#123c31;--gold:#c8a25a;--price:#123c31;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Jost","PingFang SC","Noto Sans SC",system-ui,sans-serif;--serif:"Cormorant Garamond","PingFang SC","Noto Sans SC",Georgia,serif;--script:"Cormorant Garamond","PingFang SC","Noto Sans SC",Georgia,serif}
 /* Jost and Cormorant both carry Cyrillic: no per-language override */
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Jost","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;transition:background-color .8s ease,color .5s ease}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Jost","PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;transition:background-color .8s ease,color .5s ease}
 h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -124,7 +125,7 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .hero-sub .acts{display:flex;gap:10px;flex-wrap:wrap}
 .hinfo{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:5px;font-size:14px;line-height:1.35;color:#e5f1eb}.hinfo li{position:relative;padding-left:18px}.hinfo li::before{content:"";position:absolute;left:2px;top:.45em;width:7px;height:7px;border-radius:50%;background:#c8a25a}.hinfo a{color:#ffe59e}
 .faq details{max-width:820px;margin:0 0 12px;border-radius:16px;color:#123c31}.faq summary{cursor:pointer;padding:18px 20px;font:600 22px/1.25 var(--serif)}.faq details p{margin:0;padding:0 20px 20px;line-height:1.7}.faq details a{color:inherit;font-weight:600}
-.gemgo{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 16px;min-height:52px;border-radius:16px;border:1px solid rgba(255,229,158,.55);background:linear-gradient(100deg,rgba(255,229,158,.08),rgba(201,160,255,.18) 50%,rgba(255,229,158,.08));background-size:200% 100%;color:#ffe59e;font:600 16px/1.2 Inter,"Noto Sans SC",sans-serif;text-align:left;cursor:pointer;animation:gemShine 5s linear infinite}
+.gemgo{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 16px;min-height:52px;border-radius:16px;border:1px solid rgba(255,229,158,.55);background:linear-gradient(100deg,rgba(255,229,158,.08),rgba(201,160,255,.18) 50%,rgba(255,229,158,.08));background-size:200% 100%;color:#ffe59e;font:600 16px/1.2 Inter,"PingFang SC","Noto Sans SC",sans-serif;text-align:left;cursor:pointer;animation:gemShine 5s linear infinite}
 .gemgo svg{flex:none;width:24px;height:24px;fill:rgba(201,160,255,.35);stroke:#ffe59e;stroke-width:1.4;stroke-linejoin:round}
 .gemgo span{flex:1}.gemgo i{font-style:normal;transition:transform .2s}.gemgo:hover i{transform:translateX(4px)}
 @keyframes gemShine{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.gemgo{animation:none}}
@@ -285,7 +286,7 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#f5efe3}
 .gdAxis{display:flex;justify-content:space-between;border-top:1.5px solid #c2dbce;padding-top:4px}.gdAxis i{font-style:normal;font-size:11px;color:#809d8e;width:0;display:flex;justify-content:center}
 .gdWr{gap:4px}.gdWr .gdSz svg{width:108px;height:180px}.gdWr .gdSz{gap:2px}.gdSz{display:grid;justify-items:center;gap:6px}.gdSz img{filter:drop-shadow(0 4px 5px rgba(15,43,36,.18))}.gdSz small{font-size:12px;font-weight:700}
 .gdTab{border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}.gdTab th,.gdTab td{padding:7px 9px;text-align:center;white-space:nowrap}@media(max-width:480px){.gdTab{font-size:12px}.gdTab th,.gdTab td{padding:6px 5px}}.gdTab tr:first-child th{background:#123c31;color:#fff;font-weight:600}.gdTab tr+tr th{color:#4e705f;font-weight:600}.gdTab tr:nth-child(2n+3) td,.gdTab tr:nth-child(2n+3) th{background:#f6faf8}.cats .soonc{display:inline-block;margin-left:4px;padding:2px 5px;border-radius:6px;background:#c8a25a;color:#123c31;font:700 10px/1 system-ui,sans-serif;vertical-align:3px}
-.tile .soontag{position:absolute;top:10px;right:10px;padding:4px 8px;border-radius:8px;background:#c8a25a;color:#0f2b24;font:600 12px/1 Jost,"Noto Sans SC",sans-serif;letter-spacing:.06em;font-style:normal;z-index:2}
+.tile .soontag{position:absolute;top:10px;right:10px;padding:4px 8px;border-radius:8px;background:#c8a25a;color:#0f2b24;font:600 12px/1 Jost,"PingFang SC","Noto Sans SC",sans-serif;letter-spacing:.06em;font-style:normal;z-index:2}
 .item{border:1px solid #e5f1eb;border-radius:16px;padding:12px 6px 0;text-align:center;display:flex;flex-direction:column;background:#fff;transition:transform .18s,border-color .2s;position:relative}
 .item .gi{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:italic 700 13px/1 Georgia,serif;color:#c8a25a;background:#f0f7f3;text-decoration:none;z-index:1}
 .item .gi:hover{background:#c8a25a;color:#fff}
@@ -334,7 +335,7 @@ dialog h3{font-size:32px;font-weight:800;text-transform:none;margin-bottom:10px}
 dialog .note{color:#4f675b}
 dialog .ghost{border-color:#d1e2da;background:#fff}
 .wshort{display:none}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;margin:4px 0 2px;border:1px solid #747775;border-radius:999px;background:#fff;color:#1f1f1f;font:500 15px/1.2 Roboto,Inter,"Noto Sans SC",system-ui,sans-serif;cursor:pointer;padding:10px 16px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;margin:4px 0 2px;border:1px solid #747775;border-radius:999px;background:#fff;color:#1f1f1f;font:500 15px/1.2 Roboto,Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;cursor:pointer;padding:10px 16px}
 .gbtn:hover{background:#f6f7f8}.gbtn:disabled{opacity:.6;cursor:wait}
 .gbtn svg{width:18px;height:18px;flex:none}
 .orline{display:flex;align-items:center;gap:10px;color:#7d8a83;font-size:13px;margin:12px 0 0}
@@ -857,7 +858,7 @@ function savedDate(d){return d.at?new Date(d.at).toLocaleDateString({en:'en-US',
 /* German stone names are long compounds: give the browser a proper break point (Phantom-quarz, not Phantomqua-rz) */
 const HYRE=/([a-zäöüß]{3,})(quarz|stein|kristall|rutil|achat|jaspis|turmalin|perlmutt|perle|opal|granat|holz|anhänger|glas|auge|jade|obsidian|fluorit|amethyst|citrin|calcit|kugel|labradorit|aventurin|silber|gold|phantom|flocken|bogen|zeiten)/gi;const hyDe=s=>lang==='de'?s.replace(HYRE,'$1\u00ad$2').replace(HYRE,'$1\u00ad$2').replace(/ianisch/g,'ia\u00adnisch'):s;/* twice: a compound can hold two break points */
 function cmS(v){const d=x=>COMMA()?x.toFixed(1).replace('.',','):x.toFixed(1);return d(v)+' cm'+(lang==='en'?' ('+d(v/2.54)+' in)':'')}
-const brandFont=px=>lang==='zh'?`700 ${px*1.05}px "Noto Sans SC",sans-serif`:`italic 600 ${px*1.4}px "Cormorant Garamond",Georgia,serif`;
+const brandFont=px=>lang==='zh'?`700 ${px*1.05}px "PingFang SC","Noto Sans SC",sans-serif`:`italic 600 ${px*1.4}px "Cormorant Garamond",Georgia,serif`;
 /* catalogue: generated from catalog.csv by tools/build_catalog.ps1 — do not edit by hand */
 /*MATS*/const MATS=[
 ['wq','水晶','白水晶','白水晶','Clear quartz','Bergkristall','10','7','白','#ffffff #e4eaee #aab6bd','clear','','wq10'],
@@ -1079,7 +1080,7 @@ MATS.forEach(r=>{const [id,cz,sb,zh,en,de,sz,pr,tone,col,fx,k,ph]=r,cat=CK[cz],s
     const o={id:vid,m:id,n:zh,en,de,cat,sub:sb,d:s,L:['lf06','lf08','lf09','lf15'].includes(id)?s*.375:s,p:prices[i]??prices[prices.length-1],c:col.split(' '),fx,k,tone,def:i===di};
     /* euro retail per bead from the 灵感石 yuan price, see PRICE */
     o.pe=Math.max(PRICE.min,Math.round((o.p/PRICE.fx*PRICE.k+PRICE.a)*20)/20);o.pu=o.pe;
-    if(img)o.img='beads/'+img+'.png';B[vid]=o;LIST.push(o);m.vs.push(vid)});
+    if(img)o.img='beads/'+img+'.webp'/* made from the .png by tools/webp_beads.py */;B[vid]=o;LIST.push(o);m.vs.push(vid)});
   m.cur=m.vs[di];MAT[id]=m;MLIST.push(m)});
 const TONES=[['白','#eef0f2'],['粉','#f4b6c6'],['紫','#a57ad6'],['黄','#f0cc66'],['绿','#86c8b8'],['蓝','#4f74c8'],['红','#cf4a2b'],['棕','#8a5a3a'],['黑','#1d1e23']];
 /* The public render uses three editorial designs. Keep their recipe explicit so
@@ -1121,7 +1122,7 @@ function bead(b,r,seed,th){
   else if(b.fx==='flower'){let d='';for(let i=0;i<5;i++){const a=i/5*6.283-1.571,x=Math.cos(a)*r*.52,y=Math.sin(a)*r*.52;d+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r*.5)}" fill="${g}"/>`}body=d+`<circle r="${f(r*.32)}" fill="${b.k||b.c[2]}" opacity=".45"/>`}
   else body=`<circle r="${f(r)}" fill="${g}"/>`;
   const sh=`<ellipse cx="${f(r*.18)}" cy="${f(r*.3)}" rx="${f(r)}" ry="${f(r*.85)}" fill="#000" opacity=".16"/>`;
-  if(b.img&&!VEC(b))return `<ellipse cx="${f(r*.34)}" cy="${f(r*.42)}" rx="${f(r*1.22)}" ry="${f(r*1.1)}" fill="url(#beadSh)"/><image href="${b.img}" x="${f(-r)}" y="${f(-r)}" width="${f(2*r)}" height="${f(2*r)}" preserveAspectRatio="xMidYMid meet"/>`;
+  if(b.img&&!VEC(b))return `<ellipse cx="${f(r*.34)}" cy="${f(r*.42)}" rx="${f(r*1.22)}" ry="${f(r*1.1)}" fill="url(#beadSh)"/>${b.cat==='acc'||b.fx==='nugget'?'':`<circle r="${f(r*.95)}" fill="${g}"/>`/* the colour shows until the photo has arrived */}<image href="${b.img}" x="${f(-r)}" y="${f(-r)}" width="${f(2*r)}" height="${f(2*r)}" preserveAspectRatio="xMidYMid meet"/>`;
   s+=sh+body;
   const fx=b.fx;
   if(fx==='clear'||fx==='nugget')s+=`<ellipse cx="${f(r*.22)}" cy="${f(r*.36)}" rx="${f(r*.46)}" ry="${f(r*.28)}" fill="${b.c[0]}" opacity=".6"/>`;
@@ -1144,8 +1145,8 @@ function bead(b,r,seed,th){
   return s}
 function layout(s,R,km=6.4,rm=150){const L=sumD(s);let k=Math.min(km,2*Math.PI*rm/Math.max(L,1));const S=L*k;R=R??S/(2*Math.PI);let c=0;
   return {k,R,pos:s.map(id=>{const d=B[id].d*k,l=B[id].L*k,th=-Math.PI/2+(c+l/2)/R;c+=l;return{x:200+Math.cos(th)*R,y:200+Math.sin(th)*R,r:d/2,th}})}}
-function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="203" cy="207" r="193" fill="#000" opacity=".07"/><image href="bg/plate-800.webp" width="400" height="400"/>`;
-  if(o.mark!==false){const ff=lang==='zh'?'font-size="22" font-weight="700" font-family="Noto Sans SC,sans-serif"':'font-size="30" font-style="italic" font-weight="600" font-family="Cormorant Garamond,Georgia,serif"',bt=t('brand');h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
+function plate(s,o={}){const lay=layout(s,o.R);let h=`<circle cx="203" cy="207" r="193" fill="#000" opacity=".07"/><circle cx="200" cy="200" r="191" fill="#ece6db" stroke="#c8a25a" stroke-width="2.5"/><image href="bg/plate-800.webp" width="400" height="400"/>`;
+  if(o.mark!==false){const ff=lang==='zh'?'font-size="22" font-weight="700" font-family="PingFang SC,Noto Sans SC,sans-serif"':'font-size="30" font-style="italic" font-weight="600" font-family="Cormorant Garamond,Georgia,serif"',bt=t('brand');h+=`<text x="200" y="232" text-anchor="middle" ${ff} fill="#fff" opacity=".55">${bt}</text><text x="200" y="230" text-anchor="middle" ${ff} fill="#d6cfc2">${bt}</text>`}
   if(!s.length)h+=`<text x="200" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${o.empty||''}</text>`;
   else if(o.closed!==false)h+=`<circle cx="200" cy="200" r="${f(lay.R)}" fill="none" stroke="#bfb8aa" stroke-width="1"/>`;
   lay.pos.forEach((p,i)=>{h+=`<g data-i="${i}" transform="translate(${f(p.x)},${f(p.y)})">${bead(B[s[i]],p.r,i+1,p.th)}${o.sel===i?`<circle r="${f(p.r+4)}" fill="none" stroke="var(--price)" stroke-width="2.5"/>`:''}</g>`});
@@ -1210,8 +1211,9 @@ const clarity=id=>{const b=B[id];if(b.cat!=='crystal')return 0;const h=(b.c&&b.c
 const SHADE=mkC(128,g=>{let r=g.createRadialGradient(64,64,42,64,64,64);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(20,10,0,.17)');g.fillStyle=r;circ(g,64,64,64);g.fill();
   r=g.createRadialGradient(44,38,0,44,38,30);r.addColorStop(0,'rgba(255,255,255,.42)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;circ(g,64,64,64);g.fill()});
 /* the porcelain plate is a rendered picture (tools/omgem-renderer/plate_top.py); drawn by hand below until it has loaded, and for the dark look */
-const PLIMG=new Image();PLIMG.onload=()=>{PLATE=null;kick()};PLIMG.src='bg/plate-1600.webp';
+const PLIMG=new Image();PLIMG.onload=()=>{PLATE=null;kick()};
 function buildPlate(px){const dk=document.documentElement.classList.contains('diyH');/* look H: dark slate plate */
+  if(!PLIMG.src)PLIMG.src='bg/plate-1600.webp';/* only when the design page is opened */
   if(!dk&&PLIMG.complete&&PLIMG.naturalWidth){PLATE=mkC(px,g=>{g.imageSmoothingQuality='high';g.drawImage(PLIMG,0,0,px,px)});return}
   const P=dk?{sh:'20,24,22',base:'#2a2f2d',lip:['#6a706c','#3a403d','#151917'],wall:['#121514','#262b29','#4a504c'],fl:['#343a37','#2a2f2c','#1c201e'],sp:[150,155,150],gl:.28,hi:.35,br:['rgba(0,0,0,.35)','rgba(255,255,255,.16)']}:{sh:'40,26,14',base:'#e9e3d8',lip:['#fffefb','#f0ebe3','#c9c0b1'],wall:['#bdb3a3','#ddd6ca','#fbf8f3'],fl:['#f8f5f0','#efe9e0','#ddd5c8'],sp:[110,90,70],gl:.85,hi:.95,br:['rgba(255,255,255,.8)','rgba(165,150,130,.32)']};
   PLATE=mkC(px,g=>{g.scale(px/400,px/400);
@@ -1316,7 +1318,7 @@ function frame(t){const dt=Math.min(.05,Math.max(.001,(t-lastT)/1000));lastT=t;c
 function draw(){const W=tray.width;if(!W)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,W);if(!PLATE||PLATE.width!==W)buildPlate(W);ctx.drawImage(PLATE,0,0);const s=W/400;ctx.setTransform(s,0,0,s,0,0);drawBrand(ctx);
   if(dropHi){ctx.strokeStyle='rgba(200,66,63,.45)';ctx.lineWidth=3;circ(ctx,200,200,PR+1);ctx.stroke()}
   if(drag&&drag.out){ctx.strokeStyle='rgba(200,66,63,.55)';ctx.setLineDash([6,6]);ctx.lineWidth=2;circ(ctx,200,200,189);ctx.stroke();ctx.setLineDash([])}
-  if(!keys.length){ctx.fillStyle='#55574f';ctx.font='500 16px Jost,"Noto Sans SC",sans-serif';ctx.textAlign='center';ctx.fillText(t('trayEmpty'),200,150)}
+  if(!keys.length){ctx.fillStyle='#55574f';ctx.font='500 16px Jost,"PingFang SC","Noto Sans SC",sans-serif';ctx.textAlign='center';ctx.fillText(t('trayEmpty'),200,150)}
   if(thrO>.02){ctx.strokeStyle=`rgba(140,125,105,${.6*thrO})`;ctx.lineWidth=1.3;circ(ctx,200,200,thrR);ctx.stroke()}
   const list=[...bodies.values()].sort((a,b)=>isDrag(a)-isDrag(b));
   ctx.globalCompositeOperation='multiply';
@@ -1372,7 +1374,7 @@ function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" 
   $('tones').innerHTML=`<span class="note">${t('tones')}</span>`+TONES.map(x=>`<button data-t="${x[0]}" title="${toneN(x[0])}" aria-label="${toneN(x[0])}" class="${x[0]===tone?'on':''}" style="background:${x[1]}"></button>`).join('')+(tone?`<button data-t="" class="ghost" style="width:auto;height:30px;min-height:0;padding:0 10px;box-shadow:none;font-size:13px">${t('clearF')}</button>`:'');
   const SZ=[...new Set((q?MLIST:MLIST.filter(m=>m.cat===cat)).flatMap(m=>m.vs.map(v=>B[v].d)))].sort((a,b)=>a-b);if(size&&!SZ.includes(size))size=0;$('sizes').innerHTML=`<span class="note">${t('sizeF')}</span>`+SZ.map(d=>`<button data-z="${d}" class="${d===size?'on':''}" aria-pressed="${d===size}">${COMMA()?String(d).replace('.',','):d}</button>`).join('')+(size?`<button data-z="0" class="ghost">${t('clearF')}</button>`:'');
   const c=CATS.find(x=>x[0]===cat);$('subs').innerHTML=[['__use',t('inUse')],['',t('all')],...c[2].map(x=>[x,subN(x)])].map(x=>`<button data-s="${x[0]}" class="${x[0]===sub?'on':''}">${x[1]}</button>`).join('')}
-function renderGrid(){let items;
+function renderGrid(){if(document.body.className!=='v-diy')return;/* route() draws it when the page is opened: no photos for a page nobody sees */let items;
   if(q){const k=q.toLowerCase();items=MLIST.filter(m=>!SOON.has(m.cat)&&[m.n,m.en,m.de,nm(m),m.sub,subN(m.sub)].some(s=>s.toLowerCase().includes(k))).map(m=>B[m.cur])}
   else if(sub==='__use')items=LIST.filter(b=>st.strand.includes(b.id));
   else items=MLIST.filter(m=>m.cat===cat&&(!sub||m.sub===sub)).map(m=>B[m.cur]);
@@ -1680,7 +1682,7 @@ function renderInspo(){let L=COMM.list();
   if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
   L.sort(isort==='new'?(a,b)=>b.at-a.at:(a,b)=>likeN(b)-likeN(a)||b.at-a.at);
   if(pinId)L.sort((a,b)=>(b.id===pinId)-(a.id===pinId));
-  $('inspoGal').innerHTML=L.length?L.map(card).join(''):`<div class="box glass note">${t('noPub')}</div>`;
+  if(document.body.className==='v-inspo')$('inspoGal').innerHTML=L.length?L.map(card).join(''):`<div class="box glass note">${t('noPub')}</div>`;
   if(pinId&&!pinSeen&&document.body.className==='v-inspo'){const p=$('inspoGal').querySelector('.pin');if(p){pinSeen=true;setTimeout(()=>p.scrollIntoView({block:'center'}),80)}}
   $('homeGal').innerHTML=COMM.list().sort((a,b)=>likeN(b)-likeN(a)).slice(0,4).map(card).join('');storyWatch()}
 const segPick=(el,b)=>[...el.children].forEach(x=>x.classList.toggle('on',x===b));
@@ -1892,14 +1894,15 @@ const imgs=a=>a.map(src=>`<img src="${src}" alt="" loading="lazy">`).join('');
 /* homepage showcase: real photos only (runs before any 3D render exists) */
 /* only the first-version studio photos, never the mini-program screenshots */
 const ORIG=new Set('ag8 am10 am8 aq8 bd10 ct8 ga6 gp8 gr8 lb8 lp8 lv8 ms8 nu1 nu2 nu3 nu4 ny8 ob10 ob8 pl8 pq10 pq8 pr8 sb8 sd8 sm8 sp4g sp4s te8 tq8 wa14 wq10 wq8'.split(' '));
-const isOrig=src=>ORIG.has(String(src).replace(/^.*\//,'').replace(/\.png.*$/,''));
+const isOrig=src=>ORIG.has(String(src).replace(/^.*\//,'').replace(/\.(png|webp).*$/,''));
 function renderShowcase(){const PHOTO=[...new Set(MLIST.filter(m=>!SOON.has(m.cat)).map(m=>B[m.cur]).filter(b=>b.img&&!VEC(b)&&b.fx!=='nugget').map(b=>b.img))];/* every bead in stock, one picture per material */
   const a=PHOTO.filter((_,i)=>i%2===0),b=PHOTO.filter((_,i)=>i%2);$('marq1').innerHTML=imgs(a.concat(a));$('marq2').innerHTML=imgs(b.concat(b));/* same drift speed whatever the count */$('marq1').style.animationDuration=a.length*7.7+'s';$('marq2').style.animationDuration=b.length*9.3+'s';
   /* decoration only: the first shop photos of wood and charms, kept for the home tiles even where we don't sell them */
   const DECO={wood:['sd8','ag8','bd10'],acc:['pl8','sp4g','sp4s']};
-  document.querySelectorAll('.tile').forEach((el,ti)=>{const R=rnd(ti*31+7),pick=f=>[...new Set(LIST.filter(b=>b.cat===el.dataset.cat&&b.img&&!VEC(b)&&f(b.img)).map(b=>b.img))];let ids=DECO[el.dataset.cat]?DECO[el.dataset.cat].map(n=>'deco/'+n+'.png'):pick(isOrig);if(!ids.length)ids=pick(()=>true);if(!ids.length){el.querySelector('.tb').innerHTML='';return}
+  document.querySelectorAll('.tile').forEach((el,ti)=>{const R=rnd(ti*31+7),pick=f=>[...new Set(LIST.filter(b=>b.cat===el.dataset.cat&&b.img&&!VEC(b)&&f(b.img)).map(b=>b.img))];let ids=DECO[el.dataset.cat]?DECO[el.dataset.cat].map(n=>'deco/'+n+'.webp'):pick(isOrig);if(!ids.length)ids=pick(()=>true);if(!ids.length){el.querySelector('.tb').innerHTML='';return}
     el.querySelector('.tb').innerHTML=Array.from({length:6},(_,i)=>{const id=ids[i%ids.length],w=18+R()*16;return `<img src="${id}" alt="" style="width:${w}%;left:${(i%3)*33+R()*12-6}%;top:${(i>2?52:-4)+R()*20}%">`}).join('')})}
-renderShowcase();
+/* the moving rows need every bead photo: fetched when the visitor scrolls near them, so they never hold up the first screen */
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();renderShowcase()}},{rootMargin:'500px 0px'}).observe(document.querySelector('.stringw'));
 document.querySelectorAll('.tile').forEach(el=>{el.onclick=()=>{cat=el.dataset.cat;sub='';q='';$('q').value='';renderCats();renderGrid()}});
 let rotI=0;setInterval(()=>{if(reduce||document.hidden||document.body.className!=='v-home')return;rotI++;const w=tl('rot'),s=document.createElement('span');s.className='in';s.textContent=w[rotI%w.length];$('rotw').replaceChildren(s)},2300);
 
@@ -1995,7 +1998,7 @@ window.OMG={
   mat(m){const x=MAT[m];return x&&{id:x.id,name:nm(B[x.cur]),cur:x.cur,vs:x.vs.slice()}},
   /* materials a remix may swap in: real, stocked beads of one diameter */
   swaps(d){return LIST.filter(b=>b.d===d&&!SOON.has(b.cat)&&b.img&&!b.r3&&
-    b.img.startsWith('beads/')&&PHOTOS.has(b.img.slice(6,-4))&&Number.isFinite(beadP(b))&&beadP(b)>0).map(b=>b.id)},
+    b.img.startsWith('beads/')&&PHOTOS.has(b.img.slice(6,-5))&&Number.isFinite(beadP(b))&&beadP(b)>0).map(b=>b.id)},
   price:s=>sumP(s),netCm:s=>netCm(s),
   get wrist(){return st.wrist},
   draft(){return {s:st.strand.slice(),closed:st.closed,from:st.from}},
@@ -2023,14 +2026,14 @@ window.OMG={
 };
 /* home: the bracelet on the plate turns and its beads roll (home-ring.js); people who ask for less motion keep the still picture */
 if(!reduce){const L=layout(HERO),run=()=>import('./home-ring.js?v=1').then(M=>M.homeRing($('heroFig'),L.pos.map((p,i)=>{const b=B[HERO[i]];return{th:p.th,r:p.r,img:b.img,clear:/^wqp?$/.test(b.m)}}),L.R)).catch(e=>console.warn('home bracelet stays still',e));
-  const later=()=>setTimeout(run,300);if(document.readyState==='complete')later();else addEventListener('load',later,{once:true})}
+  setTimeout(run,200)}/* not after 'load': on a slow line that can take minutes */
 /* real 3D renders (Three.js) for every material that has no photo yet; vector shapes stay as SVG */
 {const need=MLIST.map(m=>B[m.cur]).filter(b=>!b.img&&!VEC(b)&&!['flower','rondelle'].includes(b.fx));
   const redraw=()=>{try{drawTray();renderGrid();renderInspo();renderHome()}catch(e){}};
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=24"></script>
+<script type="module" src="scenes.js?v=25"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 </body>
 </html>

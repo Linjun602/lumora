@@ -102,7 +102,7 @@ def ring(ids, label):
     for i, v in enumerate(ids):
         a = 2 * math.pi * i / n - math.pi / 2
         x, y = 50 + R * math.cos(a), 50 + R * math.sin(a)
-        out.append(f'<image href="/beads/{BYVID[v]["img"]}.png" x="{x - r:.2f}" y="{y - r:.2f}" width="{2 * r:.2f}" height="{2 * r:.2f}" transform="rotate({math.degrees(a) + 90:.0f} {x:.2f} {y:.2f})"/>')
+        out.append(f'<image href="/beads/{BYVID[v]["img"]}.webp" x="{x - r:.2f}" y="{y - r:.2f}" width="{2 * r:.2f}" height="{2 * r:.2f}" transform="rotate({math.degrees(a) + 90:.0f} {x:.2f} {y:.2f})"/>')
     return f'<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="{esc(label)}">{"".join(out)}</svg>'
 
 def steps(l):
@@ -137,7 +137,7 @@ def page(kind, l, s, title, desc, body, crumbs, img):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{path}">
 {share}
-<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/fonts/fonts.css?v=2"><link rel="stylesheet" href="/fonts/cjk.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/fonts/brand.css">
 <link rel="stylesheet" href="/pages.css?v=1">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -160,7 +160,7 @@ def page(kind, l, s, title, desc, body, crumbs, img):
     PAGES.append((path, alts, l, kind, s))
 
 def tile(s, l):
-    img = f'<img src="/beads/{M[s["beads"].split()[0]]["img"]}.png" alt="" loading="lazy" width="96" height="96">' if 'beads' in s else '<span class="star">✦</span>'
+    img = f'<img src="/beads/{M[s["beads"].split()[0]]["img"]}.webp" alt="" loading="lazy" width="96" height="96">' if 'beads' in s else '<span class="star">✦</span>'
     return f'<a href="{url("crystals", l, s)}">{img}<span>{esc(TXT[l][s["k"]]["short"])}</span></a>'
 
 plain = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s))
@@ -191,14 +191,14 @@ for l in LANGS:
 <p class="lead">{T["text"]}</p>
 <h2 class="k">{u["care"]}</h2>
 <p>{T["care"]}</p></div>
-<div class="hero"><img src="/beads/{bs[0]["img"]}.png" alt="{esc(bs[0][l])}" width="240" height="240"></div></section>
+<div class="hero"><img src="/beads/{bs[0]["img"]}.webp" alt="{esc(bs[0][l])}" width="240" height="240"></div></section>
 <h2>{u["facts"]}</h2>
 <dl>{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)}</dl>
 <section class="make"><div>{ring(ids, u["with_"].format(n=wname))}</div><div><h2>{esc(u["with_"].format(n=wname))}</h2>
 <p>{esc(s["tip"][i])}</p><p>{u["ex"].format(n=len(ids), p=money(total(ids), l))}</p>
 <p class="go"><a class="btn" href="{shop_url(l, ids)}">{u["open"]}</a></p></div></section>
 <h2>{u["beads"]}</h2>
-<ul class="beads">{''.join(f'<li><img src="/beads/{x["img"]}.png" alt="{esc(x[l])}" loading="lazy" width="96" height="96"><b>{esc(x[l])}</b><span>{x["mm"]} mm · {money(x["price"], l)}</span></li>' for x in bs)}</ul>
+<ul class="beads">{''.join(f'<li><img src="/beads/{x["img"]}.webp" alt="{esc(x[l])}" loading="lazy" width="96" height="96"><b>{esc(x[l])}</b><span>{x["mm"]} mm · {money(x["price"], l)}</span></li>' for x in bs)}</ul>
 <p class="small">{u["natural"]}</p>
 {steps(l)}
 <h2>{u["more"]}</h2>
