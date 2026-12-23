@@ -1,0 +1,12 @@
+/beads/*
+  Cache-Control: public, max-age=86400
+/deco/*
+  Cache-Control: public, max-age=86400
+/bg/*
+  Cache-Control: public, max-age=86400
+/audio/*
+  Cache-Control: public, max-age=86400
+/fonts/*
+  Cache-Control: public, max-age=604800
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

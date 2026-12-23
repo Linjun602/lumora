@@ -137,7 +137,7 @@ def page(kind, l, s, title, desc, body, crumbs, img):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{path}">
 {share}
-<link rel="stylesheet" href="/fonts/fonts.css?v=2"><link rel="stylesheet" href="/fonts/cjk.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/fonts/fonts.css?v=2"><link rel="stylesheet" href="/fonts/cjk.css?v=1" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/fonts/brand.css">
 <link rel="stylesheet" href="/pages.css?v=1">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
