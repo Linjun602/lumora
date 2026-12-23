@@ -7,5 +7,5 @@ window.LUMORA_CFG = {
   // true once Stripe and the shop Edge Function are set up (supabase/支付设置.md); false keeps the demo checkout
   pay: true,
   // customer service on WhatsApp Business: country code + number, digits only (e.g. '49301234567'). Empty hides every WhatsApp button.
-  whatsapp: ''
+  whatsapp: '8613912842191'
 };
