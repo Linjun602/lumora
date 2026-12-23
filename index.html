@@ -172,11 +172,13 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .work .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
 .work .fig .badge{position:absolute;left:8px;top:8px}
 .work .by{font-size:13px;color:#3f584c;display:flex;gap:6px;flex-wrap:wrap}
-.work .story,.work .stm,.work .more{color:#3f584c}.work .story{margin:0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.work .story.all{display:block}
-.stm{border:0;background:none;color:inherit;font-size:20px;line-height:1;min-height:32px;width:100%;margin:-6px 0;cursor:pointer}.stm[aria-expanded=true]{transform:rotate(180deg)}.stn{display:block;text-align:right;font-size:12px;opacity:.65}
+.work .story,.work .more{color:#3f584c}/* a story scrolls inside the card, so a long one never pushes the buttons down; .dn fades the last line while there is more below */
+.work .story{margin:0;white-space:pre-line;overflow-wrap:anywhere;max-height:88px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b9a779 transparent;padding-right:4px;flex:none}.work .story.dn{-webkit-mask:linear-gradient(#000 calc(100% - 30px),transparent);mask:linear-gradient(#000 calc(100% - 30px),transparent)}
+.stn{display:block;text-align:right;font-size:12px;opacity:.65}
+.work .cbot{margin-top:auto;display:flex;flex-direction:column;gap:4px}.work .cfoot{display:flex;justify-content:space-between;align-items:center;min-height:40px}
 .work .acts2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .work .acts2 .ghost{flex:1 1 auto;padding-inline:12px}
-.work .acts2 .heart{margin-left:auto;white-space:nowrap}
+.work .cfoot .heart{margin-left:auto;white-space:nowrap}
 .heart{border:0;background:none;font-size:15px;min-height:40px;padding:0 6px;color:#123c31;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .heart.on{color:#c8423f}
 .more{border:0;background:none;color:var(--mute);font-size:12px;text-decoration:underline;cursor:pointer;min-height:32px}
@@ -1631,12 +1633,15 @@ function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.r
   return `<div class="work glass${d.id===pinId?' pin':''}"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
   <div class="by"><span>${esc(d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
-  ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note story">${esc(d.story)}</p>${d.story.length>90||d.story.split('\n').length>4?`<button class="stm" aria-expanded="false" aria-label="${t('pubStory').replace(/\s*[(（].*/,'')}">⌄</button>`:''}`:''}
-  <div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="ghost" style="flex:0 0 auto" data-share="${d.id}" title="${t('shareD')}" aria-label="${t('shareD')}">↗</button><button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div>
-  ${d.by==='me'||d.st==='off'?'':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}</div>`}
-/* a design's story: at most this many characters (same limit in supabase/schema.sql); long ones open on a tap */
+  ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note story" tabindex="0">${esc(d.story)}</p>`:''}
+  <div class="cbot"><div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="ghost" style="flex:0 0 auto" data-share="${d.id}" title="${t('shareD')}" aria-label="${t('shareD')}">↗</button></div>
+  <div class="cfoot">${d.by==='me'||d.st==='off'?'<span></span>':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}<button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div></div></div>`}
+/* a design's story: at most this many characters (same limit in supabase/schema.sql); long ones scroll inside the card */
 const STORY=1000;
-document.addEventListener('click',e=>{const p=e.target.closest('.stm,.story');if(!p)return;const w=p.closest('.work'),b=w&&w.querySelector('.stm');if(!b)return;const on=w.querySelector('.story').classList.toggle('all');b.setAttribute('aria-expanded',on)});
+const storyMark=p=>p.classList.toggle('dn',p.scrollHeight-p.scrollTop-p.clientHeight>3);
+const storyRO=new ResizeObserver(L=>L.forEach(x=>storyMark(x.target)));
+const storyWatch=()=>{storyRO.disconnect();document.querySelectorAll('.work .story').forEach(p=>storyRO.observe(p))};
+document.addEventListener('scroll',e=>{const p=e.target;if(p.classList&&p.classList.contains('story'))storyMark(p)},true);
 let itag='',isort='hot';
 function renderInspo(){let L=COMM.list();
   if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
@@ -1644,7 +1649,7 @@ function renderInspo(){let L=COMM.list();
   if(pinId)L.sort((a,b)=>(b.id===pinId)-(a.id===pinId));
   $('inspoGal').innerHTML=L.length?L.map(card).join(''):`<div class="box glass note">${t('noPub')}</div>`;
   if(pinId&&!pinSeen&&document.body.className==='v-inspo'){const p=$('inspoGal').querySelector('.pin');if(p){pinSeen=true;setTimeout(()=>p.scrollIntoView({block:'center'}),80)}}
-  $('homeGal').innerHTML=COMM.list().sort((a,b)=>likeN(b)-likeN(a)).slice(0,4).map(card).join('')}
+  $('homeGal').innerHTML=COMM.list().sort((a,b)=>likeN(b)-likeN(a)).slice(0,4).map(card).join('');storyWatch()}
 const segPick=(el,b)=>[...el.children].forEach(x=>x.classList.toggle('on',x===b));
 $('inspoSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;itag=b.dataset.t;segPick($('inspoSeg'),b);renderInspo()};
 $('sortSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;isort=b.dataset.s;segPick($('sortSeg'),b);renderInspo()};
