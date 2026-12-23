@@ -73,12 +73,12 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 #menuBtn{top:16px;right:16px}
 #cartBtn{top:16px;right:80px;background:color-mix(in srgb,var(--ac) 60%,rgba(255,255,255,.3));backdrop-filter:blur(10px)}
 #cartBtn .badge{position:absolute;top:-6px;right:-6px}
-#topBtn{bottom:18px;right:18px;width:48px;height:48px;opacity:0;pointer-events:none;transition:opacity .3s,background-color .7s}
+#topBtn{bottom:76px;right:18px;width:48px;height:48px;opacity:0;pointer-events:none;transition:opacity .3s,background-color .7s}
 #topBtn.on{opacity:1;pointer-events:auto}
-#waBtn{bottom:76px;right:18px;width:48px;height:48px;background:#1f7a4d}[data-wa][hidden]{display:none!important}body.v-diy #waBtn{display:none}
+#waBtn{bottom:18px;right:18px;width:48px;height:48px;background:#1f7a4d}[data-wa][hidden]{display:none!important}body.v-diy #waBtn{display:none}
 .badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#fff;color:#123c31;font-size:12px;font-weight:700;line-height:20px;text-align:center}
 .badge:empty{display:none}
-.sidetab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:35;writing-mode:vertical-rl;text-orientation:upright;font:600 16px/1 var(--cond);letter-spacing:.12em;text-transform:none;padding:18px 12px;border-radius:0 16px 16px 0;background:var(--glass);border:1px solid rgba(255,255,255,.5);border-left:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-decoration:none;color:var(--ink)}
+.sidetab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:35;writing-mode:vertical-rl;text-orientation:mixed;font:600 16px/1 var(--cond);letter-spacing:.12em;text-transform:none;padding:18px 12px;border-radius:0 16px 16px 0;background:var(--glass);border:1px solid rgba(255,255,255,.5);border-left:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-decoration:none;color:var(--ink)}
 .langpill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:6px;padding:0 12px;height:46px;border-radius:14px;background:var(--glass);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;color:var(--deep);transition:box-shadow .2s}
 .langpill:hover,.langpill:focus-within{box-shadow:0 0 0 2px var(--ac)}
 .langpill svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;pointer-events:none}
@@ -117,13 +117,15 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .hero-sub h2{font:600 clamp(30px,3.6vw,48px)/1 var(--serif);text-transform:none;margin-bottom:12px}
 .hero-sub p{margin:0 0 20px;color:#e5f1eb}
 .hero-sub .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hinfo{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:5px;font-size:14px;line-height:1.35;color:#e5f1eb}.hinfo li{position:relative;padding-left:18px}.hinfo li::before{content:"";position:absolute;left:2px;top:.45em;width:7px;height:7px;border-radius:50%;background:#c8a25a}.hinfo a{color:#ffe59e}
+.faq details{max-width:820px;margin:0 0 12px;border-radius:16px;color:#123c31}.faq summary{cursor:pointer;padding:18px 20px;font:600 22px/1.25 var(--serif)}.faq details p{margin:0;padding:0 20px 20px;line-height:1.7}.faq details a{color:inherit;font-weight:600}
 .gemgo{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 16px;min-height:52px;border-radius:16px;border:1px solid rgba(255,229,158,.55);background:linear-gradient(100deg,rgba(255,229,158,.08),rgba(201,160,255,.18) 50%,rgba(255,229,158,.08));background-size:200% 100%;color:#ffe59e;font:600 16px/1.2 Inter,"Noto Sans SC",sans-serif;text-align:left;cursor:pointer;animation:gemShine 5s linear infinite}
 .gemgo svg{flex:none;width:24px;height:24px;fill:rgba(201,160,255,.35);stroke:#ffe59e;stroke-width:1.4;stroke-linejoin:round}
 .gemgo span{flex:1}.gemgo i{font-style:normal;transition:transform .2s}.gemgo:hover i{transform:translateX(4px)}
 @keyframes gemShine{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.gemgo{animation:none}}
 #viewSeg button{display:inline-flex;align-items:center;gap:6px}
 .hero .pill{background:#c8a25a;color:#123c31}.hero .ghost{color:#fff;background:rgba(255,255,255,.12)}
-.about .giant{color:var(--deep)}
+.about .giant{color:var(--deep);padding-bottom:.2em}
 .aboutgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;margin-top:-.25em}
 .about .card{position:relative;z-index:1;margin-right:-36px;padding:clamp(24px,3.6vw,46px)}
 .about .card h2{font:600 clamp(38px,4.6vw,62px)/1 var(--serif);color:var(--deep);margin-bottom:18px}
@@ -150,7 +152,7 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .tile:hover::after,.tile:focus-visible::after{opacity:.3}.tile:hover span{transform:scale(1.07)}.tile:hover img{transform:scale(1.14) rotate(10deg)}
 .stepgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .step{padding:24px 20px;text-align:center;color:#123c31}
-.step svg{width:76px;height:76px}
+.step svg{width:76px;height:76px;display:block;margin:0 auto 4px}
 .step .note{color:#2c5a52}
 .step b{display:block;font:600 26px/1.05 var(--serif);text-transform:none;margin:12px 0 6px}
 .steps .title span{color:#123c31}
@@ -170,7 +172,7 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .badge.cert{background:#2e6e56}.badge.draft{background:#fff;color:#123c31;border:1px dashed #123c31}.badge.off{background:#9c7a35}
 .work .fig{position:relative}
 .work .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
-.work .fig .badge{position:absolute;left:8px;top:8px}
+.work .bst{display:flex;min-height:24px}
 .work .by{font-size:13px;color:#3f584c;display:flex;gap:6px;flex-wrap:wrap}
 .work .story,.work .more{color:#3f584c}/* a story scrolls inside the card, so a long one never pushes the buttons down; .dn fades the last line while there is more below */
 .work .story{margin:0;white-space:pre-line;overflow-wrap:anywhere;max-height:88px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b9a779 transparent;padding-right:4px;flex:none}.work .story.dn{-webkit-mask:linear-gradient(#000 calc(100% - 30px),transparent);mask:linear-gradient(#000 calc(100% - 30px),transparent)}
@@ -359,7 +361,7 @@ body.v-diy .sidetab,body.v-diy .langpill,body.v-diy #topBtn,body.v-diy footer{di
 .cat-body{grid-template-columns:96px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.item svg{width:60px;height:60px}
 .fab{width:46px;height:46px;border-radius:13px}#menuBtn{top:12px;right:12px}#cartBtn{top:12px;right:66px}
 .brandmark{font-size:25px;left:14px;top:22px}.brandmark i{width:22px;height:22px}
-.hero-fig{left:-18vw;bottom:auto;top:26vh;width:min(100vw,62vh)}
+.hero-fig{left:-18vw;bottom:auto;top:17vh;width:min(100vw,62vh)}
 .hero{padding-top:84px}
 .tile{aspect-ratio:1}
 body.v-diy .brandmark{display:none}
@@ -408,6 +410,9 @@ body.v-diy .brandmark{display:none}
 @media(max-width:700px){.sidetab{display:none}.title em{margin-left:.2em}.langpill{left:12px;bottom:12px}}
 @media(min-width:600px) and (max-width:900px){#v-diy .trayside{max-width:640px;margin:0 auto}}
 @media(max-width:420px){.stepgrid{grid-template-columns:minmax(0,1fr)}}
+.hero{padding-bottom:78px}
+/* phone: the four home designs sit in one row to swipe */
+@media(max-width:700px){#homeGal{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;margin-inline:-16px;padding:4px 16px 26px;scrollbar-width:none}#homeGal::-webkit-scrollbar{display:none}#homeGal .work{flex:0 0 min(78%,300px);scroll-snap-align:center}}
 /* the design view background sits in fixed layers behind the page (photo set by the Stone Lab look below) */
 #v-diy{isolation:isolate}
 #v-diy::before,#v-diy::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -495,8 +500,9 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
     <h1 class="mega rv r" data-i="brandMega">OMGem!</h1>
     <div class="hero-sub glass rv u">
       <h2 data-i="heroH">String your own light.</h2>
-      <p data-i="heroP">Pick crystals, natural stones and charms on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.</p>
+      <p data-i="heroP">Pick crystals and natural stones on a virtual ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.</p>
       <div class="acts"><a class="pill" href="#diy" data-i="ctaDiy">Start designing</a><a class="ghost" href="#inspo" data-i="ctaInspo">See inspiration</a></div>
+      <ul class="hinfo" id="heroInfo"></ul>
       <button class="gemgo" data-scene="gem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6.5 7.5 8 19l4 3 4-3 1.5-11.5z"/><path d="M6.5 7.5h11M12 2v20"/></svg><span data-sc="explore">Explore the gem</span><i aria-hidden="true">→</i></button>
     </div>
   </div>
@@ -523,6 +529,13 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
     <a class="tile" href="#diy" data-cat="acc" style="--tc:#1a4538"><div class="tb"></div><span data-i="cat_acc">Charms</span><em class="soontag" data-i="soonTag">Coming soon</em></a>
     <a class="tile" href="#diy" data-cat="wood" style="--tc:#0f3329"><div class="tb"></div><span data-i="cat_wood">Wood</span></a>
   </div>
+  <div class="sec" data-bg="#f8f3ea" data-ink="#123c31" data-ac="#9c7a35">
+    <div class="wrap">
+      <h2 class="title rv"><span data-i="galT">This week</span><em data-i="galS">hand-picked designs</em></h2>
+      <div class="gal" id="homeGal"></div>
+      <div class="earna"><a class="ghost" href="#inspo" data-i="ctaInspo">See the community</a></div>
+    </div>
+  </div>
   <div class="sec steps" data-bg="#f5efe3" data-ink="#123c31" data-ac="#9c7a35">
     <div class="wrap">
       <h2 class="title rv"><span data-i="howT">How it works</span><em data-i="howS">in four steps</em></h2>
@@ -538,10 +551,10 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
       <div class="earna"><a class="pill" href="#diy" data-i="ctaDiy">Start designing</a><a class="ghost" href="agb.html" data-i="earnRules">Full rules</a></div>
     </div>
   </div>
-  <div class="sec" data-bg="#f8f3ea" data-ink="#123c31" data-ac="#9c7a35">
+  <div class="sec faq" data-bg="#f5efe3" data-ink="#123c31" data-ac="#9c7a35">
     <div class="wrap">
-      <h2 class="title rv"><span data-i="galT">This week</span><em data-i="galS">hand-picked designs</em></h2>
-      <div class="gal" id="homeGal"></div>
+      <h2 class="title rv"><span data-i="faqT">Good to know</span><em data-i="faqS">before you order</em></h2>
+      <div id="faqList"></div>
     </div>
   </div>
 </section>
@@ -642,14 +655,14 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <script src="config.js?v=2"></script>
-<script src="lang/fr.js?v=6"></script><script src="lang/it.js?v=6"></script><script src="lang/es.js?v=6"></script><script src="lang/pl.js?v=6"></script><script src="lang/ru.js?v=6"></script><script src="lang/uk.js?v=6"></script>
+<script src="lang/fr.js?v=7"></script><script src="lang/it.js?v=7"></script><script src="lang/es.js?v=7"></script><script src="lang/pl.js?v=7"></script><script src="lang/ru.js?v=7"></script><script src="lang/uk.js?v=7"></script>
 <script>
 {
 /* ---- i18n ---- */
 const I18N={
 en:{docTitle:'OMGem! – design your bracelet',metaDesc:'Design your own crystal bead bracelet: pick natural stones on a virtual plate, sized to your wrist, strung by hand and shipped to Europe, the USA and Asia.',brand:'OMGem!',brandMega:'OMGem!',side:'Design',menu:'Menu',close:'Close',top:'Back to top',musicOn:'Play music',musicOff:'Mute music',musicLab:'Background music',langLab:'Language',
 nav_home:'Home',nav_inspo:'Inspiration',nav_diy:'Design yours',nav_cart:'Cart',nav_me:'Account',
-heroH:'String your own light.',heroP:'Pick crystals and natural stones on a real ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
+heroH:'String your own light.',heroP:'Pick crystals and natural stones on a virtual ceramic plate. Toss them, roll them, string them – sized to the millimetre for your wrist.',ctaDiy:'Start designing',ctaInspo:'See inspiration',
 aboutW:'We string',aboutH:'every bead by hand.',aboutP1:'Choose from <mark>over 60 crystals and stones</mark>, each one measured <mark>to the millimetre</mark>.',aboutP2:'Set your wrist size once and the plate tells you <mark>how many beads you still need</mark> – tight, loose or just right.',aboutP3:'Natural stones are never identical. <mark>Your bracelet is one of a kind.</mark>',
 weString:'We string.',rot:['Crystals','Stones','Wood'],
 cat_crystal:'Crystal',cat_stone:'Stone',cat_acc:'Charms',cat_free:'Raw',cat_wood:'Wood',
@@ -672,7 +685,7 @@ meT:'Account',meS:'your designs',savedT:'My saved designs',myWrist:'My wrist siz
 contactT:'Contact',lexL:'Crystal guide',lexH:'Meet your stones',lexP:'25 crystals and natural stones – where they come from, what they have meant across cultures, and how to care for them.',lexGo:'Open the guide',helpT:'Help & legal',shipping:'Shipping',returns:'Returns',privacy:'Privacy',imprint:'Imprint',terms:'Terms',withdrawal:'Withdrawal',ships:'Ships to the EU, the USA and Asia from our studio',footNote:'Natural stones vary – each piece is unique.'},
 de:{docTitle:'OMGem! – gestalte dein Armband',metaDesc:'Gestalte dein eigenes Armband aus Kristall- und Natursteinperlen – auf dein Handgelenk abgestimmt, von Hand gefädelt und nach Europa, in die USA und nach Asien versendet.',brand:'OMGem!',brandMega:'OMGem!',side:'Gestalten',menu:'Menü',close:'Schließen',top:'Nach oben',musicOn:'Musik abspielen',musicOff:'Musik stummschalten',musicLab:'Hintergrundmusik',langLab:'Sprache',
 nav_home:'Start',nav_inspo:'Inspiration',nav_diy:'Selbst gestalten',nav_cart:'Warenkorb',nav_me:'Mein Konto',
-heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle und Natursteine auf einem echten Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
+heroH:'Fädle dein eigenes Licht.',heroP:'Wähle Kristalle und Natursteine auf einem virtuellen Keramikteller. Wirf sie, roll sie, fädle sie auf – millimetergenau für dein Handgelenk.',ctaDiy:'Jetzt gestalten',ctaInspo:'Inspiration ansehen',
 aboutW:'Wir fädeln',aboutH:'jede Perle von Hand.',aboutP1:'Wähle aus <mark>über 60 Kristallen und Steinen</mark> – jede Perle <mark>millimetergenau</mark> vermessen.',aboutP2:'Gib einmal deinen Handgelenkumfang ein, und der Teller sagt dir, <mark>wie viele Perlen noch fehlen</mark> – eng, locker oder genau richtig.',aboutP3:'Natursteine gleichen sich nie. <mark>Dein Armband ist ein Unikat.</mark>',
 weString:'Wir fädeln',rot:['Kristalle','Steine','Holz'],
 cat_crystal:'Kristall',cat_stone:'Naturstein',cat_acc:'Anhänger',cat_free:'Rohform',cat_wood:'Holz',
@@ -695,7 +708,7 @@ meT:'Mein Konto',meS:'deine Designs',savedT:'Meine gespeicherten Designs',myWris
 contactT:'Kontakt',lexL:'Kristall-Lexikon',lexH:'Lerne deine Steine kennen',lexP:'25 Kristalle und Natursteine – woher sie kommen, wofür sie in verschiedenen Kulturen standen und wie du sie pflegst.',lexGo:'Zum Lexikon',helpT:'Hilfe & Rechtliches',shipping:'Versand',returns:'Rückgabe',privacy:'Datenschutz',imprint:'Impressum',terms:'AGB',withdrawal:'Widerruf',ships:'Versand in die EU, die USA und nach Asien aus unserem Studio',footNote:'Natursteine variieren – jedes Stück ist ein Unikat.'},
 zh:{docTitle:'噢！我的水晶！ · 水晶手串定制',metaDesc:'在线定制水晶手串：自选天然水晶和宝石珠子，按手围精确搭配，手工串制，发往欧洲、美国和亚洲。',brand:'噢！我的水晶！',brandMega:'噢！\n我的水晶！',side:'定制',menu:'菜单',close:'关闭',top:'回到顶部',musicOn:'播放音乐',musicOff:'关闭音乐',musicLab:'背景音乐',langLab:'语言',
 nav_home:'首页',nav_inspo:'灵感',nav_diy:'DIY 定制',nav_cart:'购物车',nav_me:'我的',
-heroH:'串起属于你的光。',heroP:'在真实的陶瓷盘上挑选水晶和天然石，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
+heroH:'串起属于你的光。',heroP:'在虚拟陶瓷盘上挑选水晶和天然石，抛一抛、滚一滚，再收拢成串——按毫米尺寸贴合你的手腕。',ctaDiy:'开始定制',ctaInspo:'看看灵感',
 aboutW:'我们',aboutH:'亲手串起每一颗。',aboutP1:'从 <mark>60 多种水晶和天然石</mark> 里挑选，每颗珠子都 <mark>精确到毫米</mark>。',aboutP2:'设好一次手围，托盘就会告诉你 <mark>还差几颗</mark>——偏紧、偏松还是刚好。',aboutP3:'天然石没有两颗一样。<mark>你的手串独一无二。</mark>',
 weString:'我们串起',rot:['水晶','天然石','木珠'],
 cat_crystal:'水晶',cat_stone:'天然石',cat_acc:'配饰',cat_free:'随型',cat_wood:'文玩',
@@ -799,6 +812,9 @@ commLive:'设计和点赞对所有人可见。'});
 Object.assign(I18N.en,{"bxP":"Set your limits first – then we surprise you within them.","bxBud":"My budget","bxBudP":"including shipping","bxKeep":"Crystals to keep (up to 4)","bxAdd":"Add a crystal…","bxCol":"Colours I like","bxColP":"White or black beads may join as an accent.","bxAny":"Any colour","bxGo":"Surprise me","bxGot":"{x} including shipping – {n} beads","bxNone":"Nothing fits these limits. The lowest total we found is {x} including shipping.","bxRaise":"Set budget to {x}","earnT":"Design it. Wear it.","earnS":"Earn from it.","earnP":"Your bracelet can be more than jewellery: when someone orders your verified design, you get a share of the sale.","earnL":[["Design","String your own bracelet – every bead is your choice."],["Publish","Give it a name and a story and share it with the community."],["Verify","Order your design, receive it and upload a photo of the real bracelet."],["Earn 5%","Every time someone else buys it, you get 5% of the bead price in crystal coins."]],"earnEx":"Example: someone buys your design with €80 of beads. You get 400 coins, worth €4 – to spend here, or to be paid out from 2,000 coins (€20) after an identity check. Coins arrive once the 30-day return window has passed.","earnRules":"Full rules","earnShort":"Verified designs earn their maker 5% of the bead price on every sale to someone else.","shareD":"Share this design","shareOk":"Link copied","payNote":"Next, you enter your delivery address and payment on Stripe’s secure payment page. We string your bracelet in 3–5 working days and send you a tracking number. It arrives within 30 days of your order at the latest. Questions about delivery? Ask our customer service.","waT":"Customer service on WhatsApp","waMsg":"Hi OMGem!, I have a question:","mateH":"The same bracelet","mateP":"You scanned the card from an OMGem! parcel. Pick your wrist size and we string this bracelet for you.","mateFix":"This pattern has a fixed length and fits a wrist of about {w}. To resize it, change it in the designer.","mateBy":"Designed by {n}","mateEarn":"The designer earns a share of this sale.","mateEdit":"Change it first","mateNone":"This design is no longer available. Here are some others."});
 Object.assign(I18N.de,{"bxP":"Leg zuerst deine Grenzen fest – darin überraschen wir dich.","bxBud":"Mein Budget","bxBudP":"inklusive Versand","bxKeep":"Diese Kristalle behalten (bis zu 4)","bxAdd":"Kristall hinzufügen…","bxCol":"Farben, die ich mag","bxColP":"Weiße oder schwarze Perlen können als Akzent dazukommen.","bxAny":"Alle Farben","bxGo":"Überrasch mich","bxGot":"{x} inklusive Versand – {n} Perlen","bxNone":"Mit diesen Vorgaben passt nichts. Der niedrigste gefundene Preis ist {x} inklusive Versand.","bxRaise":"Budget auf {x} setzen","earnT":"Gestalten. Tragen.","earnS":"Mitverdienen.","earnP":"Dein Armband kann mehr sein als Schmuck: Bestellt jemand dein verifiziertes Design, bekommst du einen Anteil am Verkauf.","earnL":[["Gestalten","Fädle dein eigenes Armband – jede Perle wählst du."],["Veröffentlichen","Gib ihm einen Namen und eine Geschichte und zeig es der Community."],["Verifizieren","Bestell dein Design, nimm es in Empfang und lade ein Foto des echten Armbands hoch."],["5 % verdienen","Jedes Mal, wenn jemand anderes es kauft, bekommst du 5 % des Perlenpreises in Kristall-Münzen."]],"earnEx":"Beispiel: Jemand kauft dein Design mit Perlen für 80 €. Du bekommst 400 Münzen im Wert von 4 € – zum Einlösen hier oder zur Auszahlung ab 2.000 Münzen (20 €) nach einer Identitätsprüfung. Gutgeschrieben wird nach Ablauf der 30-tägigen Rückgabefrist.","earnRules":"Alle Regeln","earnShort":"Verifizierte Designs bringen ihren Gestalter:innen 5 % des Perlenpreises bei jedem Verkauf an andere.","shareD":"Design teilen","shareOk":"Link kopiert","payNote":"Lieferadresse und Bezahlung gibst du gleich auf der sicheren Bezahlseite von Stripe ein. Wir fädeln dein Armband in 3–5 Werktagen und schicken dir die Sendungsnummer. Es kommt spätestens 30 Tage nach deiner Bestellung an. Fragen zur Lieferung? Unser Kundenservice hilft dir.","waT":"Kundenservice per WhatsApp","waMsg":"Hallo OMGem!, ich habe eine Frage:","mateH":"Das gleiche Armband","mateP":"Du hast die Karte aus einem OMGem!-Paket gescannt. Wähle deinen Handgelenkumfang, und wir fädeln dieses Armband für dich.","mateFix":"Dieses Muster hat eine feste Länge und passt für etwa {w} Handgelenkumfang. Eine andere Größe bekommst du, wenn du es im Designer änderst.","mateBy":"Entworfen von {n}","mateEarn":"Der Designer wird an diesem Verkauf beteiligt.","mateEdit":"Erst ändern","mateNone":"Dieses Design gibt es nicht mehr. Hier sind andere."});
 Object.assign(I18N.zh,{"bxP":"先定好范围，再由我们在范围内给你惊喜。","bxBud":"我的预算","bxBudP":"包括运费","bxKeep":"必须保留的水晶（最多 4 种）","bxAdd":"添加水晶…","bxCol":"喜欢的色系","bxColP":"可能会加少量白色或黑色珠子点缀。","bxAny":"不限","bxGo":"随机搭配","bxGot":"含运费 {x}，共 {n} 颗","bxNone":"按这些条件搭不出来。目前找到的最低价是 {x}（含运费）。","bxRaise":"把预算调到 {x}","earnT":"自己设计，自己戴","earnS":"还能赚佣金","earnP":"你的手链不只是饰品：别人买下你的认证设计，你就能分到一份。","earnL":[["设计","亲手搭一条手链，每颗珠子都由你决定。"],["发布","起个名字、写下故事，分享到社区。"],["认证","下单自己的设计，收货后上传实拍图。"],["赚 5%","每次有别人购买，你都能获得珠子金额 5% 的晶币。"]],"earnEx":"举例：别人买了你的设计，珠子金额 €80，你获得 400 晶币，价值 €4。晶币可以在本站抵扣，满 2,000 晶币（€20）并通过身份验证后可提现。30 天退货期结束后到账。","earnRules":"完整规则","earnShort":"认证设计每次被别人购买，设计者都能获得珠子金额 5% 的晶币。","shareD":"分享这款设计","shareOk":"链接已复制","payNote":"接下来在 Stripe 的安全付款页填写收货地址并付款。我们会在 3–5 个工作日内串好，发货后把物流单号发给你，下单后最晚 30 天内送达。物流方面有疑问，可以咨询客服。","waT":"WhatsApp 联系客服","waMsg":"你好，我想咨询：","mateH":"同款手串","mateP":"你扫的是 OMGem! 包裹里的小卡。选好手围，我们就为你串一条一样的。","mateFix":"这款花样长度固定，适合约 {w} 的手围。要改大小，可以到定制台调整。","mateBy":"设计者：{n}","mateEarn":"你下单后，设计者会得到佣金。","mateEdit":"先改一改","mateNone":"这款设计已经下架，看看其他的吧。"});
+Object.assign(I18N.en,{"hiL":["Bracelets from {x} (16 cm wrist)","Shipping {f}, free from {s}","Import duties covered, with you within 30 days"],"hiR":"Shipping & 7-day returns","faqT":"Good to know","faqS":"before you order","faqL":[["How do I measure my wrist?","Wrap a soft tape just below the wrist bone. The reading is your wrist size, no need to add ease. Enter it on the design page and the plate shows how many beads you still need."],["What does shipping cost and how long does it take?","Shipping is {f}, free from {s}. We string your bracelet in 3–5 working days and it reaches you within 30 days of your order at the latest. We cover import duties and taxes for every country we deliver to."],["Can I return my bracelet?","Yes. You can return it within 7 days of receiving it without giving a reason, even if you designed it yourself. It must be unworn, undamaged and complete. Unchanged designs from our collection also have the statutory 14-day right of withdrawal."],["Will it look exactly like the picture?","Very close, but not identical. Colour, veins and inclusions differ from bead to bead, and screens show colours differently."]]});
+Object.assign(I18N.de,{"hiL":["Armbänder ab {x} (Handgelenk 16 cm)","Versand {f}, ab {s} kostenlos","Einfuhrabgaben inklusive, in spätestens 30 Tagen bei dir"],"hiR":"Versand & 7 Tage Rückgabe","faqT":"Gut zu wissen","faqS":"vor der Bestellung","faqL":[["Wie messe ich mein Handgelenk?","Lege ein weiches Maßband direkt unter dem Handgelenkknochen an. Der Wert ist dein Umfang, ohne Zugabe. Gib ihn auf der Gestaltungsseite ein, und der Teller zeigt dir, wie viele Perlen noch fehlen."],["Was kostet der Versand und wie lange dauert er?","Der Versand kostet {f}, ab {s} ist er kostenlos. Wir fädeln dein Armband in 3–5 Werktagen auf, und es ist spätestens 30 Tage nach der Bestellung bei dir. Einfuhrabgaben und Steuern übernehmen wir für alle Länder, in die wir liefern."],["Kann ich mein Armband zurückgeben?","Ja. Du kannst es innerhalb von 7 Tagen nach Erhalt ohne Angabe von Gründen zurückgeben, auch wenn du es selbst entworfen hast. Es muss ungetragen, unbeschädigt und vollständig sein. Für unveränderte Designs aus unserer Kollektion gilt außerdem das gesetzliche Widerrufsrecht von 14 Tagen."],["Sieht es genauso aus wie auf dem Bild?","Sehr ähnlich, aber nicht identisch. Farbe, Adern und Einschlüsse sind bei jeder Perle anders, und Bildschirme zeigen Farben unterschiedlich."]]});
+Object.assign(I18N.zh,{"hiL":["手串 {x} 起（16 cm 手围）","运费 {f}，满 {s} 包邮","进口税我们承担，最晚 30 天内送达"],"hiR":"配送与 7 天退货","faqT":"常见问题","faqS":"下单前看一看","faqL":[["手围怎么量？","用软尺贴着手腕骨下方绕一圈，读数就是手围，不用额外加松量。在定制页填好后，托盘会告诉你还差几颗珠子。"],["运费多少，多久能到？","运费 {f}，满 {s} 包邮。手串在 3–5 个工作日内串好，下单后最晚 30 天内送达。所有可配送国家和地区的进口税费都由我们承担。"],["可以退货吗？","可以。收到后 7 天内可无理由退货，自己设计的款式也可以，但手串须未佩戴、无损坏且配件齐全。未改动的官方系列款式另有 14 天法定撤销权。"],["实物会和图片一模一样吗？","会很接近，但不会完全相同。每颗珠子的颜色、纹理和内含物都不一样，屏幕显示也会有色差。"]]});
 for(const k in XL){const o=structuredClone(I18N.en),u=XL[k].ui||{};for(const key in u){const ps=key.split('.');let c=o;for(let i=0;i<ps.length-1;i++)c=c[ps[i]];c[ps[ps.length-1]]=u[key]}Object.assign(I18N[k],o)}
 const SUBN={'白水晶':['Clear quartz','Bergkristall'],'粉水晶':['Rose quartz','Rosenquarz'],'紫水晶':['Amethyst','Amethyst'],'黄水晶':['Citrine','Citrin'],'茶水晶':['Smoky quartz','Rauchquarz'],'发晶':['Rutilated','Rutilquarz'],'幽灵':['Phantom','Phantom'],'月光石':['Moonstone','Mondstein'],'黑色系':['Black stones','Schwarze Steine'],'蓝色系':['Blue stones','Blaue Steine'],'红色系':['Red stones','Rote Steine'],'棕色系':['Brown stones','Braune Steine'],'绿色系':['Green stones','Grüne Steine'],'碧玺':['Tourmaline','Turmalin'],'白色系':['White stones','Weiße Steine'],'隔珠':['Spacers','Zwischenperlen'],'吊坠挂件':['Charms','Anhänger'],'珍珠':['Pearls','Perlen'],'随型':['Raw','Rohform'],'雕刻':['Carved','Geschnitzt'],'切面':['Faceted','Facettiert'],'木珠':['Wood beads','Holzperlen'],'菩提':['Bodhi','Bodhi'],'海蓝宝':['Aquamarine','Aquamarin'],'胶花':['Garden quartz','Gartenquarz'],'超七':['Super seven','Super Seven'],'其他':['More','Weitere'],'黄色系':['Yellow stones','Gelbe Steine'],'紫色系':['Purple stones','Violette Steine'],'隔环':['Spacer rings','Zwischenringe'],'隔片':['Spacer discs','Scheiben']};
 const TONEN={'白':['White','Weiß'],'粉':['Pink','Rosa'],'紫':['Purple','Lila'],'黄':['Yellow','Gelb'],'绿':['Green','Grün'],'蓝':['Blue','Blau'],'红':['Red','Rot'],'棕':['Brown','Braun'],'黑':['Black','Schwarz']};
@@ -1630,7 +1646,7 @@ function mateDlg(S,d){const u=unitOf(S),per=u.length<S.length,own=Math.round((ne
   if(!dlg.open)dlg.showModal()}
 const badge=d=>d.st==='off'?'':/* the studio's sample designs show as ordinary community designs */d.st==='cert'?`<span class="badge cert">${t('bCert')}</span>`:`<span class="badge draft">${t('bDraft')}</span>`;
 function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.reported.has(d.id):st.reports.some(r=>r.id===d.id);
-  return `<div class="work glass${d.id===pinId?' pin':''}"><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}${badge(d)}</div>
+  return `<div class="work glass${d.id===pinId?' pin':''}"><div class="bst">${badge(d)}</div><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
   <div class="by"><span>${esc(d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
   ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note story" tabindex="0">${esc(d.story)}</p>`:''}
@@ -1844,7 +1860,12 @@ $('savedList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 
 /* home */
 const ICONS=[['am10'],['lv8','pq10','lv8'],['pq8','pq8','pq8'],['ms8']].map(fixS);
-function renderHome(){$('heroFig').innerHTML=svgOf(DESIGNS[0].s);$('aboutFig').innerHTML=svgOf(DESIGNS[2].s,{mark:false});
+/* cheapest bracelet we sell for a 16 cm wrist, worked out from the live prices */
+const fromP=()=>Math.min(...LIST.filter(mixOk).map(b=>fit([b.id],null,160+Math.PI*avgD([b.id])+6)).filter(s=>s.length>=8).map(sumP));
+const homeTx=s=>{const r=v=>fmtL(v).replace(/[.,]00(?!\d)/,''),C=CUR[lang];return s.replace('{x}',fmtL(fromP())).replace('{f}',r(C.fee)).replace('{s}',r(C.free))};
+function renderHome(){$('heroInfo').innerHTML=tl('hiL').map(x=>`<li>${homeTx(x)}</li>`).join('')+`<li><a href="versand.html">${t('hiR')}</a></li>`;
+  $('faqList').innerHTML=tl('faqL').map((x,i)=>`<details class="glass"><summary>${x[0]}</summary><p>${homeTx(x[1])}${i===1||i===2?` <a href="versand.html">${t('hiR')}</a>`:''}</p></details>`).join('');
+  $('heroFig').innerHTML=svgOf(DESIGNS[0].s);$('aboutFig').innerHTML=svgOf(DESIGNS[2].s,{mark:false});
   $('earnSteps').innerHTML=tl('earnL').map((x,i)=>`<div class="step glass rv u" style="transition-delay:${i*.08}s"><span class="note">${t('stepN',{n:i+1})}</span><b>${x[0]}</b><span class="note">${x[1]}</span></div>`).join('');
   $('steps').innerHTML=tl('steps').map((s,i)=>`<div class="step glass rv u" style="transition-delay:${i*.08}s"><svg viewBox="-28 -28 56 56">${ICONS[i].map((id,j,a)=>`<g transform="translate(${(j-(a.length-1)/2)*17},0)">${bead(B[id],a.length>1?8:16,j+2,Math.PI/2)}</g>`).join('')}</svg><span class="note">${t('stepN',{n:i+1})}</span><b>${s[0]}</b><span class="note">${s[1]}</span></div>`).join('');
   watchReveal()}
