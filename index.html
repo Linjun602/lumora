@@ -110,8 +110,9 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 30%,rgba(46,110,86,.55),transparent 55%),radial-gradient(circle at 10% 90%,rgba(200,162,90,.18),transparent 50%)}
 .strips{position:absolute;inset:-30% -60%;background:repeating-linear-gradient(118deg,transparent 0 7%,rgba(245,239,227,.06) 7% 8.4%,transparent 8.4% 15%,rgba(200,162,90,.12) 15% 15.8%,transparent 15.8% 24%);animation:drift 40s linear infinite}
 @keyframes drift{to{transform:translateX(16%)}}
-.hero-fig{position:absolute;left:-8vw;bottom:-26vh;width:min(100vh,68vw);transform:rotate(-10deg);filter:drop-shadow(0 50px 60px rgba(0,0,0,.5))}
-.hero-fig svg{width:100%;display:block}
+.hero-fig{position:absolute;left:-8vw;bottom:-26vh;width:min(100vh,68vw);transform:rotate(-10deg)}
+.hero-fig svg{width:100%;display:block;filter:drop-shadow(0 50px 60px rgba(0,0,0,.5));will-change:transform}/* the shadow is on the still plate only, so it is not blurred again for every picture */
+.hero-fig canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;will-change:transform;pointer-events:none}.hero-fig.live canvas{opacity:1}.hero-fig g[data-i]{transition:opacity .5s .35s}.hero-fig.live g[data-i]{opacity:0}
 .hero .mega{position:relative;text-align:right}
 .hero-sub{position:relative;align-self:flex-end;max-width:520px;padding:clamp(22px,3vw,34px);background:rgba(10,31,26,.6);border-color:rgba(200,162,90,.3)}
 .hero-sub h2{font:600 clamp(30px,3.6vw,48px)/1 var(--serif);text-transform:none;margin-bottom:12px}
@@ -1870,7 +1871,7 @@ const fromP=()=>Math.min(...LIST.filter(mixOk).map(b=>fit([b.id],null,160+Math.P
 const homeTx=s=>{const r=v=>fmtL(v).replace(/[.,]00(?!\d)/,''),C=CUR[lang];return s.replace('{x}',fmtL(fromP())).replace('{f}',r(C.fee)).replace('{s}',r(C.free))};
 function renderHome(){$('heroInfo').innerHTML=tl('hiL').map(x=>`<li>${homeTx(x)}</li>`).join('')+`<li><a href="versand.html">${t('hiR')}</a></li>`;
   $('faqList').innerHTML=tl('faqL').map((x,i)=>`<details class="glass"><summary>${x[0]}</summary><p>${homeTx(x[1])}${i===1||i===2?` <a href="versand.html">${t('hiR')}</a>`:''}</p></details>`).join('');
-  $('heroFig').innerHTML=svgOf(DESIGNS[0].s);$('aboutFig').innerHTML=svgOf(DESIGNS[2].s,{mark:false});
+  {const h=$('heroFig'),c=h.querySelector('canvas');h.innerHTML=svgOf(DESIGNS[0].s);if(c)h.appendChild(c)}/* the moving bracelet stays when the language changes */$('aboutFig').innerHTML=svgOf(DESIGNS[2].s,{mark:false});
   $('earnSteps').innerHTML=tl('earnL').map((x,i)=>`<div class="step glass rv u" style="transition-delay:${i*.08}s"><span class="note">${t('stepN',{n:i+1})}</span><b>${x[0]}</b><span class="note">${x[1]}</span></div>`).join('');
   $('steps').innerHTML=tl('steps').map((s,i)=>`<div class="step glass rv u" style="transition-delay:${i*.08}s"><svg viewBox="-28 -28 56 56">${ICONS[i].map((id,j,a)=>`<g transform="translate(${(j-(a.length-1)/2)*17},0)">${bead(B[id],a.length>1?8:16,j+2,Math.PI/2)}</g>`).join('')}</svg><span class="note">${t('stepN',{n:i+1})}</span><b>${s[0]}</b><span class="note">${s[1]}</span></div>`).join('');
   watchReveal()}
@@ -2007,6 +2008,9 @@ window.OMG={
   publish(s,fromId,name,cb){if(s.length<8)return toast(t('pubNeed'));if(needLogin(t('loginWhyPub')))return;pubDlg(s.slice(),fromId,cb,name)},
   openDesign(s,fromId){push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=s.length>=8;sel=null;st.from=fromId||null;save();location.hash='diy'}
 };
+/* home: the bracelet on the plate turns and its beads roll (home-ring.js); people who ask for less motion keep the still picture */
+if(!reduce){const L=layout(DESIGNS[0].s),run=()=>import('./home-ring.js?v=1').then(M=>M.homeRing($('heroFig'),L.pos.map((p,i)=>{const b=B[DESIGNS[0].s[i]];return{th:p.th,r:p.r,img:b.img,clear:b.fx==='clear'}}),L.R)).catch(e=>console.warn('home bracelet stays still',e));
+  const later=()=>setTimeout(run,300);if(document.readyState==='complete')later();else addEventListener('load',later,{once:true})}
 /* real 3D renders (Three.js) for every material that has no photo yet; vector shapes stay as SVG */
 {const need=MLIST.map(m=>B[m.cur]).filter(b=>!b.img&&!VEC(b)&&!['flower','rondelle'].includes(b.fx));
   const redraw=()=>{try{drawTray();renderGrid();renderInspo();renderHome()}catch(e){}};
