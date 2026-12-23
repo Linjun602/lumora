@@ -1573,7 +1573,18 @@ const CFG=window.LUMORA_CFG||{};
 /* libraries come from our own address (functions/vendor); jsDelivr is only the spare, it is blocked for many in China */
 const addJs=(...u)=>u.reduce((p,x)=>p.catch(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=x;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('no '+x))};document.head.append(s)})),Promise.reject());
 const CLOUD={on:!!(CFG.url&&CFG.key),ready:false,sb:null,user:null,name:'',rows:[],counts:{},liked:new Set(),reported:new Set(),at:0};
-const photoURL=p=>p?`${CFG.url}/storage/v1/object/public/photos/${p}`:null;
+/* Two ways to Supabase: straight, or through our own address (functions/sb) where supabase.co is slow or blocked.
+   Visitors in China start with our own address, everyone else with the straight way; if that gives no answer the other one is used. */
+const DIRECT=CFG.url,OWN='/sb',getT=(u,o,ms)=>{const c=new AbortController(),h=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(h))};
+const askSb=(b,ms)=>getT(b+'/auth/v1/settings',{headers:{apikey:CFG.key}},ms).then(r=>r.ok?r.json():null).then(s=>s&&s.external?s:null).catch(()=>null);
+const SB={route:null,first(){return this.route||(this.route=(async()=>{let cn=false;try{cn=/Shanghai|Urumqi|Chongqing|Harbin|Kashgar/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(_){}
+  const two=cn?[OWN,DIRECT]:[DIRECT,OWN];return await askSb(two[0],4000)?two[0]:await askSb(two[1],8000)?two[1]:DIRECT})())}};
+async function sbFetch(u,o={}){u=String(u&&u.url||u);if(!u.startsWith(DIRECT))return fetch(u,o);
+  const b=await SB.first(),at=x=>x+u.slice(DIRECT.length),m=(o.method||'GET').toUpperCase();
+  if(m!=='GET')return fetch(at(b),o);/* writing is never sent twice */
+  try{return await getT(at(b),o,12000)}catch(_){return fetch(at(b===OWN?DIRECT:OWN),o)}}
+const photoURL=p=>p?`${OWN}/storage/v1/object/public/photos/${p}`:null;
+addEventListener('error',e=>{const i=e.target,s=i&&i.tagName==='IMG'&&i.getAttribute('src');if(s&&s.startsWith(OWN+'/'))i.src=DIRECT+s.slice(OWN.length)},true);
 const fromRow=r=>({id:r.id,n:r.name,story:r.story,s:fixS(r.beads),from:r.from_id,st:r.status,at:Date.parse(r.created_at),likes:0,
   by:CLOUD.user&&r.author===CLOUD.user.id?'me':'user',an:r.author_p?.name||'',photo:r.photo_status==='ok'?photoURL(r.photo_path):null,pst:r.photo_status});
 const COMM={
@@ -1610,8 +1621,8 @@ async function setUser(u){if((u&&u.id)===(CLOUD.user&&CLOUD.user.id))return;CLOU
 async function cloudInit(){if(!CLOUD.on)return;const qs=new URLSearchParams(location.search),back=qs.has('code');
   if(qs.has('error')&&!back){history.replaceState(null,'',location.pathname+'#me');setTimeout(()=>toast(t('gFail')),600)}
   try{await addJs('/vendor/supabase-2.121.0.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js');const {createClient}=window.supabase;
-    CLOUD.sb=createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
-    fetch(CFG.url+'/auth/v1/settings',{headers:{apikey:CFG.key}}).then(r=>r.json()).then(s=>{CLOUD.google=!!(s&&s.external&&s.external.google)}).catch(()=>{});
+    CLOUD.sb=createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true},global:{fetch:sbFetch}});
+    askSb(DIRECT,15000).then(s=>{CLOUD.google=!!(s&&s.external.google)});/* Google sends people back by supabase.co, so the button needs the straight way */
     const {data}=await CLOUD.sb.auth.getSession();await setUser(data.session?.user||null);
     CLOUD.sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>setUser(s?.user||null))});
     if(back){let to='#me';try{to=sessionStorage.getItem('lumora_after_login')||'#me';sessionStorage.removeItem('lumora_after_login')}catch(_){}history.replaceState(null,'',location.pathname+to);route()}
