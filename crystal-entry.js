@@ -92,13 +92,10 @@ const CSS = `
 .scn.cx .endl.on{opacity:1;transform:none}
 .scn.cx .homel{top:91.5cqh;margin:auto;width:max-content;background:none;border:0;color:var(--ink);font:400 3.4cqw/1 "OMG Jost",Inter,sans-serif;letter-spacing:.06em;padding:10px 14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;opacity:0;pointer-events:none;transition:opacity .6s}
 .scn.cx .homel.on{opacity:.9;pointer-events:auto}
-.scn.cx .snd{position:absolute;right:calc(18px + 46px + 10px);top:max(14px,env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:rgba(16,10,41,.25);color:inherit;display:grid;place-items:center;cursor:pointer;pointer-events:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.scn.cx .snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.scn.cx .lng{position:absolute;right:calc(18px + 2*(46px + 10px));top:max(14px,env(safe-area-inset-top));height:46px;display:flex;align-items:center;gap:6px;padding:0 13px;border-radius:23px;border:1px solid currentColor;background:rgba(16,10,41,.25);color:inherit;pointer-events:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 14px/1 "OMG Jost","Jost",Inter,sans-serif;letter-spacing:.06em}
+.scn.cx .lng{position:absolute;right:calc(18px + 46px + 10px);top:max(14px,env(safe-area-inset-top));height:46px;display:flex;align-items:center;gap:6px;padding:0 13px;border-radius:23px;border:1px solid currentColor;background:rgba(16,10,41,.25);color:inherit;pointer-events:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 14px/1 "OMG Jost","Jost",Inter,sans-serif;letter-spacing:.06em}
 .scn.cx .lng svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 .scn.cx .lng select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px;width:100%}
 .scn.cx .lng:focus-within{box-shadow:0 0 0 2px #ffe471}
-.scn.cx .snd .x{display:none}.scn.cx .snd[aria-pressed=false] .x{display:inline}.scn.cx .snd[aria-pressed=false] .w{display:none}
 .scn.cx .chooser,.scn.cx .filmui{pointer-events:none}
 .scn.cx.wide .stage{aspect-ratio:auto;width:min(100%,calc(100dvh*2.05));box-shadow:none}
 /* browser windows are wider than 16:9: the film fills them and loses a little at the top and bottom; only ultra-wide ones keep soft sides */
@@ -153,10 +150,8 @@ export function openCrystalEntry(opts = {}) {
   const S = shell({ cls: 'cx', label: name(0) + ' · ' + tr('inside'), onClose: stop });
   const el = S.el, bg = el.querySelector('canvas'), bgx = bg.getContext('2d');
   bg.width = 36; bg.height = 64;
-  let idx = Math.max(0, GEMS.findIndex(g => g.id === opts.crystal)), alive = true, playing = false, hold = 0, film = null, raf = 0, muted = true;
-  // The film itself is always silent. Its sound is a separate track that follows it, so switching sound on
-  // (or a sound device that takes its time) can never stop or blank the picture.
-  const snd = new Audio(); snd.preload = 'none';
+  let idx = Math.max(0, GEMS.findIndex(g => g.id === opts.crystal)), alive = true, playing = false, hold = 0, film = null, raf = 0;
+  // The opening has no sound: a separate track could not be kept free of gaps on phones.
 
   el.insertAdjacentHTML('beforeend', `<div class="stage">
     <div class="slides">${GEMS.map(g => `<div class="slide"><img class="post" alt=""></div>`).join('')}</div>
@@ -180,7 +175,6 @@ export function openCrystalEntry(opts = {}) {
     </div>
   </div>`);
   const top = el.querySelector('.top');
-  top.insertAdjacentHTML('beforeend', `<button class="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="m17 9 5 6m0-6-5 6"/></svg></button>`);
   const LANGS = [['en', 'English'], ['de', 'Deutsch'], ['zh', '中文'], ['fr', 'Français'], ['it', 'Italiano'], ['es', 'Español'], ['pl', 'Polski'], ['ru', 'Русский'], ['uk', 'Українська']];
   top.insertAdjacentHTML('beforeend', `<label class="lng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b></b><select aria-label="Language / Sprache / 语言">${LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>`);
   const $ = s => el.querySelector(s), slides = $('.slides'), vid = $('video.film:not(.holdv)'), holdV = $('video.holdv'), freeze = $('canvas.freeze'), ttl = $('.ttl');
@@ -260,7 +254,6 @@ export function openCrystalEntry(opts = {}) {
     if (at === undefined) delete vid.dataset.at; else vid.dataset.at = 1;
     vid.dataset.u = u; net = { t: now, from: at || ENTER_AT, end: 0, grew: now }; over = 0;
     vid.preload = 'auto'; vid.src = u + '#t=' + (at || ENTER_AT).toFixed(2); vid.load();
-    const a = `entry/film-${g.film}.m4a?${V}`; if (snd.dataset.u !== a) { snd.dataset.u = a; snd.preload = muted ? 'none' : 'auto'; snd.src = a; }
   }
   function unload() { delete vid.dataset.u; delete vid.dataset.at; vid.removeAttribute('src'); vid.load(); freeze.classList.remove('on'); }
   /* A slow or broken line: net watches how fast the film arrives (seconds of film per second).
@@ -287,40 +280,13 @@ export function openCrystalEntry(opts = {}) {
     vid.play().catch(() => { });
   }
   vid.addEventListener('loadedmetadata', () => { if (!vid.dataset.at && vid.currentTime < ENTER_AT - .2) try { vid.currentTime = ENTER_AT; } catch (e) { } });
-  // Sound follows the picture without being cut up. A jump in the sound is audible, and on phones it also takes
-  // time, so it lands late and would be corrected again and again. So: line up while silent, run through short
-  // stops of the picture, close small gaps by playing a touch faster or slower, and jump only when far off.
-  const au = { gap: 0, seek: -1e4, settle: 0, drift: null, lead: .03, fresh: false, tries: 0, hops: 0 };
-  const rate = r => { if (snd.playbackRate !== r) snd.playbackRate = r; };
-  function jump(t, now) { au.seek = au.settle = now; au.drift = null; try { snd.currentTime = Math.max(0, t); } catch (e) { } }
-  function sync() {
-    const now = performance.now(), on = playing && !muted && !vid.ended && el.classList.contains('playing'), moving = !vid.paused && vid.readyState > 2;
-    if (moving) au.gap = 0; else if (!au.gap) au.gap = now;
-    if (!on || !(moving || (!vid.paused && now - au.gap < 350))) {
-      if (!snd.paused) snd.pause(); rate(1); au.drift = null; au.fresh = false;
-      if (on && vid.paused && !vid.seeking && !snd.seeking && snd.readyState > 0 && now - au.seek > 300 && Math.abs(snd.currentTime - vid.currentTime - au.lead) > .06 && now - au.seek > (au.tries > 3 ? 1e6 : 300)) { au.tries++; jump(vid.currentTime + au.lead, now); } // nobody hears this one
-      return;
-    }
-    if (snd.paused) { if (!(snd.ended && vid.currentTime > 18)) { if (Math.abs(snd.currentTime - vid.currentTime) > .3 && now - au.seek > 300) jump(vid.currentTime + au.lead, now); au.settle = now; au.fresh = true; snd.play().catch(() => { }); } return; }
-    if (!moving || snd.seeking || snd.readyState < 3) { au.settle = now; return; }
-    au.tries = 0;
-    if (now - au.settle < 400) return;
-    const d = snd.currentTime - vid.currentTime;
-    if (au.fresh) { au.fresh = false; if (Math.abs(d) < .6) au.lead = Math.min(.6, Math.max(0, au.lead - d)); } // how late this device lands
-    au.drift = au.drift === null ? d : au.drift + (d - au.drift) * .15;
-    const off = Math.abs(au.drift);
-    if (off > .7) { if (now - au.seek > 3000 && au.hops < 3) { au.hops++; rate(1); jump(vid.currentTime + au.lead, now); au.fresh = true; } }
-    else if (off > .2) rate(au.drift > 0 ? .95 : 1.05);
-    else if (off < .05) rate(1);
-  }
-  function unlockSound() { if (muted) return; snd.preload = 'auto'; if (playing) jump((vid.currentTime || ENTER_AT) + au.lead, performance.now()); au.fresh = true; const p = snd.play(); if (p) p.then(sync, () => { }); } // inside a tap: phones allow later starts only after this
   let busyT = 0; const busy = $('.busy');
   function enter() {
     if (playing) return;
     const g = GEMS[idx], now = performance.now(); clearTimeout(warmT);
-    playing = true; au.hops = 0; tries = filling = stall = fills = jerks = 0; busyT = moved = now; hold = HOLD_COLLECT;
+    playing = true; tries = filling = stall = fills = jerks = 0; busyT = moved = now; hold = HOLD_COLLECT;
     if (vid.dataset.u && now - net.t > 600) { watch(now); if (net.end > net.from + .1 && net.end < HOLD_COLLECT && speed() < .9) slow = Math.min(2, slow + 1); } // it arrived too slowly so far: take the smaller one at once
-    load(g); unlockSound(); holdV.play().catch(() => { }); holdV.pause(); // inside the tap: from now on the phone lets the loop start by itself
+    load(g); holdV.play().catch(() => { }); holdV.pause(); // inside the tap: from now on the phone lets the loop start by itself
     const shown = () => { if (!playing || el.classList.contains('playing')) return; el.classList.add('playing'); setTimeout(() => playing && heroes.forEach(v => v.pause()), 500); };
     const wait = () => { // only when a frame of the film is really on screen
       if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback((n, m) => (m.mediaTime >= ENTER_AT - .2 ? shown() : wait()));
@@ -389,7 +355,6 @@ export function openCrystalEntry(opts = {}) {
       const v = playing ? (holdK >= 0 && holdV.readyState >= 2 ? holdV : vid) : heroes.get(idx);
       if (v && v.readyState >= 2) try { bgx.drawImage(v, 0, 0, bg.width, bg.height); } catch (e) { }
     }
-    sync();
     if (!playing) return;
     const on = el.classList.contains('playing'); watch(now);
     if (vid.paused || vid.readyState > 2) stall = 0; else if (!stall) { stall = now; if (on) { jerks = now - jerkAt < 2500 ? jerks + 1 : 1; jerkAt = now; } } // short stops in a row count as one long one
@@ -424,7 +389,6 @@ export function openCrystalEntry(opts = {}) {
   /* ---------- input ---------- */
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.classList.contains('snd')) { muted = !muted; b.setAttribute('aria-pressed', String(!muted)); if (!snd.dataset.u) { snd.dataset.u = `entry/film-${GEMS[idx].film}.m4a?${V}`; snd.src = snd.dataset.u; } unlockSound(); sync(); return; }
     const a = b.dataset.a;
     if (b.dataset.g) show(+b.dataset.g);
     else if (a === 'prev') show(idx - 1);
@@ -464,12 +428,12 @@ export function openCrystalEntry(opts = {}) {
   };
   addEventListener('keydown', key);
   let away = false; // the film waits while the tab is in the background (its stops are timed by the page)
-  const vis = () => { net.grew = performance.now(); if (filling) filling = net.grew; if (playing) { if (document.hidden) { away = !vid.paused; vid.pause(); snd.pause(); } else if (away) { away = false; vid.play().catch(() => { }); } }
+  const vis = () => { net.grew = performance.now(); if (filling) filling = net.grew; if (playing) { if (document.hidden) { away = !vid.paused; vid.pause(); } else if (away) { away = false; vid.play().catch(() => { }); } }
     const v = playing ? null : heroes.get(idx); if (document.hidden) heroes.forEach(h => h.pause()); else if (v && !low) v.play().catch(() => { }); };
   document.addEventListener('visibilitychange', vis);
 
   function stop() {
-    alive = false; cancelAnimationFrame(raf); clearTimeout(warmT); delete vid.dataset.u; snd.pause(); snd.removeAttribute('src'); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
+    alive = false; cancelAnimationFrame(raf); clearTimeout(warmT); delete vid.dataset.u; removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
     [vid, holdV, ...heroes.values()].forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { } });
   }
   // the blurred fill behind the picture is only seen when the picture leaves bars (desktop, tablets)
