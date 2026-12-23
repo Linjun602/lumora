@@ -26,7 +26,7 @@ hero) L=$(LOOP 5.9); wide "$id 810 -346 130" "$L" hero-$id; tall "$id 1080 -346 
   ffmpeg -y -v error -i "$D/whero-$id-1440.mp4" -frames:v 1 -vf scale=1600:-2:flags=lanczos -c:v libwebp -quality 80 "$D/whero-$id.webp"
   ffmpeg -y -v error -i "$D/hero-$id-1080.mp4" -frames:v 1 -vf scale=810:-2:flags=lanczos -c:v libwebp -quality 80 "$D/hero-$id.webp";;
 hold) $0 holdw $id $3; $0 holdt $id $3;;
-holdw|holdt) k=$3; H=$(python3 -c "print([652,883,1139][$k]/60)"); L=$(LOOP 7); export HOLD=$H; P=(- '0870|2...|30..' '1020|10[78].|1[1-6]..|31..')
+holdw|holdt) k=$3; H=$(python3 -c "print([652,883,1139][$k]/60)"); L=$(LOOP 7); export HOLD=$H; P=(- '0870|2...|30..' '1020|10[789].|1[1-6]..|31..')
   if [ $1 = holdw ]; then [ $k = 0 ] || frames $id-wide "${P[$k]}"; wide "$id 810 -60 480" "$L" hold-$id-$k
   else [ $k = 0 ] || frames $id-tall "${P[$k]}"; tall "$id 1080 -60 480" "$L" hold-$id-$k; fi;;
 film) $0 filmw $id; $0 filmt $id;;

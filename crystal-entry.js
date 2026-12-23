@@ -143,7 +143,7 @@ function res(wide) {
   return [720, 1080, 1440][Math.max(0, k - slow)];
 }
 let wide = false;
-const src = (kind, n) => `entry/${wide ? 'w' : ''}${kind}-${n}-${res(wide)}.mp4?${V}`;
+const src = (kind, n) => `entry/${wide ? 'w' : ''}${kind}-${n}-${res(wide)}.mp4?${V}${kind === 'film' ? 'c' : ''}`;
 const poster = n => `entry/${wide ? 'w' : ''}hero-${n}.webp?${V}`;
 const filmSrc = g => src('film', g.film);
 
@@ -337,7 +337,7 @@ export function openCrystalEntry(opts = {}) {
     if (holdK === k && !holdV.classList.contains('on') && now - holdT > 5000) holdK = -1; // it did not start: once more
     if (holdK === k || !vid.paused || !holdMay(now)) return;
     holdK = k; holdT = now; holdV.classList.remove('on');
-    holdV.src = `entry/${wide ? 'w' : ''}hold-${GEMS[idx].film}-${k}-${res(wide)}.mp4?${V}b`; holdV.preload = 'auto';
+    holdV.src = `entry/${wide ? 'w' : ''}hold-${GEMS[idx].film}-${k}-${res(wide)}.mp4?${V}${k ? 'c' : 'b'}`; holdV.preload = 'auto';
     holdV.addEventListener('playing', () => { if (holdK === k && vid.paused) holdV.classList.add('on'); }, { once: true });
     holdV.play().catch(() => { });
   }
