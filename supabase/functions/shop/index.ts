@@ -1,9 +1,10 @@
 // OMGem! shop backend – one Supabase Edge Function with three routes:
 //   POST /shop/checkout  shopper's cart → priced on the server → Stripe Checkout URL
-//   POST /shop/webhook   Stripe events → order paid / cancelled / refunded, confirmation email
+//   POST /shop/webhook   Stripe events → order paid / cancelled / refunded, confirmation email, new-order email to the shop
+//   POST /shop/notify-test  admin gets a sample of the new-order email
 //   POST /shop/ship      admin enters a tracking number → order shipped, shipping email
 // Deploy with "Verify JWT" turned OFF (Stripe can't send a Supabase token; the routes check callers themselves).
-// Secrets (Edge Functions → Secrets): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY.
+// Secrets (Edge Functions → Secrets): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY. Optional: SHOP_NOTIFY.
 // Optional: SHOP_URL (default https://omgemshop.com), SHOP_FROM, SHOP_REPLY_TO.
 // Prices are never taken from the browser: they are recomputed from the bead table in the live index.html.
 
@@ -264,7 +265,10 @@ async function markPaid(s: any) {
       email: cd.email || null, name: sh.name || cd.name || null, phone: cd.phone || null, address: sh.address || cd.address || null,
     }),
   });
-  if (rows?.[0]) await mailPaid(rows[0]).catch(e => console.error('mail', e));
+  if (rows?.[0]) await Promise.all([
+    mailPaid(rows[0]).catch(e => console.error('mail', e)),
+    mailOwner(rows[0]).catch(e => console.error('owner mail', e)),
+  ]);
 }
 
 async function webhook(req: Request) {
@@ -313,6 +317,16 @@ async function ship(req: Request) {
   return json(req, { ok: true, mailed });
 }
 
+// ---------------------------------------------------------------- admin: send yourself a sample of the new-order email
+async function notifyTest(req: Request) {
+  const user = await userOf(req);
+  if (!user) return json(req, { error: 'sign in' }, 401);
+  const [p] = await db(`profiles?id=eq.${user.id}&select=role`);
+  if (p?.role !== 'admin') return json(req, { error: 'not allowed' }, 403);
+  const n = await mailOwner({ no: 'TEST', total: 4390, items: [{ n: null, s: ['lv8', 'lv8', 'lv8', 'wq10', 'lv8', 'lv8'], q: 1 }], address: { country: 'DE' }, paid_at: new Date().toISOString() }, true);
+  return json(req, { ok: true, sent: n });
+}
+
 // ---------------------------------------------------------------- emails
 async function send(to: string, subject: string, html: string) {
   if (!RESEND) throw new Error('RESEND_API_KEY missing');
@@ -355,6 +369,34 @@ async function mailPaid(o: any) {
   await send(o.email, tr(L, 'subjPaid', { no: o.no }), html);
 }
 
+/* A new order: tell the shop. Goes to SHOP_NOTIFY (comma separated) if that secret is set, else to every admin's sign-in address.
+   No name, street or phone in here: those stay in the admin page. */
+async function owners() {
+  const set = (Deno.env.get('SHOP_NOTIFY') || '').split(',').map(x => x.trim()).filter(x => x.includes('@'));
+  if (set.length) return set;
+  const out: string[] = [];
+  for (const a of (await db('profiles?role=eq.admin&select=id')) || []) {
+    const r = await fetch(`${SB}/auth/v1/admin/users/${a.id}`, { headers: dbHeaders() });
+    if (r.ok) { const u = await r.json(); if (u?.email) out.push(u.email); } else console.error('admin address', r.status);
+  }
+  return out.length ? [...new Set(out)] : [REPLY];
+}
+async function mailOwner(o: any, test = false) {
+  const P = await prices().catch(() => null), items = o.items as Item[], n = items.reduce((a, it) => a + it.q, 0);
+  const nm = (id: string) => P?.beads.get(id)?.zh || id;
+  const runs = (s: string[]) => { const r: [string, number][] = []; for (const id of s) { const l = r[r.length - 1]; if (l && l[0] === id) l[1]++; else r.push([id, 1]); } return r.map(([id, k]) => nm(id) + (k > 1 ? ' ×' + k : '')).join(' · '); };
+  let land = o.address?.country || '?'; try { land = new Intl.DisplayNames(['zh'], { type: 'region' }).of(land) || land; } catch { /* keep the code */ }
+  const due = new Date(new Date(o.paid_at || Date.now()).getTime() + 30 * 864e5).toISOString().slice(0, 10);
+  const html = shell(`${test ? '<p><b>这是一封测试邮件，不是真订单。</b></p>' : ''}<p style="font-size:18px"><b>有新订单，已付款 ${eur(o.total, 'zh')}</b></p>
+    <p>订单号：${esc(o.no)}<br>寄往：${esc(land)}<br>最晚送达：${due}</p>
+    ${items.map((it, i) => `<p style="border-top:1px solid #eee;padding-top:10px"><b>第 ${i + 1} 条：${esc(it.n || '自定义')}</b> × ${it.q}${it.g ? '，要礼盒 🎁' : ''}（${it.s.length} 颗）<br><span style="color:#6b5a80;font-size:13px">${esc(runs(it.s))}</span></p>`).join('')}
+    <p><a href="${SITE}/admin.html" style="display:inline-block;background:#123c31;color:#fff;text-decoration:none;border-radius:10px;padding:11px 18px">打开后台看地址并发货</a></p>`);
+  const to = await owners(); let ok = 0, err: unknown = null;
+  for (const a of to) try { await send(a, `${test ? '【测试】' : ''}新订单 ${o.no} · ${eur(o.total, 'zh')} · ${n} 条 · ${land}`, html); ok++; } catch (e) { err = e; console.error('owner mail', e); }
+  if (!ok && err) throw err;
+  return ok;
+}
+
 async function mailShip(o: any) {
   if (!o.email) return;
   const L = mailLang(o.lang), url = `https://t.17track.net/${L === 'zh' ? 'zh-cn' : L}#nums=${encodeURIComponent(o.tracking)}`;
@@ -380,6 +422,7 @@ Deno.serve(async req => {
     if (path.endsWith('/webhook')) return await webhook(req);
     if (path.endsWith('/checkout')) return await checkout(req);
     if (path.endsWith('/ship')) return await ship(req);
+    if (path.endsWith('/notify-test')) return await notifyTest(req);
     return new Response('not found', { status: 404 });
   } catch (e) {
     console.error(e);

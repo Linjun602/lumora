@@ -130,7 +130,7 @@ async function orders(V) {
   const m = await sb.from('orders').select('total,status').gte('paid_at', month.toISOString());
   const sum = (m.data || []).filter(o => o.status !== 'refunded' && o.status !== 'cancelled').reduce((a, o) => a + o.total, 0);
   const F = [['paid', '待发货'], ['shipped', '已发货'], ['delivered', '已收货'], ['all', '全部'], ['pending', '未付款']];
-  V.innerHTML = `<div class="row" style="margin-bottom:12px">${F.map(([k, l]) => `<button class="btn ${k === ordF ? 'go' : ''}" data-of="${k}">${l}</button>`).join('')}${ordF === 'paid' && ORD.length ? '<button class="btn" data-cards="all">🖨 打印全部待发货小卡</button>' : ''}<span class="mute" style="margin-left:auto">本月销售 ${eur(sum)} · ${(m.data || []).length} 单</span></div>` +
+  V.innerHTML = `<div class="row" style="margin-bottom:12px">${F.map(([k, l]) => `<button class="btn ${k === ordF ? 'go' : ''}" data-of="${k}">${l}</button>`).join('')}${ordF === 'paid' && ORD.length ? '<button class="btn" data-cards="all">🖨 打印全部待发货小卡</button>' : ''}<button class="btn" data-ntest="1" title="有人付款时，系统会发邮件到管理员的登录邮箱">✉ 测试新订单邮件</button><span class="mute" style="margin-left:auto">本月销售 ${eur(sum)} · ${(m.data || []).length} 单</span></div>` +
     (r.error ? `<p class="mute">读取失败：${esc(r.error.message)}（订单表建好了吗？见 supabase/支付设置.md）</p>` : !r.data.length ? '<p class="mute">这里没有订单。</p>' :
     r.data.map(o => `<div class="card" style="margin-bottom:14px">
       <div class="row"><b style="font-size:18px">${esc(o.no)}</b><span class="pill2">${OST[o.status] || o.status}</span><span class="mute">${when(o.paid_at || o.created_at)}</span><b style="margin-left:auto">${eur(o.total)}</b><span class="mute">（含运费 ${eur(o.shipping)}）</span></div>
@@ -235,6 +235,11 @@ $('view').onclick = async e => {
     const x = await fetch(CFG.url + '/functions/v1/shop/ship', { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: d.ship, tracking, carrier }) }).then(r => r.json()).catch(() => ({ error: '连不上后台函数' }));
     if (x.error) { alert('发货失败：' + x.error); b.disabled = false; return; }
     return show();
+  }
+  if (d.ntest) {
+    const s = (await sb.auth.getSession()).data.session;
+    const x = await fetch(CFG.url + '/functions/v1/shop/notify-test', { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.json()).catch(() => ({ error: '连不上后台函数' }));
+    b.textContent = x.error ? '发送失败：' + x.error : `已发出 ${x.sent} 封，请看邮箱（也看看垃圾邮件）`; b.disabled = false; return;
   }
   if (d.ost) { if (!confirm(d.to === 'cancelled' ? '把这个订单标为已取消？（不会自动退款）' : '标为已收货？')) { b.disabled = false; return; }
     r = await sb.rpc('admin_order', { p_id: d.ost, p_status: d.to }); }
