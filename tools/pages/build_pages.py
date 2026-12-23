@@ -119,6 +119,8 @@ def page(kind, l, s, title, desc, body, crumbs, img):
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + h} for i, (n, h) in enumerate(crumbs)]}
     names = dict(en='EN', de='DE', zh='中文')
     nav = ''.join(f'<a href="{url(k, l)}"{" aria-current=page" if k == kind and not s else ""}>{n}</a>' for k, n in zip(('design', 'crystals', 'community'), u['nav']))
+    # a stone's page is shared with its own bead, every other page with the shop picture
+    share = f'<meta property="og:image" content="{SITE}/beads/{img}.png">' if s and s is not CARE else f'<meta property="og:image" content="{SITE}/share.jpg">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">'
     doc = f'''<!DOCTYPE html>
 <html lang="{HL[l]}">
 <head>
@@ -134,7 +136,7 @@ def page(kind, l, s, title, desc, body, crumbs, img):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/beads/{img}.png">
+{share}
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/fonts/brand.css">
 <link rel="stylesheet" href="/pages.css?v=1">
