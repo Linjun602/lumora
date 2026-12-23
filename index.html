@@ -1270,8 +1270,14 @@ function sprite(id){const b=B[id],key=b.img||'svg';let s=SPR[id];if(s&&s.key===k
     const body=bead(b,R,3,Math.PI/2).replace(/<ellipse[^>]*fill="#000"[^>]*\/>/,'');
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${-H*R} ${-H*R} ${2*H*R} ${2*H*R}"><defs>${defs}</defs>${body}</svg>`);s={key,im,h:H,photo:false}}
   im.onload=()=>kick();SPR[id]=s;return s}
-let AC=null,lastClk=0;const audioInit=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}};
-function clink(v){if(!AC||reduce)return;const t=AC.currentTime;if(t-lastClk<.04)return;lastClk=t;try{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=2400+Math.random()*1800;g.gain.setValueAtTime(Math.min(.09,v/5000),t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.1)}catch(e){}}
+let AC=null,acOld=false,lastClk=-1;const acWake=()=>{if(AC&&AC.state!=='running'){const r=AC.resume();if(r)r.catch(()=>{})}};/* also 'interrupted', the state iPhones use after a call or an app switch */
+const audioInit=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();acWake()}catch(e){}};
+/* leaving the page can leave the sound dead on phones, even when it still says 'running': the first touch after coming back makes a fresh one.
+   Phones allow sound when a finger is lifted, not when it goes down, hence these events. */
+{const gone=()=>{if(AC)acOld=true},back=()=>{if(document.hidden)gone();else try{acWake()}catch(e){}};
+document.addEventListener('visibilitychange',back);addEventListener('pagehide',gone);addEventListener('pageshow',back);
+['pointerup','touchend','click','keydown'].forEach(n=>addEventListener(n,()=>{if(!AC)return;try{if(acOld){const o=AC;AC=null;acOld=false;lastClk=-1;audioInit();o.close().catch(()=>{})}else acWake()}catch(e){}},{capture:true,passive:true}))}
+function clink(v){if(!AC||reduce||AC.state!=='running')return;const t=AC.currentTime;if(t-lastClk<.04)return;lastClk=t;try{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=2400+Math.random()*1800;g.gain.setValueAtTime(Math.min(.09,v/5000),t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.1)}catch(e){}}
 function setStrand(arr){const pool=new Map();keys.forEach((k,i)=>{const id=st.strand[i];if(!pool.has(id))pool.set(id,[]);pool.get(id).push(k)});
   st.strand=arr.slice();keys=arr.map(id=>pool.get(id)?.shift()||newKey())}
 function toSvg(cx,cy){const r=tray.getBoundingClientRect();if(!r.width)return{x:200,y:200};return{x:(cx-r.left)/r.width*400,y:(cy-r.top)/r.height*400}}
