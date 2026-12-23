@@ -4,7 +4,7 @@
 <!-- Clean visits open on the crystal opening: cover the page with its first frame until the scene is up -->
 <style>html.cx-boot body{overflow:hidden}html.cx-boot::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#05030c url(entry/hero-3.webp?v5) 50% 50%/cover no-repeat}@media (min-aspect-ratio:21/20){html.cx-boot::after{background-image:url(entry/whero-3.webp?v5)}}</style>
 <script>(function(){var q=new URLSearchParams(location.search),h=location.hash;if(!q.has('u')&&!q.has('scene')&&(h===''||h==='#home')){var d=document.documentElement;d.classList.add('cx-boot');setTimeout(function(){d.classList.remove('cx-boot')},6000)}})()</script>
-<link rel="modulepreload" href="scenes.js?v=27"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-shell.js"><link rel="modulepreload" href="crystal-entry.js?v=20">
+<link rel="modulepreload" href="scenes.js?v=28"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-shell.js"><link rel="modulepreload" href="crystal-entry.js?v=21">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
@@ -1570,6 +1570,8 @@ const OFF=DESIGNS.map((d,i)=>({id:'o'+i,n:d.n,s:d.s,st:'off',by:'studio',at:0,li
 window.LUMORA_OFFICIAL=OFF.map(d=>({id:d.id,s:d.s}));   /* public data, used to seed the backend's copy check */
 /* Shared backend (Supabase) when config.js names a project; otherwise everything stays in this browser. */
 const CFG=window.LUMORA_CFG||{};
+/* libraries come from our own address (functions/vendor); jsDelivr is only the spare, it is blocked for many in China */
+const addJs=(...u)=>u.reduce((p,x)=>p.catch(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=x;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('no '+x))};document.head.append(s)})),Promise.reject());
 const CLOUD={on:!!(CFG.url&&CFG.key),ready:false,sb:null,user:null,name:'',rows:[],counts:{},liked:new Set(),reported:new Set(),at:0};
 const photoURL=p=>p?`${CFG.url}/storage/v1/object/public/photos/${p}`:null;
 const fromRow=r=>({id:r.id,n:r.name,story:r.story,s:fixS(r.beads),from:r.from_id,st:r.status,at:Date.parse(r.created_at),likes:0,
@@ -1607,7 +1609,7 @@ async function setUser(u){if((u&&u.id)===(CLOUD.user&&CLOUD.user.id))return;CLOU
   if(CLOUD.ready)await cloudLoad();renderMe();renderInspo()}
 async function cloudInit(){if(!CLOUD.on)return;const qs=new URLSearchParams(location.search),back=qs.has('code');
   if(qs.has('error')&&!back){history.replaceState(null,'',location.pathname+'#me');setTimeout(()=>toast(t('gFail')),600)}
-  try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  try{await addJs('/vendor/supabase-2.121.0.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js');const {createClient}=window.supabase;
     CLOUD.sb=createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
     fetch(CFG.url+'/auth/v1/settings',{headers:{apikey:CFG.key}}).then(r=>r.json()).then(s=>{CLOUD.google=!!(s&&s.external&&s.external.google)}).catch(()=>{});
     const {data}=await CLOUD.sb.auth.getSession();await setUser(data.session?.user||null);
@@ -1745,13 +1747,13 @@ const dec=c=>{const o=[];for(const p of String(c).split('.')){const [id0,n]=p.sp
 let tryMod=null;
 async function runTry(s,mode,file){
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
-  try{tryMod=tryMod||await import('./tryon.js?v=6')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}
+  try{tryMod=tryMod||await import('./tryon.js?v=7')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}
   tryMod.openTryOn({beads,wristMm:(st.wrist||16)*10,mode,file,brand:t('brand'),txt:tl('tryTx')})}
 /* entry: on a computer show a QR code for the phone, or use this computer's camera; a wrist photo also works */
 const tryLink=s=>location.href.split('#')[0].split('?')[0]+'#try='+enc(s);
 const isPhone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820;
 let qrLib=null;
-const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';sc.onload=()=>ok(window.qrcode);sc.onerror=()=>{qrLib=null;no()};document.head.append(sc)}));
+const loadQR=()=>qrLib||(qrLib=addJs('/vendor/qrcode-1.4.4.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js').then(()=>window.qrcode,e=>{qrLib=null;throw e}));
 function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close();
   const phone=isPhone(),link=tryLink(s);
   $('dlgBody').innerHTML=`<h3>${t('tryH')}</h3>${name?`<p class="note" style="margin:0 0 6px">${esc(name)}</p>`:''}
@@ -1776,13 +1778,14 @@ function renderCart(){const L=$('cartList');
   const C=CUR[lang],T=cartTot(c=>sumP(c.s)+(c.g?C.gift:0)),ship=T.ship;
   $('cartSum').innerHTML=`<div><div class="note">${t('sub',{a:fmtL(T.sub),s:ship?fmtL(ship):t('freeShip')})} ${t('freeOver',{x:fmtL(C.free)})}<br>${T.disc?`<b>${t('discL')}: −${fmtL(T.disc)}</b>`:t('discHint')}<br>${t('craftN')}</div><span class="price">${t('total',{x:fmtL(T.tot)})}</span></div><button class="pill" id="payBtn">${t('checkout')}</button>`;
   if(PAY())$('cartSum').querySelector('.note').insertAdjacentHTML('beforeend',`<br>${t('vatNote')} <a href="impressum.html#gpsr" target="_blank">${t('safety')}</a>`);
-  $('payBtn').onclick=()=>{if(PAY())return payDlg();$('dlgBody').innerHTML=`<h3>${t('checkout')}</h3><p>${t('checkoutP')}</p><div class="dlgacts"><button class="pill" data-go>${t('checkoutGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
-    $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(!e.target.closest('[data-go]'))return;
-      st.orders.unshift({id:'A'+String(Date.now()).slice(-6),at:Date.now(),status:'paid',items:st.cart.map(c=>({n:c.n,s:c.s,q:c.q,ref:c.ref||null}))});st.cart=[];save();cartBadge();dlg.close();renderCart();toast(t('orderOk'));location.hash='me'};
-    dlg.showModal()}}
+  $('payBtn').onclick=()=>PAY()?payDlg():toast(t('payFail'))}
 /* real checkout: the shop function prices the cart again on the server (euro prices) and opens Stripe's payment page.
-   Switched on by pay:true in config.js once Stripe and the function are set up; until then the demo checkout stays. */
-const PAY=()=>!!(CLOUD.on&&CFG.pay);
+   Needs only pay:true in config.js, not the sign-in library: a customer without it must still be able to pay. */
+const PAY=()=>!!(CFG.url&&CFG.key&&CFG.pay);
+/* by our own address first (functions/api/checkout.js), straight to the function if that way gives no answer */
+async function askPay(o){let r=null;const c=new AbortController(),h=setTimeout(()=>c.abort(),25000);
+  try{r=await fetch('/api/checkout',{...o,signal:c.signal})}catch(_){}finally{clearTimeout(h)}
+  return r&&/json/.test(r.headers.get('content-type')||'')?r:fetch(CFG.url+'/functions/v1/shop/checkout',o)}
 const eurP=s=>s.length?s.reduce((a,id)=>a+B[id].pe,0)+CUR.de.craft:0, eurL=c=>(eurP(c.s)+(c.g?CUR.de.gift:0))*c.q;
 /* order totals in euro cents, the same way the shop function counts them: the dearest bracelet at full price, every other one PRICE.disc off */
 function cartTot(unit){const u=[];st.cart.forEach(c=>{const x=Math.round(unit(c)*100);for(let j=0;j<c.q;j++)u.push(x)});u.sort((a,b)=>b-a);
@@ -1794,7 +1797,7 @@ function payDlg(){const C=CUR.de,T=cartTot(c=>eurP(c.s)+(c.g?C.gift:0)),sub=T.ne
   $('dlgBody').onchange=e=>{if(!e.target.matches('[data-coins]'))return;useC=e.target.checked;$('dlgBody').querySelector('[data-tot]').textContent=fmtE(tot());$('dlgBody').querySelector('[data-cv]').style.opacity=useC?1:.4};
   $('dlgBody').onclick=async e=>{if(e.target.closest('[data-x]'))return dlg.close();const b=e.target.closest('[data-go]');if(!b)return;b.disabled=true;b.textContent=t('payWait');
     try{const s=CLOUD.sb&&(await CLOUD.sb.auth.getSession()).data.session;
-      const r=await fetch(CFG.url+'/functions/v1/shop/checkout',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+(s?s.access_token:CFG.key),'Content-Type':'application/json'},body:JSON.stringify({lang,coins:useC?cu:0,items:st.cart.map(c=>({n:c.n,s:c.s,q:c.q,g:!!c.g,ref:c.ref||null}))})});
+      const r=await askPay({method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+(s?s.access_token:CFG.key),'Content-Type':'application/json'},body:JSON.stringify({lang,coins:useC?cu:0,items:st.cart.map(c=>({n:c.n,s:c.s,q:c.q,g:!!c.g,ref:c.ref||null}))})});
       const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw j;location.href=j.url}
     catch(x){console.warn('checkout',x);b.disabled=false;b.textContent=t('payGo');toast(t('payFail'))}};
   dlg.showModal()}
@@ -2039,7 +2042,7 @@ if(!reduce){const L=layout(HERO),run=()=>import('./home-ring.js?v=1').then(M=>M.
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=27"></script>
+<script type="module" src="scenes.js?v=28"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 <!--/email_off--></body>
 </html>

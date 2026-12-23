@@ -5,15 +5,17 @@
 // Everything runs on the device; no frame is uploaded anywhere.
 import * as T from './three-170.min.js';
 
-const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+// our own address first (functions/vendor); jsDelivr and Google are blocked for many in China
+let MP = '/vendor/mp-0.10.14';
+let MODEL = MP + '/hand_landmarker.task';
+const SPARE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14', SPARE_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 const PALM_MM = 58;            // index-knuckle to pinky-knuckle, average adult
 const WRIST_OFFSET_MM = 14;    // bracelet sits a little up the forearm from the wrist crease
 
 let detPromise = null, detMode = null;
 async function detector(mode) {
   if (!detPromise) detPromise = (async () => {
-    const V = await import(MP + '/vision_bundle.mjs');
+    const V = await import(MP + '/vision_bundle.mjs').catch(() => { MP = SPARE; MODEL = SPARE_MODEL; return import(MP + '/vision_bundle.mjs'); });
     const fs = await V.FilesetResolver.forVisionTasks(MP + '/wasm');
     const mk = delegate => V.HandLandmarker.createFromOptions(fs, { baseOptions: { modelAssetPath: MODEL, delegate }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: .5, minTrackingConfidence: .5 });
     // CPU (wasm) is fast enough for one hand and, unlike the GPU delegate, finds hands reliably on every device tested

@@ -23,7 +23,7 @@ async function load(file, fn, arg) {
 }
 const openGem = o => load('./gem.js?v=7', 'openGem', o || {});
 const openUni = o => load('./universe.js?v=16', 'openUniverse', o || {});
-const openCrystalEntry = o => load('./crystal-entry.js?v=20', 'openCrystalEntry', o || {});
+const openCrystalEntry = o => load('./crystal-entry.js?v=21', 'openCrystalEntry', o || {});
 
 /* the visible community cards, so their thumbnails can lift off into the sky */
 function visibleCards() {
@@ -50,7 +50,7 @@ function maybeOpenCrystalEntry() {
   if (!ON.gem || qEntry.has('u') || qEntry.has('scene') || (initialHash !== '' && initialHash !== '#home')) { entryFirst = false; document.documentElement.classList.remove('cx-boot'); return; }
   entryFirst = false;
   // On a very slow line the visitor is already on the home page by now (cx-boot ends by itself): leave them there.
-  import('./crystal-entry.js?v=20').then(() => { if (document.documentElement.classList.contains('cx-boot')) openCrystalEntry(); }).catch(e => { console.warn(e); document.documentElement.classList.remove('cx-boot'); });
+  import('./crystal-entry.js?v=21').then(() => { if (document.documentElement.classList.contains('cx-boot')) openCrystalEntry(); }).catch(e => { console.warn(e); document.documentElement.classList.remove('cx-boot'); });
 }
 addEventListener('omg:comm', () => {
   // The crystal selector is the landing experience for a clean visit. Deep

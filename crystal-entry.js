@@ -154,7 +154,7 @@ export function openCrystalEntry(opts = {}) {
   // The opening has no sound: a separate track could not be kept free of gaps on phones.
 
   el.insertAdjacentHTML('beforeend', `<div class="stage">
-    <div class="slides">${GEMS.map(g => `<div class="slide"><img class="post" alt=""></div>`).join('')}</div>
+    <div class="slides">${GEMS.map(g => `<div class="slide" style="background:radial-gradient(circle at 50% 42%,${g.ink},#08070f 72%)"><img class="post" alt="" fetchpriority="high"></div>`).join('')}</div>
     <canvas class="film freeze"></canvas>
     <video class="film" playsinline muted preload="none"></video>
     <video class="film holdv" playsinline muted loop preload="none"></video>
@@ -195,7 +195,7 @@ export function openCrystalEntry(opts = {}) {
   relabel();
 
   // one looping hero video per slide, created on demand and kept only for the visible one
-  const heroes = new Map(); let warmT = 0;
+  const heroes = new Map(); let warmT = 0, posted = null;
   function heroVideo(i) {
     let v = heroes.get(i);
     if (!v) {
@@ -214,6 +214,8 @@ export function openCrystalEntry(opts = {}) {
     wide = w2; el.classList.toggle('wide', wide);
     bg.width = wide ? 64 : 36; bg.height = wide ? 36 : 64;
     slides.querySelectorAll('img.post').forEach((im, k) => { im.src = poster(GEMS[k].hero); });
+    // all four pictures first: on a slow line the big videos would hold them up and the next crystal would be a dark screen
+    const mine = posted = Promise.race([Promise.all([...slides.querySelectorAll('img.post')].map(im => im.complete ? 0 : new Promise(ok => { im.onload = im.onerror = ok; }))), new Promise(ok => setTimeout(ok, 9000))]).then(() => { if (posted === mine) posted = null; });
     heroes.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }); heroes.clear();
     if (first) return;
     if (!playing) return show(idx, true);
@@ -240,6 +242,11 @@ export function openCrystalEntry(opts = {}) {
     el.querySelectorAll('.dots button').forEach((b, k) => b.setAttribute('aria-current', k === idx));
     S.say(name(idx));
     heroes.forEach((v, k) => { if (k !== idx) { v.pause(); if (Math.abs(k - idx) > 1) { v.removeAttribute('src'); v.load(); v.remove(); heroes.delete(k); } } });
+    clearTimeout(warmT);
+    if (posted) { posted.then(() => alive && !playing && idx === (i + GEMS.length) % GEMS.length && roll(g, instant)); return; }
+    roll(g, instant);
+  }
+  function roll(g, instant) {
     const v = heroVideo(idx);
     if (!low) v.play().catch(() => { });
     // warm the film of this crystal so entering starts without a wait
