@@ -287,20 +287,38 @@ export function openCrystalEntry(opts = {}) {
     vid.play().catch(() => { });
   }
   vid.addEventListener('loadedmetadata', () => { if (!vid.dataset.at && vid.currentTime < ENTER_AT - .2) try { vid.currentTime = ENTER_AT; } catch (e) { } });
-  // sound follows the picture: same start and stop, pulled back when it drifts
+  // Sound follows the picture without being cut up. A jump in the sound is audible, and on phones it also takes
+  // time, so it lands late and would be corrected again and again. So: line up while silent, run through short
+  // stops of the picture, close small gaps by playing a touch faster or slower, and jump only when far off.
+  const au = { gap: 0, seek: -1e4, settle: 0, drift: null, lead: .03, fresh: false, tries: 0, hops: 0 };
+  const rate = r => { if (snd.playbackRate !== r) snd.playbackRate = r; };
+  function jump(t, now) { au.seek = au.settle = now; au.drift = null; try { snd.currentTime = Math.max(0, t); } catch (e) { } }
   function sync() {
-    const run = playing && !muted && !vid.paused && !vid.ended && vid.readyState > 2 && el.classList.contains('playing');
-    if (!run) { if (!snd.paused) snd.pause(); sync.at = -1e4; return; }
-    const now = performance.now();
-    if (Math.abs(snd.currentTime - vid.currentTime) > .15 && !snd.seeking && now - (sync.at || -1e4) > 900) { sync.at = now; try { snd.currentTime = vid.currentTime + .03; } catch (e) { } }
-    if (snd.paused && !(snd.ended && vid.currentTime > 18)) snd.play().catch(() => { });
+    const now = performance.now(), on = playing && !muted && !vid.ended && el.classList.contains('playing'), moving = !vid.paused && vid.readyState > 2;
+    if (moving) au.gap = 0; else if (!au.gap) au.gap = now;
+    if (!on || !(moving || (!vid.paused && now - au.gap < 350))) {
+      if (!snd.paused) snd.pause(); rate(1); au.drift = null; au.fresh = false;
+      if (on && vid.paused && !vid.seeking && !snd.seeking && snd.readyState > 0 && now - au.seek > 300 && Math.abs(snd.currentTime - vid.currentTime - au.lead) > .06 && now - au.seek > (au.tries > 3 ? 1e6 : 300)) { au.tries++; jump(vid.currentTime + au.lead, now); } // nobody hears this one
+      return;
+    }
+    if (snd.paused) { if (!(snd.ended && vid.currentTime > 18)) { if (Math.abs(snd.currentTime - vid.currentTime) > .3 && now - au.seek > 300) jump(vid.currentTime + au.lead, now); au.settle = now; au.fresh = true; snd.play().catch(() => { }); } return; }
+    if (!moving || snd.seeking || snd.readyState < 3) { au.settle = now; return; }
+    au.tries = 0;
+    if (now - au.settle < 400) return;
+    const d = snd.currentTime - vid.currentTime;
+    if (au.fresh) { au.fresh = false; if (Math.abs(d) < .6) au.lead = Math.min(.6, Math.max(0, au.lead - d)); } // how late this device lands
+    au.drift = au.drift === null ? d : au.drift + (d - au.drift) * .15;
+    const off = Math.abs(au.drift);
+    if (off > .7) { if (now - au.seek > 3000 && au.hops < 3) { au.hops++; rate(1); jump(vid.currentTime + au.lead, now); au.fresh = true; } }
+    else if (off > .2) rate(au.drift > 0 ? .95 : 1.05);
+    else if (off < .05) rate(1);
   }
-  function unlockSound() { if (muted) return; snd.preload = 'auto'; const p = snd.play(); if (p) p.then(sync, () => { }); } // inside a tap: phones allow later starts only after this
+  function unlockSound() { if (muted) return; snd.preload = 'auto'; if (playing) jump((vid.currentTime || ENTER_AT) + au.lead, performance.now()); au.fresh = true; const p = snd.play(); if (p) p.then(sync, () => { }); } // inside a tap: phones allow later starts only after this
   let busyT = 0; const busy = $('.busy');
   function enter() {
     if (playing) return;
     const g = GEMS[idx], now = performance.now(); clearTimeout(warmT);
-    playing = true; tries = filling = stall = fills = jerks = 0; busyT = moved = now; hold = HOLD_COLLECT;
+    playing = true; au.hops = 0; tries = filling = stall = fills = jerks = 0; busyT = moved = now; hold = HOLD_COLLECT;
     if (vid.dataset.u && now - net.t > 600) { watch(now); if (net.end > net.from + .1 && net.end < HOLD_COLLECT && speed() < .9) slow = Math.min(2, slow + 1); } // it arrived too slowly so far: take the smaller one at once
     load(g); unlockSound(); holdV.play().catch(() => { }); holdV.pause(); // inside the tap: from now on the phone lets the loop start by itself
     const shown = () => { if (!playing || el.classList.contains('playing')) return; el.classList.add('playing'); setTimeout(() => playing && heroes.forEach(v => v.pause()), 500); };
