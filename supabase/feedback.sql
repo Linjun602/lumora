@@ -16,4 +16,5 @@ drop trigger if exists messages_guard on public.messages;
 create trigger messages_guard before insert on public.messages for each row execute function public.messages_guard();
 -- when the shop was told about a message by email (set by the shop function only)
 alter table public.messages add column if not exists mailed_at timestamptz;
+grant select, update (mailed_at) on public.messages to service_role;
 notify pgrst, 'reload schema';
