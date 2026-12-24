@@ -347,6 +347,8 @@ dialog .ghost{border-color:#d1e2da;background:#fff}
 .item small{white-space:normal;line-height:1.35}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:900px){#v-diy .wfull{display:none}#v-diy .wshort{display:inline}#v-diy #guideBtn span[data-i]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#v-diy #guideBtn .qm{width:22px;height:22px;font-size:13px}.tile span{font-size:clamp(26px,8vw,116px)}}
+.fblink{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.fbk{display:flex;flex-wrap:wrap;gap:8px}.fbk label{position:relative;cursor:pointer}.fbk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.fbk b{display:block;padding:10px 14px;border:1px solid #c3d9ce;border-radius:12px;background:#fff;font-weight:600;font-size:15px}.fbk input:checked+b{background:#123c31;color:#fff;border-color:#123c31}.fbk input:focus-visible+b{outline:3px solid #c8a25a;outline-offset:2px}
 /* reviews */
 .rvsum{border:0;background:none;padding:6px 0;min-height:40px;font:inherit;font-size:15px;color:inherit;cursor:pointer;text-align:left}.rvsum u{text-underline-offset:3px}
 .rvs{color:#8a6417;letter-spacing:1px;white-space:nowrap}.rvpick{display:flex;gap:2px}.rvpick button{border:0;background:none;font-size:38px;line-height:1;width:48px;height:48px;padding:0;color:#cbbd9f;cursor:pointer}.rvpick button.on{color:#b07d18}
@@ -505,6 +507,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
     <a href="#cart" data-v="cart" data-i="nav_cart">Cart</a>
     <a href="#me" data-v="me" data-i="nav_me">Account</a>
   </nav>
+  <button class="fblink" data-fb data-i="fbT" style="min-height:44px">Give feedback</button>
   <div class="mlab" data-i="musicLab">Background music</div>
   <button class="mmusic" data-music aria-pressed="false"><svg class="nt" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>Play music</span></button>
   <div class="mlab" data-i="langLab" style="margin-top:14px">Language</div>
@@ -645,7 +648,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
         <div class="box glass"><h3 data-i="walletT">Crystal coins</h3><div id="wallet"></div></div>
         <div class="box glass"><h3 data-i="myWrist">My wrist size</h3><p id="meWrist" style="margin:0 0 12px"></p><button class="ghost" id="meWristBtn" data-i="changeWrist">Change</button></div>
         <div class="box glass"><h3 data-i="ordersT">My orders</h3><div id="orderList"></div></div>
-        <div class="box glass"><h3 data-i="helpT">Need help?</h3><p class="note" style="margin:0" data-i="helpP">Send us a screenshot of your design.</p><p style="margin:12px 0 0"><a href="mailto:hello@omgemshop.com">hello@omgemshop.com</a></p><p data-wa hidden style="margin:12px 0 0"><a class="pill" data-walink target="_blank" rel="noopener" data-i="waT">Customer service on WhatsApp</a></p></div>
+        <div class="box glass"><h3 data-i="helpT">Need help?</h3><p class="note" style="margin:0" data-i="helpP">Send us a screenshot of your design.</p><p style="margin:12px 0 0"><a href="mailto:hello@omgemshop.com">hello@omgemshop.com</a></p><p data-wa hidden style="margin:12px 0 0"><a class="pill" data-walink target="_blank" rel="noopener" data-i="waT">Customer service on WhatsApp</a></p><p style="margin:12px 0 0"><button class="ghost" data-fb data-i="fbT">Give feedback</button></p></div>
       </div>
     </div>
   </div>
@@ -663,6 +666,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
       <div class="giant" data-i="contactT">Contact</div>
       <div class="fline"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg><a href="mailto:hello@omgemshop.com" style="color:inherit">hello@omgemshop.com</a></div>
       <div class="fline" data-wa hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8.1 19.300z"/><path d="M9 8.200c-.7 3.200 3.600 7.400 6.800 6.600l.4-1.700-2.100-1-1 .9c-1.100-.5-1.900-1.300-2.400-2.400l.9-1-.9-2z"/></svg><a data-walink target="_blank" rel="noopener" style="color:inherit" data-i="waT">Customer service on WhatsApp</a></div>
+      <div class="fline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><button class="fblink" data-fb data-i="fbT">Give feedback</button></div>
       <div class="fline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="ships">Ships to the EU, the USA and Asia from our studio</span></div>
     </div>
   </div>
@@ -675,7 +679,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <script src="config.js?v=2"></script>
-<script src="lang/fr.js?v=8"></script><script src="lang/it.js?v=8"></script><script src="lang/es.js?v=8"></script><script src="lang/pl.js?v=8"></script><script src="lang/ru.js?v=8"></script><script src="lang/uk.js?v=8"></script>
+<script src="lang/fr.js?v=9"></script><script src="lang/it.js?v=9"></script><script src="lang/es.js?v=9"></script><script src="lang/pl.js?v=9"></script><script src="lang/ru.js?v=9"></script><script src="lang/uk.js?v=9"></script>
 <script>
 {
 /* ---- i18n ---- */
@@ -833,6 +837,10 @@ acctT:'我的账号',acctP:'登录后可以发布设计、在所有设备上同�
 saved:'已保存',saveFail:'出错了，请重试',migrated:'已把本浏览器里的 {n} 个设计移到你的账号',anonUser:'社区用户',needName:'请先起个昵称',
 pubDupAny:'社区里已经有完全相同的设计。换几颗珠子，做出你自己的版本吧。',pubLogin:'登录后可以查看和发布你的设计。',photoPending:'实拍图审核中',photoRejected:'实拍图未通过审核，请重新上传。',photoSent:'实拍图已提交，我们会尽快审核',hiddenNote:'已被管理员隐藏',
 commLive:'设计和点赞对所有人可见。'});
+/* feedback form (supabase/feedback.sql) */
+Object.assign(I18N.en,{"fbT":"Give feedback","fbH":"What can we do better?","fbP":"Something isn’t working, or you have an idea? Every message helps. You don’t need an account.","fbK0":"Problem","fbK1":"Idea","fbK2":"Praise","fbK3":"Other","fbTx":"Your message","fbPh":"What happened, or what would you like?","fbEm":"Email (optional, only if you’d like a reply)","fbInfo":"To help us find errors, we also receive the page, your browser and your screen size.","fbSend":"Send","fbOk":"Thank you! Your feedback has arrived.","fbNeed":"Please write a few words","fbFail":"Couldn’t send it. Please email hello@omgemshop.com"});
+Object.assign(I18N.de,{"fbT":"Feedback geben","fbH":"Was können wir besser machen?","fbP":"Etwas funktioniert nicht oder du hast eine Idee? Jede Nachricht hilft. Du brauchst kein Konto.","fbK0":"Problem","fbK1":"Idee","fbK2":"Lob","fbK3":"Sonstiges","fbTx":"Deine Nachricht","fbPh":"Was ist passiert oder was wünschst du dir?","fbEm":"E-Mail (freiwillig, nur wenn du eine Antwort möchtest)","fbInfo":"Damit wir Fehler finden, erhalten wir auch die Seite, deinen Browser und deine Bildschirmgröße.","fbSend":"Senden","fbOk":"Danke! Dein Feedback ist angekommen.","fbNeed":"Bitte schreib ein paar Worte","fbFail":"Senden hat nicht geklappt. Bitte schreib an hello@omgemshop.com"});
+Object.assign(I18N.zh,{"fbT":"意见反馈","fbH":"哪里可以做得更好？","fbP":"哪里不好用，或者有什么想法？每条反馈都有帮助，不需要登录。","fbK0":"遇到问题","fbK1":"有个建议","fbK2":"表扬一下","fbK3":"其他","fbTx":"反馈内容","fbPh":"遇到了什么情况，或者希望有什么？","fbEm":"邮箱（选填，需要回复时再留）","fbInfo":"为了方便查找问题，我们还会收到你所在的页面、浏览器和屏幕大小。","fbSend":"发送","fbOk":"谢谢！你的反馈已收到。","fbNeed":"请写几个字","fbFail":"发送失败，请发邮件到 hello@omgemshop.com"});
 /* customer reviews (supabase/reviews.sql) */
 Object.assign(I18N.en,{"rvBtn":"Rate it & add photos","rvEdit":"Change review","rvH":"How is your bracelet?","rvText":"Your review (optional)","rvPh":"What do you like? What could be better?","rvPhotos":"Photos (up to 3, optional)","rvSocial":"OMGem! may also show my review on Instagram (optional)","rvPub":"Your stars, text, photos and display name are public on this site. We check text and photos first; honest criticism is always welcome.","rvSend":"Send review","rvPick":"Please choose 1 to 5 stars","rvSent":"Thank you! We’ll check your review shortly.","rvLive":"Thank you! Your rating is online.","rvPend":"Review: being checked","rvOk":"Review: published","rvNo":"Review not published: it contains insults, advertising, personal data or has nothing to do with the bracelet. You can change it and send it again.","rvDel":"Delete review","rvDelQ":"Delete this review and its photos for good?","rvAll":"Customer reviews","rvN":"Reviews","rvHow":"Only customers who ordered here while signed in and received their bracelet can leave a review. We check text and photos before they appear and publish good and bad reviews alike. Designers’ ratings of their own designs do not count towards that design’s average.","rvBuyer":"Verified purchase","rvOwn":"Own design","rvStar":"{n} out of 5 stars","rvRm":"Remove photo"});
 Object.assign(I18N.de,{"rvBtn":"Bewerten & Fotos zeigen","rvEdit":"Bewertung ändern","rvH":"Wie ist dein Armband?","rvText":"Deine Bewertung (freiwillig)","rvPh":"Was gefällt dir? Was könnte besser sein?","rvPhotos":"Fotos (bis zu 3, freiwillig)","rvSocial":"OMGem! darf meine Bewertung auch auf Instagram zeigen (freiwillig)","rvPub":"Sterne, Text, Fotos und dein Anzeigename sind auf dieser Website öffentlich. Text und Fotos prüfen wir vorher; ehrliche Kritik ist immer willkommen.","rvSend":"Bewertung senden","rvPick":"Bitte wähle 1 bis 5 Sterne","rvSent":"Danke! Wir prüfen deine Bewertung in Kürze.","rvLive":"Danke! Deine Bewertung ist online.","rvPend":"Bewertung: wird geprüft","rvOk":"Bewertung: veröffentlicht","rvNo":"Bewertung nicht veröffentlicht: Sie enthält Beleidigungen, Werbung oder persönliche Daten oder hat nichts mit dem Armband zu tun. Du kannst sie ändern und noch einmal senden.","rvDel":"Bewertung löschen","rvDelQ":"Diese Bewertung und ihre Fotos endgültig löschen?","rvAll":"Kundenbewertungen","rvN":"Bewertungen","rvHow":"Bewerten kann nur, wer hier angemeldet bestellt und das Armband erhalten hat. Text und Fotos prüfen wir vor der Veröffentlichung; gute und schlechte Bewertungen veröffentlichen wir gleichermaßen. Bewertungen für das eigene Design zählen nicht zum Durchschnitt dieses Designs.","rvBuyer":"Verifizierter Kauf","rvOwn":"Eigenes Design","rvStar":"{n} von 5 Sternen","rvRm":"Foto entfernen"});
@@ -1666,6 +1674,7 @@ $('acct').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
     const ls=await sb.storage.from('photos').list(uid,{limit:1000});if(ls.data&&ls.data.length)await sb.storage.from('photos').remove(ls.data.map(f=>uid+'/'+f.name));
     const r=await sb.rpc('delete_me');if(r.error)return toast(t('saveFail'));await sb.auth.signOut();toast(t('acctGone'))}};
 /* a shared link (#d=<design id>) opens the community with that design first */
+let fbIn=false;if(location.hash==='#feedback'){fbIn=true;try{history.replaceState(null,'',location.pathname+location.search+'#me')}catch(e){location.hash='me'}}
 let pinId=null,pinSeen=false;{const m=location.hash.match(/^#d=([\w-]{1,40})$/);if(m){pinId=m[1];try{history.replaceState(null,'',location.pathname+location.search+'#inspo')}catch(e){location.hash='inspo'}}}
 async function shareDesign(d){const url=location.origin+location.pathname+'#d='+d.id;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:dName(d)+' · '+t('brand'),url});return}catch(e){if(e.name==='AbortError')return}}
@@ -2003,6 +2012,20 @@ function morph(){mRaf=0;const v=$('v-'+(document.body.className.slice(2)||'home'
 addEventListener('scroll',()=>{if(!mRaf)mRaf=requestAnimationFrame(morph)},{passive:true});
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
+/* feedback: works without an account and without the sign-in library; read in admin.html */
+function fbDlg(){setMenu(false);const page=document.body.className.slice(2),ks=['problem','idea','praise','other'];
+  $('dlgBody').innerHTML=`<h3>${t('fbH')}</h3><p class="note" style="margin:0 0 12px">${t('fbP')}</p><div class="fbk" role="radiogroup" aria-label="${esc(t('fbT'))}">${ks.map((k,i)=>`<label><input type="radio" name="fk" value="${k}" ${i?'':'checked'}><b>${t('fbK'+i)}</b></label>`).join('')}</div>
+    <label class="fld"><span>${t('fbTx')}</span><textarea id="fbB" rows="5" maxlength="2000" placeholder="${esc(t('fbPh'))}"></textarea></label><label class="fld"><span>${t('fbEm')}</span><input id="fbE" type="email" inputmode="email" autocomplete="email" maxlength="200"></label>
+    <p class="note" style="font-size:13px;margin:0">${t('fbInfo')} <a href="${lang==='de'||lang==='zh'?'datenschutz.html?lang='+lang:'datenschutz.html?lang=en'}" target="_blank" rel="noopener">${t('privacy')}</a></p><div class="dlgacts"><button class="pill" data-go>${t('fbSend')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
+  $('dlgBody').onclick=async e=>{if(e.target.closest('[data-x]'))return dlg.close();const go=e.target.closest('[data-go]');if(!go)return;
+    const body=$('fbB').value.trim(),email=$('fbE').value.trim();if(body.length<2){$('fbB').focus();return toast(t('fbNeed'))}if(email&&!/^\S+@\S+\.\S+$/.test(email)){$('fbE').focus();return toast(t('emailBad'))}
+    go.disabled=true;let ok=false;
+    try{ok=(await sbFetch(DIRECT+'/rest/v1/messages',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:$('dlgBody').querySelector('input[name=fk]:checked').value,body,email:email||null,lang,info:(page+' · '+innerWidth+'×'+innerHeight+' · '+navigator.userAgent).slice(0,400)})})).ok}catch(x){console.warn(x)}
+    if(!ok){go.disabled=false;return okDlgFail()}dlg.close();toast(t('fbOk'))};
+  const okDlgFail=()=>{let p=$('fbX');if(!p){p=document.createElement('p');p.id='fbX';p.setAttribute('role','alert');p.style.cssText='margin:12px 0 0;color:#9c2b20;overflow-wrap:anywhere';$('dlgBody').querySelector('.dlgacts').before(p)}p.textContent=t('fbFail')};/* the text stays, so nothing typed is lost */
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+document.addEventListener('click',e=>{if(e.target.closest('[data-fb]'))fbDlg()});
+
 /* menu */
 const menu=$('menu'),scrim=$('scrim');
 const setMenu=o=>{menu.classList.toggle('on',o);scrim.classList.toggle('on',o);$('menuBtn').setAttribute('aria-expanded',o);if(o)menu.querySelector('nav a').focus()};
@@ -2053,7 +2076,7 @@ function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sl
   if(v==='diy'){setSheet(false);stats();animTo();renderGrid()}if(v==='cart')renderCart();if(v==='me')renderMe();if(v==='inspo')renderInspo();
   if(CLOUD.ready&&['inspo','me','home'].includes(v)&&Date.now()-CLOUD.at>30000)cloudLoad();
   scrollTo({top:0,behavior:'instant'});curBg='';morph();watchReveal()}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if(location.hash==='#feedback'){history.replaceState(null,'','#me');route();return fbDlg()}route()});if(fbIn)setTimeout(fbDlg,300);
 let fresh=true;try{fresh=!localStorage.getItem(KEY)}catch(e){}
 if(!st.strand.length&&fresh){st.strand=DESIGNS[1].s.slice(0,9);st.closed=false}
 /* opened from a try-on QR code / link: load that design and offer the try-on straight away */

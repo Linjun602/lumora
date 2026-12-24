@@ -48,7 +48,7 @@ input{font:inherit;padding:8px 10px;border:1px solid #d8cde6;border-radius:10px;
     <button data-t="reports">举报</button>
     <button data-t="designs">全部设计</button>
     <button data-t="payouts">晶币提现</button>
-    <button data-t="messages">留言</button>
+    <button data-t="messages">留言与反馈</button>
     <button data-t="users">用户</button>
     <button id="out" style="margin-left:auto">退出</button>
   </div>
@@ -63,6 +63,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const when = d => new Date(d).toLocaleString('zh-CN');
 const photo = p => p ? `${CFG.url}/storage/v1/object/public/photos/${p}` : '';
+const KIND = { problem: '遇到问题', idea: '建议', praise: '表扬', other: '其他' };
 const REASONS = ['抄袭或微改他人设计', '图片与实物不符', '不当内容', '其他'];
 if (!CFG.url || !CFG.key) { $('msg').textContent = 'config.js 里还没有填 Supabase 项目地址和 key。'; throw 0; }
 
@@ -153,6 +154,7 @@ async function start() {
   const a = await sb.rpc('is_admin');
   if (!a.data) { $('msg').textContent = '这个账号不是管理员。'; return; }
   $('msg').textContent = ''; $('app').hidden = false; show();
+  sb.from('messages').select('id', { count: 'exact', head: true }).eq('done', false).then(r => { if (r.count) document.querySelector('[data-t=messages]').textContent = `留言与反馈（${r.count}）`; });
   sb.from('reviews').select('id', { count: 'exact', head: true }).eq('status', 'pending').then(r => { if (r.count) document.querySelector('[data-t=reviews]').textContent = `评价审核（${r.count}）`; });
 }
 $('lg').onclick = async () => {
@@ -227,8 +229,8 @@ async function show() {
   }
   if (tab === 'messages') {
     const r = await sb.from('messages').select('*').order('created_at', { ascending: false }).limit(200);
-    V.innerHTML = r.data?.length ? `<table><tr><th>来自</th><th>内容</th><th>时间</th><th></th></tr>${r.data.map(m => `<tr style="${m.done ? 'opacity:.5' : ''}">
-      <td>${esc(m.name)}<br><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></td><td style="white-space:pre-wrap">${esc(m.body)}</td><td class="mute">${when(m.created_at)}</td>
+    V.innerHTML = r.data?.length ? `<table><tr><th>来自</th><th>类型</th><th>内容</th><th>时间</th><th></th></tr>${r.data.map(m => `<tr style="${m.done ? 'opacity:.5' : ''}">
+      <td>${esc(m.name)}<br>${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : '<span class="mute">没留邮箱</span>'}</td><td><span class="pill2">${KIND[m.kind] || '留言'}</span></td><td style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.body)}${m.info ? `<br><span class="mute">${esc(m.lang)} · ${esc(m.info)}</span>` : ''}</td><td class="mute">${when(m.created_at)}</td>
       <td><button class="btn" data-msg="${m.id}" data-done="${!m.done}">${m.done ? '标为未处理' : '已处理'}</button></td></tr>`).join('')}</table>`
       : '<p class="mute">还没有留言。</p>';
   }
