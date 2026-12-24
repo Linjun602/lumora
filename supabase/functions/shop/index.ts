@@ -2,6 +2,7 @@
 //   POST /shop/checkout  shopper's cart → priced on the server → Stripe Checkout URL
 //   POST /shop/webhook   Stripe events → order paid / cancelled / refunded, confirmation email, new-order email to the shop
 //   POST /shop/notify-test  admin gets a sample of the new-order email
+//   POST /shop/feedback   after a feedback message was saved: emails new messages to the shop
 //   POST /shop/ship      admin enters a tracking number → order shipped, shipping email
 // Deploy with "Verify JWT" turned OFF (Stripe can't send a Supabase token; the routes check callers themselves).
 // Secrets (Edge Functions → Secrets): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY. Optional: SHOP_NOTIFY.
@@ -413,6 +414,26 @@ const WIDERRUF = `<b>Widerrufsbelehrung</b><br>
 <b>Folgen des Widerrufs.</b> Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass du eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt hast), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast, es sei denn, mit dir wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden dir wegen dieser Rückzahlung Entgelte berechnet. Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis du den Nachweis erbracht hast, dass du die Waren zurückgesandt hast, je nachdem, welches der frühere Zeitpunkt ist. Du hast die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem du uns über den Widerruf dieses Vertrags unterrichtest, an uns zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn du die Waren vor Ablauf der Frist von vierzehn Tagen absendest. Wir tragen die Kosten der Rücksendung der Waren. Du musst für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.<br>
 <b>Ausschluss.</b> Das Widerrufsrecht besteht nicht bei Verträgen zur Lieferung von Waren, die nicht vorgefertigt sind und für deren Herstellung eine individuelle Auswahl oder Bestimmung durch den Verbraucher maßgeblich ist (§ 312g Abs. 2 Nr. 1 BGB), also bei Armbändern nach deinem eigenen oder einem von dir veränderten Entwurf.`;
 
+/* New feedback: tell the shop. Anyone may call this route: it takes no input and only mails messages that are really in the table and were not mailed yet.
+   At most 20 of these emails in 24 hours, because the same Resend quota carries sign-in links and order confirmations; what waits comes along with the next one.
+   The sender's address stays in the admin page. */
+const FB_KIND: Record<string, string> = { problem: '遇到问题', idea: '建议', praise: '表扬', other: '其他', contact: '留言' };
+async function feedback(req: Request) {
+  const past = (await db(`messages?mailed_at=gt.${encodeURIComponent(new Date(Date.now() - 864e5).toISOString())}&select=mailed_at&limit=1000`)) || [];
+  if (new Set(past.map((x: any) => x.mailed_at)).size >= 20) return json(req, { ok: true });
+  const at = new Date().toISOString(); // claiming the rows first keeps two calls at once from mailing the same message
+  const rows = (await db('messages?mailed_at=is.null&done=is.false', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ mailed_at: at }) })) || [];
+  if (!rows.length) return json(req, { ok: true });
+  rows.sort((a: any, b: any) => a.id - b.id);
+  const html = shell(`<p style="font-size:18px"><b>收到 ${rows.length} 条新反馈</b></p>
+    ${rows.slice(0, 30).map((m: any) => `<div style="border-top:1px solid #eee;padding:10px 0"><b>${esc(FB_KIND[m.kind] || '留言')}</b><br><span style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.body)}</span><br><span style="color:#6b5a80;font-size:12px">${esc(m.lang)}${m.info ? ' · ' + esc(m.info) : ''} · ${m.email ? '留了邮箱，请到后台回复' : '没留邮箱'}</span></div>`).join('')}
+    <p><a href="${SITE}/admin.html" style="display:inline-block;background:#123c31;color:#fff;text-decoration:none;border-radius:10px;padding:11px 18px">打开后台查看</a></p>`);
+  let ok = 0;
+  try { for (const a of await owners()) try { await send(a, rows.length > 1 ? `收到 ${rows.length} 条新反馈` : `新反馈：${FB_KIND[rows[0].kind] || '留言'}`, html); ok++; } catch (e) { console.error('feedback mail', e); } } catch (e) { console.error('feedback mail', e); }
+  if (!ok) await db(`messages?mailed_at=eq.${encodeURIComponent(at)}`, { method: 'PATCH', body: JSON.stringify({ mailed_at: null }) }); // try again with the next one
+  return json(req, { ok: true });
+}
+
 // ---------------------------------------------------------------- router
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) });
@@ -422,6 +443,7 @@ Deno.serve(async req => {
     if (path.endsWith('/webhook')) return await webhook(req);
     if (path.endsWith('/checkout')) return await checkout(req);
     if (path.endsWith('/ship')) return await ship(req);
+    if (path.endsWith('/feedback')) return await feedback(req);
     if (path.endsWith('/notify-test')) return await notifyTest(req);
     return new Response('not found', { status: 404 });
   } catch (e) {

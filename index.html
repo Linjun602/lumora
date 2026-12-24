@@ -2021,7 +2021,8 @@ function fbDlg(){setMenu(false);const page=document.body.className.slice(2),ks=[
     const body=$('fbB').value.trim(),email=$('fbE').value.trim();if(body.length<2){$('fbB').focus();return toast(t('fbNeed'))}if(email&&!/^\S+@\S+\.\S+$/.test(email)){$('fbE').focus();return toast(t('emailBad'))}
     go.disabled=true;let ok=false;
     try{ok=(await sbFetch(DIRECT+'/rest/v1/messages',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:$('dlgBody').querySelector('input[name=fk]:checked').value,body,email:email||null,lang,info:(page+' · '+innerWidth+'×'+innerHeight+' · '+navigator.userAgent).slice(0,400)})})).ok}catch(x){console.warn(x)}
-    if(!ok){go.disabled=false;return okDlgFail()}dlg.close();toast(t('fbOk'))};
+    if(!ok){go.disabled=false;return okDlgFail()}dlg.close();toast(t('fbOk'));
+    fetch('/api/feedback',{method:'POST',keepalive:true}).catch(()=>{})};/* tells the shop by email; the message is already saved */
   const okDlgFail=()=>{let p=$('fbX');if(!p){p=document.createElement('p');p.id='fbX';p.setAttribute('role','alert');p.style.cssText='margin:12px 0 0;color:#9c2b20;overflow-wrap:anywhere';$('dlgBody').querySelector('.dlgacts').before(p)}p.textContent=t('fbFail')};/* the text stays, so nothing typed is lost */
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 document.addEventListener('click',e=>{if(e.target.closest('[data-fb]'))fbDlg()});
