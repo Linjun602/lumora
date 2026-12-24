@@ -156,3 +156,7 @@ html:lang(ru) .scn .go,html:lang(uk) .scn .go{font-family:"Jost",sans-serif}
 .scn.uni{touch-action:manipulation}
 .scn.uni .rmx,.scn.uni .det{touch-action:pan-y pan-x}
 .scn.uni .rmx .sw,.scn.uni .rmx .sw *{touch-action:pan-x}
+html:lang(ja) .scn,html:lang(ja) .scn .go{font-family:"Jost","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif}html:lang(ja) .scn.uni .pl-lbl,html:lang(ja) .scn.uni .bead-tip{font-family:"Jost","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif}html:lang(ja) .scn.uni .bead-tip b{font-family:"Cormorant Garamond","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;font-synthesis:none}
+html:lang(ko) .scn,html:lang(ko) .scn .go{font-family:"Jost","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif}html:lang(ko) .scn.uni .pl-lbl,html:lang(ko) .scn.uni .bead-tip{font-family:"Jost","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif}html:lang(ko) .scn.uni .bead-tip b{font-family:"Cormorant Garamond","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;font-synthesis:none}
+html:lang(ko) .scn{word-break:keep-all}
+html:lang(ja) .scn .ttl,html:lang(ja) .scn .sheet h3,html:lang(ja) .scn .rmx .name,html:lang(ko) .scn .ttl,html:lang(ko) .scn .sheet h3,html:lang(ko) .scn .rmx .name{font-synthesis:none}

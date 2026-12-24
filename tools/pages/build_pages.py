@@ -273,7 +273,7 @@ var i=Math.max(0,L.indexOf(l)),k=h.replace(/-(en|zh)$/,'');location.replace(M.ha
 </html>
 ''', encoding='utf-8', newline='\n')
 
-ALL = ['en', 'de', 'zh', 'fr', 'it', 'es', 'pl', 'ru', 'uk']
+ALL = ['en', 'de', 'zh', 'fr', 'it', 'es', 'pl', 'ru', 'uk', 'ja', 'ko']
 hu = lambda l: SITE + '/' + ('' if l == 'en' else f'?lang={l}')
 alt = lambda pairs: ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{x}"/>' for h, x in pairs)
 out = [f'  <url><loc>{hu(l)}</loc>' + alt([(HL.get(x, x), hu(x)) for x in ALL] + [('x-default', hu('en'))]) + '\n  </url>' for l in ALL]

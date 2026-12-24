@@ -124,7 +124,7 @@
     try{const r=await fetch(C.url+'/rest/v1/messages',{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
       if(!r.ok)throw 0;f.reset();m.textContent=L().ok}catch(x){m.textContent=L().err;b.disabled=false;return}b.disabled=false}})();
 </script>
-<script src="legal.js?v=2"></script>
+<script src="legal.js?v=3"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 <!--/email_off--></body>
 </html>

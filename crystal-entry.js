@@ -32,7 +32,9 @@ const NAMES = {
   es: ['Amatista', 'Aguamarina', 'Cuarzo rosa', 'Cuarzo rutilado dorado', 'Desliza para elegir un cristal'],
   pl: ['Ametyst', 'Akwamaryn', 'Kwarc różowy', 'Złoty kwarc rutylowy', 'Przesuń, aby wybrać kryształ'],
   ru: ['Аметист', 'Аквамарин', 'Розовый кварц', 'Золотой рутиловый кварц', 'Проведите, чтобы выбрать кристалл'],
-  uk: ['Аметист', 'Аквамарин', 'Рожевий кварц', 'Золотий рутиловий кварц', 'Проведіть, щоб вибрати кристал']
+  uk: ['Аметист', 'Аквамарин', 'Рожевий кварц', 'Золотий рутиловий кварц', 'Проведіть, щоб вибрати кристал'],
+  ja: ['アメジスト', 'アクアマリン', 'ローズクォーツ', 'ゴールデンルチルクォーツ', 'スワイプして石を選ぶ'],
+  ko: ['자수정', '아콰마린', '로즈쿼츠', '골든 루틸 쿼츠', '밀어서 원석을 고르세요']
 };
 const name = i => (NAMES[lang()] || NAMES.en)[i];
 
@@ -113,6 +115,9 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.scn.cx .slides{transition:none}.scn.cx .hint i{animation:none}}
 html:lang(zh) .scn.cx .ttl,html:lang(zh) .scn.cx .endl{font-style:normal;font-family:"Noto Serif SC",serif;font-weight:600}
 html:lang(zh) .scn.cx .ttl{--ts:12.5cqw}html:lang(zh) .scn.cx .endl{font-size:7.6cqw}
+html:lang(ja) .scn.cx .ttl,html:lang(ja) .scn.cx .endl{font-style:normal;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;font-weight:500}
+html:lang(ko) .scn.cx .ttl,html:lang(ko) .scn.cx .endl{font-style:normal;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;font-weight:500}
+html:is(:lang(ja),:lang(ko)) .scn.cx .ttl{--ts:11cqw}html:is(:lang(ja),:lang(ko)) .scn.cx .endl{font-size:7cqw;line-height:1.25}
 `;
 const ARROW = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
@@ -175,14 +180,14 @@ export function openCrystalEntry(opts = {}) {
     </div>
   </div>`);
   const top = el.querySelector('.top');
-  const LANGS = [['en', 'English'], ['de', 'Deutsch'], ['zh', '中文'], ['fr', 'Français'], ['it', 'Italiano'], ['es', 'Español'], ['pl', 'Polski'], ['ru', 'Русский'], ['uk', 'Українська']];
+  const LANGS = [['en', 'English'], ['de', 'Deutsch'], ['zh', '中文'], ['fr', 'Français'], ['it', 'Italiano'], ['es', 'Español'], ['pl', 'Polski'], ['ru', 'Русский'], ['uk', 'Українська'], ['ja', '日本語'], ['ko', '한국어']];
   top.insertAdjacentHTML('beforeend', `<label class="lng"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b></b><select aria-label="Language / Sprache / 语言">${LANGS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>`);
   const $ = s => el.querySelector(s), slides = $('.slides'), vid = $('video.film:not(.holdv)'), holdV = $('video.holdv'), freeze = $('canvas.freeze'), ttl = $('.ttl');
   const ctas = { collect: $('.c1'), string: $('.c2'), diy: $('.c3') }, endl = $('.endl'), homel = $('.homel');
   const lngSel = $('.lng select'), lngCode = $('.lng b');
   // Every word on the opening is rewritten in place, so switching language never interrupts the film.
   function relabel() {
-    const l = lang(); lngSel.value = l; lngCode.textContent = l === 'zh' ? '中文' : l.toUpperCase();
+    const l = lang(); lngSel.value = l; lngCode.textContent = ({ zh: '中文', ja: '日本語', ko: '한국어' })[l] || l.toUpperCase();
     el.querySelectorAll('.dots button').forEach((b, i) => b.setAttribute('aria-label', name(i)));
     $('.arrow.p').setAttribute('aria-label', tr('prev')); $('.arrow.n').setAttribute('aria-label', tr('next'));
     $('.kick').textContent = tr('inside'); $('.hint span').textContent = tr(matchMedia('(pointer:coarse)').matches ? 'swipe' : 'scroll');

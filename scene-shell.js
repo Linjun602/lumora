@@ -3,7 +3,7 @@ export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matc
 
 export function loadCss() {
   if (document.getElementById('scnCss')) return;
-  const l = document.createElement('link'); l.id = 'scnCss'; l.rel = 'stylesheet'; l.href = 'scenes.css?v=5'; document.head.appendChild(l);
+  const l = document.createElement('link'); l.id = 'scnCss'; l.rel = 'stylesheet'; l.href = 'scenes.css?v=6'; document.head.appendChild(l);
 }
 
 /* the overlay shell: brand, close, live region; Esc, back button and focus handled the same way in both scenes */

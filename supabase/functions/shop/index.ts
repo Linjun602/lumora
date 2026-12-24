@@ -23,7 +23,7 @@ const ORIGINS = [SITE, 'https://www.omgemshop.com', 'http://localhost:8765', 'ht
 const EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','HU'];
 // also delivered to (2026-12-23): USA, mainland China, East and Southeast Asia; the shop pays import duties and taxes everywhere. Same list in agb.html and versand.html.
 const SHIP_TO = [...EU, 'US', 'CN','HK','MO','TW','JP','KR','SG','MY','TH','VN','PH','ID','BN','KH','LA'];
-const LANGS = ['de','en','zh','fr','it','es'];
+const LANGS = ['de','en','zh','fr','it','es','pl','ru','uk','ja','ko']; // the shop's languages; texts missing in T fall back to English
 
 // ---------------------------------------------------------------- helpers
 const cors = (req: Request) => {
@@ -81,7 +81,7 @@ async function userOf(req: Request) {
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const eur = (c: number, lang: string) => {
   const v = (c / 100).toFixed(2);
-  return lang === 'de' || lang === 'fr' || lang === 'it' || lang === 'es' ? v.replace('.', ',') + ' €' : '€' + v;
+  return ['de', 'fr', 'it', 'es', 'pl', 'ru', 'uk'].includes(lang) ? v.replace('.', ',') + ' €' : '€' + v;
 };
 
 // ---------------------------------------------------------------- bead prices from the live shop page
@@ -157,17 +157,79 @@ const T: Record<string, Record<string, string>> = {
     subjShip: '你的手串已发货 – {no}', ship1: '好消息：你的订单 {no} 已经发货。', track: '物流单号', trackBtn: '查询物流',
     ship2: '收到后请检查一下手串。如有问题，直接回复这封邮件即可。',
   },
+  ja: {
+    shipInfo: "3～5営業日でお作りし、追跡番号付きで発送します。ご注文から遅くとも30日以内にお届けします。輸入時の関税と税金は当店が負担します。配送についてのご質問は hello@omgemshop.com までメールでどうぞ。",
+    vatX: "表示価格が最終価格です。輸入時の関税と税金は当店が負担するため、お届け時に追加でお支払いいただくことはありません。",
+    custom: "オリジナルデザイン",
+    item: "ブレスレット「{n}」",
+    beads: "{n}粒",
+    ship: "送料",
+    shipFree: "送料無料",
+    gift: "ギフトボックス",
+    disc: "複数購入割引",
+    coinsUsed: "クリスタルコイン",
+    submit: "お支払いボタンを押すと、支払い義務を伴う注文が確定します。当店の[利用規約]({s}/agb.html?lang=en)と[契約の撤回について]({s}/widerruf.html?lang=en)（いずれも英語）が適用されます。ご自分でデザインしたもの、またはデザインを変更したブレスレットには撤回権が適用されません。課税対象の場合、価格には付加価値税（VAT）が含まれます。輸入時の費用は当店が負担します。[プライバシー]({s}/datenschutz.html?lang=en)",
+    subjPaid: "OMGem! ご注文 {no} の確認",
+    hi: "{n} 様",
+    paid1: "ご注文ありがとうございます。お支払いを確認しました。このメールは注文確認書であり、これをもって売買契約が成立しました。",
+    paid2: "これからブレスレットを手作業でお作りします。製作には3～5営業日かかり、ご注文から遅くとも30日以内にお届けします。発送後、追跡番号をメールでお知らせします。",
+    order: "ご注文",
+    qty: "数量",
+    sub: "小計",
+    total: "合計",
+    vat: "価格はすべて付加価値税（VAT）込みです（IOSSを通じて納付）。お届け時に税金や関税を追加でお支払いいただくことはありません。",
+    addr: "お届け先",
+    legal: "当店の利用規約が適用されます：{s}/agb.html?lang=en · 契約の撤回についての説明と撤回書式：{s}/widerruf.html?lang=en（ご自分でデザインしたもの、またはデザインを変更したブレスレットは撤回権の対象外ですが、当店独自の7日間の返品制度をご利用いただけます）。",
+    seller: "販売者",
+    q: "ご質問がありましたら、このメールにそのままご返信ください。",
+    subjShip: "ブレスレットを発送しました – {no}",
+    ship1: "ご注文 {no} を発送しました。",
+    track: "追跡番号",
+    trackBtn: "配送状況を確認",
+    ship2: "お受け取りになりましたら、ブレスレットをご確認ください。問題がありましたら、このメールにそのままご返信ください。",
+  },
+  ko: {
+    shipInfo: "영업일 기준 3~5일 안에 엮어 운송장 번호와 함께 발송해 드려요. 늦어도 주문 후 30일 이내에 도착해요. 수입 관세와 세금은 저희가 부담해요. 배송 문의는 hello@omgemshop.com으로 이메일을 보내 주세요.",
+    vatX: "표시된 가격이 최종 가격이에요. 수입 관세와 세금은 저희가 부담하므로 배송받을 때 추가로 낼 금액이 없어요.",
+    custom: "나만의 디자인",
+    item: "팔찌 ‘{n}’",
+    beads: "{n}알",
+    ship: "배송비",
+    shipFree: "무료 배송",
+    gift: "선물 상자",
+    disc: "여러 개 구매 할인",
+    coinsUsed: "크리스털 코인",
+    submit: "결제 버튼을 누르면 결제 의무가 있는 주문이 확정돼요. 저희 [이용약관]({s}/agb.html?lang=en)과 [청약철회 안내]({s}/widerruf.html?lang=en)(영문)가 적용돼요. 직접 디자인하거나 디자인을 변경한 팔찌에는 청약철회권이 적용되지 않아요. 과세 대상인 경우 가격에 부가가치세(VAT)가 포함되어 있으며, 수입 비용은 저희가 부담해요. [개인정보]({s}/datenschutz.html?lang=en)",
+    subjPaid: "OMGem! 주문 확인 {no}",
+    hi: "{n}님, 안녕하세요.",
+    paid1: "주문해 주셔서 감사합니다! 결제가 확인되었어요. 이 이메일은 주문 확인서이며, 이로써 구매 계약이 성립되었어요.",
+    paid2: "이제 팔찌를 손으로 엮기 시작해요. 영업일 기준 3~5일이 걸리며, 늦어도 주문 후 30일 이내에 도착해요. 발송하면 운송장 번호를 이메일로 보내 드려요.",
+    order: "주문",
+    qty: "수량",
+    sub: "소계",
+    total: "합계",
+    vat: "모든 가격에는 부가가치세(VAT)가 포함되어 있어요(IOSS를 통해 납부). 배송받을 때 추가로 낼 세금이나 관세는 없어요.",
+    addr: "배송지",
+    legal: "저희 이용약관이 적용돼요: {s}/agb.html?lang=en · 청약철회 안내 및 철회 양식: {s}/widerruf.html?lang=en (직접 디자인하거나 디자인을 변경한 팔찌는 청약철회 대상이 아니지만, 저희가 자체적으로 제공하는 7일 이내 반품은 이용할 수 있어요).",
+    seller: "판매자",
+    q: "궁금한 점이 있으면 이 이메일에 바로 답장해 주세요.",
+    subjShip: "팔찌가 발송되었어요 – {no}",
+    ship1: "좋은 소식이에요. 주문 {no}이(가) 발송되었어요.",
+    track: "운송장 번호",
+    trackBtn: "배송 조회",
+    ship2: "팔찌를 받으면 상태를 확인해 주세요. 문제가 있으면 이 이메일에 바로 답장해 주세요.",
+  },
 };
 const tr = (lang: string, k: string, v: Record<string, string> = {}) =>
   (T[lang]?.[k] ?? T.en[k]).replace(/\{(\w+)\}/g, (_, x) => x === 's' ? SITE : (v[x] ?? ''));
-const mailLang = (l: string) => (l === 'de' || l === 'zh' ? l : 'en');
+const mailLang = (l: string) => (['de', 'zh', 'ja', 'ko'].includes(l) ? l : 'en');
 
 // ---------------------------------------------------------------- checkout
 type Item = { n: string | null; s: string[]; q: number; g?: boolean; ref: string | null; unit: number; qd?: number; unitD?: number; bead?: number; beadPaid?: number };
 async function checkout(req: Request) {
   if (!STRIPE) return json(req, { error: 'payments not configured' }, 503);
   const body = await req.json().catch(() => null);
-  const lang = LANGS.includes(body?.lang) ? body.lang : 'de';
+  const lang = LANGS.includes(body?.lang) ? body.lang : 'en';
   const raw = Array.isArray(body?.items) ? body.items : [];
   if (!raw.length || raw.length > 20) return json(req, { error: 'bad cart' }, 400);
   const P = await prices();
@@ -207,7 +269,7 @@ async function checkout(req: Request) {
     mode: 'payment',
     client_reference_id: order.id,
     customer_email: user?.email || undefined,
-    locale: lang,
+    locale: lang === 'uk' ? 'auto' : lang, // Stripe has no Ukrainian page
     submit_type: 'pay',
     discounts: coupon ? [{ coupon: coupon.id }] : undefined,
     line_items: items.flatMap(it => ([[it.q - it.qd!, it.unit, ''], [it.qd!, it.unitD!, ` (${tr(lang, 'disc')} −${Math.round(P.disc * 100)} %)`]] as [number, number, string][]).filter(x => x[0]).map(([quantity, unit, tag]) => ({

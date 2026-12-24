@@ -460,7 +460,7 @@ export function openGem(opts = {}) {
   function showImport() {
     if (phase !== 'strung') return; phase = 'import';
     const dr = om.draft(), has = dr.s.length > 0, unit = recipe().slice(0, 10), whole = om.fitWrist(unit, 20);
-    const wholeTxt = om.wrist ? tr('wholeP', { n: whole.length, v: om.netCm(whole).toFixed(1).replace('.', ['en', 'zh'].includes(om.lang) ? '.' : ',') + ' cm', p: om.fmt(om.price(whole)) }) : tr('wholeNoWrist', { n: whole.length, p: om.fmt(om.price(whole)) });
+    const wholeTxt = om.wrist ? tr('wholeP', { n: whole.length, v: om.netCm(whole).toFixed(1).replace('.', ['en', 'zh', 'ja', 'ko'].includes(om.lang) ? '.' : ',') + ' cm', p: om.fmt(om.price(whole)) }) : tr('wholeNoWrist', { n: whole.length, p: om.fmt(om.price(whole)) });
     const opts = has ? [['keep', tr('keep'), ''], ['add', tr('addTo'), tr('addToP')], ['new', tr('asNew'), tr('asNewP') + ' · ' + wholeTxt]]
       : [['one', tr('onlyOne'), tr('onlyOneP') + ' · ' + om.fmt(om.bead(heroId).price)], ['all', tr('whole'), wholeTxt]];
     const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', tr('impH'));

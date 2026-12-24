@@ -3,7 +3,7 @@
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
 import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
 import { crystalMaterial, shellParts, mineral, haloSprite, orbit, isPiece } from './planet-optics.js?v=10';
-import { T } from './scenes-i18n.js?v=2';
+import { T } from './scenes-i18n.js?v=3';
 import { panoSky } from './sky-pano.js?v=2';
 
 const O = () => window.OMG;
