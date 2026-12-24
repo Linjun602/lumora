@@ -278,7 +278,7 @@ hu = lambda l: SITE + '/' + ('' if l == 'en' else f'?lang={l}')
 alt = lambda pairs: ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{x}"/>' for h, x in pairs)
 out = [f'  <url><loc>{hu(l)}</loc>' + alt([(HL.get(x, x), hu(x)) for x in ALL] + [('x-default', hu('en'))]) + '\n  </url>' for l in ALL]
 out += [f'  <url><loc>{SITE}{p}</loc>' + alt([(HL[x], SITE + h) for x, h in alts] + [('x-default', SITE + alts[0][1])]) + '\n  </url>' for p, alts, *_ in PAGES]
-out += [f'  <url><loc>{SITE}/{f}</loc></url>' for f in ('versand', 'agb', 'widerruf', 'datenschutz', 'impressum')]
+out += [f'  <url><loc>{SITE}/{f}</loc></url>' for f in ('versand', 'agb', 'widerruf', 'impressum')]  # datenschutz is noindex, so it stays out
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(out) + '\n</urlset>\n', encoding='utf-8', newline='\n')
 
 # the shop links to these pages through this map
