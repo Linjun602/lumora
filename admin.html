@@ -44,6 +44,7 @@ input{font:inherit;padding:8px 10px;border:1px solid #d8cde6;border-radius:10px;
   <div class="tabs" id="tabs">
     <button data-t="orders" class="on">订单</button>
     <button data-t="photos">实拍图审核</button>
+    <button data-t="reviews">评价审核</button>
     <button data-t="reports">举报</button>
     <button data-t="designs">全部设计</button>
     <button data-t="payouts">晶币提现</button>
@@ -69,7 +70,7 @@ const addJs = (...u) => u.reduce((p, x) => p.catch(() => new Promise((ok, no) =>
 await addJs('/vendor/supabase-2.121.0.js', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js');
 const { createClient } = window.supabase;
 const sb = createClient(CFG.url, CFG.key, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true } });
-let tab = 'orders', sent = false, ordF = 'paid';
+let revF = 'pending', tab = 'orders', sent = false, ordF = 'paid';
 
 // bead names for the work sheet: parsed from the shop page, the same table the shop function prices from
 let BEADS = null;
@@ -152,6 +153,7 @@ async function start() {
   const a = await sb.rpc('is_admin');
   if (!a.data) { $('msg').textContent = '这个账号不是管理员。'; return; }
   $('msg').textContent = ''; $('app').hidden = false; show();
+  sb.from('reviews').select('id', { count: 'exact', head: true }).eq('status', 'pending').then(r => { if (r.count) document.querySelector('[data-t=reviews]').textContent = `评价审核（${r.count}）`; });
 }
 $('lg').onclick = async () => {
   const em = $('em').value.trim(); if (!em) return;
@@ -183,6 +185,19 @@ async function show() {
       <span class="mute">珠子：${esc(d.beads.join(' '))}</span>
       <div class="row"><button class="btn go" data-ok="${d.id}">通过，升级认证</button><button class="btn bad" data-no="${d.id}">不通过</button></div></div>`).join('')}</div>`
       : '<p class="mute">没有待审核的实拍图。</p>';
+  }
+  if (tab === 'reviews') {
+    let q = sb.from('reviews').select('*,orders(no,items),profiles(name),designs(name)').order('created_at', { ascending: revF === 'pending' }).limit(300);
+    if (revF !== 'all') q = q.eq('status', revF);
+    const r = await q, RST = { pending: '待审核', ok: '已公开', rejected: '未公开' };
+    V.innerHTML = `<div class="row" style="margin-bottom:12px">${[['pending', '待审核'], ['ok', '已公开'], ['rejected', '未公开'], ['all', '全部']].map(([k, l]) => `<button class="btn ${k === revF ? 'go' : ''}" data-rf="${k}">${l}</button>`).join('')}</div>
+      <p class="mute">差评也要公开，网站上已经这样承诺。只有辱骂、广告、泄露个人信息或与手串无关的内容才不公开。只打星、没写字也没传图的评价会自动公开。</p>` +
+      (r.error ? `<p class="mute">读取失败：${esc(r.error.message)}（先在 SQL Editor 运行 supabase/reviews.sql）</p>` : r.data.length ? `<div class="grid">${r.data.map(v => `<div class="card">
+      <div class="row"><b style="color:#8a6417">${'★'.repeat(v.rating)}${'☆'.repeat(5 - v.rating)}</b><span class="pill2">${RST[v.status]}</span></div>
+      <span class="mute">${esc(v.profiles?.name || '（无昵称）')} · ${esc(v.orders?.no)} · ${esc(v.designs?.name || v.orders?.items?.[v.item]?.n || '自定义')}${v.own ? ' · 自己的设计' : ''} · ${when(v.created_at)}</span>
+      ${v.body ? `<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(v.body)}</div>` : ''}${v.photos.map(p => `<a href="${esc(photo(p))}" target="_blank" rel="noopener"><img src="${esc(photo(p))}" alt=""></a>`).join('')}
+      <span class="mute">${v.social ? '✓ 顾客同意在 Instagram 展示' : '✗ 不可以发到 Instagram'}</span>
+      <div class="row">${v.status !== 'ok' ? `<button class="btn go" data-rvok="${v.id}">公开</button>` : ''}${v.status !== 'rejected' ? `<button class="btn bad" data-rvno="${v.id}">不公开</button>` : ''}</div></div>`).join('')}</div>` : '<p class="mute">这里没有评价。</p>');
   }
   if (tab === 'reports') {
     const r = await sb.from('reports').select('id,design_id,reason,note,status,created_at,designs(name,status,author)').eq('status', 'open').order('created_at');
@@ -229,7 +244,11 @@ $('view').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let r;
   if (d.of) { ordF = d.of; return show(); }
   if (d.cards) return printCards(d.cards === 'all' ? ORD : ORD.filter(o => o.id === d.cards));
+  if (d.rf) { revF = d.rf; return show(); }
   b.disabled = true;
+  if (d.rvok) r = await sb.rpc('admin_review', { p_id: d.rvok, p_ok: true });
+  if (d.rvno) { if (!confirm('确定不公开？只有辱骂、广告、泄露个人信息或与手串无关时才可以，差评要照常公开。')) { b.disabled = false; return; }
+    r = await sb.rpc('admin_review', { p_id: d.rvno, p_ok: false }); }
   if (d.ship) {
     const tracking = document.querySelector(`[data-track="${d.ship}"]`).value.trim(), carrier = document.querySelector(`[data-carrier="${d.ship}"]`).value.trim();
     if (!tracking) { alert('请先填物流单号。'); b.disabled = false; return; }

@@ -347,6 +347,12 @@ dialog .ghost{border-color:#d1e2da;background:#fff}
 .item small{white-space:normal;line-height:1.35}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:900px){#v-diy .wfull{display:none}#v-diy .wshort{display:inline}#v-diy #guideBtn span[data-i]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#v-diy #guideBtn .qm{width:22px;height:22px;font-size:13px}.tile span{font-size:clamp(26px,8vw,116px)}}
+/* reviews */
+.rvsum{border:0;background:none;padding:6px 0;min-height:40px;font:inherit;font-size:15px;color:inherit;cursor:pointer;text-align:left}.rvsum u{text-underline-offset:3px}
+.rvs{color:#8a6417;letter-spacing:1px;white-space:nowrap}.rvsum .rvs{color:#d6a437}.rvpick{display:flex;gap:2px}.rvpick button{border:0;background:none;font-size:38px;line-height:1;width:48px;height:48px;padding:0;color:#cbbd9f;cursor:pointer}.rvpick button.on{color:#b07d18}
+.rvph{display:flex;gap:8px;flex-wrap:wrap}.rvph>*{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden}.rvph img{width:100%;height:100%;object-fit:cover;display:block}.rvph button{position:absolute;top:0;right:0;width:36px;height:36px;border:0;border-radius:0 0 0 12px;background:#123c31;color:#fff;font-size:18px;cursor:pointer}
+.rvph label{display:grid;place-items:center;border:1.5px dashed #809d8e;font-size:34px;color:#123c31;cursor:pointer;background:#fff}.rvph label:focus-within{outline:2px solid #123c31}.rvph input{position:absolute;opacity:0;width:1px;height:1px}
+.rvi{border-top:1px solid #d9ccb0;padding:14px 0}.rvi p{margin:6px 0;white-space:pre-line;overflow-wrap:anywhere}.rvi .rvph{margin-top:8px}.rvi .rvph>*{width:104px;height:104px}
 dialog .pill,dialog .ghost{white-space:normal;text-align:center;line-height:1.2;height:auto;padding:10px 14px;overflow-wrap:anywhere;hyphens:auto}
 .mxr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 6px}.mxr output{font:600 24px/1 var(--cond);white-space:nowrap}#dlg input[type=range]{width:100%}
 .mxc{display:flex;flex-wrap:wrap;gap:6px}.mxb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 11px;border-radius:999px;border:1px solid #d1e2da;background:#fff;color:#123c31;font-size:13px;text-align:left}.mxb.on{background:#123c31;border-color:#123c31;color:#fff}.mxb:disabled{opacity:.45}.mxb img{width:22px;height:22px;object-fit:contain}.mxb i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
@@ -582,6 +588,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
     </div>
     <p style="margin:0 0 6px" data-i="earnShort"></p>
     <p class="note" style="margin:0 0 16px" data-i="commNote">Natural stones vary – every copy looks a little different.</p>
+    <div id="rvBox"></div>
     <div class="gal" id="inspoGal"></div>
     <p class="note" style="margin-top:18px" id="commNote2" data-i="commProto">Prototype: designs are stored in this browser only.</p>
   </div>
@@ -668,7 +675,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
 <script src="config.js?v=2"></script>
-<script src="lang/fr.js?v=7"></script><script src="lang/it.js?v=7"></script><script src="lang/es.js?v=7"></script><script src="lang/pl.js?v=7"></script><script src="lang/ru.js?v=7"></script><script src="lang/uk.js?v=7"></script>
+<script src="lang/fr.js?v=8"></script><script src="lang/it.js?v=8"></script><script src="lang/es.js?v=8"></script><script src="lang/pl.js?v=8"></script><script src="lang/ru.js?v=8"></script><script src="lang/uk.js?v=8"></script>
 <script>
 {
 /* ---- i18n ---- */
@@ -826,6 +833,10 @@ acctT:'我的账号',acctP:'登录后可以发布设计、在所有设备上同�
 saved:'已保存',saveFail:'出错了，请重试',migrated:'已把本浏览器里的 {n} 个设计移到你的账号',anonUser:'社区用户',needName:'请先起个昵称',
 pubDupAny:'社区里已经有完全相同的设计。换几颗珠子，做出你自己的版本吧。',pubLogin:'登录后可以查看和发布你的设计。',photoPending:'实拍图审核中',photoRejected:'实拍图未通过审核，请重新上传。',photoSent:'实拍图已提交，我们会尽快审核',hiddenNote:'已被管理员隐藏',
 commLive:'设计和点赞对所有人可见。'});
+/* customer reviews (supabase/reviews.sql) */
+Object.assign(I18N.en,{"rvBtn":"Rate it & add photos","rvEdit":"Change review","rvH":"How is your bracelet?","rvText":"Your review (optional)","rvPh":"What do you like? What could be better?","rvPhotos":"Photos (up to 3, optional)","rvSocial":"OMGem! may also show my review on Instagram (optional)","rvPub":"Your stars, text, photos and display name are public on this site. We check text and photos first; honest criticism is always welcome.","rvSend":"Send review","rvPick":"Please choose 1 to 5 stars","rvSent":"Thank you! We’ll check your review shortly.","rvLive":"Thank you! Your rating is online.","rvPend":"Review: being checked","rvOk":"Review: published","rvNo":"Review not published: it contains insults, advertising, personal data or has nothing to do with the bracelet. You can change it and send it again.","rvDel":"Delete review","rvDelQ":"Delete this review and its photos for good?","rvAll":"Customer reviews","rvN":"Reviews","rvHow":"Only customers who ordered here while signed in and received their bracelet can leave a review. We check text and photos before they appear and publish good and bad reviews alike. Designers’ ratings of their own designs do not count towards that design’s average.","rvBuyer":"Verified purchase","rvOwn":"Own design","rvStar":"{n} out of 5 stars","rvRm":"Remove photo"});
+Object.assign(I18N.de,{"rvBtn":"Bewerten & Fotos zeigen","rvEdit":"Bewertung ändern","rvH":"Wie ist dein Armband?","rvText":"Deine Bewertung (freiwillig)","rvPh":"Was gefällt dir? Was könnte besser sein?","rvPhotos":"Fotos (bis zu 3, freiwillig)","rvSocial":"OMGem! darf meine Bewertung auch auf Instagram zeigen (freiwillig)","rvPub":"Sterne, Text, Fotos und dein Anzeigename sind auf dieser Website öffentlich. Text und Fotos prüfen wir vorher; ehrliche Kritik ist immer willkommen.","rvSend":"Bewertung senden","rvPick":"Bitte wähle 1 bis 5 Sterne","rvSent":"Danke! Wir prüfen deine Bewertung in Kürze.","rvLive":"Danke! Deine Bewertung ist online.","rvPend":"Bewertung: wird geprüft","rvOk":"Bewertung: veröffentlicht","rvNo":"Bewertung nicht veröffentlicht: Sie enthält Beleidigungen, Werbung oder persönliche Daten oder hat nichts mit dem Armband zu tun. Du kannst sie ändern und noch einmal senden.","rvDel":"Bewertung löschen","rvDelQ":"Diese Bewertung und ihre Fotos endgültig löschen?","rvAll":"Kundenbewertungen","rvN":"Bewertungen","rvHow":"Bewerten kann nur, wer hier angemeldet bestellt und das Armband erhalten hat. Text und Fotos prüfen wir vor der Veröffentlichung; gute und schlechte Bewertungen veröffentlichen wir gleichermaßen. Bewertungen für das eigene Design zählen nicht zum Durchschnitt dieses Designs.","rvBuyer":"Verifizierter Kauf","rvOwn":"Eigenes Design","rvStar":"{n} von 5 Sternen","rvRm":"Foto entfernen"});
+Object.assign(I18N.zh,{"rvBtn":"评价并晒图","rvEdit":"修改评价","rvH":"这条手串怎么样？","rvText":"你的评价（选填）","rvPh":"喜欢哪里？哪里还可以更好？","rvPhotos":"照片（最多 3 张，选填）","rvSocial":"OMGem! 也可以在 Instagram 展示我的评价（选填）","rvPub":"星级、文字、照片和你的昵称会在本站公开。文字和照片会先经过我们审核，真实的批评我们同样欢迎。","rvSend":"提交评价","rvPick":"请选择 1 到 5 颗星","rvSent":"谢谢！我们会尽快审核你的评价。","rvLive":"谢谢！你的评分已经显示。","rvPend":"评价：审核中","rvOk":"评价：已公开","rvNo":"评价未公开：内容含有辱骂、广告、个人信息，或与手串无关。你可以修改后重新提交。","rvDel":"删除评价","rvDelQ":"确定永久删除这条评价和照片吗？","rvAll":"顾客评价","rvN":"评价","rvHow":"只有登录后在本站下单并收到手串的顾客才能评价。文字和照片公开前会经过审核，好评差评一视同仁，都会公开。设计者给自己设计打的分，不计入该设计的平均分。","rvBuyer":"已购买","rvOwn":"自己的设计","rvStar":"{n} 星（满分 5 星）","rvRm":"移除照片"});
 /* surprise mix limits, design earnings, share link, delivery note */
 Object.assign(I18N.en,{"bxP":"Set your limits first – then we surprise you within them.","bxBud":"My budget","bxBudP":"including shipping","bxKeep":"Crystals to keep (up to 4)","bxAdd":"Add a crystal…","bxCol":"Colours I like","bxColP":"White or black beads may join as an accent.","bxAny":"Any colour","bxGo":"Surprise me","bxGot":"{x} including shipping – {n} beads","bxNone":"Nothing fits these limits. The lowest total we found is {x} including shipping.","bxRaise":"Set budget to {x}","earnT":"Design it. Wear it.","earnS":"Earn from it.","earnP":"Your bracelet can be more than jewellery: when someone orders your verified design, you get a share of the sale.","earnL":[["Design","String your own bracelet – every bead is your choice."],["Publish","Give it a name and a story and share it with the community."],["Verify","Order your design, receive it and upload a photo of the real bracelet."],["Earn 5%","Every time someone else buys it, you get 5% of the bead price in crystal coins."]],"earnEx":"Example: someone buys your design with €80 of beads. You get 400 coins, worth €4 – to spend here, or to be paid out from 2,000 coins (€20) after an identity check. Coins arrive once the 30-day return window has passed.","earnRules":"Full rules","earnShort":"Verified designs earn their maker 5% of the bead price on every sale to someone else.","shareD":"Share this design","shareOk":"Link copied","payNote":"Next, you enter your delivery address and payment on Stripe’s secure payment page. We string your bracelet in 3–5 working days and send you a tracking number. It arrives within 30 days of your order at the latest. Questions about delivery? Ask our customer service.","waT":"Customer service on WhatsApp","waMsg":"Hi OMGem!, I have a question:","mateH":"The same bracelet","mateP":"You scanned the card from an OMGem! parcel. Pick your wrist size and we string this bracelet for you.","mateFix":"This pattern has a fixed length and fits a wrist of about {w}. To resize it, change it in the designer.","mateBy":"Designed by {n}","mateEarn":"The designer earns a share of this sale.","mateEdit":"Change it first","mateNone":"This design is no longer available. Here are some others."});
 Object.assign(I18N.de,{"bxP":"Leg zuerst deine Grenzen fest – darin überraschen wir dich.","bxBud":"Mein Budget","bxBudP":"inklusive Versand","bxKeep":"Diese Kristalle behalten (bis zu 4)","bxAdd":"Kristall hinzufügen…","bxCol":"Farben, die ich mag","bxColP":"Weiße oder schwarze Perlen können als Akzent dazukommen.","bxAny":"Alle Farben","bxGo":"Überrasch mich","bxGot":"{x} inklusive Versand – {n} Perlen","bxNone":"Mit diesen Vorgaben passt nichts. Der niedrigste gefundene Preis ist {x} inklusive Versand.","bxRaise":"Budget auf {x} setzen","earnT":"Gestalten. Tragen.","earnS":"Mitverdienen.","earnP":"Dein Armband kann mehr sein als Schmuck: Bestellt jemand dein verifiziertes Design, bekommst du einen Anteil am Verkauf.","earnL":[["Gestalten","Fädle dein eigenes Armband – jede Perle wählst du."],["Veröffentlichen","Gib ihm einen Namen und eine Geschichte und zeig es der Community."],["Verifizieren","Bestell dein Design, nimm es in Empfang und lade ein Foto des echten Armbands hoch."],["5 % verdienen","Jedes Mal, wenn jemand anderes es kauft, bekommst du 5 % des Perlenpreises in Kristall-Münzen."]],"earnEx":"Beispiel: Jemand kauft dein Design mit Perlen für 80 €. Du bekommst 400 Münzen im Wert von 4 € – zum Einlösen hier oder zur Auszahlung ab 2.000 Münzen (20 €) nach einer Identitätsprüfung. Gutgeschrieben wird nach Ablauf der 30-tägigen Rückgabefrist.","earnRules":"Alle Regeln","earnShort":"Verifizierte Designs bringen ihren Gestalter:innen 5 % des Perlenpreises bei jedem Verkauf an andere.","shareD":"Design teilen","shareOk":"Link kopiert","payNote":"Lieferadresse und Bezahlung gibst du gleich auf der sicheren Bezahlseite von Stripe ein. Wir fädeln dein Armband in 3–5 Werktagen und schicken dir die Sendungsnummer. Es kommt spätestens 30 Tage nach deiner Bestellung an. Fragen zur Lieferung? Unser Kundenservice hilft dir.","waT":"Kundenservice per WhatsApp","waMsg":"Hallo OMGem!, ich habe eine Frage:","mateH":"Das gleiche Armband","mateP":"Du hast die Karte aus einem OMGem!-Paket gescannt. Wähle deinen Handgelenkumfang, und wir fädeln dieses Armband für dich.","mateFix":"Dieses Muster hat eine feste Länge und passt für etwa {w} Handgelenkumfang. Eine andere Größe bekommst du, wenn du es im Designer änderst.","mateBy":"Entworfen von {n}","mateEarn":"Der Designer wird an diesem Verkauf beteiligt.","mateEdit":"Erst ändern","mateNone":"Dieses Design gibt es nicht mehr. Hier sind andere."});
@@ -1599,9 +1610,9 @@ const dName=d=>d.st==='off'?dN(d.n):d.n;
 const liked=id=>CLOUD.on?CLOUD.liked.has(id):st.likes.includes(id);
 const likeN=d=>(d.likes||0)+(CLOUD.on?(CLOUD.counts[d.id]||0):(st.likes.includes(d.id)?1:0));
 async function cloudLoad(){const sb=CLOUD.sb;if(!sb)return;CLOUD.at=Date.now();
-  const [d,c]=await Promise.all([sb.from('designs').select('id,author,name,story,beads,from_id,status,photo_path,photo_status,created_at,author_p:profiles(name)').order('created_at',{ascending:false}).limit(500),sb.rpc('like_counts')]);
+  const [d,c,rv]=await Promise.all([sb.from('designs').select('id,author,name,story,beads,from_id,status,photo_path,photo_status,created_at,author_p:profiles(name)').order('created_at',{ascending:false}).limit(500),sb.rpc('like_counts'),sb.rpc('public_reviews')]);
   if(d.error){console.warn(d.error);return}
-  CLOUD.rows=d.data;CLOUD.counts={};for(const r of c.data||[])CLOUD.counts[r.design_id]=Number(r.n);
+  CLOUD.rows=d.data;CLOUD.reviews=rv.data||[];CLOUD.counts={};for(const r of c.data||[])CLOUD.counts[r.design_id]=Number(r.n);
   CLOUD.liked=new Set();CLOUD.reported=new Set();
   if(CLOUD.user){const [l,rp]=await Promise.all([sb.from('likes').select('design_id'),sb.from('reports').select('design_id')]);
     for(const r of l.data||[])CLOUD.liked.add(r.design_id);for(const r of rp.data||[])CLOUD.reported.add(r.design_id)}
@@ -1616,7 +1627,7 @@ async function setUser(u){if((u&&u.id)===(CLOUD.user&&CLOUD.user.id))return;CLOU
   if(u){const p=await CLOUD.sb.from('profiles').select('id,name').eq('id',u.id).maybeSingle();CLOUD.name=p.data?.name||'';await migrateLocal();await syncSaved();
     try{const w=+sessionStorage.getItem('omg_save_after_login');if(w){sessionStorage.removeItem('omg_save_after_login');if(Date.now()-w<20*60e3)saveDesign()}}catch(_){}}
   if(!u){st.saved=st.saved.filter(d=>!d.id);save()}/* a signed-out browser keeps only designs it never synced */
-  CLOUD.orders=[];CLOUD.coins=null;if(u)cloudOrders();
+  CLOUD.orders=[];CLOUD.myrev=null;CLOUD.coins=null;if(u)cloudOrders();
   if(CLOUD.ready)await cloudLoad();renderMe();renderInspo()}
 async function cloudInit(){if(!CLOUD.on)return;const qs=new URLSearchParams(location.search),back=qs.has('code');
   if(qs.has('error')&&!back){history.replaceState(null,'',location.pathname+'#me');setTimeout(()=>toast(t('gFail')),600)}
@@ -1687,7 +1698,7 @@ function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.r
   return `<div class="work glass${d.id===pinId?' pin':''}"><div class="bst">${badge(d)}</div><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}</div>
   <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
   <div class="by"><span>${esc(d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
-  ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note story" tabindex="0">${esc(d.story)}</p>`:''}
+  ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note story" tabindex="0">${esc(d.story)}</p>`:''}${revSum(revsFor(d.id),d.id)}
   <div class="cbot"><div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="ghost" style="flex:0 0 auto" data-share="${d.id}" title="${t('shareD')}" aria-label="${t('shareD')}">↗</button></div>
   <div class="cfoot">${d.by==='me'||d.st==='off'?'<span></span>':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}<button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div></div></div>`}
 /* a design's story: at most this many characters (same limit in supabase/schema.sql); long ones scroll inside the card */
@@ -1697,7 +1708,7 @@ const storyRO=new ResizeObserver(L=>L.forEach(x=>storyMark(x.target)));
 const storyWatch=()=>{storyRO.disconnect();document.querySelectorAll('.work .story').forEach(p=>storyRO.observe(p))};
 document.addEventListener('scroll',e=>{const p=e.target;if(p.classList&&p.classList.contains('story'))storyMark(p)},true);
 let itag='',isort='hot';
-function renderInspo(){let L=COMM.list();
+function renderInspo(){let L=COMM.list();$('rvBox').innerHTML=(CLOUD.reviews||[]).length?`<p style="margin:-8px 0 14px"><b>${t('rvAll')}</b><br>${revSum(CLOUD.reviews,'')}</p>`:'';
   if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
   L.sort(isort==='new'?(a,b)=>b.at-a.at:(a,b)=>likeN(b)-likeN(a)||b.at-a.at);
   if(pinId)L.sort((a,b)=>(b.id===pinId)-(a.id===pinId));
@@ -1821,15 +1832,64 @@ function paidBack(){const no=new URLSearchParams(location.search).get('paid');if
 function loadCoins(){if(!PAY()||!CLOUD.user||!CLOUD.sb)return;CLOUD.sb.rpc('my_coins').then(r=>{if(r.error)return;const d=Array.isArray(r.data)?r.data[0]:r.data;CLOUD.coins=d||{available:0,pending:0};renderMe()})}
 async function cloudOrders(){if(!PAY()||!CLOUD.user||!CLOUD.sb)return;loadCoins();
   const r=await CLOUD.sb.from('orders').select('id,no,status,items,total,created_at,tracking').neq('status','pending').order('created_at',{ascending:false}).limit(50);
-  CLOUD.orders=r.data||[];renderMe()}
+  const v=await CLOUD.sb.from('reviews').select('id,order_id,item,rating,body,photos,social,status').eq('user_id',CLOUD.user?.id);
+  if(!CLOUD.user)return;if(!r.error)CLOUD.orders=r.data||[];CLOUD.myrev=v.error?null:v.data;renderMe()}
+/* own design in a parcel that has arrived: linked by its id, or by its beads when it was published after ordering */
+const gotIt=d=>(CLOUD.orders||[]).some(o=>o.status==='delivered'&&(o.items||[]).some(it=>it.ref===d.id||canon(it.s||[])===canon(d.s)));
+const boughtIt=d=>(CLOUD.orders||[]).some(o=>!['refunded','cancelled'].includes(o.status)&&(o.items||[]).some(it=>it.ref===d.id||canon(it.s||[])===canon(d.s)));
+const starsOf=n=>`<span class="rvs" role="img" aria-label="${esc(t('rvStar',{n}))}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
+const myRev=(o,i)=>(CLOUD.myrev||[]).find(r=>r.order_id===o.id&&r.item===i);
+const revLine=(o,i)=>{if(!CLOUD.myrev||o.status!=='delivered')return'';const r=myRev(o,i);
+  return `<div style="margin-top:8px">${r?`<div class="note" style="margin:0 0 6px">${starsOf(r.rating)} ${t({pending:'rvPend',ok:'rvOk',rejected:'rvNo'}[r.status])}</div>`:''}<button class="${r?'ghost':'pill'}" data-rv="${esc(o.id)}" data-i="${i}">${t(r?'rvEdit':'rvBtn')}</button></div>`};
+const LOC=()=>({en:'en-US',de:'de-DE',zh:'zh-CN'})[lang]||XL[lang].loc;
+const avgR=L=>(L.reduce((a,r)=>a+r.rating,0)/L.length).toLocaleString(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1});
+const revSum=(L,id)=>L.length?`<button class="rvsum" data-rvs="${id}"><span class="rvs">★</span> ${avgR(L)} · <u>${t('rvN')}: ${L.length}</u></button>`:'';
+const revsFor=id=>(CLOUD.reviews||[]).filter(r=>r.design_id===id&&!r.own);/* designers' ratings of their own work stay out of the design's average */
+/* every published review, or those of one design */
+function reviewsDlg(id){const d=id&&COMM.byId(id),L=id?revsFor(id):CLOUD.reviews||[];if(!L.length)return;
+  $('dlgBody').innerHTML=`<h3>${d?esc(dName(d)):t('rvAll')}</h3><p style="margin:0 0 6px"><b>${starsOf(Math.round(L.reduce((a,r)=>a+r.rating,0)/L.length))} ${avgR(L)}</b> · ${t('rvN')}: ${L.length}</p><p class="note" style="margin:0 0 12px;font-size:13px">${t('rvHow')}</p>
+    ${L.map(r=>{const x=r.design_id&&COMM.byId(r.design_id);return `<div class="rvi">${starsOf(r.rating)} <b>${esc(r.name||t('anonUser'))}</b><div class="note" style="font-size:13px">${t('rvBuyer')} · ${new Date(r.created_at).toLocaleDateString(LOC())}${r.own?' · '+t('rvOwn'):''}${x&&!id?' · '+esc(dName(x)):''}</div>${r.body?`<p>${esc(r.body)}</p>`:''}${r.photos.length?`<div class="rvph">${r.photos.map(p=>`<a href="${esc(photoURL(p))}" target="_blank" rel="noopener"><img src="${esc(photoURL(p))}" alt="${esc(t('rvAll'))}" loading="lazy"></a>`).join('')}</div>`:''}</div>`}).join('')}
+    <div class="dlgacts"><button class="ghost" data-x>${t('close')}</button></div>`;
+  $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close()};if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rvs]');if(b)reviewsDlg(b.dataset.rvs)});
+/* write or change a review of one bracelet in a received order */
+function reviewDlg(o,i){const old=myRev(o,i),it=o.items[i],sb=CLOUD.sb,uid=CLOUD.user.id;let n=old?old.rating:0;
+  const P=(old?old.photos:[]).map(p=>({p,u:null}));/* p: already uploaded, u: picked now */
+  $('dlgBody').innerHTML=`<h3>${t('rvH')}</h3><p class="note" style="margin:0 0 6px">${esc(it.n||t('custom'))} · ${esc(o.no)}</p><div class="rvpick" id="rvS">${[1,2,3,4,5].map(k=>`<button type="button" data-k="${k}" aria-label="${esc(t('rvStar',{n:k}))}">★</button>`).join('')}</div>
+    <label class="fld"><span>${t('rvText')}</span><textarea id="rvB" maxlength="1000" rows="4" placeholder="${esc(t('rvPh'))}">${esc(old?old.body:'')}</textarea></label>
+    <div class="fld"><span>${t('rvPhotos')}</span><div class="rvph" id="rvP"></div></div>
+    ${CLOUD.name?'':`<label class="fld"><span>${t('dispName')}</span><input id="rvD" maxlength="30" placeholder="${esc(t('dispNameP'))}"></label>`}
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0"><input type="checkbox" id="rvI" ${old&&old.social?'checked':''} style="width:20px;height:20px;flex:none">${t('rvSocial')}</label>
+    <p class="note" style="font-size:13px;margin:0">${t('rvPub')}</p><div class="dlgacts"><button class="pill" data-go>${t('rvSend')}</button><button class="ghost" data-x>${t('cancel')}</button></div>${old?`<button class="more" data-rdel style="margin-top:8px">${t('rvDel')}</button>`:''}`;
+  const star=()=>$('rvS').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.k<=n);b.setAttribute('aria-pressed',+b.dataset.k===n)});
+  const pics=()=>{$('rvP').innerHTML=P.map((x,k)=>`<div><img src="${esc(x.u||photoURL(x.p))}" alt=""><button type="button" data-rm="${k}" aria-label="${esc(t('rvRm'))}">×</button></div>`).join('')+(P.length<3?`<label>+<input type="file" accept="image/*" multiple aria-label="${esc(t('rvPhotos'))}"></label>`:'')};star();pics();
+  $('rvP').onchange=async e=>{const F=[...(e.target.files||[])].slice(0,3-P.length);for(const f of F){try{const u=await shrink(f,1200);if(P.length<3)P.push({p:null,u})}catch(_){toast(t('photoBig'))}}if($('rvP'))pics()};
+  const drop=L=>L.length&&sb.storage.from('photos').remove(L);
+  $('dlgBody').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+    if('x'in ds)return dlg.close();
+    if(ds.k){n=+ds.k;return star()}
+    if(ds.rm){P.splice(+ds.rm,1);return pics()}
+    if('rdel'in ds){if(!confirm(t('rvDelQ')))return;b.disabled=true;const r=await sb.from('reviews').delete().eq('id',old.id);if(r.error){b.disabled=false;return toast(t('saveFail'))}
+      await drop(old.photos);dlg.close();await cloudOrders();return cloudLoad()}
+    if(!('go'in ds))return;if(!n)return toast(t('rvPick'));b.disabled=true;const up=[];
+    try{const dn=$('rvD')&&$('rvD').value.trim().slice(0,30);if(dn){const u=await sb.from('profiles').update({name:dn}).eq('id',uid);if(u.error)throw u.error;CLOUD.name=dn}
+      const paths=[];for(const x of P){if(x.p){paths.push(x.p);continue}
+        const path=`${uid}/rv-${Date.now().toString(36)}-${paths.length}.jpg`,r=await sb.storage.from('photos').upload(path,await(await fetch(x.u)).blob(),{contentType:'image/jpeg'});if(r.error)throw r.error;up.push(path);paths.push(path)}
+      const r=await sb.rpc('submit_review',{p_order:o.id,p_item:i,p_rating:n,p_body:$('rvB').value.trim(),p_photos:paths,p_social:$('rvI').checked});if(r.error)throw r.error;
+      if(old)await drop(old.photos.filter(p=>!paths.includes(p)));
+      const mine=COMM.mine().find(d=>(d.id===it.ref||canon(it.s||[])===canon(d.s))&&d.st==='draft'&&d.pst!=='pending'),pic=P.find(x=>x.u);
+      if(mine&&pic)try{await certPhoto(mine.id,pic.u)}catch(x){console.warn(x)}/* the review itself is already saved */
+      dlg.close();toast(t(r.data==='ok'?'rvLive':'rvSent'));await cloudOrders();cloudLoad()}
+    catch(x){console.warn(x);drop(up);b.disabled=false;toast(t('saveFail'))}};
+  dlg.showModal();dlg.scrollTop=0}
 const OST={paid:'ordMaking',shipped:'ordPaid',delivered:'ordRecv',refunded:'ordRefund',cancelled:'ordCancel'};
 function ordersHtml(){if(!PAY())return null;const O=CLOUD.orders||[],g=CLOUD.user?'':`<p class="note" style="margin:0">${t('ordGuest')}</p>`;
   if(!O.length)return g||`<p class="note" style="margin:0">${t('noOrders')}</p>`;
-  return O.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:esc(o.no)})}</b> · <span class="note">${new Date(o.created_at).toLocaleDateString()} · ${t(OST[o.status]||'ordMaking')} · ${fmtE(o.total/100)}</span><div class="note">${(o.items||[]).map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.tracking?`<div class="note">${t('track')}: <a href="https://t.17track.net/en#nums=${encodeURIComponent(o.tracking)}" target="_blank" rel="noopener">${esc(o.tracking)}</a></div>`:''}${o.status==='shipped'?`<button class="ghost" style="margin-top:8px" data-crecv="${esc(o.id)}">${t('ordConfirm2')}</button>`:''}</div>`).join('')+g}
+  return O.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:esc(o.no)})}</b> · <span class="note">${new Date(o.created_at).toLocaleDateString()} · ${t(OST[o.status]||'ordMaking')} · ${fmtE(o.total/100)}</span><div class="note">${(o.items||[]).map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.tracking?`<div class="note">${t('track')}: <a href="https://t.17track.net/en#nums=${encodeURIComponent(o.tracking)}" target="_blank" rel="noopener">${esc(o.tracking)}</a></div>`:''}${o.status==='shipped'?`<button class="ghost" style="margin-top:8px" data-crecv="${esc(o.id)}">${t('ordConfirm2')}</button>`:''}${(o.items||[]).map((it,k)=>{const L=revLine(o,k);return L&&o.items.length>1?`<div style="margin-top:10px"><b style="font-size:14px">${esc(it.n||t('custom'))}</b>${L}</div>`:L}).join('')}</div>`).join('')+g}
 /* receipt: own draft designs in the order become eligible for the photo step. Someone else's verified
    design would credit its author pending coins here – that needs the shared backend (and excludes self-purchases). */
 function confirmOrder(o){o.status='recv';o.recvAt=Date.now();for(const it of o.items){if(!it.ref)continue;if(CLOUD.on){if(!st.recv.includes(it.ref))st.recv.push(it.ref)}else{const d=st.mine.find(x=>x.id===it.ref);if(d&&d.st==='draft')d.recv=true}}save();renderMe()}
-const shrink=file=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const m=640,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78))};im.src=fr.result};fr.readAsDataURL(file)});
+const shrink=(file,m=640)=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78))};im.src=fr.result};fr.readAsDataURL(file)});
 $('cartList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.q){const c=st.cart[+d.q];c.q=Math.max(1,c.q+ +d.d)}
   if(d.rm)st.cart.splice(+d.rm,1);
@@ -1872,7 +1932,7 @@ function storyDlg(d){
   dlg.showModal();a.focus()}
 function renderPub(){const L=$('pubList'),M=COMM.mine();
   if(CLOUD.on&&!CLOUD.user){L.innerHTML=`<div class="box glass note">${t('pubLogin')}</div>`;return}
-  L.innerHTML=M.length?M.map(d=>{const ordered=st.orders.concat(CLOUD.orders||[]).some(o=>(o.items||[]).some(it=>it.ref===d.id)),recv=CLOUD.on?st.recv.includes(d.id):!!d.recv,done=[ordered,recv,d.st==='cert'];
+  L.innerHTML=M.length?M.map(d=>{const ordered=CLOUD.on?boughtIt(d):st.orders.some(o=>(o.items||[]).some(it=>it.ref===d.id)),recv=CLOUD.on?gotIt(d):!!d.recv,done=[ordered,recv,d.st==='cert'];
     const act=d.st==='hidden'?`<span class="note">${t('hiddenNote')}</span>`:d.st==='cert'?`<span class="badge cert">${t('certOk')}</span>`:d.pst==='pending'?`<span class="badge draft">${t('photoPending')}</span>`:recv?(d.pst==='rejected'?`<span class="note" style="flex-basis:100%">${t('photoRejected')}</span>`:'')+`<label class="pill" style="cursor:pointer">${t('upPhoto')}<input type="file" accept="image/*" data-photo="${d.id}" hidden></label>`:ordered?'':`<button class="ghost" data-ordme="${d.id}">${t('orderMine')}</button>`;
     return `<div class="line glass">${svgOf(d.s)}<div><h3>${esc(d.n)}</h3><div class="note">${badge(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))} · ♥ ${likeN(d)}</div>${d.st==='cert'?'':`<ol class="steps3" style="margin:8px 0 0;font-size:13px">${tl('certL').map((x,i)=>`<li class="${done[i]?'ok':''}">${done[i]?'✓ ':''}${x}</li>`).join('')}</ol>`}${d.story?`<p class="note" style="margin:8px 0 0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden">${esc(d.story)}</p>`:''}</div><div class="acts">${act}<button class="ghost" data-story="${d.id}">${t('editStory')}</button><button class="ghost" data-delpub="${d.id}">${t('delPub')}</button></div></div>`}).join(''):`<div class="box glass note">${t('noPub')}</div>`}
 $('pubList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
@@ -1883,16 +1943,16 @@ $('pubList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;c
       if(ls.data&&ls.data.length)await sb.storage.from('photos').remove(ls.data.map(f=>uid+'/'+f.name));
       const r=await sb.from('designs').delete().eq('id',d.id);if(r.error)return toast(t('saveFail'));await cloudLoad()}else COMM.remove(d.id);
     renderMe();renderInspo()}};
+async function certPhoto(id,url){const sb=CLOUD.sb,path=`${CLOUD.user.id}/${id}-${Date.now()}.jpg`,up=await sb.storage.from('photos').upload(path,await(await fetch(url)).blob(),{contentType:'image/jpeg'});if(up.error)throw up.error;
+  const old=CLOUD.rows.find(r=>r.id===id)?.photo_path,r=await sb.from('designs').update({photo_path:path}).eq('id',id);if(r.error)throw r.error;
+  if(old)sb.storage.from('photos').remove([old])}
 $('pubList').onchange=async e=>{const inp=e.target.closest('[data-photo]');if(!inp||!inp.files[0])return;const id=inp.dataset.photo;
   let url;try{url=await shrink(inp.files[0])}catch(x){return toast(t('photoBig'))}
-  if(CLOUD.on){const sb=CLOUD.sb,uid=CLOUD.user.id,path=`${uid}/${id}-${Date.now()}.jpg`,blob=await (await fetch(url)).blob();
-    const up=await sb.storage.from('photos').upload(path,blob,{contentType:'image/jpeg'});if(up.error)return toast(t('saveFail'));
-    const old=CLOUD.rows.find(r=>r.id===id)?.photo_path;
-    const r=await sb.from('designs').update({photo_path:path}).eq('id',id);if(r.error)return toast(t('saveFail'));
-    if(old)sb.storage.from('photos').remove([old]);
+  if(CLOUD.on){try{await certPhoto(id,url)}catch(x){console.warn(x);return toast(t('saveFail'))}
     await cloudLoad();renderMe();return toast(t('photoSent'))}
   const d=st.mine.find(x=>x.id===id);if(!d)return;d.photo=url;d.st='cert';d.certAt=Date.now();save();renderMe();renderInspo();toast(t('certOk'))};
-$('orderList').onclick=e=>{const c=e.target.closest('[data-crecv]');if(c){c.disabled=true;CLOUD.sb.rpc('order_received',{p_id:c.dataset.crecv}).then(cloudOrders);return}const b=e.target.closest('[data-recv]');if(b){confirmOrder(st.orders[+b.dataset.recv])}};
+$('orderList').onclick=e=>{const c=e.target.closest('[data-crecv]');if(c){c.disabled=true;CLOUD.sb.rpc('order_received',{p_id:c.dataset.crecv}).then(r=>{if(r.error){c.disabled=false;return toast(t('saveFail'))}return cloudOrders()});return}
+  const v=e.target.closest('[data-rv]');if(v){const o=(CLOUD.orders||[]).find(x=>x.id===v.dataset.rv);if(o)reviewDlg(o,+v.dataset.i);return}const b=e.target.closest('[data-recv]');if(b){confirmOrder(st.orders[+b.dataset.recv])}};
 $('savedList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.load){push();setStrand(st.saved[+b.dataset.load].s);st.closed=true;location.hash='diy'}
   if(b.dataset.del){const d=st.saved.splice(+b.dataset.del,1)[0];if(d&&d.id&&CLOUD.user)CLOUD.sb.from('saved').delete().eq('id',d.id).then(r=>{if(r.error)toast(t('saveFail'))})}save();renderMe()};
