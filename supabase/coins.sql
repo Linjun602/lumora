@@ -68,17 +68,22 @@ end $$;
 revoke execute on function public.coin_balance(uuid) from public, anon, authenticated;
 grant execute on function public.coin_balance(uuid) to service_role;
 
+do $do$ begin
+if to_regprocedure('public.my_coins()') is null then            -- payouts.sql replaces it with a longer one; keep that
+execute $f$
 create or replace function public.my_coins(out available integer, out pending integer)
 language sql stable security definer set search_path = '' as $$
   select b.available, b.pending from public.coin_balance(auth.uid()) b
 $$;
+$f$;
+end if; end $do$;
 revoke execute on function public.my_coins() from public, anon;
 grant execute on function public.my_coins() to authenticated;
 
 -- order status changes drive the coins
 create or replace function public.orders_coins() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare it jsonb; d record; paid integer; earn integer; month_sum integer; share numeric;
+declare d record; earn integer; month_sum integer; share numeric;
 begin
   if new.status = 'paid' and old.status = 'pending' then
     -- welcome bonus on the first paid order of an account
@@ -89,12 +94,13 @@ begin
     end if;
     -- design shares, pending until received + 30 days
     share := case when new.subtotal > 0 then greatest(0, 1 - new.coins::numeric / new.subtotal) else 0 end;
-    for it in select * from jsonb_array_elements(new.items) loop
-      continue when coalesce(it->>'ref', '') !~ '^[0-9a-f-]{36}$';
-      select id, author into d from public.designs where id = (it->>'ref')::uuid and status = 'cert';
-      continue when not found or d.author is null or d.author = new.user_id;
-      paid := coalesce((it->>'beadPaid')::integer, 0);
-      earn := floor(paid * share * 0.05);
+    -- summed per design first: the same design on two lines (with and without gift box) earns for both
+    for d in select g.id, g.author, sum(coalesce((e.it->>'beadPaid')::integer, 0)) as paid
+               from jsonb_array_elements(new.items) as e(it)
+               join public.designs g on g.id::text = e.it->>'ref' and g.status = 'cert'
+              group by g.id, g.author loop
+      continue when d.author is null or d.author = new.user_id;
+      earn := floor(d.paid * share * 0.05);
       select coalesce(sum(amount), 0) into month_sum from public.coins
        where design_id = d.id and kind = 'design' and created_at >= date_trunc('month', now());
       earn := least(earn, 5000 - month_sum);

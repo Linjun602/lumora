@@ -29,22 +29,43 @@ grant select, insert, update on public.payouts to service_role;
 drop policy if exists "own payouts" on public.payouts;
 create policy "own payouts" on public.payouts for select using (user_id = auth.uid() or public.is_admin());
 
--- cash-out limit: design coins that are available now, minus what was already requested or paid out, capped by the balance
+-- cash-out limit: design coins that are available now and not paid out yet, capped by the balance. Payouts use up the oldest design coins
+-- that were valid at that time, so an old payout does not count against coins earned after it.
 create or replace function public.coin_cashable(p_user uuid) returns integer
-language sql stable security definer set search_path = '' as $$
-  select greatest(0, least(
-    (select available from public.coin_balance(p_user)),
-    (select coalesce(sum(amount), 0) from public.coins
-      where user_id = p_user and kind = 'design' and available_at <= now() and (expires_at is null or expires_at > now()))
-    - (select coalesce(sum(-amount), 0) from public.coins where user_id = p_user and kind = 'payout')))::integer
-$$;
+language plpgsql stable security definer set search_path = '' as $$
+declare r record; lots integer[] := '{}'; ex timestamptz[] := '{}'; need integer; i integer; take integer; n integer := 0; debt integer := 0;
+begin
+  for r in select c.amount, case when c.amount > 0 then c.available_at else c.created_at end as at, c.expires_at
+             from public.coins c
+            where c.user_id = p_user and ((c.kind = 'design' and c.available_at <= now()) or c.kind = 'payout')
+            order by 2, c.id loop
+    if r.amount > 0 then
+      lots := lots || r.amount; ex := ex || r.expires_at;
+    else
+      need := -r.amount;
+      for i in 1 .. coalesce(array_length(lots, 1), 0) loop
+        exit when need = 0;
+        if lots[i] > 0 and (ex[i] is null or ex[i] > r.at) then
+          take := least(lots[i], need); lots[i] := lots[i] - take; need := need - take;
+        end if;
+      end loop;
+      debt := debt + need;      -- paid out, but the sale was refunded later: comes off the next earnings
+    end if;
+  end loop;
+  for i in 1 .. coalesce(array_length(lots, 1), 0) loop
+    if ex[i] is null or ex[i] > now() then n := n + lots[i]; end if;
+  end loop;
+  return greatest(0, least(n - debt, (select b.available from public.coin_balance(p_user) b)));
+end $$;
 revoke execute on function public.coin_cashable(uuid) from public, anon, authenticated;
 
 drop function if exists public.my_coins();
-create function public.my_coins(out available integer, out pending integer, out cashable integer, out open_payout integer)
+create function public.my_coins(out available integer, out pending integer, out cashable integer, out open_payout integer, out held integer)
 language sql stable security definer set search_path = '' as $$
   select b.available, b.pending, public.coin_cashable(auth.uid()),
-         (select p.amount from public.payouts p where p.user_id = auth.uid() and p.status = 'requested' limit 1)
+         (select p.amount from public.payouts p where p.user_id = auth.uid() and p.status = 'requested' limit 1),
+         -- reserved by a payment page that was left open: the shop frees them at the next checkout
+         (select coalesce(sum(o.coins), 0)::integer from public.orders o where o.user_id = auth.uid() and o.status = 'pending' and o.coins > 0)
     from public.coin_balance(auth.uid()) b
 $$;
 revoke execute on function public.my_coins() from public, anon;

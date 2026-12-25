@@ -1,4 +1,4 @@
-:root{--deep:#123c31;--ink:#1d3328;--mute:#55655d;--ac:#9c7a35;--bg:#f5efe3}
+:root{--deep:#123c31;--ink:#1d3328;--mute:#55655d;--ac:#76591c;--bg:#f5efe3}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Jost","Noto Sans SC",system-ui,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}

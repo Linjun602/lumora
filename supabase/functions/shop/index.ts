@@ -69,13 +69,14 @@ async function stripe(path: string, params: unknown) {
   return j;
 }
 
-async function userOf(req: Request) {
+// null: a guest; 'expired': a sign-in that is no longer valid
+async function userOf(req: Request): Promise<{ id: string; email: string } | null | 'expired'> {
   const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!tok.startsWith('eyJ')) return null; // the publishable key, i.e. a guest
   const r = await fetch(`${SB}/auth/v1/user`, { headers: { apikey: SR, Authorization: 'Bearer ' + tok } });
-  if (!r.ok) return null;
-  const u = await r.json();
-  return u?.id ? { id: u.id as string, email: (u.email || '') as string } : null;
+  if (r.status >= 500 || r.status === 429) throw new Error('auth ' + r.status); // not known right now: better no answer than a guest order
+  const u = r.ok ? await r.json() : null;
+  return u?.id ? { id: u.id as string, email: (u.email || '') as string } : 'expired';
 }
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -225,6 +226,7 @@ const tr = (lang: string, k: string, v: Record<string, string> = {}) =>
 const mailLang = (l: string) => (['de', 'zh', 'ja', 'ko'].includes(l) ? l : 'en');
 
 // ---------------------------------------------------------------- checkout
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type Item = { n: string | null; s: string[]; q: number; g?: boolean; ref: string | null; unit: number; qd?: number; unitD?: number; bead?: number; beadPaid?: number };
 async function checkout(req: Request) {
   if (!STRIPE) return json(req, { error: 'payments not configured' }, 503);
@@ -241,7 +243,7 @@ async function checkout(req: Request) {
     let sum = 0;
     for (const id of s) { const b = P.beads.get(id); if (!b) return json(req, { error: 'unknown bead ' + id }, 400); sum += b.pe; }
     const g = it.g === true;
-    items.push({ n: typeof it.n === 'string' ? it.n.slice(0, 40) : null, s, q, g, ref: typeof it.ref === 'string' ? it.ref.slice(0, 40) : null, unit: Math.round((sum + P.craft + (g ? P.gift : 0)) * 100), bead: Math.round(sum * 100) });
+    items.push({ n: typeof it.n === 'string' ? it.n.slice(0, 40) : null, s, q, g, ref: UUID.test(String(it.ref)) ? it.ref : null, unit: Math.round((sum + P.craft + (g ? P.gift : 0)) * 100), bead: Math.round(sum * 100) });
   }
   // multi-bracelet discount: the dearest bracelet at full price, every other one P.disc off (same as cartTot in index.html)
   const top = items.reduce((b, it, i) => it.unit > items[b].unit ? i : b, 0);
@@ -249,24 +251,23 @@ async function checkout(req: Request) {
   const subtotal = items.reduce((a, it) => a + it.unit * (it.q - it.qd!) + it.unitD! * it.qd!, 0);
   const shipping = subtotal >= P.free * 100 ? 0 : Math.round(P.fee * 100);
   const user = await userOf(req);
+  if (user === 'expired') return json(req, { error: 'sign in' }, 401); // the page shows the sum again without coins
   // crystal coins (1 coin = 1 cent): signed-in shoppers may pay part of the goods with them; at least 0.50 € stays to pay
-  let coins = 0;
-  const want = Math.floor(Number(body?.coins) || 0);
-  if (user && want > 0) {
-    const b = await db('rpc/coin_balance', { method: 'POST', body: JSON.stringify({ p_user: user.id }) });
-    const av = Number((Array.isArray(b) ? b[0] : b)?.available) || 0;
-    coins = Math.max(0, Math.min(want, av, subtotal - 50));
-  }
+  const want = user ? Math.max(0, Math.min(Math.floor(Number(body?.coins) || 0), subtotal - 50)) : 0;
+  if (want) await freeCoins(user!.id);
   const [order] = await db('orders', {
     method: 'POST', headers: { Prefer: 'return=representation' },
-    body: JSON.stringify({ user_id: user?.id ?? null, lang, items, subtotal, shipping, coins, total: subtotal + shipping - coins }),
+    body: JSON.stringify({ user_id: user?.id ?? null, lang, items, subtotal, shipping, coins: 0, total: subtotal + shipping }),
   });
-  if (coins) await db('coins', { method: 'POST', body: JSON.stringify({ user_id: user!.id, amount: -coins, kind: 'spend', order_id: order.id, available_at: new Date().toISOString(), note: 'checkout ' + order.no }) });
   try {
+  // booked in one locked step in the database (spend_coins), so two checkouts at once can't use the same coins
+  const coins = want ? Number(await db('rpc/spend_coins', { method: 'POST', body: JSON.stringify({ p_user: user!.id, p_order: order.id, p_amount: want }) })) || 0 : 0;
+  if (coins < want) { await cancel(order.id); return json(req, { error: 'coins' }, 409); } // never charge more than the page showed
   const coupon = coins ? await stripe('coupons', { amount_off: coins, currency: 'eur', duration: 'once', max_redemptions: 1, name: tr(lang, 'coinsUsed') }) : null;
   const nm = (b: Bead) => lang === 'zh' ? b.zh : lang === 'de' ? b.de : b.en;
   const session = await stripe('checkout/sessions', {
     mode: 'payment',
+    expires_at: coins ? Math.floor(Date.now() / 1000) + 3600 : undefined, // coins stay reserved for an hour at most, not a day
     client_reference_id: order.id,
     customer_email: user?.email || undefined,
     locale: lang === 'uk' ? 'auto' : lang, // Stripe has no Ukrainian page
@@ -298,8 +299,20 @@ async function checkout(req: Request) {
   return json(req, { url: session.url, no: order.no });
   } catch (e) {
     // no payment page: cancel the order so reserved coins come back (orders_coins trigger)
-    await db(`orders?id=eq.${order.id}&status=eq.pending`, { method: 'PATCH', body: JSON.stringify({ status: 'cancelled' }) }).catch(() => {});
+    await cancel(order.id).catch(() => {});
     throw e;
+  }
+}
+const cancel = (id: string) => db(`orders?id=eq.${id}&status=eq.pending`, { method: 'PATCH', body: JSON.stringify({ status: 'cancelled' }) });
+/* Someone went to the payment page with coins and came back: close that page, so its coins are free for this checkout.
+   A page that can't be closed any more was just paid; its coins stay used. */
+async function freeCoins(user: string) {
+  for (const o of (await db(`orders?user_id=eq.${user}&status=eq.pending&coins=gt.0&select=id,stripe_session,created_at&limit=20`)) || []) {
+    if (!o.stripe_session) { // being set up by another tab right now, or its setup broke off
+      if (Date.now() - new Date(o.created_at).getTime() > 5 * 60e3) await cancel(o.id);
+      continue;
+    }
+    try { await stripe(`checkout/sessions/${o.stripe_session}/expire`, {}); await cancel(o.id); } catch (e) { console.error('close old payment page', e); }
   }
 }
 
@@ -328,10 +341,23 @@ async function markPaid(s: any) {
       email: cd.email || null, name: sh.name || cd.name || null, phone: cd.phone || null, address: sh.address || cd.address || null,
     }),
   });
-  if (rows?.[0]) await Promise.all([
-    mailPaid(rows[0]).catch(e => console.error('mail', e)),
-    mailOwner(rows[0]).catch(e => console.error('owner mail', e)),
-  ]);
+  return await mailsDue(id);
+}
+
+/* The confirmation and the shop's new-order email, each exactly once per order. True: something is still unsent and worth another try;
+   the webhook then answers with an error and Stripe calls again later (for up to three days). */
+async function mailsDue(id: string) {
+  let again = false;
+  for (const [col, mail] of [['mailed_at', mailPaid], ['owner_mailed_at', mailOwner]] as [string, (o: any) => Promise<unknown>][]) {
+    const at = new Date().toISOString(); // claimed first, so two calls at once don't mail twice
+    const [o] = (await db(`orders?id=eq.${id}&status=in.(paid,shipped,delivered)&${col}=is.null`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ [col]: at }) })) || [];
+    if (!o) continue;
+    try { await mail(o); } catch (e) {
+      console.error(col, e); if (!(e as any)?.final) again = true;
+      await db(`orders?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ [col]: null }) });
+    }
+  }
+  return again;
 }
 
 async function webhook(req: Request) {
@@ -340,10 +366,9 @@ async function webhook(req: Request) {
   const ev = JSON.parse(payload), o = ev.data?.object || {};
   switch (ev.type) {
     case 'checkout.session.completed':
-      if (o.payment_status === 'paid') await markPaid(o);
-      break;
     case 'checkout.session.async_payment_succeeded':
-      await markPaid(o);
+      if ((ev.type.endsWith('succeeded') || o.payment_status === 'paid') && await markPaid(o) && Date.now() / 1000 - (ev.created || 0) < 3 * 86400)
+        return new Response('mail not sent yet', { status: 500 });
       break;
     case 'checkout.session.async_payment_failed':
     case 'checkout.session.expired': {
@@ -352,10 +377,17 @@ async function webhook(req: Request) {
       break;
     }
     case 'charge.refunded':
+      // the order id travels in the charge's metadata: found even if this event overtakes the payment
       if (o.payment_intent && o.refunded)
-        await db(`orders?stripe_payment=eq.${o.payment_intent}`, { method: 'PATCH', body: JSON.stringify({ status: 'refunded', refunded_at: new Date().toISOString() }) });
+        await db(UUID.test(o.metadata?.order_id) ? `orders?id=eq.${o.metadata.order_id}` : `orders?stripe_payment=eq.${o.payment_intent}`, { method: 'PATCH', body: JSON.stringify({ status: 'refunded', refunded_at: new Date().toISOString() }) });
       else if (o.payment_intent)
-        await db(`orders?stripe_payment=eq.${o.payment_intent}`, { method: 'PATCH', body: JSON.stringify({ note: `partial refund ${(o.amount_refunded / 100).toFixed(2)} EUR` }) });
+        await db(`orders?stripe_payment=eq.${o.payment_intent}&or=(note.is.null,note.not.like.payment%20dispute*)`, { method: 'PATCH', body: JSON.stringify({ note: `partial refund ${(o.amount_refunded / 100).toFixed(2)} EUR` }) });
+      break;
+    case 'charge.dispute.created': // the customer's bank asks for the money back: do not ship, answer in Stripe
+      if (o.payment_intent) {
+        const [d] = (await db(`orders?stripe_payment=eq.${o.payment_intent}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ note: `payment dispute ${(o.amount / 100).toFixed(2)} EUR` }) })) || [];
+        if (d) for (const a of await owners()) await send(a, `付款争议 ${d.no} · 先别发货`, shell(`<p><b>订单 ${esc(d.no)} 的付款被顾客的银行提出争议（${eur(o.amount || 0, 'zh')}）。</b></p><p>还没发货的话请先不要发。请在 Stripe 后台的「争议」里按时提交材料，否则款项会被退回给顾客。</p>`)).catch(e => console.error('dispute mail', e));
+      }
       break;
   }
   return new Response('ok');
@@ -364,10 +396,10 @@ async function webhook(req: Request) {
 // ---------------------------------------------------------------- admin: ship
 async function ship(req: Request) {
   const user = await userOf(req);
-  if (!user) return json(req, { error: 'sign in' }, 401);
+  if (!user || user === 'expired') return json(req, { error: 'sign in' }, 401);
   const [p] = await db(`profiles?id=eq.${user.id}&select=role`);
   if (p?.role !== 'admin') return json(req, { error: 'not allowed' }, 403);
-  const b = await req.json().catch(() => ({}));
+  const b = (await req.json().catch(() => null)) || {};
   const tracking = String(b.tracking || '').trim().slice(0, 60), carrier = String(b.carrier || '').trim().slice(0, 40);
   if (!/^[0-9a-f-]{36}$/.test(String(b.id)) || !tracking) return json(req, { error: 'bad input' }, 400);
   const rows = await db(`orders?id=eq.${b.id}&status=in.(paid,shipped)`, {
@@ -376,14 +408,14 @@ async function ship(req: Request) {
   });
   if (!rows?.[0]) return json(req, { error: 'order not found or not paid' }, 404);
   let mailed = false;
-  if (b.notify !== false) { await mailShip(rows[0]); mailed = true; }
+  if (b.notify !== false) try { await mailShip(rows[0]); mailed = true; } catch (e) { console.error('ship mail', e); } // the parcel is on its way either way
   return json(req, { ok: true, mailed });
 }
 
 // ---------------------------------------------------------------- admin: send yourself a sample of the new-order email
 async function notifyTest(req: Request) {
   const user = await userOf(req);
-  if (!user) return json(req, { error: 'sign in' }, 401);
+  if (!user || user === 'expired') return json(req, { error: 'sign in' }, 401);
   const [p] = await db(`profiles?id=eq.${user.id}&select=role`);
   if (p?.role !== 'admin') return json(req, { error: 'not allowed' }, 403);
   const n = await mailOwner({ no: 'TEST', total: 4390, items: [{ n: null, s: ['lv8', 'lv8', 'lv8', 'wq10', 'lv8', 'lv8'], q: 1 }], address: { country: 'DE' }, paid_at: new Date().toISOString() }, true);
@@ -397,7 +429,8 @@ async function send(to: string, subject: string, html: string) {
     method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: FROM, to: [to], reply_to: REPLY, subject, html }),
   });
-  if (!r.ok) throw new Error('resend ' + r.status + ' ' + (await r.text()));
+  // 422: the address itself is refused, another try would not help
+  if (!r.ok) throw Object.assign(new Error('resend ' + r.status + ' ' + (await r.text())), { final: r.status === 422 });
 }
 const shell = (inner: string) => `<!doctype html><html><body style="margin:0;background:#f6efe6;padding:24px 12px;font:15px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#2a1a3f">
 <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:28px">

@@ -1,7 +1,7 @@
 // Spherical Voronoi shell. Each side is the same great-circle arc in both adjacent cells.
 // Radial strips connect the outer shell to an inset cap. Their matching polar coordinates
 // on a sphere let the stone round off continuously, preserving its place in the strand.
-import { THREE as T, seeded, hash, lerp, clamp } from './scene-kit.js';
+import { THREE as T, seeded, hash, lerp, clamp } from './scene-kit.js?v=4';
 const V = T.Vector3, TAU = 2 * Math.PI;
 function cellGeometry(seeds, i, r) {
   const axis = seeds[i], up = new V(0,1,0);

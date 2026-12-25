@@ -2,7 +2,7 @@
 import * as THREE from './three-170.min.js';
 export { THREE };
 
-export { reduced, loadCss, shell } from './scene-shell.js';
+export { reduced, loadCss, shell } from './scene-shell.js?v=4';
 export const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 export const hash = str => { let h = 7; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; };
 export const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;

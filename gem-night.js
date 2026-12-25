@@ -1,7 +1,7 @@
 // The night lake and the crystal corridor share a mirrored camera and a single colour pass.
 // Shaders author display-referred colours; only the texture passed to the porcelain scene
 // is converted back to linear light.
-import { THREE as T, seeded, seg, lerp, disposeTree } from './scene-kit.js';
+import { THREE as T, seeded, seg, lerp, disposeTree } from './scene-kit.js?v=4';
 
 function grainMap() {
   const rand = seeded(5201), data = new Uint8Array(256 * 256 * 4);

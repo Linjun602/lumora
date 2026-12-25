@@ -1,10 +1,10 @@
 // B · Crystal Universe. Every published bracelet of the community list is a planet coloured by its own beads.
 // Tap a planet: it cracks along gold seams, the shards round into the bracelet's beads in their real order.
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
-import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
-import { crystalMaterial, shellParts, mineral, haloSprite, orbit, isPiece } from './planet-optics.js?v=10';
-import { T } from './scenes-i18n.js?v=3';
-import { panoSky } from './sky-pano.js?v=2';
+import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js?v=4';
+import { crystalMaterial, shellParts, mineral, haloSprite, orbit, isPiece } from './planet-optics.js?v=11';
+import { T } from './scenes-i18n.js?v=4';
+import { panoSky } from './sky-pano.js?v=3';
 
 const O = () => window.OMG;
 const tr = (k, o) => T(O().lang, k, o);
@@ -52,7 +52,9 @@ export function openUniverse(opts = {}) {
     .scn.uni .det .row button{white-space:nowrap;max-width:100%}
     @media(min-width:900px){.scn.uni .det{width:min(400px,calc(100% - 80px))}}
     @media(min-width:900px){.scn.uni .rmx{width:412px;left:auto;right:26px;bottom:50%;transform:translateY(50%)}}
-    @media(max-height:590px) and (max-width:899px){.scn.uni .det,.scn.uni .rmx{max-height:42%;overflow-y:auto}.scn.uni .det .ttl{font-size:27px}.scn.uni .det .mats{margin-bottom:5px}}
+    @media(max-height:590px) and (max-width:899px){.scn.uni .det,.scn.uni .rmx{max-height:54%;overflow-y:auto}.scn.uni .det .ttl{font-size:24px}.scn.uni .det .mats{margin-bottom:5px}.scn.uni .det .kick,.scn.uni .det .sub{display:none}.scn.uni .det .lnk{margin-top:0!important;min-height:34px}}
+    .scn.uni .det .ttl,.scn.uni .focus .ttl{overflow-wrap:anywhere}
+    @media(max-width:480px){.scn.uni .det .row{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:330px;margin:auto}.scn.uni .det .row .go{grid-column:1/-1;order:-1;justify-content:center;text-align:center}}
     .scn.uni .pl-lbl{position:absolute;left:0;top:0;z-index:1;pointer-events:none;white-space:nowrap;text-align:center;font:500 15px/1.25 "Jost","Noto Sans SC",sans-serif;color:#fbf6ff;text-shadow:0 1px 4px #100a29,0 0 12px #100a29}
     .scn.uni .pl-lbl small{display:block;font-size:14px;color:#e9d3a0}
     .scn.uni .pl-lbl.on{color:#ffe59e}
@@ -291,7 +293,7 @@ export function openUniverse(opts = {}) {
     else if (a === 'prev') step(-1); else if (a === 'next') step(1);
     else if (a === 'open' && focus) crack(focus);
     else if (a === 'clear') { S.close(); document.querySelector('#inspoSeg button')?.click(); }
-    else if (a === 'create') { S.closeQuiet(); location.hash = 'diy'; }
+    else if (a === 'create') S.leaveTo('diy');
   });
 
   /* ---------- continuous planet → split geode → bracelet ---------- */
@@ -455,18 +457,18 @@ export function openUniverse(opts = {}) {
     det.innerHTML = `<div class="kick">${tr('commDesign')}</div><div class="ttl">${om.esc(d.name)}</div><div class="sub">${om.esc(d.sample ? d.author : tr('by', { a: d.author }))}</div><div class="mats">${om.esc(mats)} · ${om.fmt(om.price(om.sized(d.s)))}</div>
       <div class="row"><button class="gh" data-d="try">${tr('tryOn')}</button><button class="go" data-d="copy">${om.esc(om.t('copyIt'))}</button><button class="gh" data-d="shop">${tr('shop')}</button></div>
       <button class="lnk" data-d="back" style="margin-top:6px;color:#fbf6ff">← ${tr('back')}</button>`;
-    el.appendChild(det); requestAnimationFrame(() => det.classList.add('in')); det.querySelector('.go').focus();
+    el.appendChild(det); requestAnimationFrame(() => det?.classList.add('in')); det.querySelector('.go').focus({ preventScroll: true }); if (fx) fitDetail();
     det.onclick = e => {
       const b = e.target.closest('[data-d]'); if (!b) return; const a = b.dataset.d;
       if (a === 'try') om.tryOn(d.s, d.name);
       else if (a === 'shop') shopUI(d);
-      else if (a === 'copy') { if (om.copyDesign && om.copyDesign(d.id)) S.closeQuiet(); }
+      else if (a === 'copy') { if (om.has(d.id)) { S.leaveTo('diy'); om.copyDesign(d.id); } else om.toast(tr('gone')); }
       else if (a === 'back') backToSky();
     };
   }
   function shopUI(d) {
     const s = om.sized(d.s), sh = document.createElement('div'); sh.className = 'sheet';
-    sh.innerHTML = `<h3>${tr('shopH')}</h3><p style="margin:0 0 14px">${om.esc(d.name)} · ${om.esc(tr('shopP', { n: s.length, p: om.fmt(om.price(s)) }))}</p><div class="acts"><button class="lnk" data-c="x">${tr('back')}</button><button class="go" data-c="ok">${tr('addCart')}</button></div>`;
+    sh.innerHTML = `<h3>${tr('shopH')}</h3><p style="margin:0 0 14px">${om.esc(d.name)} · ${om.esc(om.wrist ? tr('shopP', { n: s.length, p: om.fmt(om.price(s)) }) : om.t('beadsN', { n: s.length }) + ' · ' + om.fmt(om.price(s)))}</p><div class="acts"><button class="lnk" data-c="x">${tr('back')}</button><button class="go" data-c="ok">${tr('addCart')}</button></div>`;
     el.appendChild(sh); requestAnimationFrame(() => sh.classList.add('in')); if (det) det.style.visibility = 'hidden';
     sh.onclick = e => { const c = e.target.closest('[data-c]'); if (!c) return; if (c.dataset.c === 'ok') om.cartAdd(s, d.id, d.name); sh.remove(); if (det) det.style.visibility = ''; };
   }
@@ -477,8 +479,9 @@ export function openUniverse(opts = {}) {
   }
   function detailFrame() {
     const wide=W()>=900;
-    const dia=wide ? Math.min(.60,(W()-490)/H()*.90) : Math.min(.78,Math.max(.35,(H()-392)/Math.min(W(),H())));
-    const offset=wide?new THREE.Vector3(Math.min(228,W()*.23)*2/H(),0,0):new THREE.Vector3(0,-Math.min(.25,174/H()),0);
+    const free=H()-60-(det?.offsetHeight||236)-26;   // phones: the height between the top buttons and the text
+    const dia=wide ? Math.min(.60,(W()-490)/H()*.90) : Math.min(.78,Math.max(.26,free*.88/Math.min(W(),H())));
+    const offset=wide?new THREE.Vector3(Math.min(228,W()*.23)*2/H(),0,0):new THREE.Vector3(0,-Math.max(0,1-2*(60+free/2)/H()),0);
     return {dia,offset};
   }
   function fitDetail(){
@@ -647,6 +650,7 @@ export function openUniverse(opts = {}) {
     if (!key) return; const c = ringCentre();
     // widest text that stays inside the beads
     const inner = 2 * ringInfo.R * fx.unit / (dist * Math.tan(cam.fov * Math.PI / 360)) * H() / 2;
+    if (key === 'hint') tip.style.visibility = inner * .62 < 118 ? 'hidden' : '';   // no room between the beads
     tip.style.width = Math.round(clamp(inner * .62, 120, 240)) + 'px'; tip.style.transform = `translate(${c.x}px,${c.y}px) translate(-50%,-50%)`;
   }
   function tickSwap(t) {
@@ -771,7 +775,7 @@ export function openUniverse(opts = {}) {
       p.scr = { x: (v3.x + 1) / 2 * W(), y: (1 - v3.y) / 2 * H(), r: p.r / (z * f) * H() / 2, z };
     });
     const near = on ? planets.filter(p => p.scr && p !== focus && p.fade > .5).sort((a, b) => a.scr.z - b.scr.z).slice(0, NAMED) : [];
-    const floor = H() - (focus ? 190 : 84), ur = on ? uctl.getBoundingClientRect() : null, er = on ? el.getBoundingClientRect() : null;
+    const roof = on ? Math.max(60, uhead.offsetTop + uhead.offsetHeight) : 60, floor = H() - (focus ? 190 : 84), ur = on ? uctl.getBoundingClientRect() : null, er = on ? el.getBoundingClientRect() : null;
     const keep = on ? { x: ur.left - er.left - 6, y: ur.top - er.top - 6, h: ur.height + 12 } : null;   // the zoom buttons
     near.forEach(p => {
       if (!p.lbl) {
@@ -780,7 +784,7 @@ export function openUniverse(opts = {}) {
       }
       const b = { x: p.scr.x - p.lw / 2, y: p.scr.y + p.scr.r + 10, w: p.lw, h: p.lh };
       if (b.y < keep.y + keep.h && b.y + b.h > keep.y && b.x + b.w > keep.x) { if (b.x + b.w - keep.x > 30 || p.scr.x > keep.x) return; b.x = keep.x - b.w; }
-      if (b.x < 4 || b.x + b.w > W() - 4 || b.y < 60 || b.y + b.h > floor) return;
+      if (b.x < 4 || b.x + b.w > W() - 4 || b.y < roof || b.y + b.h > floor) return;
       if (taken.some(o => b.x < o.x + o.w + 6 && b.x + b.w + 6 > o.x && b.y < o.y + o.h + 2 && b.y + b.h + 2 > o.y)) return;
       taken.push(b); p.box = b;
       p.lbl.style.transform = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px)`;
@@ -885,7 +889,7 @@ export function openUniverse(opts = {}) {
     const search = document.createElement('input');
     search.type = 'search';
     search.className = 'planet-search';
-    search.placeholder = ({zh:'查找作品或作者', de:'Design oder Name', fr:'Création ou auteur', es:'Diseño o autor', it:'Design o autore', ja:'作品名・作者名', ko:'작품 또는 작가', pt:'Design ou autor'})[om.lang] || 'Find a design or creator';
+    search.placeholder = ({zh:'查找作品或作者', de:'Design oder Name', fr:'Création ou auteur', es:'Diseño o autor', it:'Design o autore', ja:'作品名・作者名', ko:'작품 또는 작가', pl:'Projekt lub autor', ru:'Дизайн или автор', uk:'Дизайн або автор', pt:'Design ou autor'})[om.lang] || 'Find a design or creator';
     search.setAttribute('aria-label', search.placeholder);
     uhead.appendChild(search);
     search.oninput = () => {

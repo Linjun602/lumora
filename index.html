@@ -12,14 +12,15 @@ const guessLang=(nav,tz)=>{const b=String(nav||'').slice(0,2).toLowerCase();if(b
 let lang='en';try{lang=guessLang(navigator.language,Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
 try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('bead-lang');localStorage.setItem('bead-auto',lang);/* the legal pages read it */if(q==='en'&&LANGS.includes(s)&&!['en','de','zh'].includes(s)&&document.referrer.startsWith(location.origin+'/')&&!new URL(document.referrer).searchParams.get('lang'))lang=s;/* back from a page that has no version in the picked language */else if(LANGS.includes(q)){localStorage.setItem('bead-lang',q);lang=q}else if(LANGS.includes(s))lang=s}catch(e){}/* a language the visitor picked always wins */
 return {LANGS,lang}})();
-window.OMG_LOAD=function(l){var P=OMG_LOAD.p,go=function(n){return new Promise(function(ok,no){var s=document.createElement('script'),T=setTimeout(function(){end(0)},n?20000:8000),end=function(y){clearTimeout(T);s.onload=s.onerror=null;y&&OMG_LANG[l]?ok():no(new Error('lang '+l))};s.src='lang/'+l+'.js?v=10'+(n?'&r='+n:'');s.onload=function(){end(1)};s.onerror=function(){end(0)};document.head.appendChild(s)})};return P[l]||(P[l]=go(0).catch(function(){return go(1)}).catch(function(e){delete P[l];throw e}))};OMG_LOAD.p={};
+window.OMG_LOAD=function(l){var P=OMG_LOAD.p,go=function(n){return new Promise(function(ok,no){var s=document.createElement('script'),T=setTimeout(function(){end(0)},n?20000:8000),end=function(y){clearTimeout(T);s.onload=s.onerror=null;y&&OMG_LANG[l]?ok():no(new Error('lang '+l))};s.src='lang/'+l+'.js?v=13'+(n?'&r='+n:'');s.onload=function(){end(1)};s.onerror=function(){end(0)};document.head.appendChild(s)})};return P[l]||(P[l]=go(0).catch(function(){return go(1)}).catch(function(e){delete P[l];throw e}))};OMG_LOAD.p={};
 if(['en','de','zh'].indexOf(OMG_BOOT.lang)<0)OMG_LOAD(OMG_BOOT.lang).catch(function(){});
 /* until the page has started: a small spinner, and after a while (or after an error) a button to load again */
 (function(){var d=document,T={zh:['网络有点慢，还在加载…','重新加载'],de:['Die Verbindung ist langsam …','Neu laden'],ja:['読み込みに時間がかかっています…','再読み込み'],ko:['불러오는 데 시간이 걸리고 있어요…','다시 불러오기']}[OMG_BOOT.lang]||['Your connection is slow…','Load again'];function show(){var m=d.getElementById('boot');if(!m)return;m.classList.add('on');m.querySelector('p').textContent=T[0];var b=m.querySelector('button');b.textContent=T[1];b.hidden=false}setTimeout(function(){var m=d.getElementById('boot');m&&m.classList.add('on')},1200);OMG_BOOT.t=setTimeout(show,12000);OMG_BOOT.done=function(){clearTimeout(OMG_BOOT.t);removeEventListener('error',err);var m=d.getElementById('boot');m&&m.remove()};function err(e){if(e.message&&d.getElementById('boot')){d.documentElement.classList.remove('cx-boot');show()}}addEventListener('error',err)})()</script>
-<link rel="modulepreload" href="scenes.js?v=30"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-shell.js"><link rel="modulepreload" href="crystal-entry.js?v=23">
+<link rel="modulepreload" href="scenes.js?v=33"><link rel="modulepreload" href="scenes-i18n.js?v=4"><link rel="modulepreload" href="scene-shell.js?v=4"><link rel="modulepreload" href="crystal-entry.js?v=26">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Design your own crystal bead bracelet: pick natural stones on a virtual plate, sized to your wrist, strung by hand and shipped to Europe, the USA and Asia.">
 <script>/* each language of the home page is its own address: ?lang=de is canonical for German, / for English */
 (function(){var l=new URLSearchParams(location.search).get("lang"),c=document.createElement("link");c.rel="canonical";c.href="https://omgemshop.com/"+(["de","zh","fr","it","es","pl","ru","uk","ja","ko"].indexOf(l)>=0?"?lang="+l:"");document.head.appendChild(c)})()</script>
@@ -48,7 +49,8 @@ if(['en','de','zh'].indexOf(OMG_BOOT.lang)<0)OMG_LOAD(OMG_BOOT.lang).catch(funct
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"OMGem!","alternateName":"噢！我的水晶！","url":"https://omgemshop.com/","email":"hello@omgemshop.com","address":{"@type":"PostalAddress","streetAddress":"Jiefangxi Road 74-1, Danghu Subdistrict","postalCode":"314200","addressLocality":"Pinghu","addressRegion":"Zhejiang","addressCountry":"CN"},"areaServed":["EU","US","CN","HK","MO","TW","JP","KR","SG","MY","TH","VN","PH","ID","BN","KH","LA"],"currenciesAccepted":"EUR"}</script>
 <meta name="claude:search" content="A crystal bead bracelet shop prototype in English, German and Chinese. Visitors toss and roll real-looking crystal, stone and charm beads on a ceramic plate with physics, string them into a bracelet sized to their wrist, save designs and add them to a cart. Bold condensed headlines, colour that shifts while scrolling, glass cards and category tiles. A bead designer, bracelet configurator or jewellery customiser.">
 <link rel="preload" as="image" href="bg/plate-800.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/ln09.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/lx11.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/lx33.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/wph.webp" fetchpriority="high">
-<link rel="stylesheet" href="fonts/fonts.css?v=2" media="print" onload="this.media='all'"><link rel="stylesheet" href="fonts/cjk.css?v=1" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="fonts/fonts.css?v=2" media="print" onload="this.media='all'"><script>/* the list of Chinese font files (128 KB) must not compete with the page itself: Chinese pages take it once the text is there, the others at the end (Chinese names in the community) */
+(function(){var f=function(){if(document.getElementById('cjk'))return;var l=document.createElement('link');l.id='cjk';l.rel='stylesheet';l.href='fonts/cjk.css?v=1';document.head.appendChild(l)};window.OMG_CJK=f;if(OMG_BOOT.lang==='zh')document.addEventListener('DOMContentLoaded',f);else addEventListener('load',function(){setTimeout(f,1500)})})()</script>
 <link rel="stylesheet" href="fonts/brand.css" media="print" onload="this.media='all'">
 <style>
 /* VOICE bold, sunny studio talking straight to you, big words, few of them
@@ -57,7 +59,7 @@ if(['en','de','zh'].indexOf(OMG_BOOT.lang)<0)OMG_LOAD(OMG_BOOT.lang).catch(funct
    COLOUR deep forest green #0f2b24 / #123c31, warm cream #f5efe3, antique gold #c8a25a accent; the beads bring the colour; white glass cards; dark amethyst marker chips
    TYPE Cormorant Garamond (serif; italic for the logo and big titles) for headings, Jost for text, buttons and numbers; Noto Sans SC for Chinese. Was: Dancing Script, Fredoka, ZCOOL KuaiLe, Inter for text, Noto Sans SC for Chinese
    LAYOUT floating menu button + glass slide-out menu, vertical side tab, language pill, back-to-top; full-bleed bands, 2x2 tiles; phone: design view is an app screen with a pull-up material drawer */
-:root{color-scheme:light;--bg:#0f2b24;--ink:#f5efe3;--ac:#c8a25a;--deep:#123c31;--gold:#c8a25a;--price:#123c31;--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Jost","PingFang SC","Noto Sans SC",system-ui,sans-serif;--serif:"Cormorant Garamond","PingFang SC","Noto Sans SC",Georgia,serif;--script:"Cormorant Garamond","PingFang SC","Noto Sans SC",Georgia,serif}
+:root{color-scheme:light;--bg:#0f2b24;--ink:#f5efe3;--ac:#c8a25a;--deep:#123c31;--gold:#c8a25a;--price:#123c31;--card:rgba(255,255,255,.72);--glass:rgba(255,255,255,.24);--soft:rgba(255,255,255,.45);--plate1:#f7f4ef;--plate2:#ddd6ca;--cond:"Jost","PingFang SC","Noto Sans SC",system-ui,sans-serif;--serif:"Cormorant Garamond","PingFang SC","Noto Sans SC",Georgia,serif;--script:"Cormorant Garamond","PingFang SC","Noto Sans SC",Georgia,serif}
 /* Jost and Cormorant both carry Cyrillic: no per-language override */
 /* Japanese and Korean use the device's own fonts: the bundled Noto Sans SC would draw kanji in their Chinese form */
 :root:lang(ja){--cond:"Jost","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif;--serif:"Cormorant Garamond","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;--script:"Cormorant Garamond","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif}
@@ -86,6 +88,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 .pill{border:0;border-radius:14px;background:var(--deep);color:#fff;padding:12px 22px;min-height:46px;font:700 18px/1 var(--cond);text-transform:none;letter-spacing:.04em;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .ghost{border:1px solid rgba(255,255,255,.6);border-radius:14px;background:var(--soft);backdrop-filter:blur(10px);padding:10px 16px;min-height:44px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
 .price{color:var(--price);font-weight:700;white-space:nowrap}
+body{--mute:color-mix(in srgb,var(--ink) 64%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent)}/* on body: --ink changes there with every section */
 .note{font-size:13px;color:var(--mute)}
 .pill,.ghost,.ic,.chip,.fab{transition:transform .12s,background-color .7s}
 .pill:active,.ghost:active,.ic:active,.chip:active,.fab:active{transform:scale(.94)}
@@ -103,7 +106,7 @@ mark{background:var(--deep);color:#fff;padding:.04em .32em;border-radius:5px;fon
 .badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#fff;color:#123c31;font-size:12px;font-weight:700;line-height:20px;text-align:center}
 .badge:empty{display:none}
 .sidetab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:35;writing-mode:vertical-rl;text-orientation:mixed;font:600 16px/1 var(--cond);letter-spacing:.12em;text-transform:none;padding:18px 12px;border-radius:0 16px 16px 0;background:var(--glass);border:1px solid rgba(255,255,255,.5);border-left:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-decoration:none;color:var(--ink)}
-.langpill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:6px;padding:0 12px;height:46px;border-radius:14px;background:var(--glass);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;color:var(--deep);transition:box-shadow .2s}
+.langpill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:6px;padding:0 12px;height:46px;border-radius:14px;background:rgba(252,249,242,.84);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;color:var(--deep);transition:box-shadow .2s}
 .langpill:hover,.langpill:focus-within{box-shadow:0 0 0 2px var(--ac)}
 .langpill svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;pointer-events:none}
 .langpill svg.chev{width:14px;height:14px;margin-left:-22px;stroke-width:2.4}
@@ -143,6 +146,12 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .hero-sub p{margin:0 0 20px;color:#e5f1eb}
 .hero-sub .acts{display:flex;gap:10px;flex-wrap:wrap}
 .hinfo{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:5px;font-size:14px;line-height:1.35;color:#e5f1eb}.hinfo li{position:relative;padding-left:18px}.hinfo li::before{content:"";position:absolute;left:2px;top:.45em;width:7px;height:7px;border-radius:50%;background:#c8a25a}.hinfo a{color:#ffe59e}
+/* cards keep their light ground while the page colour turns dark behind them, or their dark text could not be read */
+#v-home :is(.step,.work,.faq details,.about .card){background:rgba(252,249,242,.9)}
+h1,h2,h3{text-wrap:balance}
+/* the name floats over the page: a soft ground once something scrolls under it */
+.brandmark::before{content:'';position:absolute;inset:-7px -12px -7px -8px;z-index:-1;border-radius:16px;background:var(--bg);opacity:0;transition:opacity .3s,background .5s}
+.brandmark.sc::before{opacity:.86}
 .faq details{max-width:820px;margin:0 0 12px;border-radius:16px;color:#123c31}.faq summary{cursor:pointer;padding:18px 20px;font:600 22px/1.25 var(--serif)}.faq details p{margin:0;padding:0 20px 20px;line-height:1.7}.faq details a{color:inherit;font-weight:600}
 .gemgo{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 16px;min-height:52px;border-radius:16px;border:1px solid rgba(255,229,158,.55);background:linear-gradient(100deg,rgba(255,229,158,.08),rgba(201,160,255,.18) 50%,rgba(255,229,158,.08));background-size:200% 100%;color:#ffe59e;font:600 16px/1.2 Inter,"PingFang SC","Noto Sans SC",sans-serif;text-align:left;cursor:pointer;animation:gemShine 5s linear infinite}
 .gemgo svg{flex:none;width:24px;height:24px;fill:rgba(201,160,255,.35);stroke:#ffe59e;stroke-width:1.4;stroke-linejoin:round}
@@ -214,7 +223,7 @@ main{overflow-x:clip}/* pictures slide in from outside; without this phones wide
 .fld textarea{min-height:70px;resize:vertical}
 .steps3{margin:10px 0 16px;padding-left:20px}.steps3 li{margin-bottom:6px}.steps3 li.ok{color:#2e6e56}
 .coin{font:600 40px/1 var(--cond)}
-.dlgacts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.dlgacts>*{flex:1}
+.dlgacts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.dlgacts>*{flex:1 1 auto}
 .vband{padding:118px 0 90px;min-height:100svh}
 /* footer */
 footer{padding-block:clamp(80px,10vw,130px) 110px;color:#f5efe3}
@@ -252,6 +261,7 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#f5efe3}
 .fitmsg.ok{color:#22775a}
 #tray{width:100%;aspect-ratio:1;display:block;margin:6px 0;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
 .traybox{position:relative}
+@media(min-width:901px){.traybox{width:min(100%,max(300px,calc(100vh - 262px)));margin-inline:auto}.cats{flex-wrap:wrap}#v-diy .selbar{flex-wrap:nowrap;position:sticky;bottom:12px;z-index:4;background:#fbf7ef;box-shadow:0 6px 18px rgba(0,0,0,.12)}}/* the bar for a selected bead is never below the screen */
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ic{width:44px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.7);background:var(--card);display:grid;place-items:center;padding:0;color:#123c31}
 .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -261,13 +271,13 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#f5efe3}
 .corner.l{left:1%}.corner.r{right:1%}
 .selbar{display:flex;gap:8px;align-items:center;margin-top:10px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--card);font-size:14px;flex-wrap:wrap}
 .selbar[hidden]{display:none}
-.selbar span{margin-right:auto}
+.selbar span{margin-right:auto;min-width:0;line-height:1.2}
 .selbar button{border:0;background:#ebf4f0;border-radius:10px;padding:6px 12px;min-height:36px}
 .net{color:var(--price);font-size:14px}
 .link{border:0;background:none;color:#4f675b;font-size:14px;min-height:36px;padding:0}
 .qm{display:inline-grid;place-items:center;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;font-size:11px;font-weight:700}
 .panel{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);border-radius:26px;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#123c31}
-.search{display:flex;gap:8px;padding:14px}.giftck{display:flex;align-items:center;gap:6px;margin-top:4px;cursor:pointer}.giftck input{width:16px;height:16px;margin:0;accent-color:#4d9370}.paysum{margin:8px 0 12px}.paysum>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.paysum .tot{font-weight:700;border-top:1px solid rgba(0,0,0,.12);margin-top:4px;padding-top:8px}.catrow{display:flex;align-items:stretch}.catrow .cats{flex:1;min-width:0}.qbtn,.cartAdd{display:none}
+.search{display:flex;gap:8px;padding:14px}.giftck{display:flex;align-items:center;gap:6px;margin-top:4px;cursor:pointer}.giftck input{width:16px;height:16px;margin:0;accent-color:#4d9370}.paysum{margin:8px 0 12px}.paysum>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.paysum>div>:first-child{min-width:0;overflow-wrap:anywhere}.paysum>div>:last-child{flex:none;white-space:nowrap}.paysum .tot{font-weight:700;border-top:1px solid rgba(0,0,0,.12);margin-top:4px;padding-top:8px}.catrow{display:flex;align-items:stretch}.catrow .cats{flex:1;min-width:0}.qbtn,.cartAdd{display:none}
 .search input{flex:1;font:inherit;font-size:16px;border:1px solid #d6e6de;border-radius:13px;padding:10px 16px;background:#fff;color:#123c31}
 .cats{display:flex;gap:4px;padding:0 10px;border-bottom:1px solid #dcebe3;overflow-x:auto}
 .cats button{border:0;background:none;padding:10px 12px;min-height:44px;color:#55655d;border-bottom:3px solid transparent;white-space:nowrap;font:700 18px/1 var(--cond);text-transform:none}
@@ -275,6 +285,8 @@ footer{padding-block:clamp(80px,10vw,130px) 110px;color:#f5efe3}
 .tones{display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #dcebe3}
 .tones button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d1e2da;padding:0}
 .tones button.on{box-shadow:0 0 0 2px #123c31}
+/* small marks, finger-sized to touch */
+.tones button,.item .gi{touch-action:manipulation}.tones button{position:relative}.tones button::after{content:"";position:absolute;inset:-8px -3px}.item .gi::after{content:"";position:absolute;inset:-9px}#v-diy .item .gi{color:#76591c}
 .tones.sizes button{width:auto;min-width:38px;height:28px;border-radius:14px;padding:0 9px;font:600 12px/1 inherit;background:#fff;color:#123c31;box-shadow:0 0 0 1px #d1e2da;white-space:nowrap}.tones.sizes button.on{background:#123c31;color:#fff;box-shadow:none}#v-diy .tones.sizes button{width:auto;height:26px}#v-diy .tones.sizes button.on{box-shadow:none}#v-diy .tones.sizes{border-top:0;padding-top:4px}#tones{border-bottom:0;padding-bottom:4px}
 .tones .note{margin-right:4px}
 .cat-body{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:420px}
@@ -333,14 +345,15 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .handle i{width:40px;height:5px;border-radius:9px;background:#d1e2da}
 /* cart, account */
 .list{display:flex;flex-direction:column;gap:12px}
-.line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;color:#123c31}
+.line{display:grid;grid-template-columns:96px minmax(min(240px,40%),1fr) minmax(0,auto);gap:16px;align-items:center;padding:12px;color:#123c31}
+.line .acts .pill,.line .acts .ghost{white-space:normal;text-align:center;line-height:1.15;max-width:100%}
 .line svg{width:96px;height:96px}
 .line h3{font-size:24px;font-weight:800;text-transform:none}
 .line .note{color:#4f675b}
 .line .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .qty{display:flex;align-items:center;border:1px solid rgba(15,43,36,.2);border-radius:12px}
 .qty button{border:0;background:none;width:40px;height:40px;font-size:18px}
-.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:20px;color:#123c31}
+.sum[hidden]{display:none!important}.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:20px;color:#123c31}
 .sum .price{font:600 34px/1 var(--cond)}
 .sum .note{color:#4f675b}
 .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -357,7 +370,7 @@ dialog .ghost{border-color:#d1e2da;background:#fff}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;margin:4px 0 2px;border:1px solid #747775;border-radius:999px;background:#fff;color:#1f1f1f;font:500 15px/1.2 Roboto,Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;cursor:pointer;padding:10px 16px}
 .gbtn:hover{background:#f6f7f8}.gbtn:disabled{opacity:.6;cursor:wait}
 .gbtn svg{width:18px;height:18px;flex:none}
-.orline{display:flex;align-items:center;gap:10px;color:#7d8a83;font-size:13px;margin:12px 0 0}
+.orline{display:flex;align-items:center;gap:10px;color:#5a6860;font-size:13px;margin:12px 0 0}
 .orline::before,.orline::after{content:"";flex:1;height:1px;background:#dfece6}
 @media(max-width:900px){#v-diy .smm{display:none}html body #v-diy .tools{gap:5px}html body #v-diy .tools .ic{width:38px;height:38px}html body #v-diy .tools .chip{flex:none;padding:8px 9px}html body #v-diy .tools .pill{padding:10px 11px;font-size:15px}}
 @media(max-width:370px){html body #v-diy .tools .ic{width:34px;height:34px}html body #v-diy .tools .pill{font-size:14px;padding:9px 9px}html body #v-diy .tools .chip{font-size:12px;padding:7px 7px}}
@@ -374,7 +387,7 @@ dialog .ghost{border-color:#d1e2da;background:#fff}
 .rvph{display:flex;gap:8px;flex-wrap:wrap}.rvph>*{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden}.rvph img{width:100%;height:100%;object-fit:cover;display:block}.rvph button{position:absolute;top:0;right:0;width:36px;height:36px;border:0;border-radius:0 0 0 12px;background:#123c31;color:#fff;font-size:18px;cursor:pointer}
 .rvph label{display:grid;place-items:center;border:1.5px dashed #809d8e;font-size:34px;color:#123c31;cursor:pointer;background:#fff}.rvph label:focus-within{outline:2px solid #123c31}.rvph input{position:absolute;opacity:0;width:1px;height:1px}
 .rvi{border-top:1px solid #d9ccb0;padding:14px 0}.rvi p{margin:6px 0;white-space:pre-line;overflow-wrap:anywhere}.rvi .rvph{margin-top:8px}.rvi .rvph>*{width:104px;height:104px}
-dialog .pill,dialog .ghost{white-space:normal;text-align:center;line-height:1.2;height:auto;padding:10px 14px;overflow-wrap:anywhere;hyphens:auto}
+dialog .pill,dialog .ghost{white-space:normal;text-align:center;line-height:1.2;height:auto;padding:10px 14px;overflow-wrap:break-word;hyphens:auto}
 .mxr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 6px}.mxr output{font:600 24px/1 var(--cond);white-space:nowrap}#dlg input[type=range]{width:100%}
 .mxc{display:flex;flex-wrap:wrap;gap:6px}.mxb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 11px;border-radius:999px;border:1px solid #d1e2da;background:#fff;color:#123c31;font-size:13px;text-align:left}.mxb.on{background:#123c31;border-color:#123c31;color:#fff}.mxb:disabled{opacity:.45}.mxb img{width:22px;height:22px;object-fit:contain}.mxb i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
 #mxA{width:100%;margin-top:8px;min-height:44px;border:1px solid #d1e2da;border-radius:12px;background:#fff;color:#123c31;padding:8px 10px;font-size:16px}.mxe{margin-top:14px;padding:12px 14px;border-radius:14px;background:#fbe9d8;color:#5a2c0c;font-size:14px}.mxe .ghost{margin-top:8px;display:block}
@@ -398,7 +411,7 @@ body.v-diy .sidetab,body.v-diy .langpill,body.v-diy #topBtn,body.v-diy footer{di
 .hero{padding-top:84px}
 .tile{aspect-ratio:1}
 body.v-diy .brandmark{display:none}
-#v-diy{position:fixed;inset:0;z-index:5;background:transparent;--sheet:34dvh}
+#v-diy{position:fixed;inset:0;z-index:5;background:transparent;--sheet:34vh}@supports(height:1dvh){#v-diy{--sheet:34dvh}}
 #v-diy .diy{display:block;position:static;padding:0;max-width:none}
 #v-diy .trayside{position:absolute;left:0;right:0;top:0;bottom:var(--sheet);align-self:auto;display:flex;flex-direction:column;padding:12px 12px 8px;gap:4px}
 #v-diy .stat{flex-wrap:nowrap;font-size:13px;gap:8px;white-space:nowrap;align-items:center;padding-right:112px;min-height:46px}
@@ -408,6 +421,7 @@ body.v-diy .brandmark{display:none}
 #v-diy .fitmsg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 #v-diy .traybox{flex:1;min-height:0;container-type:size;display:grid;place-items:center;margin:0 -8px}
 #v-diy #tray{width:min(100cqw,100cqh);height:min(100cqw,100cqh);margin:0}
+@supports not (width:1cqw){#v-diy #tray{width:auto;height:100%;max-width:100%;min-height:0}}
 #v-diy .corner{width:40px;height:40px;bottom:2px}
 #v-diy .corner.l{left:0}#v-diy .corner.r{right:0}
 #v-diy .tools{flex-wrap:nowrap;gap:6px}
@@ -415,7 +429,9 @@ body.v-diy .brandmark{display:none}
 #v-diy .tools .chip{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;padding:8px 10px}
 #v-diy .tools .pill{flex:none;padding:10px 14px;font-size:16px}
 #v-diy .subs button{font-size:12px;padding:9px 6px 9px 9px}
-#v-diy .selbar{position:absolute;left:12px;right:12px;bottom:64px;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+#v-diy .selbar{position:absolute;left:12px;right:12px;bottom:4px;z-index:4;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+/* one bead selected: its full name (two lines if need be) and four icons, so the bar stays low and the bracelet in view; the words stay for screen readers */
+#v-diy .selbar{flex-wrap:nowrap;gap:5px;padding:6px;background:#fbf7ef}#v-diy .selbar span{flex:1 1 0;min-width:0;font-size:13px;line-height:1.15;padding-left:6px;max-height:3.45em;hyphens:auto;overflow:hidden;overflow-wrap:anywhere}#v-diy .selbar button{flex:0 0 42px;height:40px;padding:0;font-size:0;display:grid;place-items:center;color:var(--deep)}#v-diy .selbar button::before{font-size:20px;line-height:1}#v-diy .selbar [data-m="-1"]::before{content:"←"}#v-diy .selbar [data-m="1"]::before{content:"→"}#v-diy .selbar [data-m=x]::before{content:"✕";font-size:17px}#v-diy .selbar [data-m=del]::before{content:"";width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23123c31' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center/contain no-repeat}
 #v-diy .panel{position:absolute;left:0;right:0;bottom:0;height:var(--sheet);display:flex;flex-direction:column;border-radius:24px 24px 0 0;border-bottom:0;background:rgba(255,255,255,.82);box-shadow:0 -10px 30px rgba(15,43,36,.12);transition:height .32s cubic-bezier(.2,.8,.2,1);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
 #v-diy .panel.open{height:74%}
 #v-diy .handle{display:flex}
@@ -465,28 +481,28 @@ body.v-diy .brandmark{color:#123c31}
 #v-diy .stat{background:#fff;border:1px solid #e9e2d4;border-radius:18px;padding:8px 16px;box-shadow:0 8px 24px -16px rgba(15,43,36,.35);flex-wrap:nowrap;align-items:center}
 #v-diy .stat .net{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #v-diy .stat .price{font-size:30px;color:#123c31}
-#v-diy .stat .note,#v-diy .net,#v-diy .link{color:#7d8a83}
-#v-diy .fitmsg{width:fit-content;max-width:100%;margin-top:8px;padding:4px 12px;border-radius:999px;background:#f3ead6;color:#9c7a35;font-weight:600;font-size:13px}
+#v-diy .stat .note,#v-diy .net,#v-diy .link{color:#5a6860}
+#v-diy .fitmsg{width:fit-content;max-width:100%;margin-top:8px;padding:4px 12px;border-radius:999px;background:#f3ead6;color:#76591c;font-weight:600;font-size:13px}
 #v-diy .fitmsg.ok{background:#dcf4ec;color:#1f6b57}
 #v-diy .fitmsg:empty{display:none}
 #tray{filter:drop-shadow(0 26px 30px rgba(15,43,36,.16))}
 #v-diy .ic,#v-diy .chip{background:#fff;border:1px solid #e9e2d4;border-radius:14px;color:#123c31;box-shadow:0 6px 16px -10px rgba(15,43,36,.35)}
 #v-diy .chip{border-radius:999px;font-weight:600}
 #v-diy .pill{background:#123c31;color:#fff;border-radius:999px;box-shadow:0 10px 20px -10px rgba(15,43,36,.6)}
-#v-diy .tools .pill{background:#9c7a35}
+#v-diy .tools .pill{background:#86682a}
 #v-diy .panel{background:#fff;border:1px solid #e9e2d4;border-radius:24px;box-shadow:0 24px 60px -34px rgba(15,43,36,.45);backdrop-filter:none;-webkit-backdrop-filter:none}
 #v-diy .search input{border-radius:999px;border-color:#e6dfd0;background:#f6f2ea}
 #v-diy .cats{border-color:#ece6da}
-#v-diy .cats button{color:#9aa59f;border-color:transparent}
+#v-diy .cats button{color:#66736c;border-color:transparent}
 #v-diy .cats button.on{color:#123c31;background:linear-gradient(transparent 58%,#ecd9a8 58%,#ecd9a8 90%,transparent 90%)}
 #v-diy .tones{border-color:#ece6da}
 #v-diy .tones button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #123c31}
 #v-diy .subs{background:#faf7f1;border-right:1px solid #ece6da}
-#v-diy .subs button{color:#7d8a83}
+#v-diy .subs button{color:#5a6860}
 #v-diy .subs button.on{background:#fff;color:#123c31;border-color:#9c7a35;font-weight:700}
 #v-diy .item{border:1px solid #ece6da;border-radius:18px;background:#fff}
 #v-diy .item.used{border-color:#9fc2ab;background:#f4f8f3;box-shadow:0 0 0 2px #dcebe0}
-#v-diy .item small{color:#7d8a83}#v-diy .item .use{color:#9c7a35}
+#v-diy .item small{color:#5a6860}#v-diy .item .use{color:#76591c;white-space:normal}
 #v-diy .item .sz button{border-color:#e2dacb;color:#55655d}
 #v-diy .item .sz button.on{background:#123c31;border-color:#123c31;color:#fff}
 #v-diy .item .pm,#v-diy .item .pm button+button{border-color:#ece6da}
@@ -506,10 +522,18 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 .mmusic[aria-pressed=true]{background:#f5efe3;color:#123c31}
 @media(max-width:900px){#musicBtn{top:12px;right:120px}body.v-diy #musicBtn{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 #backBtn{display:none}
-@media(max-width:900px){body:is(.v-inspo,.v-cart,.v-me) #backBtn{display:flex;align-items:center;gap:4px;position:fixed;left:12px;top:12px;z-index:40;height:46px;max-width:140px;padding:0 16px 0 10px;border-radius:13px;background:var(--glass);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--deep);font:700 16px/1 var(--cond);text-decoration:none;white-space:nowrap}
+@media(max-width:900px){body:is(.v-inspo,.v-cart,.v-me) #backBtn{display:flex;align-items:center;gap:4px;position:fixed;left:12px;top:12px;z-index:40;height:46px;max-width:140px;padding:0 16px 0 10px;border-radius:13px;background:rgba(252,249,242,.86);color:#123c31;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--deep);font:700 16px/1 var(--cond);text-decoration:none;white-space:nowrap}
 body:is(.v-inspo,.v-cart,.v-me) .brandmark{display:none}body.v-diy #backBtn{display:grid;place-items:center;position:fixed;right:10px;top:104px;z-index:6;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(15,43,36,.1);color:#123c31}#backBtn .ho,body.v-diy #backBtn .ar{display:none}body.v-diy #backBtn .ho{display:inline}body.v-diy #backBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #backBtn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#backBtn span{overflow:hidden;text-overflow:ellipsis}}
 #boot{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;color:#f5efe3;pointer-events:none;opacity:0}#boot.on{opacity:1}#boot::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(245,239,227,.25);border-top-color:#c8a25a;animation:bootSpin 1s linear infinite}#boot p{margin:0;font:500 16px/1.5 system-ui,sans-serif}#boot button{pointer-events:auto;min-height:46px;padding:0 24px;border:0;border-radius:14px;background:#c8a25a;color:#123c31;font:700 16px/1 system-ui,sans-serif}#boot button[hidden]{display:none}@keyframes bootSpin{to{transform:rotate(360deg)}}
+@supports not (color:color-mix(in srgb,red,blue)){body{--mute:inherit;--line:rgba(128,128,110,.35)}#cartBtn,#musicBtn{background:#d9c08d}}
+/* small and low screens */
+@media(max-width:360px),(max-width:620px) and (max-height:480px) and (orientation:landscape){#v-diy .selbar span{font-size:12px;max-height:4.6em}}
+@media(max-width:360px){.flinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.flinks a{width:auto;overflow-wrap:break-word}.lexcard h3{font-size:30px}.line .pill,.line .ghost,.box .pill,.box .ghost,.glass .pill,.glass .ghost{white-space:normal}#v-diy .tools .pill{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-inline:7px;font-size:13px;letter-spacing:0}#v-diy .tools .ic{width:38px}#v-diy .tools{gap:5px}}
+@media(min-width:500px) and (max-width:900px) and (max-height:480px) and (orientation:landscape){#v-diy .trayside{right:44%;bottom:0;padding:8px 8px 6px}#v-diy .stat{padding-right:0!important;min-height:38px}#v-diy .stat #guideBtn{right:8px;top:52px}#v-diy .panel,#v-diy .panel.open{left:56%;top:66px;height:auto;border-radius:20px 0 0 0}#v-diy .handle{display:none}#v-diy .tools .ic,#v-diy .corner{width:36px;height:36px}#v-diy .tools .chip,#v-diy .tools .pill{min-height:36px;padding-block:6px;font-size:13px}#v-diy .selbar{bottom:4px}}
+@media(min-width:500px) and (max-width:620px) and (max-height:480px) and (orientation:landscape){#v-diy .tools{gap:4px}#v-diy .tools .ic{width:32px}#v-diy .tools .chip,#v-diy .tools .pill{padding-inline:7px;font-size:11px;letter-spacing:0;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}}
+@media(min-width:500px) and (max-width:900px) and (max-height:480px){body.v-diy #backBtn{top:12px;right:122px;z-index:6}#v-diy .stat{padding-right:166px}}
+@media(max-width:900px){body:is(.v-cart,.v-me) .langpill{display:none}}
 </style>
 </head>
 <body><!--email_off-->
@@ -735,7 +759,7 @@ fitNeed:'Set your wrist size and we’ll tell you how many beads you need',fitTi
 selected:'Selected: {n}',mvL:'← Earlier',mvR:'Later →',remove:'Remove',cancel:'Cancel',strIt:'String it',scatter:'Scatter',blind:'Surprise mix',undo:'Undo',clear:'Clear',saveD:'Save design',
 sheetOpen:'Pull up for more materials',sheetClose:'Pull down to see the plate',sheetAria:'Open or close materials',searchPh:'Moonstone, agate…',searchA:'Search',wristShort:'Size',addCart:'Add to cart',soonTag:'Coming soon',soonH:'Charms and raw shapes are coming soon',soonP:'We are sourcing them right now – here is a preview of what is on the way.',tones:'Colour',sizeF:'Size mm',clearF:'Clear',inUse:'In use',used:'Used {n}',add:'Add {n}',less:'One less {n}',
 emptyUse:'No beads on the plate yet',emptyFind:'Nothing found',trayEmpty:'Add your first bead',trayAria:'Bead plate – drag, throw and string beads',
-removed:'Bead removed',noUndo:'Nothing to undo',cleared:'Cleared – tap undo to restore',need8:'Add a few more – at least 8 beads to string',emptyTray:'The plate is empty',saved:'Saved to your account',myDesign:'My design {n}',blindGot:'Surprise mix: {t} tones',order8:'At least 8 beads to order',addedCart:'Added to cart',custom:'Custom bracelet',loaded:'Loaded “{n}” – keep editing',
+removed:'Bead removed',noUndo:'Nothing to undo',cleared:'Cleared – tap undo to restore',need8:'Add a few more – at least 8 beads to string',emptyTray:'The plate is empty',saved:'Saved to your account',myDesign:'My design {n}',blindGot:'Surprise mix: {t} tones',order8:'At least 8 beads to order',gone:'Some beads of this bracelet are no longer available. Please tap Edit and choose others.',notKept:'This browser can\'t store data, so it is gone when you close the page.',cartNew:'Your cart has changed – please check the total again.',commFail:'The community designs could not be loaded. Published designs are not lost.',tooMuch:'Per order: up to 10 of one bracelet, 20 different bracelets, 120 beads each. Need more? Just message us.',addedCart:'Added to cart',custom:'Custom bracelet',loaded:'Loaded “{n}” – keep editing',
 wristT:'Wrist size',wristP:'Wrap a soft tape just below the wrist bone. The reading is your wrist size – no need to add ease.',ok:'Confirm',clrSet:'Clear',
 guideT:'How to design',guideL:['Set your wrist size – the plate tells you how many beads are missing.','Tap + to toss a bead onto the plate, or drag it there. Grab beads to throw them around; drag one off the plate to remove it.','With 8 or more beads, tap “String it” to close the bracelet and get the suggested inner size.','Save the design or add it to your cart.'],gotIt:'Got it',gdTabs:['How it works','Before you buy','Measure','Bead sizes'],gdPrev:'Back',gdNext:'Next',gdWrist:'Wrist',gdF:'Women',gdM:'Men',gdIco:['Strung by hand','Gift box optional','Shipped'],gdCare:['No water','No perfume','Store apart'],
 gd:[[['Set your wrist','Tap the wrist size at the top and enter your measurement. The plate then tells you how many beads are missing and whether it runs tight or loose.'],['Add beads','Tap + under a bead to drop it onto the plate, or drag it there. Filter by colour and size to find what you want faster.'],['Rearrange','Hold a bead on the plate and drag it to a new spot. Drag it off the plate to remove it; undo takes back the last step.'],['String it','With 8 or more beads, tap “String it”. The beads close into a circle and you see the suggested inner size.'],['Save and order','Happy with it? Save it to your designs, share it with friends or add it to your cart.']],
@@ -758,7 +782,7 @@ fitNeed:'Lege dein Handgelenk fest – wir sagen dir, wie viele Perlen fehlen',f
 selected:'Ausgewählt: {n}',mvL:'← Nach vorn',mvR:'Nach hinten →',remove:'Entfernen',cancel:'Abbrechen',strIt:'Auffädeln',scatter:'Verstreuen',blind:'Überraschungsmix',undo:'Rückgängig',clear:'Leeren',saveD:'Design speichern',
 sheetOpen:'Hochziehen für mehr Materialien',sheetClose:'Runterziehen für den Teller',sheetAria:'Materialien öffnen oder schließen',searchPh:'Achat, Jade…',searchA:'Suchen',wristShort:'Größe',addCart:'In den Warenkorb',soonTag:'Bald da',soonH:'Anhänger und Rohformen kommen bald',soonP:'Wir wählen gerade die Lieferanten aus – hier schon eine Vorschau.',tones:'Farbe',sizeF:'Größe mm',clearF:'Zurücksetzen',inUse:'In Verwendung',used:'{n}× verwendet',add:'{n} hinzufügen',less:'{n} weniger',
 emptyUse:'Noch keine Perlen auf dem Teller',emptyFind:'Nichts gefunden',trayEmpty:'Füge deine erste Perle hinzu',trayAria:'Perlenteller – Perlen ziehen, werfen und auffädeln',
-removed:'Perle entfernt',noUndo:'Nichts zum Rückgängigmachen',cleared:'Geleert – mit Rückgängig wiederherstellen',need8:'Noch ein paar mehr – mindestens 8 Perlen zum Auffädeln',emptyTray:'Der Teller ist leer',saved:'In deinem Konto gespeichert',myDesign:'Mein Design {n}',blindGot:'Überraschungsmix: {t}',order8:'Mindestens 8 Perlen zum Bestellen',addedCart:'In den Warenkorb gelegt',custom:'Individuelles Armband',loaded:'„{n}“ geladen – weiter bearbeiten',
+removed:'Perle entfernt',noUndo:'Nichts zum Rückgängigmachen',cleared:'Geleert – mit Rückgängig wiederherstellen',need8:'Noch ein paar mehr – mindestens 8 Perlen zum Auffädeln',emptyTray:'Der Teller ist leer',saved:'In deinem Konto gespeichert',myDesign:'Mein Design {n}',blindGot:'Überraschungsmix: {t}',order8:'Mindestens 8 Perlen zum Bestellen',gone:'Einige Perlen dieses Armbands gibt es nicht mehr. Bitte tippe auf Bearbeiten und wähle andere.',notKept:'Dieser Browser kann nichts speichern: Nach dem Schließen der Seite ist es weg.',cartNew:'Dein Warenkorb hat sich geändert – bitte prüfe die Summe noch einmal.',commFail:'Die Community-Designs konnten nicht geladen werden. Veröffentlichte Designs sind nicht verloren.',tooMuch:'Pro Bestellung: bis zu 10 Stück je Armband, 20 verschiedene Armbänder, je 120 Perlen. Mehr gewünscht? Schreib uns einfach.',addedCart:'In den Warenkorb gelegt',custom:'Individuelles Armband',loaded:'„{n}“ geladen – weiter bearbeiten',
 wristT:'Handgelenkumfang',wristP:'Lege ein weiches Maßband direkt unter dem Handgelenkknochen an. Der Wert ist dein Umfang – ohne Zugabe.',ok:'Bestätigen',clrSet:'Zurücksetzen',
 guideT:'So gestaltest du',guideL:['Lege deinen Handgelenkumfang fest – der Teller zeigt, wie viele Perlen fehlen.','Tippe auf +, um eine Perle auf den Teller zu werfen, oder ziehe sie hin. Greif Perlen und wirf sie herum; zieh eine vom Teller, um sie zu entfernen.','Ab 8 Perlen tippst du auf „Auffädeln“ – so schließt sich das Armband und du siehst die empfohlene Innenweite.','Speichere das Design oder lege es in den Warenkorb.'],gotIt:'Verstanden',gdTabs:['So geht’s','Vor dem Kauf','Messen','Perlengrößen'],gdPrev:'Zurück',gdNext:'Weiter',gdWrist:'Umfang',gdF:'Frauen',gdM:'Männer',gdIco:['Von Hand gefädelt','Geschenkbox optional','Versand'],gdCare:['Kein Wasser','Kein Parfüm','Getrennt aufbewahren'],
 gd:[[['Umfang einstellen','Tippe oben auf den Handgelenkumfang und gib dein Maß ein. Der Teller zeigt dann, wie viele Perlen fehlen und ob es eng oder locker wird.'],['Perlen hinzufügen','Tippe unter einer Perle auf +, damit sie auf den Teller fällt, oder zieh sie hin. Mit Farb- und Größenfilter findest du schneller, was du suchst.'],['Anordnen','Halte eine Perle auf dem Teller und zieh sie an eine neue Stelle. Ziehst du sie vom Teller, wird sie entfernt; Rückgängig nimmt den letzten Schritt zurück.'],['Auffädeln','Ab 8 Perlen tippst du auf „Auffädeln“. Die Perlen schließen sich zum Kreis und du siehst die empfohlene Innenweite.'],['Speichern und bestellen','Gefällt es dir? Speichere das Design, teile es mit Freunden oder lege es in den Warenkorb.']],
@@ -781,7 +805,7 @@ fitNeed:'先设置手围，系统会告诉你还差几颗',fitTight:'比你的�
 selected:'已选：{n}',mvL:'← 前移',mvR:'后移 →',remove:'删除',cancel:'取消',strIt:'收拢成串',scatter:'散开',blind:'盲盒灵感',undo:'撤销',clear:'清空',saveD:'保存设计',
 sheetOpen:'上拉查看更多材料',sheetClose:'下拉收起，看托盘',sheetAria:'展开或收起材料栏',searchPh:'月光石 / 南红 / 草莓晶…',searchA:'搜索',wristShort:'手围',addCart:'加入购物车',soonTag:'即将上架',soonH:'配饰和随型即将上架',soonP:'我们正在为这两类挑选货源，很快就能用上。下面先看看会有哪些。',tones:'色卡',sizeF:'尺寸 mm',clearF:'清除',inUse:'正在使用',used:'已用 {n}',add:'添加{n}',less:'减少{n}',
 emptyUse:'托盘上还没有珠子',emptyFind:'没有找到符合的材料',trayEmpty:'从材料栏添加第一颗珠子',trayAria:'串珠托盘：可拖动、抛掷珠子',
-removed:'已移除一颗',noUndo:'没有可撤销的操作',cleared:'已清空，可点撤销恢复',need8:'再添点珠子吧，至少 8 颗才能成串',emptyTray:'托盘还是空的',saved:'已保存到「我的」',myDesign:'我的设计 {n}',blindGot:'盲盒抽到：{t}色系',order8:'至少 8 颗珠子才能下单',addedCart:'已加入购物车',custom:'自定义手串',loaded:'已载入「{n}」，可继续修改',
+removed:'已移除一颗',noUndo:'没有可撤销的操作',cleared:'已清空，可点撤销恢复',need8:'再添点珠子吧，至少 8 颗才能成串',emptyTray:'托盘还是空的',saved:'已保存到「我的」',myDesign:'我的设计 {n}',blindGot:'盲盒抽到：{t}色系',order8:'至少 8 颗珠子才能下单',gone:'这条手串里有珠子已下架，请点“编辑”换成别的。',notKept:'这个浏览器不能保存数据，关闭页面后就没有了。',cartNew:'购物车有变化，请再核对一下金额。',commFail:'社区作品没有加载出来，已发布的作品不会丢失。',tooMuch:'每单最多：同款 10 条、20 种不同手串、每条 120 颗。需要更多请联系我们。',addedCart:'已加入购物车',custom:'自定义手串',loaded:'已载入「{n}」，可继续修改',
 wristT:'设置手围',wristP:'用软尺贴着手腕骨下方绕一圈，读数就是手围，不用额外加松量。',ok:'确认',clrSet:'清除设置',
 guideT:'定制指南',guideL:['先设置手围，系统会提示还差几颗。','点 + 把珠子抛进托盘，或直接拖进去；抓住珠子可以甩来甩去，拖出盘外即删除。','至少 8 颗后点「收拢成串」，生成建议净手围。','满意就保存或加入购物车。'],gotIt:'知道了',gdTabs:['使用教程','购买须知','手围测量','珠子大小'],gdPrev:'上一页',gdNext:'下一页',gdWrist:'手围',gdF:'女生',gdM:'男生',gdIco:['手工穿制','礼盒可选','发货'],gdCare:['别沾水','远离香水','单独存放'],
 gd:[[['设置手围','点顶部的手围，填上你的手腕尺寸。托盘会实时提示还差几颗、偏松还是偏紧。'],['添加珠子','在下方材料里点 +，珠子就会落进托盘；也可以按住直接拖进去。用色卡和尺寸筛选，更快找到想要的。'],['调整顺序','在托盘里按住珠子拖到新位置；把珠子拖出盘外就是删除。点撤销可以退回上一步。'],['收拢成串','至少 8 颗后点「收拢成串」，珠子会排成一圈，并显示建议净手围。'],['保存下单','满意就保存到「我的设计」、分享给朋友，或者直接加入购物车。']],
@@ -910,7 +934,7 @@ function savedName(d){if(d.k)return t('myDesign',{n:d.k});const m=/^(?:My design
 function savedDate(d){return d.at?new Date(d.at).toLocaleDateString({en:'en-US',de:'de-DE',zh:'zh-CN'}[lang]||XL[lang].loc):(d.t||'')}
 /* German stone names are long compounds: give the browser a proper break point (Phantom-quarz, not Phantomqua-rz) */
 const HYRE=/([a-zäöüß]{3,})(quarz|stein|kristall|rutil|achat|jaspis|turmalin|perlmutt|perle|opal|granat|holz|anhänger|glas|auge|jade|obsidian|fluorit|amethyst|citrin|calcit|kugel|labradorit|aventurin|silber|gold|phantom|flocken|bogen|zeiten)/gi;const hyDe=s=>lang==='de'?s.replace(HYRE,'$1\u00ad$2').replace(HYRE,'$1\u00ad$2').replace(/ianisch/g,'ia\u00adnisch'):s;/* twice: a compound can hold two break points */
-function cmS(v){const d=x=>COMMA()?x.toFixed(1).replace('.',','):x.toFixed(1);return d(v)+' cm'+(lang==='en'?' ('+d(v/2.54)+' in)':'')}
+function cmS(v){const d=x=>COMMA()?x.toFixed(1).replace('.',','):x.toFixed(1);return d(v)+(lang==='ru'||lang==='uk'?' см':' cm')+(lang==='en'?' ('+d(v/2.54)+' in)':'')}
 const brandFont=px=>lang==='zh'?`700 ${px*1.05}px "PingFang SC","Noto Sans SC",sans-serif`:`italic 600 ${px*1.4}px "Cormorant Garamond",Georgia,serif`;
 /* catalogue: generated from catalog.csv by tools/build_catalog.ps1 — do not edit by hand */
 /*MATS*/const MATS=[
@@ -1124,7 +1148,7 @@ const brandFont=px=>lang==='zh'?`700 ${px*1.05}px "PingFang SC","Noto Sans SC",s
 ['lw01','文玩','木珠','沉香奇楠','Kynam agarwood','Kynam-Adlerholz','10','35.52','棕','#ead9c7 #9a785b #553f2e','wood','','lw01']];
 const PHOTOS=new Set(['kun','amu','gms','gob','gr8','kya','la18','la19','la20','la22','la23','la27','la31','la32','la33','la34','la35','la36','la37','la38','la39','la40','la41','la42','la43','la44','la45','la46','la47','la48','la49','la50','la51','la52','la53','la54','la56','la57','la58','la59','la60','la61','la62','la63','la64','la65','la66','la67','la68','la69','la70','la71','la72','la74','la75','la76','la79','la80','la81','la82','la85','la86','la87','la88','la89','la90','la91','la93','la95','la96','la97','la98','lf01','lf02','lf03','lf04','lf05','lf06','lf07','lf08','lf09','lf10','lf11','lf12','lf13','lf14','lf15','lf16','lf17','lf18','lf19','lf20','lf21','lf22','lf23','lf24','lf25','lf26','lf27','lf28','lf29','lf30','lf31','lf32','lf33','lf34','lf35','lf36','lf37','lf38','lf39','lf40','lf41','lf42','lf43','lf44','lf45','lf46','lf47','lf48','lf49','lf50','lf51','lf52','lf53','lf54','lf55','lf56','lf57','lf58','lf59','lf60','lf61','lf62','lf63','lf64','lf65','lf66','lf67','lf68','lf69','lf70','ln01','ln02','ln03','ln04','ln05','ln06','ln07','ln08','ln09','ln10','ln11','ln12','lq','lv8','lw01','lx01','lx02','lx03','lx04','lx05','lx06','lx07','lx08','lx09','lx10','lx11','lx12','lx13','lx14','lx15','lx16','lx17','lx18','lx19','lx20','lx21','lx22','lx23','lx24','lx25','lx26','lx27','lx28','lx29','lx30','lx31','lx32','lx33','lx34','ms8','ny8','pl8','pq10','pr8','sb8','sm8','sml','sp4g','sp4s','sun','te8','tq8','wa14','wph','wq10','wqp']);/*END MATS*/
 const CK={'水晶':'crystal','天然石':'stone','配饰':'acc','随型':'free','文玩':'wood'};
-const CATS=[];const B={},LIST=[],MAT={},MLIST=[];
+const CATS=[];const B=Object.create(null),LIST=[],MAT=Object.create(null),MLIST=[];/* no inherited names: a bead called "constructor" does not exist */
 MATS.forEach(r=>{const [id,cz,sb,zh,en,de,sz,pr,tone,col,fx,k,ph]=r,cat=CK[cz],sizes=sz.split('/').map(Number),prices=pr.split('/').map(Number);
   let c=CATS.find(x=>x[0]===cat);if(!c)CATS.push(c=[cat,cz,[]]);if(!c[2].includes(sb))c[2].push(sb);
   let di=0;sizes.forEach((s,i)=>{if(Math.abs(s-8)<Math.abs(sizes[di]-8))di=i});
@@ -1208,12 +1232,24 @@ const svgOf=(s,o)=>`<svg viewBox="0 0 400 400" aria-hidden="true">${plate(s,o)}<
 
 /* state */
 const KEY='bead-site-v1';let st={strand:[],wrist:null,cart:[],saved:[],closed:false,mine:[],likes:[],reports:[],orders:[],recv:[],coins:{bal:0,pend:0},from:null,ref:null};
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v)st=Object.assign(st,v)}catch(e){}
-st.strand=fixS(st.strand);for(const k of ['saved','cart','mine','orders'])if(Array.isArray(st[k]))st[k].forEach(d=>{if(d&&Array.isArray(d.s))d.s=fixS(d.s)});
-for(const k of ['mine','likes','reports','orders','recv'])if(!Array.isArray(st[k]))st[k]=[];
-if(!st.coins)st.coins={bal:0,pend:0};
-st.mine=st.mine.filter(d=>d&&Array.isArray(d.s)&&d.s.every(id=>B[id]));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* whatever is stored (an old version, half a record, another tab's copy) becomes a state the page can always start with */
+function tidy(v){const o=x=>x&&typeof x==='object'&&!Array.isArray(x),arr=x=>Array.isArray(x)?x:[],n=x=>Number.isFinite(+x)?+x:0;if(!o(v))v={};
+  const des=a=>arr(a).filter(d=>o(d)&&Array.isArray(d.s)).map(d=>({...d,s:fixS(d.s)})).filter(d=>d.s.length),w=+v.wrist;
+  return{...v,strand:fixS(arr(v.strand)),closed:!!v.closed,wrist:v.wrist&&w>=8&&w<=30?w:null,saved:des(v.saved),mine:des(v.mine),
+    cart:des(v.cart).map((c,i,a)=>({...c,gone:c.gone||arr(v.cart).filter(d=>o(d)&&Array.isArray(d.s)&&fixS(d.s).length)[i].s.length!==c.s.length||undefined,q:Math.min(QMAX,Math.max(1,Math.floor(n(c.q))||1))})),
+    likes:arr(v.likes),reports:arr(v.reports).filter(o),recv:arr(v.recv),orders:arr(v.orders).filter(x=>o(x)&&Array.isArray(x.items)),
+    coins:o(v.coins)?{bal:n(v.coins.bal),pend:n(v.coins.pend)}:{bal:0,pend:0},from:v.from||null,ref:o(v.ref)?v.ref:null,
+    mix:o(v.mix)?{...v.mix,keep:arr(v.mix.keep),tones:arr(v.mix.tones)}:undefined}}
+const QMAX=10,CMAX=20,SMAX=120;/* the shop function takes at most 10 of one bracelet and 20 lines */ let stRaw=null;
+try{stRaw=localStorage.getItem(KEY);st=Object.assign(st,tidy(JSON.parse(stRaw)))}catch(e){}
+const save=()=>{try{const j=JSON.stringify(st);localStorage.setItem(KEY,j);stRaw=j;return true}catch(e){return false}};
+/* The shop open in two tabs: both write the same record, so a tab first takes over what the other one has stored. The plate stays each tab's own. */
+function pull(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){return}if(raw===stRaw||!raw)return;let v;try{v=tidy(JSON.parse(raw))}catch(e){return}
+  stRaw=raw;for(const k of ['cart','saved','mine','likes','reports','recv','orders','coins','wrist','mix'])st[k]=v[k];
+  cartBadge();const p=document.body.className;if(p==='v-cart')renderCart();if(p==='v-me')renderMe();if(p==='v-diy')stats();if(p==='v-inspo')renderInspo()}
+addEventListener('storage',e=>{if(e.key===KEY)pull()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+/* back from the payment page the browser may show the page exactly as it was left: with a stale cart and "please wait" on the button */
+addEventListener('pageshow',e=>{if(!e.persisted)return;pull();if(dlg.open&&dlg.querySelector('[data-go][data-wait]'))dlg.close()});
 /* Crystal coins, valued in euros everywhere. A verified design earns its author 5% of the beads its buyer paid for in cash, once the 30-day return window has passed;
    stringing fee, shipping and coins spent earn nothing, so coins can't be farmed in a loop. Cash-out from 20 €, at most 50 € per design per month, coins expire after a year. */
 const COIN={perEur:100,share:.05,cashMin:2000,capMonth:5000,days:30,months:12,cnyEur:CUR.de.r};
@@ -1221,8 +1257,8 @@ const coinsFor=(beadsEur,coinsSpentEur=0)=>Math.floor(Math.max(0,beadsEur-coinsS
 const coinEur=n=>new Intl.NumberFormat(lang==='zh'?'zh-CN':(XL[lang]&&XL[lang].loc)||({en:'en-US',de:'de-DE'})[lang]||'en-US',{style:'currency',currency:'EUR'}).format(n/COIN.perEur);
 const hist=[];let sel=null,cat='crystal',sub='',tone='',size=0,q='';
 const $=id=>document.getElementById(id);
-const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)};
-const push=()=>{hist.push(JSON.stringify(st.strand));if(hist.length>60)hist.shift()};
+const toast=m=>{const t=$('toast'),d=$('dlg'),to=d.open?d:document.body;if(t.parentNode!==to)to.append(t);/* an open dialog covers everything outside it */t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),Math.min(6000,Math.max(1800,String(m).length*60)))};
+const push=()=>{hist.push(JSON.stringify({s:st.strand,c:st.closed,e:st.edit,r:st.ref,f:st.from}))/* undo also brings back whose design it was and which cart line it belongs to */;if(hist.length>60)hist.shift()};
 const avgD=s=>s.length?sumD(s)/s.length:0;
 const netCm=s=>(sumD(s)-Math.PI*avgD(s))/10;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1316,13 +1352,17 @@ function drawBrand(c){const cols=brandCols(),bt=t('brand'),sub=lang==='zh'?'OMGe
   c.fillStyle='rgba(255,255,255,.85)';c.fillText(bt,200.8,y1+.8);c.globalAlpha=cols.length?.8:1;c.fillStyle=fill;c.fillText(bt,200,y1);
   c.font='italic 600 '+(10*sc).toFixed(1)+'px "Cormorant Garamond",Georgia,serif';
   if(sub){c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.85)';c.fillText(sub,200.6,y2+.6);c.globalAlpha=cols.length?.72:1;c.fillStyle=fill;c.fillText(sub,200,y2)}c.restore()}
+/* a picture that did not arrive (weak line): no broken-picture sign, the colour below it stays, and it is asked for three more times */
+const again=(n,go)=>{if(n<3)setTimeout(go,1500*3**n)},retryUrl=(u,n)=>u.replace(/[?&]r=\d+$/,'')+(/\?/.test(u.replace(/[?&]r=\d+$/,''))?'&':'?')+'r='+(n+1);
+addEventListener('error',e=>{const i=e.target,svg=i&&i.tagName==='image',u=svg?i.getAttribute('href'):i&&i.tagName==='IMG'?i.getAttribute('src'):'';if(!/^(beads|bg|deco)\//.test(u||''))return;
+  const n=+i.dataset.r||0;i.style.visibility='hidden';again(n,()=>{if(!i.isConnected)return;i.dataset.r=n+1;i.addEventListener('load',()=>{i.style.visibility=''},{once:true});i.setAttribute(svg?'href':'src',retryUrl(u,n))})},true);
 function sprite(id){const b=B[id],key=b.img||'svg';let s=SPR[id];if(s&&s.key===key)return s;const im=new Image();
   if(b.img&&!VEC(b)){im.src=b.img;s={key,im,h:1,photo:b.fx!=='nugget'&&!b.r3&&b.cat!=='acc'&&b.cat!=='free',flat:b.cat==='acc'||b.cat==='free'}}
   else{const H=['tassel','heart','charm'].includes(b.fx)?10:b.fx==='bow'?1.7:1.15,R=20,px=Math.round(H*R*8);
     const defs=[...new Set([id,'pl8','sp4g','sp4s'])].map(i=>{const c=B[i].c;return `<radialGradient id="g_${i}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`}).join('');
     const body=bead(b,R,3,Math.PI/2).replace(/<ellipse[^>]*fill="#000"[^>]*\/>/,'');
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${-H*R} ${-H*R} ${2*H*R} ${2*H*R}"><defs>${defs}</defs>${body}</svg>`);s={key,im,h:H,photo:false}}
-  im.onload=()=>kick();SPR[id]=s;return s}
+  let n=0;im.onerror=()=>{if(b.img&&!b.r3)again(n,()=>{im.src=retryUrl(b.img,n++)})};im.onload=()=>kick();SPR[id]=s;return s}
 let AC=null,acOld=false,lastClk=-1;const acWake=()=>{if(AC&&AC.state!=='running'){const r=AC.resume();if(r)r.catch(()=>{})}};/* also 'interrupted', the state iPhones use after a call or an app switch */
 const audioInit=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();acWake()}catch(e){}};
 /* leaving the page can leave the sound dead on phones, even when it still says 'running': the first touch after coming back makes a fresh one.
@@ -1331,7 +1371,7 @@ const audioInit=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioConte
 document.addEventListener('visibilitychange',back);addEventListener('pagehide',gone);addEventListener('pageshow',back);
 ['pointerup','touchend','click','keydown'].forEach(n=>addEventListener(n,()=>{if(!AC)return;try{if(acOld){const o=AC;AC=null;acOld=false;lastClk=-1;audioInit();o.close().catch(()=>{})}else acWake()}catch(e){}},{capture:true,passive:true}))}
 function clink(v){if(!AC||reduce||AC.state!=='running')return;const t=AC.currentTime;if(t-lastClk<.04)return;lastClk=t;try{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=2400+Math.random()*1800;g.gain.setValueAtTime(Math.min(.09,v/5000),t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.1)}catch(e){}}
-function setStrand(arr){const pool=new Map();keys.forEach((k,i)=>{const id=st.strand[i];if(!pool.has(id))pool.set(id,[]);pool.get(id).push(k)});
+function setStrand(arr){st.edit=null;const pool=new Map();keys.forEach((k,i)=>{const id=st.strand[i];if(!pool.has(id))pool.set(id,[]);pool.get(id).push(k)});
   st.strand=arr.slice();keys=arr.map(id=>pool.get(id)?.shift()||newKey())}
 function toSvg(cx,cy){const r=tray.getBoundingClientRect();if(!r.width)return{x:200,y:200};return{x:(cx-r.left)/r.width*400,y:(cy-r.top)/r.height*400}}
 const PEND=id=>['tassel','heart','charm'].includes(B[id].fx);
@@ -1412,12 +1452,12 @@ function stats(){const s=st.strand;tweenPrice(sumP(s));$('sCount').innerHTML=t('
     if(diff<.3){m.textContent=t('fitTight',{n:Math.max(1,Math.ceil((.6-diff)/d))});}
     else if(diff>1.6){m.textContent=t('fitLoose',{n:Math.max(1,Math.floor((diff-.8)/d))});}
     else{m.textContent=t('fitOk');m.className='fitmsg ok'}}
-  const sb=$('selBar');if(sel!=null&&s[sel]){sb.hidden=false;$('selName').textContent=t('selected',{n:nm(B[s[sel]])+' '+B[s[sel]].d+' mm'})}else{sb.hidden=true;sel=null}
+  const sb=$('selBar');if(sel!=null&&s[sel]){sb.hidden=false;{const n=nm(B[s[sel]])+' '+B[s[sel]].d+'\u00a0mm';$('selName').textContent=n;$('selName').setAttribute('aria-label',t('selected',{n}))}}else{sb.hidden=true;sel=null}
   $('closeBtn').textContent=st.closed?t('scatter'):t('strIt')}
-function refresh(){stats();sync();updCounts();save()}
+function refresh(){if(st.strand.length<8)st.closed=false;stats();sync();updCounts();save()}
 function ins(i,id,from){const k=newKey();st.strand.splice(i,0,id);keys.splice(i,0,k);if(from)spawn.set(k,from)}
-function rm(i){st.strand.splice(i,1);keys.splice(i,1);if(st.strand.length<8)st.closed=false}
-function add(id,fromEl,at){if(B[id]&&SOON.has(B[id].cat))return;push();const i=at??(sel!=null?sel+1:st.strand.length);let from=null;
+function rm(i){if(i<0)return;st.strand.splice(i,1);keys.splice(i,1);if(st.strand.length<8)st.closed=false}
+function add(id,fromEl,at){if(B[id]&&SOON.has(B[id].cat))return;if(st.strand.length>=SMAX)return toast(t('tooMuch'));push();const i=at??(sel!=null?sel+1:st.strand.length);let from=null;
   if(fromEl){const r=fromEl.getBoundingClientRect();from=toSvg(r.left+r.width/2,r.top+r.height/2);from.toss=true}
   audioInit();ins(i,id,from);if(sel!=null&&at==null)sel=i;buzz();refresh()}
 function minus(id){const i=st.strand.lastIndexOf(id);if(i<0)return;push();rm(i);sel=null;refresh()}
@@ -1433,8 +1473,11 @@ function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" 
   $('tones').innerHTML=`<span class="note">${t('tones')}</span>`+TONES.map(x=>`<button data-t="${x[0]}" title="${toneN(x[0])}" aria-label="${toneN(x[0])}" class="${x[0]===tone?'on':''}" style="background:${x[1]}"></button>`).join('')+(tone?`<button data-t="" class="ghost" style="width:auto;height:30px;min-height:0;padding:0 10px;box-shadow:none;font-size:13px">${t('clearF')}</button>`:'');
   const SZ=[...new Set((q?MLIST:MLIST.filter(m=>m.cat===cat)).flatMap(m=>m.vs.map(v=>B[v].d)))].sort((a,b)=>a-b);if(size&&!SZ.includes(size))size=0;$('sizes').innerHTML=`<span class="note">${t('sizeF')}</span>`+SZ.map(d=>`<button data-z="${d}" class="${d===size?'on':''}" aria-pressed="${d===size}">${COMMA()?String(d).replace('.',','):d}</button>`).join('')+(size?`<button data-z="0" class="ghost">${t('clearF')}</button>`:'');
   const c=CATS.find(x=>x[0]===cat);$('subs').innerHTML=[['__use',t('inUse')],['',t('all')],...c[2].map(x=>[x,subN(x)])].map(x=>`<button data-s="${x[0]}" class="${x[0]===sub?'on':''}">${x[1]}</button>`).join('')}
+/* search as people type it: without accents, apostrophes and spaces, ue for ü, traditional characters */
+const HANT=Object.fromEntries([...'黃黄綠绿藍蓝紅红銀银髮发靈灵瑪玛東东藥药蘭兰螢萤鈦钛銅铜煙烟頂顶龍龙鳳凤鹽盐貝贝雲云條条圓圆隨随陽阳薔蔷蓮莲葉叶長长體体鑽钻礦矿織织絲丝線线墜坠飾饰鐵铁'].map((c,i,a)=>i%2?0:[c,a[i+1]]).filter(Boolean));
+const fold=x=>String(x||'').toLowerCase().replace(/ß/g,'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/([aou])e/g,'$1').replace(/[’'‘`´\s·-]/g,'').replace(/[\u4e00-\u9fff]/g,c=>HANT[c]||c);
 function renderGrid(){if(document.body.className!=='v-diy')return;/* route() draws it when the page is opened: no photos for a page nobody sees */let items;
-  if(q){const k=q.toLowerCase();items=MLIST.filter(m=>!SOON.has(m.cat)&&[m.n,m.en,m.de,nm(m),m.sub,subN(m.sub)].some(s=>s.toLowerCase().includes(k))).map(m=>B[m.cur])}
+  if(q){const k=fold(q);items=MLIST.filter(m=>k&&!SOON.has(m.cat)&&[m.n,m.en,m.de,nm(m),m.sub,subN(m.sub),B[m.cur].tone&&toneN(B[m.cur].tone)].some(s=>fold(s).includes(k))).map(m=>B[m.cur])}
   else if(sub==='__use')items=LIST.filter(b=>st.strand.includes(b.id));
   else items=MLIST.filter(m=>m.cat===cat&&(!sub||m.sub===sub)).map(m=>B[m.cur]);
   if(tone)items=items.filter(b=>b.tone===tone);
@@ -1443,12 +1486,12 @@ function renderGrid(){if(document.body.className!=='v-diy')return;/* route() dra
     const N=hyDe(nm(b)),gk=GUIDE[b.m];return `<div class="item${n?' used':''}" data-id="${b.id}">${gk?`<a class="gi" href="${cUrl(gk)}" target="_blank" rel="noopener" title="${t('lexL')}" aria-label="${t('lexL')}: ${N}">i</a>`:''}<button class="pic" data-add="${b.id}" aria-label="${t('add',{n:N})}"><svg viewBox="-12 -12 24 24">${bead(b,8.5,3,Math.PI/2)}</svg></button><b>${N}</b>${vs.length>1&&sub!=='__use'?`<div class="sz" role="group" aria-label="mm">${vs.map(v=>`<button data-sz="${v}" class="${v===b.id?'on':''}" aria-pressed="${v===b.id}">${B[v].d}</button>`).join('')}</div>`:''}<small><span class="nw">${b.d}&nbsp;mm</span><span class="nw ip">${fmt(beadP(b))}</span></small><div class="use">${n?t('used',{n}):''}</div><div class="pm"><button data-minus="${b.id}" aria-label="${t('less',{n:N})}">−</button><button data-add="${b.id}" aria-label="${t('add',{n:N})}">+</button></div></div>`}).join(''):`<div class="empty">${sub==='__use'?t('emptyUse'):t('emptyFind')}</div>`;
   {const g=$('grid'),s=!q&&sub!=='__use'&&SOON.has(cat);g.classList.toggle('soon',s);if(s)g.insertAdjacentHTML('afterbegin',`<div class="soonbox"><b>${t('soonH')}</b><span>${t('soonP')}</span></div>`)}}
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;sub='';q='';$('q').value='';renderCats();renderGrid()};
-$('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;renderCats();renderGrid()};
+$('subs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;q='';$('q').value='';renderCats();renderGrid()};
 $('sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=+b.dataset.z;size=z===size?0:z;renderCats();renderGrid()};
 $('tones').onclick=e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t===tone?'':b.dataset.t;renderCats();renderGrid()};
 $('addCart2').onclick=()=>$('addCart').click();
-$('qBtn').onclick=()=>{const s=$('sheet'),on=!s.classList.contains('qon');s.classList.toggle('qon',on);$('qBtn').classList.toggle('on',on);if(on){$('q').focus()}else if(q){q='';$('q').value='';renderCats();renderGrid()}};
-$('q').oninput=e=>{q=e.target.value.trim();renderCats();renderGrid()};
+$('qBtn').onclick=()=>{const s=$('sheet'),on=!s.classList.contains('qon');s.classList.toggle('qon',on);$('qBtn').classList.toggle('on',on);if(on){setSheet(true);$('q').focus()}else if(q){q='';$('q').value='';renderCats();renderGrid()}};
+$('q').oninput=e=>{q=e.target.value.trim();if(q){tone='';size=0}renderCats();renderGrid()};
 let noClick=false;
 $('grid').onclick=e=>{if(noClick){noClick=false;return}const z=e.target.closest('[data-sz]');if(z){MAT[B[z.dataset.sz].m].cur=z.dataset.sz;renderGrid();return}const a=e.target.closest('[data-add]'),m=e.target.closest('[data-minus]');
   if(a){const it=a.closest('.item');add(a.dataset.add,it.querySelector('.pic svg'));it.classList.remove('pop');void it.offsetWidth;it.classList.add('pop')}if(m)minus(m.dataset.minus)};
@@ -1459,7 +1502,7 @@ addEventListener('pointermove',e=>{if(!cd)return;if(!cd.on&&Math.hypot(e.clientX
     ghost.innerHTML=`<svg viewBox="${-r*1.6} ${-r*1.6} ${r*3.2} ${r*3.2}" width="${r*3.2}" height="${r*3.2}">${bead(b,r,7,Math.PI/2)}</svg>`;ghost.hidden=false;document.body.classList.add('dragging')}
   if(cd.on){ghost.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;const p=toSvg(e.clientX,e.clientY),on=Math.hypot(p.x-200,p.y-200)<PR;if(on!==dropHi){dropHi=on;draw()}}});
 addEventListener('pointerup',e=>{if(!cd)return;const c=cd;cd=null;if(!c.on)return;noClick=true;setTimeout(()=>noClick=false,50);ghost.hidden=true;document.body.classList.remove('dragging');dropHi=false;draw();
-  const p=toSvg(e.clientX,e.clientY);if(Math.hypot(p.x-200,p.y-200)<PR){sel=null;push();audioInit();ins(st.closed?slotAt(p.x,p.y):st.strand.length,c.id,p);buzz();refresh()}});
+  const p=toSvg(e.clientX,e.clientY);if(Math.hypot(p.x-200,p.y-200)<PR){if(st.strand.length>=SMAX)return toast(t('tooMuch'));sel=null;push();audioInit();ins(st.closed?slotAt(p.x,p.y):st.strand.length,c.id,p);buzz();refresh()}});
 
 /* tray: tap to select, grab & throw (loose) or reorder (strung), drag off the plate to remove, tap empty plate to nudge */
 function hit(p){let best=null;bodies.forEach(b=>{if(!b.dead&&Math.hypot(p.x-b.x,p.y-b.y)<=b.r+3)best=b});return best}
@@ -1471,6 +1514,7 @@ tray.addEventListener('pointermove',e=>{const p=toSvg(e.clientX,e.clientY);
   if(!drag){tray.style.cursor=hit(p)?'grab':'default';return}
   if(!drag.on){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<5)return;drag.on=true;push();sel=null;stats();tray.style.cursor='grabbing'}
   drag.px=p.x+drag.ox;drag.py=p.y+drag.oy;drag.out=Math.hypot(p.x-200,p.y-200)>PR+16;
+  if(!keys.includes(drag.k)){drag=null;kick();return}/* undone while it was being dragged */
   if(st.closed&&!drag.out){const i=keys.indexOf(drag.k),j=slotAt(p.x,p.y,i);if(j!==i){keys.splice(i,1);const id=st.strand.splice(i,1)[0];keys.splice(j,0,drag.k);st.strand.splice(j,0,id);sync()}}kick()});
 const endDrag=e=>{if(!drag)return;const d=drag;drag=null;tray.style.cursor='default';
   if(!d.on){const i=keys.indexOf(d.k);sel=sel===i?null:i;buzz();stats();kick();return}
@@ -1492,16 +1536,16 @@ addEventListener('keydown',e=>{if(location.hash!=='#diy'||e.target.closest('inpu
   if(sel==null)return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();push();rm(sel);sel=null;refresh()}
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();$('selBar').querySelector(`[data-m="${e.key==='ArrowLeft'?-1:1}"]`).click()}
   if(e.key==='Escape'){sel=null;stats();kick()}});
-$('undoBtn').onclick=()=>{if(!hist.length)return toast(t('noUndo'));setStrand(JSON.parse(hist.pop()));sel=null;if(st.strand.length<8)st.closed=false;refresh()};
+$('undoBtn').onclick=()=>{if(!hist.length)return toast(t('noUndo'));const h=JSON.parse(hist.pop());setStrand(h.s);st.closed=h.c;st.edit=h.e||null;st.ref=h.r||null;st.from=h.f||null;sel=null;if(st.strand.length<8)st.closed=false;refresh()};
 $('clearBtn').onclick=()=>{if(!st.strand.length)return;push();setStrand([]);st.closed=false;sel=null;refresh();toast(t('cleared'))};
 $('closeBtn').onclick=()=>{if(!st.closed&&st.strand.length<8)return toast(t('need8'));st.closed=!st.closed;sel=null;buzz();audioInit();refresh();if(!st.closed)scatter()};
 /* saving needs an account: without one the sign-in opens, and the design is saved as soon as the sign-in completes (also after the Google redirect) */
-function saveDesign(){if(!st.strand.length)return;const d={k:st.saved.reduce((a,x)=>Math.max(a,x.k||0),0)+1,s:st.strand.slice(),at:Date.now()};st.saved.unshift(d);save();toast(t('saved'));if(CLOUD.user)cloudSaveOne(d)}
+function saveDesign(){if(!st.strand.length)return;if(st.saved[0]&&enc(st.saved[0].s)===enc(st.strand))return toast(t('saved'));const d={k:st.saved.reduce((a,x)=>Math.max(a,x.k||0),0)+1,s:st.strand.slice(),at:Date.now()};if(refNow())d.r=st.ref;st.saved.unshift(d);const kept=save();toast(kept||CLOUD.user?t('saved'):t('notKept'));if(CLOUD.user)cloudSaveOne(d)}
 /* signed in, the saved designs live in the account (table saved), so they show up on every device */
 async function cloudSaveOne(d){const r=await CLOUD.sb.from('saved').insert({k:d.k,beads:d.s,created_at:new Date(d.at).toISOString()}).select('id').single();if(!r.error){d.id=r.data.id;save()}}
 async function syncSaved(){if(!CLOUD.user||!CLOUD.sb)return;for(const d of st.saved.filter(x=>!x.id))await cloudSaveOne(d);
   const r=await CLOUD.sb.from('saved').select('id,k,beads,created_at').order('created_at',{ascending:false}).limit(300);if(r.error)return;
-  st.saved=r.data.map(x=>({id:x.id,k:x.k,s:fixS(x.beads),at:Date.parse(x.created_at)})).filter(x=>x.s.length);save();renderMe()}
+  const R=new Map(st.saved.filter(x=>x.id&&x.r).map(x=>[x.id,x.r]));st.saved=r.data.map(x=>({id:x.id,k:x.k,s:fixS(x.beads),at:Date.parse(x.created_at),r:R.get(x.id)})).filter(x=>x.s.length);save();renderMe()}
 $('saveBtn').onclick=()=>{if(!st.strand.length)return toast(t('emptyTray'));if(needLogin(t('loginWhySave'))){try{sessionStorage.setItem('omg_save_after_login',String(Date.now()))}catch(_){}return}saveDesign()};
 /* surprise mix: the shopper sets a budget (shipping included), wrist size, crystals to keep and colours; only then we draw.
    A main stone, a second stone and a neutral accent in a repeating pattern; only beads we can sell, never above the budget. */
@@ -1515,14 +1559,15 @@ function mixRoll({bud,wrist,keep,tones}){const pk=a=>a[Math.random()*a.length|0]
     if(s.length<8||gap<.3||gap>1.6||!keep.every(k=>s.includes(k)))return;const c=mixTotal(s);if(low===null||c<low)low=c;if(c<=bud&&s.join()!==now)out.push({s,c})};
   for(let i=0;i<500;i++){const pool=byTone[pk(TT)],x=[...keep];
     if(x.length<2)x.push(pk(pool));if(x.length<2){const r=pool.filter(id=>id!==x[0]);x.push(r.length?pk(r):x[0])}
-    const [a,b]=x,c=x[2]||pk(acc),d=x[3];
-    tryPat(d?pk([[a,b,c,d],[a,b,a,c,a,d],[a,a,b,c,d,c]]):x[2]?pk([[a,b,a,c],[a,a,b,a,a,c],[a,b,c,b]]):pk([[a,a,b],[a,b,a,c],[a,a,b,a,a,c],[a,a,a,b],[a,b,c,b]]),good)}
+    if(tones.length&&keep.length>1)x.push(pk(pool));/* the chosen colour shows up next to kept beads too */
+    const [a,b]=x,c=x[2]||pk(acc),d=x[3],e=x[4];
+    tryPat(e?pk([[a,b,c,d,e],[a,e,b,e,c,e,d,e]]):d?pk([[a,b,c,d],[a,b,a,c,a,d],[a,a,b,c,d,c]]):x[2]?pk([[a,b,a,c],[a,a,b,a,a,c],[a,b,c,b]]):pk([[a,a,b],[a,b,a,c],[a,a,b,a,a,c],[a,a,a,b],[a,b,c,b]]),good)}
   /* tight budget: a few kept or main stones among one cheaper bead */
   if(!good.length)for(const x of new Set(TT.flatMap(k=>byTone[k])))for(const n of [1,3,5])tryPat([...keep,...Array(n).fill(x)],plain);
   const L=good.length?good:plain,near=L.filter(o=>o.c>=bud*.7);
   return L.length?{...pk(near.length?near:L)}:{low}}
 function mixDlg(){const m=st.mix||{},cl=v=>Math.min(MIX.max,Math.max(MIX.min,Math.ceil(v/MIX.step)*MIX.step));
-  let bud=m.bud||(st.strand.length>=8?cl(mixTotal(st.strand)):90),wr=st.wrist||16,low=null;
+  let bud=m.bud||(st.strand.length>=8&&netCm(st.strand)>=(st.wrist||16)-1?cl(mixTotal(st.strand)):90)/* not from the short sample a first visitor sees */,wr=st.wrist||16,low=null;
   const keep=new Set((m.keep||[]).filter(id=>B[id]&&!SOON.has(B[id].cat))),shown=new Set([...keep,...st.strand.filter(id=>!SOON.has(B[id].cat))]),tones=new Set(m.tones||[]);
   const TN=TONES.filter(x=>LIST.some(b=>mixOk(b)&&b.tone===x[0]));
   const opts=()=>[...new Set(LIST.filter(mixOk).map(b=>b.sub))].map(sb=>`<optgroup label="${esc(subN(sb))}">${LIST.filter(b=>mixOk(b)&&b.sub===sb&&!shown.has(b.id)).map(b=>`<option value="${b.id}">${esc(nm(b))} ${b.d} mm</option>`).join('')}</optgroup>`).join('');
@@ -1555,10 +1600,22 @@ function mixDlg(){const m=st.mix||{},cl=v=>Math.min(MIX.max,Math.max(MIX.min,Mat
 $('boxBtn').onclick=mixDlg;
 /* a cart line keeps the community design it came from only while the beads still match it exactly */
 const refNow=()=>st.ref&&canon(st.strand)===st.ref.k?st.ref.id:null;
-$('addCart').onclick=()=>{if(st.strand.length<8)return toast(t('order8'));const ref=refNow(),d=ref&&COMM.byId(ref);st.cart.push({n:d?dName(d):null,s:st.strand.slice(),q:1,ref});save();cartBadge();toast(t('addedCart'))};
+$('addCart').onclick=()=>{if(st.strand.length<8)return toast(t('order8'));const ref=refNow(),d=ref&&COMM.byId(ref);cartPush({n:d?dName(d):null,s:st.strand.slice(),q:1,ref})};
+/* every way into the cart. The same bracelet again raises its quantity, a double tap counts once, and a line opened with Edit is replaced, not added a second time */
+const lineKey=c=>JSON.stringify([c.s,c.ref||null]);let lastPut=['',0];
+/* the line being edited: two lines can hold the same beads, then quantity and gift box tell them apart */
+const edLine=()=>{if(!st.edit)return -1;const i=st.cart.findIndex(x=>cartKey(x)===st.edit);if(i>=0)return i;let k;try{const p=JSON.parse(st.edit);k=JSON.stringify([p[0],p[p.length-1]])}catch(_){}return st.cart.findIndex(x=>lineKey(x)===k)};
+function cartPush(c){pull();const k=lineKey(c),now=Date.now(),ed=edLine();
+  if(lastPut[0]===k&&now-lastPut[1]<700)return true;
+  if(c.s.length>SMAX)return toast(t('tooMuch')),false;
+  if(ed>=0){Object.assign(st.cart[ed],{s:c.s,n:c.n,ref:c.ref||null,gone:undefined});st.edit=null}
+  else{const o=st.cart.find(x=>lineKey(x)===k);if(o?o.q>=QMAX:st.cart.length>=CMAX)return toast(t('tooMuch')),false;if(o)o.q++;else st.cart.push(c)}
+  lastPut=[k,now];const kept=save();cartBadge();toast(t(ed>=0?'saved':'addedCart')+(kept?'':' '+t('notKept')));return true}
 
 /* dialogs */
-const dlg=$('dlg');
+const dlg=$('dlg');dlg.addEventListener('close',()=>{const t=$('toast');if(t.parentNode===dlg)document.body.append(t);
+  try{const k='omg_save_after_login',w=sessionStorage.getItem(k);if(w)setTimeout(()=>{if(!CLOUD.user&&!dlg.open&&sessionStorage.getItem(k)===w)sessionStorage.removeItem(k)},4000)}catch(_){}/* signing in was given up: don't save something else at the next login */});
+let dlgAt=0;{const f=dlg.showModal;dlg.showModal=()=>{dlgAt=Date.now();f.call(dlg)}}
 function wristDlg(){let v=st.wrist||16;$('dlgBody').innerHTML=`<h3>${t('wristT')}</h3><p class="note" style="margin:0">${t('wristP')}</p><div class="wr"><button class="ic" data-w="-.5" aria-label="−">−</button><output id="wv">${fL(v)}</output><button class="ic" data-w=".5" aria-label="+">+</button></div><p class="note" id="wvi" style="text-align:center;margin:-6px 0 8px">${cmS(v)}</p><input type="range" id="wrng" min="12" max="22" step=".5" value="${v}" aria-label="${t('wristT')}"><div style="display:flex;gap:8px;margin-top:16px"><button class="pill" data-ok style="flex:1">${t('ok')}</button><button class="ghost" data-clr>${t('clrSet')}</button></div>`;
   const set=x=>{v=Math.min(22,Math.max(12,x));$('wv').textContent=fL(v);$('wvi').textContent=cmS(v);$('wrng').value=v};
   $('dlgBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)set(v+ +b.dataset.w);if('ok'in b.dataset){st.wrist=v;dlg.close();refresh();renderMe()}if('clr'in b.dataset){st.wrist=null;dlg.close();refresh();renderMe()}};
@@ -1653,7 +1710,8 @@ const liked=id=>CLOUD.on?CLOUD.liked.has(id):st.likes.includes(id);
 const likeN=d=>(d.likes||0)+(CLOUD.on?(CLOUD.counts[d.id]||0):(st.likes.includes(d.id)?1:0));
 async function cloudLoad(){const sb=CLOUD.sb;if(!sb)return;CLOUD.at=Date.now();
   const [d,c,rv]=await Promise.all([sb.from('designs').select('id,author,name,story,beads,from_id,status,photo_path,photo_status,created_at,author_p:profiles(name)').order('created_at',{ascending:false}).limit(500),sb.rpc('like_counts'),sb.rpc('public_reviews')]);
-  if(d.error){console.warn(d.error);return}
+  if(d.error){console.warn(d.error);CLOUD.err=true;renderInspo();dispatchEvent(new Event('omg:comm'));return}CLOUD.err=false;
+  if(pinId&&!pinSeen&&!d.data.some(r=>r.id===pinId)&&!OFF.some(o=>o.id===pinId)&&!CLOUD.pinGone){CLOUD.pinGone=true;toast(t('mateNone'))}
   CLOUD.rows=d.data;CLOUD.reviews=rv.data||[];CLOUD.counts={};for(const r of c.data||[])CLOUD.counts[r.design_id]=Number(r.n);
   CLOUD.liked=new Set();CLOUD.reported=new Set();
   if(CLOUD.user){const [l,rp]=await Promise.all([sb.from('likes').select('design_id'),sb.from('reports').select('design_id')]);
@@ -1692,20 +1750,22 @@ function loginDlg(why){dlg.close();let sent=false;
     if(!sent){const r=await CLOUD.sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});b.disabled=false;
       if(r.error)return toast(r.error.status===429?t('tooMany'):t('loginFail'));
       sent=true;$('le').readOnly=true;$('lcode').hidden=false;b.textContent=t('loginVerify');toast(t('loginSent'));$('lc').focus()}
-    else{const r=await CLOUD.sb.auth.verifyOtp({email:em,token:$('lc').value.trim(),type:'email'});b.disabled=false;
+    else{const r=await CLOUD.sb.auth.verifyOtp({email:em,token:$('lc').value.replace(/\s/g,''),type:'email'});b.disabled=false;
       if(r.error)return toast(t('codeBad'));dlg.close();toast(t('loginOk'))}};
   dlg.showModal();setTimeout(()=>$('le').focus(),50)}
 /* true when the action has to wait for a sign-in (and the sign-in dialog was opened) */
 const needLogin=why=>{if(!CLOUD.on||CLOUD.user)return false;if(!CLOUD.sb){toast(t('cloudWait'));return true}loginDlg(why);return true};
-function renderAcct(){const A=$('acct');A.hidden=!CLOUD.on;if(!CLOUD.on)return;
+function renderAcct(){const A=$('acct');A.hidden=!CLOUD.on;if(!CLOUD.on)return;const an=$('an');
+  if(an&&CLOUD.user&&A.dataset.l===lang+CLOUD.user.id&&(an===document.activeElement||an.value!==an.defaultValue))return;/* someone is typing a name: a refresh must not wipe it */
+  A.dataset.l=CLOUD.user?lang+CLOUD.user.id:'';
   if(!CLOUD.user){A.innerHTML=`<h3>${t('acctT')}</h3><p class="note" style="margin:0 0 12px">${t('acctP')}</p><button class="pill" data-login>${t('loginH')}</button>`;return}
   A.innerHTML=`<h3>${t('acctT')}</h3><p class="note" style="margin:0 0 10px">${esc(CLOUD.user.email)}</p><label class="fld"><span>${t('dispName')}</span><input id="an" maxlength="30" value="${esc(CLOUD.name)}" placeholder="${esc(t('dispNameP'))}"></label><div class="dlgacts" style="margin-top:8px"><button class="ghost" data-saven>${t('saveName')}</button><button class="ghost" data-logout>${t('logout')}</button></div><button class="more" data-delacct style="margin-top:10px">${t('delAcct')}</button>`}
 $('acct').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset,sb=CLOUD.sb;
   if('login'in ds)loginDlg();
-  if('saven'in ds){const n=$('an').value.trim().slice(0,30);const r=await sb.from('profiles').update({name:n}).eq('id',CLOUD.user.id);if(r.error)return toast(t('saveFail'));CLOUD.name=n;toast(t('saved'));cloudLoad()}
+  if('saven'in ds){const n=$('an').value.trim().slice(0,30);const r=await sb.from('profiles').update({name:n}).eq('id',CLOUD.user.id);if(r.error)return toast(t('saveFail'));CLOUD.name=n;$('an').value=$('an').defaultValue=n;toast(t('saved'));cloudLoad()}
   if('logout'in ds){await sb.auth.signOut();toast(t('loggedOut'))}
   if('delacct'in ds){if(!confirm(t('delAcctQ')))return;const uid=CLOUD.user.id;
-    const ls=await sb.storage.from('photos').list(uid,{limit:1000});if(ls.data&&ls.data.length)await sb.storage.from('photos').remove(ls.data.map(f=>uid+'/'+f.name));
+    const ls=await sb.storage.from('photos').list(uid,{limit:1000});if(ls.error)return toast(t('saveFail'));if(ls.data&&ls.data.length){const d=await sb.storage.from('photos').remove(ls.data.map(f=>uid+'/'+f.name));if(d&&d.error)return toast(t('saveFail'))}/* the pictures have to be gone before the account is */
     const r=await sb.rpc('delete_me');if(r.error)return toast(t('saveFail'));await sb.auth.signOut();toast(t('acctGone'))}};
 /* a shared link (#d=<design id>) opens the community with that design first */
 let fbIn=false;if(location.hash==='#feedback'){fbIn=true;try{history.replaceState(null,'',location.pathname+location.search+'#me')}catch(e){location.hash='me'}}
@@ -1733,42 +1793,52 @@ function mateDlg(S,d){const u=unitOf(S),per=u.length<S.length,own=Math.round((ne
   $('dlgBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
     if(ds.w){v=Math.min(22,Math.max(12,v+ +ds.w));return draw()}
     if('x'in ds)return dlg.close();
-    if('buy'in ds){st.cart.push({n:d?dName(d):null,s:s.slice(),q:1,ref:d&&d.st!=='off'?d.id:null});save();cartBadge();dlg.close();toast(t('addedCart'));location.hash='cart';return}
-    if('ed'in ds){dlg.close();push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=true;sel=null;st.from=d?d.id:null;st.ref=d&&d.st!=='off'?{id:d.id,k:canon(d.s)}:null;save();location.hash='diy'}};
+    if('buy'in ds){st.edit=null;if(!cartPush({n:d?dName(d):null,s:s.slice(),q:1,ref:d&&d.st!=='off'?d.id:null}))return;dlg.close();location.hash='cart';return}
+    if('ed'in ds){dlg.close();push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=true;sel=null;st.from=d?d.id:null;st.ref=d&&d.st!=='off'?{id:d.id,k:canon(s)}:null;save();location.hash='diy'}};
   if(!dlg.open)dlg.showModal()}
 const badge=d=>d.st==='off'?'':/* the studio's sample designs show as ordinary community designs */d.st==='cert'?`<span class="badge cert">${t('bCert')}</span>`:`<span class="badge draft">${t('bDraft')}</span>`;
-function card(d){const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.reported.has(d.id):st.reports.some(r=>r.id===d.id);
+/* a repeating design comes in the customer's own wrist size as soon as one is set: cards, universe and plate then show the same price */
+const sized=s=>{const u=unitOf(s);return u.length<s.length&&st.wrist?fit(u,null,st.wrist*10+Math.PI*avgD(u)+6):s.slice()};
+let cardW=null;
+function card(d){const S=sized(d.s);const from=d.from&&COMM.byId(d.from);const rep=CLOUD.on?CLOUD.reported.has(d.id):st.reports.some(r=>r.id===d.id);
   return `<div class="work glass${d.id===pinId?' pin':''}"><div class="bst">${badge(d)}</div><div class="fig">${svgOf(d.s)}${d.photo?`<img src="${esc(d.photo)}" alt="">`:''}</div>
-  <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(d.s))}</span></div>
-  <div class="by"><span>${esc(d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:d.s.length})} · ≈ ${fL(netCm(d.s))} cm</span></div>
+  <div class="row"><h3>${esc(dName(d))}</h3><span class="price">${fmt(sumP(S))}</span></div>
+  <div class="by"><span>${esc(d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):d.an||t('anonUser'))}</span><span>· ${t('beadsN',{n:S.length})} · ≈ ${fL(netCm(S))} cm</span></div>
   ${from?`<div class="by">${esc(t('fromX',{n:dName(from)}))}</div>`:''}${d.story?`<p class="note story" tabindex="0">${esc(d.story)}</p>`:''}${revSum(revsFor(d.id),d.id)}
   <div class="cbot"><div class="acts2"><button class="ghost" data-copy="${d.id}">${t('copyIt')}</button><button class="ghost" style="flex:0 0 auto" data-try="${d.id}">${t('tryD')}</button><button class="ghost" style="flex:0 0 auto" data-share="${d.id}" title="${t('shareD')}" aria-label="${t('shareD')}">↗</button></div>
-  <div class="cfoot">${d.by==='me'||d.st==='off'?'<span></span>':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}<button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥">♥ ${likeN(d)}</button></div></div></div>`}
+  <div class="cfoot">${d.by==='me'||d.st==='off'?'<span></span>':`<button class="more" data-rep="${d.id}" ${rep?'disabled':''}>${rep?t('reported'):t('report')}</button>`}<button class="heart${liked(d.id)?' on':''}" data-like="${d.id}" aria-pressed="${liked(d.id)}" aria-label="♥ ${esc(dName(d))}: ${likeN(d)}">♥ ${likeN(d)}</button></div></div></div>`}
 /* a design's story: at most this many characters (same limit in supabase/schema.sql); long ones scroll inside the card */
 const STORY=1000;
 const storyMark=p=>p.classList.toggle('dn',p.scrollHeight-p.scrollTop-p.clientHeight>3);
 const storyRO=new ResizeObserver(L=>L.forEach(x=>storyMark(x.target)));
 const storyWatch=()=>{storyRO.disconnect();document.querySelectorAll('.work .story').forEach(p=>storyRO.observe(p))};
 document.addEventListener('scroll',e=>{const p=e.target;if(p.classList&&p.classList.contains('story'))storyMark(p)},true);
-let itag='',isort='hot';
-function renderInspo(){let L=COMM.list();$('rvBox').innerHTML=(CLOUD.reviews||[]).length?`<p style="margin:-8px 0 14px"><b>${t('rvAll')}</b><br>${revSum(CLOUD.reviews,'')}</p>`:'';
+let itag='',isort='hot',inL=[],inN=24;/* the list grows as it is scrolled: hundreds of cards at once made phones stall */
+addEventListener('scroll',()=>{if(document.body.className!=='v-inspo'||inN>=inL.length)return;const g=$('inspoGal');if(g.getBoundingClientRect().bottom>innerHeight+900)return;
+  const a=inN;inN+=24;g.insertAdjacentHTML('beforeend',inL.slice(a,inN).map(card).join(''));storyWatch()},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('[data-cretry]'))cloudLoad();if(e.target.closest('[data-clogin]'))needLogin(t('loginWhyPub'))});
+function heartUI(id){const d=COMM.byId(id);if(d)document.querySelectorAll(`[data-like="${CSS.escape(id)}"]`).forEach(b=>{const on=liked(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`♥ ${dName(d)}: ${likeN(d)}`);b.textContent='♥ '+likeN(d)})}
+function renderInspo(){let L=COMM.list();cardW=st.wrist;{let h=0;try{h=+localStorage.omg_rvh||0;if(CLOUD.at&&!CLOUD.err)localStorage.omg_rvh=(CLOUD.reviews||[]).length?1:0}catch(e){}$('rvBox').style.minHeight=h&&!(CLOUD.reviews||[]).length&&!CLOUD.err&&!(CLOUD.at&&CLOUD.reviews)?'66px':''}/* keeps the place of the reviews, which arrive later */
+  $('rvBox').innerHTML=(CLOUD.reviews||[]).length?`<p style="margin:-8px 0 14px"><b>${t('rvAll')}</b><br>${revSum(CLOUD.reviews,'')}</p>`:'';
   if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
   L.sort(isort==='new'?(a,b)=>b.at-a.at:(a,b)=>likeN(b)-likeN(a)||b.at-a.at);
   if(pinId)L.sort((a,b)=>(b.id===pinId)-(a.id===pinId));
-  if(document.body.className==='v-inspo')$('inspoGal').innerHTML=L.length?L.map(card).join(''):`<div class="box glass note">${t('noPub')}</div>`;
+  if(document.body.className==='v-inspo'){inL=L;inN=Math.max(24,Math.min(inN,L.length));
+    const nt=CLOUD.err?`<div class="box glass note" style="grid-column:1/-1">${t('commFail')} <button class="ghost" data-cretry>↻</button></div>`:'';
+    $('inspoGal').innerHTML=nt+(L.length?L.slice(0,inN).map(card).join(''):nt?'':itag==='mine'&&CLOUD.on&&!CLOUD.user?`<div class="box glass note">${t('loginWhyPub')}<br><button class="ghost" data-clogin style="margin-top:10px">${t('loginH')}</button></div>`:CLOUD.on&&!CLOUD.at?`<div class="box glass note">…</div>`:`<div class="box glass note">${t('noPub')}</div>`)}
   if(pinId&&!pinSeen&&document.body.className==='v-inspo'){const p=$('inspoGal').querySelector('.pin');if(p){pinSeen=true;setTimeout(()=>p.scrollIntoView({block:'center'}),80)}}
   $('homeGal').innerHTML=COMM.list().sort((a,b)=>likeN(b)-likeN(a)).slice(0,4).map(card).join('');storyWatch()}
 const segPick=(el,b)=>[...el.children].forEach(x=>x.classList.toggle('on',x===b));
-$('inspoSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;itag=b.dataset.t;segPick($('inspoSeg'),b);renderInspo()};
-$('sortSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;isort=b.dataset.s;segPick($('sortSeg'),b);renderInspo()};
+$('inspoSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;itag=b.dataset.t;inN=24;segPick($('inspoSeg'),b);renderInspo()};
+$('sortSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;isort=b.dataset.s;inN=24;segPick($('sortSeg'),b);renderInspo()};
 /* one-click copy: repeat the design's unit to fit the buyer's wrist */
 function copyDesign(d){const u=unitOf(d.s),periodic=u.length<d.s.length;let s=d.s.slice();
   if(st.wrist&&periodic){s=fit(u,null,st.wrist*10+Math.PI*avgD(u)+6)}
-  push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=true;sel=null;st.from=d.id;st.ref={id:d.id,k:canon(d.s)};save();location.hash='diy';
+  push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=true;sel=null;st.from=d.id;st.ref={id:d.id,k:canon(s)};save();location.hash='diy';/* k: the beads as they were put on the plate, also when the pattern was cut to the wrist */
   toast(!periodic?t('copiedIrr',{n:dName(d)}):st.wrist?t('copied',{n:dName(d),w:cmS(st.wrist),c:s.length}):t('copiedNo',{n:dName(d)}))}
 function reportDlg(d){$('dlgBody').innerHTML=`<h3>${t('repH')}</h3><p class="note" style="margin:0">${esc(dName(d))}</p>${tl('repR').map((r,i)=>`<label class="fld" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="radio" name="rr" value="${i}" ${i?'':'checked'} style="width:auto">${r}</label>`).join('')}<label class="fld"><span>${t('repNote')}</span><textarea id="rn" maxlength="200"></textarea></label><div class="dlgacts"><button class="pill" data-go>${t('repGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
-  $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();if(e.target.closest('[data-go]')){const r=+($('dlgBody').querySelector('input[name=rr]:checked')?.value||0),note=$('rn').value.slice(0,200);
-    if(CLOUD.on){CLOUD.sb.from('reports').insert({design_id:d.id,reason:r,note}).then(x=>{if(x.error&&x.error.code!=='23505')return toast(t('saveFail'));CLOUD.reported.add(d.id);dlg.close();renderInspo();toast(t('repOk'))});return}
+  $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close();const rg=e.target.closest('[data-go]');if(rg&&!rg.disabled){const r=+($('dlgBody').querySelector('input[name=rr]:checked')?.value||0),note=$('rn').value.slice(0,200);
+    if(CLOUD.on){rg.disabled=true;CLOUD.sb.from('reports').insert({design_id:d.id,reason:r,note}).then(x=>{if(x.error&&x.error.code!=='23505'){rg.disabled=false;return toast(t('saveFail'))}CLOUD.reported.add(d.id);dlg.close();renderInspo();toast(t('repOk'))});return}
     st.reports.push({id:d.id,r,note,at:Date.now()});save();dlg.close();renderInspo();toast(t('repOk'))}};dlg.showModal()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-copy],[data-like],[data-rep],[data-try],[data-share]');if(!el)return;const ds=el.dataset;
   if(ds.copy){const d=COMM.byId(ds.copy);if(d)copyDesign(d)}
@@ -1777,16 +1847,16 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-copy],[da
     if(u.length<d.s.length)s=fit(u,null,(st.wrist||16)*10+Math.PI*avgD(u)+6);   /* resized to the customer's wrist, like 一键同款 */
     tryDlg(s,dName(d))}
   else if(ds.like){const id=ds.like;
-    if(CLOUD.on){if(needLogin(t('loginWhyLike')))return;const on=CLOUD.liked.has(id);on?CLOUD.liked.delete(id):CLOUD.liked.add(id);CLOUD.counts[id]=Math.max(0,(CLOUD.counts[id]||0)+(on?-1:1));renderInspo();
+    if(CLOUD.on){if(needLogin(t('loginWhyLike')))return;const on=CLOUD.liked.has(id);on?CLOUD.liked.delete(id):CLOUD.liked.add(id);CLOUD.counts[id]=Math.max(0,(CLOUD.counts[id]||0)+(on?-1:1));heartUI(id);
       (on?CLOUD.sb.from('likes').delete().eq('design_id',id).eq('user_id',CLOUD.user.id):CLOUD.sb.from('likes').insert({design_id:id})).then(r=>{if(r.error&&r.error.code!=='23505'){toast(t('saveFail'));cloudLoad()}});return}
-    const i=st.likes.indexOf(id);i<0?st.likes.push(id):st.likes.splice(i,1);save();renderInspo()}
+    const i=st.likes.indexOf(id);i<0?st.likes.push(id):st.likes.splice(i,1);save();heartUI(id)}
   else if(ds.rep){if(needLogin(t('loginWhyRep')))return;const d=COMM.byId(ds.rep);if(d)reportDlg(d)}});
 /* publish from the design page */
 $('pubBtn').onclick=()=>{if(!st.closed||st.strand.length<8)return toast(t('pubNeed'));pubDlg(st.strand.slice(),st.from)};
 /* publish dialog, shared by the design page and the Crystal Universe remix (cb gets the new design id instead of the badge note) */
 function pubDlg(S,fromId,cb,name){
   if(needLogin(t('loginWhyPub')))return;
-  const dup=COMM.dupOf(S);if(dup)return okDlg(t('pubH'),`<p>${esc(t('pubDup',{n:dName(dup)}))}</p>`);
+  const dup=COMM.dupOf(S)||st.ref&&canon(S)===st.ref.k&&COMM.byId(st.ref.id);if(dup)return okDlg(t('pubH'),`<p>${esc(t('pubDup',{n:dName(dup)}))}</p>`);
   const from=fromId&&COMM.byId(fromId);
   $('dlgBody').innerHTML=`<h3>${t('pubH')}</h3>${svgOf(S)}<label class="fld"><span>${t('pubName')}</span><input id="pn" maxlength="20" value="${esc(name||'')}"></label><label class="fld"><span>${t('pubStory')}</span><textarea id="ps" maxlength="${STORY}" rows="5"></textarea><small class="stn" id="psn">0 / ${STORY}</small></label><label class="fld"><span>${t('pubFrom')}</span><select id="pf"><option value="">${t('pubNone')}</option>${from?`<option value="${from.id}" selected>${esc(dName(from))}</option>`:''}</select></label>${CLOUD.on&&!CLOUD.name?`<label class="fld"><span>${t('dispName')}</span><input id="pdn" maxlength="30" placeholder="${esc(t('dispNameP'))}"></label>`:''}<div class="dlgacts"><button class="pill" data-go>${t('pubGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
   $('dlgBody').querySelector('svg').style.cssText='width:150px;display:block;margin:8px auto';$('ps').oninput=()=>{$('psn').textContent=$('ps').value.length+' / '+STORY};
@@ -1810,9 +1880,11 @@ function pubDlg(S,fromId,cb,name){
 const enc=s=>{const o=[];for(let i=0;i<s.length;){let j=i;while(j<s.length&&s[j]===s[i])j++;o.push(j-i>1?s[i]+'*'+(j-i):s[i]);i=j}return o.join('.')};
 const dec=c=>{const o=[];for(const p of String(c).split('.')){const [id0,n]=p.split('*'),id=fixId(id0);if(!id)return null;for(let i=0;i<Math.min(+n||1,60);i++)o.push(id)}return o.length>=4&&o.length<=120?o:null};
 let tryMod=null;
+let trying=false;
 async function runTry(s,mode,file){
+  if(trying||document.querySelector('.to-wrap'))return;trying=true;
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
-  try{tryMod=tryMod||await import('./tryon.js?v=7')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}
+  const w=setTimeout(()=>toast('…'),700);try{tryMod=tryMod||await import('./tryon.js?v=8')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}finally{clearTimeout(w);trying=false}
   tryMod.openTryOn({beads,wristMm:(st.wrist||16)*10,mode,file,brand:t('brand'),txt:tl('tryTx')})}
 /* entry: on a computer show a QR code for the phone, or use this computer's camera; a wrist photo also works */
 const tryLink=s=>location.href.split('#')[0].split('?')[0]+'#try='+enc(s);
@@ -1829,7 +1901,7 @@ function tryDlg(s,name){if(!s||s.length<8)return toast(t('tryNeed8'));dlg.close(
   $('dlgBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if('x'in b.dataset)dlg.close();
     if('cam'in b.dataset){dlg.close();runTry(s,'camera')}
-    if('ph'in b.dataset){dlg.close();runTry(s,'photo')}
+    if('ph'in b.dataset){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;dlg.close();runTry(s,'photo',f)};i.click()}
     if('link'in b.dataset){(navigator.clipboard?.writeText(link)||Promise.reject()).then(()=>toast(t('tryCopied')),()=>prompt(t('tryCopy'),link))}};
   dlg.showModal();
   if(!phone)loadQR().then(q=>{const g=q(0,'M');g.addData(link);g.make();const box=$('qrBox');if(box)box.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true})}).catch(()=>{const box=$('qrBox');if(box)box.textContent=t('tryQrFail')})}
@@ -1839,7 +1911,7 @@ const itemName=c=>!c.n||c.n==='自定义手串'?t('custom'):esc(c.n);
 function renderCart(){const L=$('cartList');
   if(!st.cart.length){L.innerHTML=`<div class="box glass" style="text-align:center;padding:44px"><p class="note">${t('cartEmpty')}</p><a class="pill" href="#diy">${t('goDesign')}</a></div>`;$('cartSum').hidden=true;return}
   $('cartSum').hidden=false;
-  L.innerHTML=st.cart.map((c,i)=>`<div class="line glass">${svgOf(c.s)}<div><h3>${itemName(c)}</h3><div class="note">${t('beadsN',{n:c.s.length})} · ${t('innerApprox',{v:fL(netCm(c.s))+' cm'})}</div><div class="note">${[...new Set(c.s)].map(id=>nm(B[id])).join(' / ')}</div><label class="note giftck"><input type="checkbox" data-gift="${i}"${c.g?' checked':''}> 🎁 ${t('giftL',{x:fmtL(CUR[lang].gift)})}</label></div><div class="acts"><span class="price">${fmt(lineP(c))}</span><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div><button class="ghost" data-edit="${i}">${t('edit')}</button><button class="ghost" data-rm="${i}">${t('remove')}</button></div></div>`).join('');
+  L.innerHTML=st.cart.map((c,i)=>`<div class="line glass">${svgOf(c.s)}<div><h3>${itemName(c)}</h3>${c.gone||c.s.length<8?`<p style="margin:0;color:#9c2b20;font-weight:600">${t('gone')}</p>`:''}<div class="note">${t('beadsN',{n:c.s.length})} · ${t('innerApprox',{v:fL(netCm(c.s))+' cm'})}</div><div class="note">${[...new Set(c.s)].map(id=>nm(B[id])).join(' / ')}</div><label class="note giftck"><input type="checkbox" data-gift="${i}"${c.g?' checked':''}> 🎁 ${t('giftL',{x:fmtL(CUR[lang].gift)})}</label></div><div class="acts"><span class="price">${fmt(lineP(c))}</span><div class="qty"><button data-q="${i}" data-d="-1" aria-label="−">−</button><span>${c.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div><button class="ghost" data-edit="${i}">${t('edit')}</button><button class="ghost" data-rm="${i}">${t('remove')}</button></div></div>`).join('');
   const C=CUR[lang],T=cartTot(c=>sumP(c.s)+(c.g?C.gift:0)),ship=T.ship;
   $('cartSum').innerHTML=`<div><div class="note">${t('sub',{a:fmtL(T.sub),s:ship?fmtL(ship):t('freeShip')})} ${t('freeOver',{x:fmtL(C.free)})}<br>${T.disc?`<b>${t('discL')}: −${fmtL(T.disc)}</b>`:t('discHint')}<br>${t('craftN')}</div><span class="price">${t('total',{x:fmtL(T.tot)})}</span></div><button class="pill" id="payBtn">${t('checkout')}</button>`;
   if(PAY())$('cartSum').querySelector('.note').insertAdjacentHTML('beforeend',`<br>${t('vatNote')} <a href="impressum.html#gpsr" target="_blank">${t('safety')}</a>`);
@@ -1848,35 +1920,50 @@ function renderCart(){const L=$('cartList');
    Needs only pay:true in config.js, not the sign-in library: a customer without it must still be able to pay. */
 const PAY=()=>!!(CFG.url&&CFG.key&&CFG.pay);
 /* by our own address first (functions/api/checkout.js), straight to the function if that way gives no answer */
+/* the sign-in library may never answer (weak line): then the order goes out as a guest order after 6 s */
+const soon=(p,ms,x)=>Promise.race([p,new Promise(r=>setTimeout(r,ms,x))]);
 async function askPay(o){let r=null;const c=new AbortController(),h=setTimeout(()=>c.abort(),25000);
   try{r=await fetch('/api/checkout',{...o,signal:c.signal})}catch(_){}finally{clearTimeout(h)}
-  return r&&/json/.test(r.headers.get('content-type')||'')?r:fetch(CFG.url+'/functions/v1/shop/checkout',o)}
+  return r&&/json/.test(r.headers.get('content-type')||'')?r:getT(CFG.url+'/functions/v1/shop/checkout',o,25000)}
 const eurP=s=>s.length?s.reduce((a,id)=>a+B[id].pe,0)+CUR.de.craft:0, eurL=c=>(eurP(c.s)+(c.g?CUR.de.gift:0))*c.q;
 /* order totals in euro cents, the same way the shop function counts them: the dearest bracelet at full price, every other one PRICE.disc off */
 function cartTot(unit){const u=[];st.cart.forEach(c=>{const x=Math.round(unit(c)*100);for(let j=0;j<c.q;j++)u.push(x)});u.sort((a,b)=>b-a);
   const full=u.reduce((a,x)=>a+x,0),net=u.reduce((a,x,i)=>a+(i?Math.round(x*(1-PRICE.disc)):x),0),ship=net>=CUR.de.free*100?0:Math.round(CUR.de.fee*100);
   return{sub:full/100,disc:(full-net)/100,net:net/100,ship:ship/100,tot:(net+ship)/100}}
 const fmtE=v=>!COMMA()?'€'+v.toFixed(2):v.toFixed(2).replace('.',',')+'\u00a0€';
-function payDlg(){const C=CUR.de,T=cartTot(c=>eurP(c.s)+(c.g?C.gift:0)),sub=T.net,ship=T.ship,av=CLOUD.user&&CLOUD.coins?CLOUD.coins.available:0,cu=Math.max(0,Math.min(av,Math.round(sub*100)-50));let useC=cu>0;const tot=()=>sub+ship-(useC?cu/100:0);
+function payDlg(){if(!st.cart.length)return renderCart();if(st.cart.some(c=>c.gone||c.s.length<8))return toast(t('gone'));const C=CUR.de,T=cartTot(c=>eurP(c.s)+(c.g?C.gift:0)),sub=T.net,ship=T.ship,av=CLOUD.user&&CLOUD.coins?CLOUD.coins.available+(CLOUD.coins.held||0):0/* held: reserved by a payment page this person left; the shop frees them when asked again */,cu=Math.max(0,Math.min(av,Math.round(sub*100)-50));let useC=cu>0;const shown=JSON.stringify(st.cart.map(cartKey)),tot=()=>sub+ship-(useC?cu/100:0);
   $('dlgBody').innerHTML=`<h3>${t('checkout')}</h3><div class="paysum">${st.cart.map(c=>`<div><span>${itemName(c)}${c.g?' + 🎁':''} ×${c.q}</span><span>${fmtE(eurL(c))}</span></div>`).join('')}${T.disc?`<div><span>${t('discL')}</span><span>−${fmtE(T.disc)}</span></div>`:''}<div><span>${t('shipL')}</span><span>${ship?fmtE(ship):t('freeShip')}</span></div>${cu>0?`<div><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-coins checked style="margin:0"> ${t('useCoins',{n:cu})}</label><span data-cv>−${fmtE(cu/100)}</span></div>`:''}<div class="tot"><span>${t('totalL')}</span><span data-tot>${fmtE(tot())}</span></div></div>${CUR[lang].k==='pe'?'':`<p class="note">${t('payEur')}</p>`}<p class="note">${t('payNote')}</p><p class="note">${t('payLegal')}</p><p class="note"><a href="agb.html" target="_blank">${t('terms')}</a> · <a href="widerruf.html" target="_blank">${t('withdrawal')}</a> · <a href="datenschutz.html" target="_blank">${t('privacy')}</a> · <a href="impressum.html#gpsr" target="_blank">${t('safety')}</a></p><div class="dlgacts"><button class="pill" data-go>${t('payGo')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
   $('dlgBody').onchange=e=>{if(!e.target.matches('[data-coins]'))return;useC=e.target.checked;$('dlgBody').querySelector('[data-tot]').textContent=fmtE(tot());$('dlgBody').querySelector('[data-cv]').style.opacity=useC?1:.4};
-  $('dlgBody').onclick=async e=>{if(e.target.closest('[data-x]'))return dlg.close();const b=e.target.closest('[data-go]');if(!b)return;b.disabled=true;b.textContent=t('payWait');
-    try{const s=CLOUD.sb&&(await CLOUD.sb.auth.getSession()).data.session;
-      const r=await askPay({method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+(s?s.access_token:CFG.key),'Content-Type':'application/json'},body:JSON.stringify({lang,coins:useC?cu:0,items:st.cart.map(c=>({n:c.n,s:c.s,q:c.q,g:!!c.g,ref:c.ref||null}))})});
-      const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw j;location.href=j.url}
-    catch(x){console.warn('checkout',x);b.disabled=false;b.textContent=t('payGo');toast(t('payFail'))}};
+  $('dlgBody').onclick=async e=>{if(e.target.closest('[data-x]'))return dlg.close();const b=e.target.closest('[data-go]');if(!b)return;if(JSON.stringify(st.cart.map(cartKey))!==shown){dlg.close();payDlg();if(dlg.open)toast(t('cartNew'));return}/* changed in another tab: first show what will be paid */
+    const items=st.cart.map(c=>({n:c.n,s:c.s.slice(),q:c.q,g:!!c.g,ref:c.ref||null}));/* exactly what is on show, whatever another tab does from here on */
+    b.disabled=true;b.dataset.wait=1;b.textContent=t('payWait');const here=()=>dlg.open&&b.isConnected;/* cancelled meanwhile: stay in the shop */
+    /* signed out in the meantime, or the coins are fewer by now: show the sum again instead of quietly charging more than was shown */
+    const lost=async()=>{try{await soon(CLOUD.sb.auth.signOut(),3000)}catch(_){}await setUser(null);if(!here())return;dlg.close();payDlg();toast(t('loggedOut'))};
+    const fewer=async()=>{const m=await soon(CLOUD.sb.rpc('my_coins'),6000,{error:1});if(m.error)throw m;CLOUD.coins=(Array.isArray(m.data)?m.data[0]:m.data)||{available:0,pending:0};CLOUD.coins.held=0;if(!here())return;dlg.close();payDlg();toast(t('coinsBal',{n:CLOUD.coins.available}))};
+    try{const s=CLOUD.sb?await soon(CLOUD.sb.auth.getSession().then(r=>r.data.session),7000,'late'):null;if(CLOUD.user&&s==='late')throw s;if(CLOUD.user&&!s)return await lost();
+      const r=await askPay({method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+(CLOUD.user&&s&&s.access_token||CFG.key),'Content-Type':'application/json'},body:JSON.stringify({lang,coins:useC?cu:0,items})});
+      const j=await r.json().catch(()=>({}));if(!here())return;if(CLOUD.user&&r.status===401)return await lost();if(CLOUD.user&&r.status===409)return await fewer();if(!r.ok||!j.url)throw j;try{localStorage.setItem('omg_pay',JSON.stringify({at:Date.now(),no:j.no,c:JSON.parse(shown)}))}catch(_){}location.href=j.url}
+    catch(x){console.warn('checkout',x);b.disabled=false;delete b.dataset.wait;b.textContent=t('payGo');toast(t('payFail'))}};
   dlg.showModal()}
-/* back from Stripe: ?paid=<order number>. The webhook marks the order paid; here we only empty the cart and say thanks. */
+/* back from Stripe: ?paid=<order number>. The webhook marks the order paid; here we only say thanks and take the paid bracelets out of the cart:
+   exactly those this browser went to pay with, so an old or passed-on link empties nobody's cart. */
+const cartKey=c=>JSON.stringify([c.s,c.q,!!c.g,c.ref||null]);
 function paidBack(){const no=new URLSearchParams(location.search).get('paid');if(!no)return;
-  st.cart=[];save();cartBadge();history.replaceState(null,'',location.pathname+location.hash);
+  let p=null;try{p=JSON.parse(localStorage.getItem('omg_pay'))}catch(e){}
+  const strip=()=>{const u=new URL(location.href);u.searchParams.delete('paid');history.replaceState(null,'',u.pathname+u.search+u.hash)};
+  if(p&&p.no&&p.no!==no)return strip();/* an old link: not the payment this browser went away for */
+  try{localStorage.removeItem('omg_pay')}catch(e){}
+  if(p&&Array.isArray(p.c)&&Date.now()-p.at<3*864e5)for(const k of p.c){const i=st.cart.findIndex(c=>cartKey(c)===k);if(i>=0)st.cart.splice(i,1)}
+  save();cartBadge();if(document.body.className==='v-cart')renderCart();
+  strip();
   $('dlgBody').innerHTML=`<h3>${t('paidH')}</h3><p>${t('paidP',{n:esc(no)})}</p><div class="dlgacts"><button class="pill" data-x>${t('paidBtn')}</button></div>`;
   $('dlgBody').onclick=e=>{if(e.target.closest('[data-x]'))dlg.close()};dlg.showModal();setTimeout(cloudOrders,4000)}
 /* real coin balance from the account (table coins, see supabase/coins.sql) */
 function loadCoins(){if(!PAY()||!CLOUD.user||!CLOUD.sb)return;CLOUD.sb.rpc('my_coins').then(r=>{if(r.error)return;const d=Array.isArray(r.data)?r.data[0]:r.data;CLOUD.coins=d||{available:0,pending:0};renderMe()})}
 async function cloudOrders(){if(!PAY()||!CLOUD.user||!CLOUD.sb)return;loadCoins();
-  const r=await CLOUD.sb.from('orders').select('id,no,status,items,total,created_at,tracking').neq('status','pending').order('created_at',{ascending:false}).limit(50);
+  const r=await CLOUD.sb.from('orders').select('id,no,status,items,total,created_at,tracking').neq('status','pending').not('paid_at','is',null).order('created_at',{ascending:false}).limit(50);
   const v=await CLOUD.sb.from('reviews').select('id,order_id,item,rating,body,photos,social,status').eq('user_id',CLOUD.user?.id);
-  if(!CLOUD.user)return;if(!r.error)CLOUD.orders=r.data||[];CLOUD.myrev=v.error?null:v.data;renderMe()}
+  if(!CLOUD.user)return;CLOUD.ordErr=!!r.error;if(!r.error)CLOUD.orders=r.data||[];CLOUD.myrev=v.error?null:v.data;renderMe()}
 /* own design in a parcel that has arrived: linked by its id, or by its beads when it was published after ordering */
 const gotIt=d=>(CLOUD.orders||[]).some(o=>o.status==='delivered'&&(o.items||[]).some(it=>it.ref===d.id||canon(it.s||[])===canon(d.s)));
 const boughtIt=d=>(CLOUD.orders||[]).some(o=>!['refunded','cancelled'].includes(o.status)&&(o.items||[]).some(it=>it.ref===d.id||canon(it.s||[])===canon(d.s)));
@@ -1927,42 +2014,49 @@ function reviewDlg(o,i){const old=myRev(o,i),it=o.items[i],sb=CLOUD.sb,uid=CLOUD
   dlg.showModal();dlg.scrollTop=0}
 const OST={paid:'ordMaking',shipped:'ordPaid',delivered:'ordRecv',refunded:'ordRefund',cancelled:'ordCancel'};
 function ordersHtml(){if(!PAY())return null;const O=CLOUD.orders||[],g=CLOUD.user?'':`<p class="note" style="margin:0">${t('ordGuest')}</p>`;
-  if(!O.length)return g||`<p class="note" style="margin:0">${t('noOrders')}</p>`;
-  return O.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:esc(o.no)})}</b> · <span class="note">${new Date(o.created_at).toLocaleDateString()} · ${t(OST[o.status]||'ordMaking')} · ${fmtE(o.total/100)}</span><div class="note">${(o.items||[]).map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.tracking?`<div class="note">${t('track')}: <a href="https://t.17track.net/en#nums=${encodeURIComponent(o.tracking)}" target="_blank" rel="noopener">${esc(o.tracking)}</a></div>`:''}${o.status==='shipped'?`<button class="ghost" style="margin-top:8px" data-crecv="${esc(o.id)}">${t('ordConfirm2')}</button>`:''}${(o.items||[]).map((it,k)=>{const L=revLine(o,k);return L&&o.items.length>1?`<div style="margin-top:10px"><b style="font-size:14px">${esc(it.n||t('custom'))}</b>${L}</div>`:L}).join('')}</div>`).join('')+g}
+  if(!O.length)return g||(CLOUD.ordErr?`<button class="ghost" data-oretry>${t('saveFail')} ↻</button>`:`<p class="note" style="margin:0">${t('noOrders')}</p>`);
+  return O.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:esc(o.no)})}</b> · <span class="note">${new Date(o.created_at).toLocaleDateString(LOC())} · ${t(OST[o.status]||'ordMaking')} · ${fmtE(o.total/100)}</span><div class="note">${(o.items||[]).map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.tracking?`<div class="note">${t('track')}: <a href="https://t.17track.net/en#nums=${encodeURIComponent(o.tracking)}" target="_blank" rel="noopener">${esc(o.tracking)}</a></div>`:''}${o.status==='shipped'?`<button class="ghost" style="margin-top:8px" data-crecv="${esc(o.id)}">${t('ordConfirm2')}</button>`:''}${(o.items||[]).map((it,k)=>{const L=revLine(o,k);return L&&o.items.length>1?`<div style="margin-top:10px"><b style="font-size:14px">${esc(it.n||t('custom'))}</b>${L}</div>`:L}).join('')}</div>`).join('')+g}
 /* receipt: own draft designs in the order become eligible for the photo step. Someone else's verified
    design would credit its author pending coins here – that needs the shared backend (and excludes self-purchases). */
 function confirmOrder(o){o.status='recv';o.recvAt=Date.now();for(const it of o.items){if(!it.ref)continue;if(CLOUD.on){if(!st.recv.includes(it.ref))st.recv.push(it.ref)}else{const d=st.mine.find(x=>x.id===it.ref);if(d&&d.st==='draft')d.recv=true}}save();renderMe()}
 const shrink=(file,m=640)=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78))};im.src=fr.result};fr.readAsDataURL(file)});
 $('cartList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.q){const c=st.cart[+d.q];c.q=Math.max(1,c.q+ +d.d)}
+  if(d.q){const c=st.cart[+d.q];if(+d.d>0&&c.q>=QMAX)return toast(t('tooMuch'));c.q=Math.min(QMAX,Math.max(1,c.q+ +d.d))}
   if(d.rm)st.cart.splice(+d.rm,1);
-  if(d.edit){push();setStrand(st.cart[+d.edit].s);st.closed=true;location.hash='diy'}
+  if(d.edit){const c=st.cart[+d.edit];push();setStrand(c.s);st.closed=true;sel=null;st.from=c.ref||null;st.ref=c.ref?{id:c.ref,k:canon(c.s)}:null;st.edit=cartKey(c);location.hash='diy'}
   save();cartBadge();renderCart()};
 $('cartList').onchange=e=>{const x=e.target.closest('[data-gift]');if(!x)return;st.cart[+x.dataset.gift].g=x.checked;save();renderCart()};
 /* coin payouts (supabase/payouts.sql): design coins from 2,000, identity checked by email before paying */
 function payoutHtml(){const C=PAY()&&CLOUD.user&&CLOUD.coins;if(!C)return'';
   if(C.open_payout)return `<p class="note" style="margin:0 0 10px;background:#f0f7f3;border-radius:10px;padding:8px 12px">${t('poOpen',{n:C.open_payout,e:coinEur(C.open_payout)})}</p>`;
   return (C.cashable||0)>=2000?`<button class="pill" data-payout style="margin:0 0 12px">${t('poBtn',{e:coinEur(C.cashable)})}</button>`:`<p class="note" style="margin:0 0 8px">${t('poCash',{n:C.cashable||0})}</p>`}
+/* the two check digits catch a mistyped account number */
+const ibanOk=x=>{x=x.toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/.test(x))return false;let m=0;for(const c of x.slice(4)+x.slice(0,4))for(const d of String(parseInt(c,36)))m=(m*10+ +d)%97;return m===1};
 function payoutDlg(){const max=CLOUD.coins.cashable;
   $('dlgBody').innerHTML=`<h3>${t('poH')}</h3><p class="note">${t('poP')}</p>
-    <label class="note">${t('poAmt')}</label><input id="poA" type="number" min="2000" max="${max}" step="1" value="${max}" style="width:100%">
-    <label class="note">${t('poName')}</label><input id="poN" autocomplete="name" maxlength="120" style="width:100%">
-    <label class="note">${t('poMethod')}</label><select id="poM" style="width:100%"><option value="paypal">PayPal</option><option value="bank">${t('poBank')}</option></select>
-    <label class="note" id="poAL">${t('poPaypal')}</label><input id="poAc" maxlength="80" style="width:100%">
+    <label class="fld"><span>${t('poAmt')}</span><input id="poA" type="number" inputmode="numeric" min="2000" max="${max}" step="1" value="${max}"></label>
+    <label class="fld"><span>${t('poName')}</span><input id="poN" autocomplete="name" maxlength="120"></label>
+    <label class="fld"><span>${t('poMethod')}</span><select id="poM"><option value="paypal">PayPal</option><option value="bank">${t('poBank')}</option></select></label>
+    <label class="fld"><span id="poAL">${t('poPaypal')}</span><input id="poAc" maxlength="80"></label>
     <p class="note">${t('poPriv')}</p><div class="dlgacts"><button class="pill" data-go>${t('poSend')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
   $('poM').onchange=e=>$('poAL').textContent=t(e.target.value==='bank'?'poIban':'poPaypal');
   $('dlgBody').onclick=async e=>{if(e.target.closest('[data-x]'))return dlg.close();const b=e.target.closest('[data-go]');if(!b)return;
     const a=Math.floor(+$('poA').value),n=$('poN').value.trim(),m=$('poM').value,ac=$('poAc').value.replace(/\s+/g,m==='bank'?'':' ').trim();
-    if(!(a>=2000&&a<=max)||n.length<2||ac.length<5||(m==='paypal'&&!/^\S+@\S+\.\S+$/.test(ac))||(m==='bank'&&!/^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/i.test(ac)))return toast(t('poCheck'));
+    if(!(a>=2000&&a<=max)||n.length<2||ac.length<5||(m==='paypal'&&!/^\S+@\S+\.\S+$/.test(ac))||(m==='bank'&&!ibanOk(ac)))return toast(t('poCheck'));
     b.disabled=true;const r=await CLOUD.sb.rpc('request_payout',{p_amount:a,p_name:n,p_method:m,p_account:ac});
     if(r.error){b.disabled=false;return toast(t('poFail'))}dlg.close();toast(t('poOk'));loadCoins()};dlg.showModal()}
+const SCW={"en":{"list":"List","uni":"Universe","explore":"Explore the gem"},"de":{"list":"Liste","uni":"Universum","explore":"Den Kristall erkunden"},"zh":{"list":"列表","uni":"宇宙","explore":"走进水晶"},"fr":{"list":"Liste","uni":"Univers","explore":"Explorer la pierre"},"it":{"list":"Lista","uni":"Universo","explore":"Esplora la pietra"},"es":{"list":"Lista","uni":"Universo","explore":"Explora la piedra"},"pl":{"list":"Lista","uni":"Wszechświat","explore":"Odkryj kamień"},"ru":{"list":"Список","uni":"Вселенная","explore":"Заглянуть в кристалл"},"uk":{"list":"Список","uni":"Всесвіт","explore":"Зазирнути в кристал"},"ja":{"list":"リスト","uni":"ユニバース","explore":"石の中を見る"},"ko":{"list":"목록","uni":"유니버스","explore":"원석 속 탐험하기"}};
+/* saved designs: 20 at a time while scrolling (250 of them took seconds on a phone) */
+let svN=20;const savedRow=(d,i)=>`<div class="line glass">${svgOf(d.s)}<div><h3>${esc(savedName(d))}</h3><div class="note">${savedDate(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))}</div></div><div class="acts"><button class="ghost" data-load="${i}">${t('load')}</button><button class="ghost" data-del="${i}">${t('remove')}</button></div></div>`;
+addEventListener('scroll',()=>{if(document.body.className!=='v-me'||svN>=st.saved.length)return;const L=$('savedList');if(L.getBoundingClientRect().bottom>innerHeight+900)return;const a=svN;svN+=20;L.insertAdjacentHTML('beforeend',st.saved.slice(a,svN).map((d,i)=>savedRow(d,a+i)).join(''))},{passive:true});
 function renderMe(){renderAcct();renderPub();
   const W=PAY()&&CLOUD.user?{bal:(CLOUD.coins||{}).available||0,pend:(CLOUD.coins||{}).pending||0}:st.coins;
   $('wallet').innerHTML=`<div class="coin">${W.bal}</div><p style="margin:4px 0 10px">${t('coinsBal',{n:W.bal})} (≈ ${coinEur(W.bal)}) · ${t('coinsPend',{n:W.pend})}</p>${payoutHtml()}<p class="note" style="margin:0 0 6px"><b>${t('coinWelcome')}</b></p><p class="note" style="margin:0">${t('coinRule')}</p>`;
   const pb=$('wallet').querySelector('[data-payout]');if(pb)pb.onclick=payoutDlg;
-  $('orderList').innerHTML=ordersHtml()??(st.orders.length?st.orders.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:o.id})}</b> · <span class="note">${new Date(o.at).toLocaleDateString()} · ${o.status==='recv'?t('ordRecv'):t('ordPaid')}</span><div class="note">${o.items.map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.status==='paid'?`<button class="ghost" style="margin-top:8px" data-recv="${i}">${t('ordConfirm')}</button>`:''}</div>`).join(''):`<p class="note" style="margin:0">${t('noOrders')}</p>`);
+  $('orderList').innerHTML=ordersHtml()??(st.orders.length?st.orders.map((o,i)=>`<div style="padding:10px 0;border-top:${i?'1px solid rgba(0,0,0,.1)':'0'}"><b>${t('ordN',{n:o.id})}</b> · <span class="note">${new Date(o.at).toLocaleDateString(LOC())} · ${o.status==='recv'?t('ordRecv'):t('ordPaid')}</span><div class="note">${o.items.map(it=>esc(it.n||t('custom'))+' ×'+it.q).join(' / ')}</div>${o.status==='paid'?`<button class="ghost" style="margin-top:8px" data-recv="${i}">${t('ordConfirm')}</button>`:''}</div>`).join(''):`<p class="note" style="margin:0">${t('noOrders')}</p>`);
+  {const o=$('orderList').querySelector('[data-oretry]');if(o)o.onclick=()=>{o.disabled=true;cloudOrders()}}
   $('meWrist').textContent=st.wrist?cmS(st.wrist):t('notSet');const L=$('savedList');
-  L.innerHTML=st.saved.length?st.saved.map((d,i)=>`<div class="line glass">${svgOf(d.s)}<div><h3>${esc(savedName(d))}</h3><div class="note">${savedDate(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))}</div></div><div class="acts"><button class="ghost" data-load="${i}">${t('load')}</button><button class="ghost" data-del="${i}">${t('remove')}</button></div></div>`).join(''):`<div class="box glass note">${t('noSaved')}</div>`}
+  svN=Math.max(20,Math.min(svN,st.saved.length));L.innerHTML=st.saved.length?st.saved.slice(0,svN).map(savedRow).join(''):`<div class="box glass note">${t('noSaved')}</div>`}
 /* change the story of a published design (the database lets only its author do this) */
 function storyDlg(d){
   $('dlgBody').innerHTML=`<h3>${t('editStory')}</h3><p class="note" style="margin:0 0 8px">${esc(d.n)}</p><label class="fld"><span>${t('pubStory')}</span><textarea id="es" maxlength="${STORY}" rows="9"></textarea><small class="stn" id="esn"></small></label><div class="dlgacts"><button class="pill" data-go>${t('saveName')}</button><button class="ghost" data-x>${t('cancel')}</button></div>`;
@@ -1979,7 +2073,7 @@ function renderPub(){const L=$('pubList'),M=COMM.mine();
     const act=d.st==='hidden'?`<span class="note">${t('hiddenNote')}</span>`:d.st==='cert'?`<span class="badge cert">${t('certOk')}</span>`:d.pst==='pending'?`<span class="badge draft">${t('photoPending')}</span>`:recv?(d.pst==='rejected'?`<span class="note" style="flex-basis:100%">${t('photoRejected')}</span>`:'')+`<label class="pill" style="cursor:pointer">${t('upPhoto')}<input type="file" accept="image/*" data-photo="${d.id}" hidden></label>`:ordered?'':`<button class="ghost" data-ordme="${d.id}">${t('orderMine')}</button>`;
     return `<div class="line glass">${svgOf(d.s)}<div><h3>${esc(d.n)}</h3><div class="note">${badge(d)} · ${t('beadsN',{n:d.s.length})} · ${fmt(sumP(d.s))} · ♥ ${likeN(d)}</div>${d.st==='cert'?'':`<ol class="steps3" style="margin:8px 0 0;font-size:13px">${tl('certL').map((x,i)=>`<li class="${done[i]?'ok':''}">${done[i]?'✓ ':''}${x}</li>`).join('')}</ol>`}${d.story?`<p class="note" style="margin:8px 0 0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden">${esc(d.story)}</p>`:''}</div><div class="acts">${act}<button class="ghost" data-story="${d.id}">${t('editStory')}</button><button class="ghost" data-delpub="${d.id}">${t('delPub')}</button></div></div>`}).join(''):`<div class="box glass note">${t('noPub')}</div>`}
 $('pubList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
-  if(ds.ordme){const d=COMM.mine().find(x=>x.id===ds.ordme);if(!d)return;st.cart.push({n:d.n,s:d.s.slice(),q:1,ref:d.id});save();cartBadge();location.hash='cart'}
+  if(ds.ordme){const d=COMM.mine().find(x=>x.id===ds.ordme);if(!d)return;st.edit=null;if(cartPush({n:d.n,s:d.s.slice(),q:1,ref:d.id})!==false)location.hash='cart'}
   if(ds.story){const d=COMM.mine().find(x=>x.id===ds.story);if(d)storyDlg(d);return}
   if(ds.delpub){const d=COMM.mine().find(x=>x.id===ds.delpub);if(!d||!confirm(t('delQ',{n:d.n})))return;
     if(CLOUD.on){const sb=CLOUD.sb,uid=CLOUD.user.id;const ls=await sb.storage.from('photos').list(uid,{limit:1000,search:d.id});
@@ -1997,7 +2091,7 @@ $('pubList').onchange=async e=>{const inp=e.target.closest('[data-photo]');if(!i
 $('orderList').onclick=e=>{const c=e.target.closest('[data-crecv]');if(c){c.disabled=true;CLOUD.sb.rpc('order_received',{p_id:c.dataset.crecv}).then(r=>{if(r.error){c.disabled=false;return toast(t('saveFail'))}return cloudOrders()});return}
   const v=e.target.closest('[data-rv]');if(v){const o=(CLOUD.orders||[]).find(x=>x.id===v.dataset.rv);if(o)reviewDlg(o,+v.dataset.i);return}const b=e.target.closest('[data-recv]');if(b){confirmOrder(st.orders[+b.dataset.recv])}};
 $('savedList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.load){push();setStrand(st.saved[+b.dataset.load].s);st.closed=true;location.hash='diy'}
+  if(b.dataset.load){const d=st.saved[+b.dataset.load];push();setStrand(d.s);st.closed=d.s.length>=8;st.ref=d.r||null;st.from=d.r?d.r.id:null;location.hash='diy'}
   if(b.dataset.del){const d=st.saved.splice(+b.dataset.del,1)[0];if(d&&d.id&&CLOUD.user)CLOUD.sb.from('saved').delete().eq('id',d.id).then(r=>{if(r.error)toast(t('saveFail'))})}save();renderMe()};
 
 /* home */
@@ -2042,7 +2136,7 @@ function morph(){mRaf=0;const v=$('v-'+(document.body.className.slice(2)||'home'
   for(const el of cand){if(!el.getClientRects().length)continue;if(el.getBoundingClientRect().top<lim)pick=el}
   const ft=document.querySelector('footer');if(scrollY+innerHeight>=document.documentElement.scrollHeight-8||ft.getBoundingClientRect().top<innerHeight*.7)pick=ft;
   const bs=document.body.style,hs=document.documentElement.classList.contains('diyH'),key=pick.dataset.bg+hs;if(curBg!==key){curBg=key;const c=(hs&&HPAL[pick.dataset.bg])||[pick.dataset.bg,pick.dataset.ink,pick.dataset.ac];bs.setProperty('--bg',c[0]);bs.setProperty('--ink',c[1]);bs.setProperty('--ac',c[2])}
-  $('topBtn').classList.toggle('on',scrollY>500)}
+  $('topBtn').classList.toggle('on',scrollY>500);document.querySelector('.brandmark').classList.toggle('sc',scrollY>24)}
 addEventListener('scroll',()=>{if(!mRaf)mRaf=requestAnimationFrame(morph)},{passive:true});
 $('topBtn').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
@@ -2063,10 +2157,10 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-fb]'))fbDlg()})
 
 /* menu */
 const menu=$('menu'),scrim=$('scrim');
-const setMenu=o=>{menu.classList.toggle('on',o);scrim.classList.toggle('on',o);$('menuBtn').setAttribute('aria-expanded',o);if(o)menu.querySelector('nav a').focus()};
+const setMenu=o=>{menu.classList.toggle('on',o);scrim.classList.toggle('on',o);$('menuBtn').setAttribute('aria-expanded',o);document.querySelector('main').inert=o;if(o)setTimeout(()=>menu.querySelector('nav a').focus(),60)};
 $('menuBtn').onclick=()=>setMenu(!menu.classList.contains('on'));$('menuX').onclick=()=>setMenu(false);scrim.onclick=()=>setMenu(false);
 menu.querySelector('nav').onclick=e=>{if(e.target.closest('a'))setMenu(false)};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){setMenu(false);$('menuBtn').focus()}});
 
 /* background music (Happy Lofi by The_Mountain, Pixabay Content License): always starts muted;
    the file is only fetched on the first tap, fades in and out, and pauses while the tab is hidden */
@@ -2074,7 +2168,7 @@ let bgm=null,bgmOn=false,bgmFade=0;
 function musicUI(){const l=t(bgmOn?'musicOff':'musicOn');document.documentElement.classList.toggle('bgm-on',bgmOn);
   document.querySelectorAll('[data-music]').forEach(b=>{b.setAttribute('aria-pressed',bgmOn);b.setAttribute('aria-label',l);b.title=l;const s=b.querySelector('span:not(.eq)');if(s)s.textContent=l})}
 function bgmVol(to,ms,done){cancelAnimationFrame(bgmFade);const from=bgm.volume,t0=performance.now();
-  const step=now=>{const k=Math.min(1,(now-t0)/ms);bgm.volume=from+(to-from)*k;if(k<1)bgmFade=requestAnimationFrame(step);else if(done)done()};bgmFade=requestAnimationFrame(step)}
+  const step=now=>{const k=Math.min(1,Math.max(0,now-t0)/ms);/* a frame can carry a time from just before t0 */bgm.volume=from+(to-from)*k;if(k<1)bgmFade=requestAnimationFrame(step);else if(done)done()};bgmFade=requestAnimationFrame(step)}
 async function setMusic(on){
   if(on){if(!bgm){bgm=new Audio('audio/happy-lofi.mp3');bgm.loop=true}bgm.volume=0;bgmOn=true;musicUI();
     try{await bgm.play();bgmVol(.35,900)}catch(e){bgmOn=false;musicUI()}}
@@ -2090,8 +2184,10 @@ function renderOrbit(){const o=$('lexOrbit');if(!o)return;
 /* customer service on WhatsApp: the number lives in config.js; without one nothing is shown */
 function waUI(){const n=String(CFG.whatsapp||'').replace(/\D/g,'');document.querySelectorAll('[data-wa]').forEach(e=>e.hidden=!n);
   if(n)document.querySelectorAll('[data-walink]').forEach(a=>a.href='https://wa.me/'+n+'?text='+encodeURIComponent(t('waMsg')+' '))}
-function applyI18n(){waUI();renderOrbit();document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=t('docTitle');document.querySelector('meta[name=description]').content=t('metaDesc');
+function applyI18n(){if(lang==='zh')OMG_CJK();waUI();renderOrbit();document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=t('docTitle');document.querySelector('meta[name=description]').content=t('metaDesc');
   document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  /* words of the 3D scenes that stand on the page itself: right from the first moment, not only once scenes.js has arrived */
+  document.querySelectorAll('[data-sc]').forEach(el=>{const x=(SCW[lang]||SCW.en)[el.dataset.sc];if(x)el.textContent=x});
   document.querySelectorAll('[data-ih]').forEach(el=>el.innerHTML=t(el.dataset.ih));
   document.querySelectorAll('[data-ip]').forEach(el=>el.placeholder=t(el.dataset.ip));
   document.querySelectorAll('[data-ia]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ia));el.title=t(el.dataset.ia)});
@@ -2110,20 +2206,24 @@ document.fonts&&document.fonts.ready.then(()=>{PLATE=null;kick()});
 const VIEWS=['home','inspo','diy','cart','me'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.body.className='v-'+v;document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
-  if(v==='diy'){setSheet(false);stats();animTo();renderGrid()}if(v==='cart')renderCart();if(v==='me')renderMe();if(v==='inspo')renderInspo();
+  if(v==='diy'){setSheet(false);stats();animTo();renderGrid()}if(v==='cart')renderCart();if(v==='me')renderMe();if(v==='inspo'||v==='home'&&cardW!==st.wrist)renderInspo();
   if(CLOUD.ready&&['inspo','me','home'].includes(v)&&Date.now()-CLOUD.at>30000)cloudLoad();
   scrollTo({top:0,behavior:'instant'});curBg='';morph();watchReveal()}
-addEventListener('hashchange',()=>{if(location.hash==='#feedback'){history.replaceState(null,'','#me');route();return fbDlg()}route()});if(fbIn)setTimeout(fbDlg,300);
+addEventListener('hashchange',()=>{if(location.hash==='#feedback'){history.replaceState(null,'','#me');route();return fbDlg()}if(dlg.open&&Date.now()-dlgAt>400)dlg.close();/* phone's back button */
+  if(/^#(try|with|m|d)=/.test(location.hash))return location.reload();/* a shared link pasted into the open page */route()});if(fbIn)setTimeout(fbDlg,300);
 let fresh=true;try{fresh=!localStorage.getItem(KEY)}catch(e){}
 if(!st.strand.length&&fresh){st.strand=DESIGNS[1].s.slice(0,9);st.closed=false}
 /* opened from a try-on QR code / link: load that design and offer the try-on straight away */
-let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(decodeURIComponent(m[1]));try{history.replaceState(null,'','#diy')}catch(e){location.hash='diy'}if(tryIn){st.strand=tryIn.slice();st.closed=true}}}
+const unesc=x=>{try{return decodeURIComponent(x)}catch(e){return''}};
+/* a linked bracelet replaces the one on the plate: an own design goes to My saved designs first */
+function keepPlate(n){if(!fresh&&st.strand.length&&enc(st.strand)!==enc(n)&&!st.saved.some(d=>enc(d.s)===enc(st.strand)))st.saved.unshift({k:st.saved.reduce((a,x)=>Math.max(a,x.k||0),0)+1,s:st.strand.slice(),at:Date.now()})}
+let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(unesc(m[1]));try{history.replaceState(null,'','#diy')}catch(e){location.hash='diy'}if(tryIn){keepPlate(tryIn);st.strand=tryIn.slice();st.closed=true;st.from=null;st.ref=null;st.edit=null;save()}}}
 /* opened from a crystal, design or community page: load that bracelet, sized to the saved wrist; an own design on the plate goes to My saved designs */
-{const m=location.hash.match(/^#with=([^&]+)/),w=m&&dec(decodeURIComponent(m[1]));
+{const m=location.hash.match(/^#with=([^&]+)/),w=m&&dec(unesc(m[1]));
   if(m){try{history.replaceState(null,'',location.pathname+location.search+'#diy')}catch(e){location.hash='diy'}}
   if(w){const n=st.wrist?fit(unitOf(w),null,st.wrist*10+Math.PI*avgD(w)+6):w;
-    if(!fresh&&st.strand.length&&enc(st.strand)!==enc(n)&&!st.saved.some(d=>enc(d.s)===enc(st.strand)))st.saved.unshift({k:st.saved.reduce((a,x)=>Math.max(a,x.k||0),0)+1,s:st.strand.slice(),at:Date.now()});
-    st.strand=n.slice();st.closed=true;st.from=null;st.ref=null;save()}}
+    keepPlate(n);
+    st.strand=n.slice();st.closed=true;st.from=null;st.ref=null;st.edit=null;save()}}
 if(CLOUD.on)$('commNote2').dataset.i='commLive';
 keys=st.strand.map(newKey);applyI18n();route();OMG_BOOT.done();cloudInit();paidBack();
 if(langWant){const l=langWant;OMG_LOAD(l).then(()=>{if(langWant!==l)return;langWant=null;langIn(l);lang=l;applyI18n()},()=>{})}
@@ -2148,9 +2248,11 @@ window.OMG={
   /* one undoable edit: 'add' puts beads after the current ones, 'new' keeps the old design in My saved designs and starts a new one */
   importBeads(ids,mode){ids=fixS(ids);if(!ids.length)return false;
     if(mode==='new'&&st.strand.length){const d={k:st.saved.reduce((a,x)=>Math.max(a,x.k||0),0)+1,s:st.strand.slice(),at:Date.now()};st.saved.unshift(d);if(CLOUD.user)cloudSaveOne(d)}
-    push();if(mode==='new'){setStrand(ids);st.from=null;st.ref=null;st.closed=ids.length>=8}else{setStrand(st.strand.concat(ids));if(st.strand.length<8)st.closed=false}
+    if(mode!=='new'&&st.strand.length+ids.length>SMAX){toast(t('tooMuch'));return false}
+    push();const ed=st.edit;if(mode==='new'){setStrand(ids);st.from=null;st.ref=null;st.closed=ids.length>=8}else{setStrand(st.strand.concat(ids));st.edit=ed;if(st.strand.length<8)st.closed=false}
     sel=null;keys.forEach(k=>{if(!bodies.has(k))spawn.set(k,{x:200,y:200})});refresh();return true},
   /* community: the same filtered set the list shows, newest data from the backend */
+  has(id){return !!COMM.byId(id)},
   designs(){let L=COMM.list();if(itag==='mine')L=L.filter(d=>d.by==='me');else if(itag)L=L.filter(d=>d.st===itag);
     L.sort(isort==='new'?(a,b)=>b.at-a.at:(a,b)=>likeN(b)-likeN(a)||b.at-a.at);return L.map(this.design)},
   design(d){if(typeof d==='string')d=COMM.byId(d);if(!d)return null;return {id:d.id,name:dName(d),author:d.by==='studio'?t('byStudio'):d.by==='me'?t('byMe'):(d.an||t('anonUser')),sample:d.by==='studio',mine:d.by==='me',st:d.st,s:d.s.slice(),from:d.from||null,likes:likeN(d),at:d.at}},
@@ -2158,23 +2260,24 @@ window.OMG={
   reload:()=>CLOUD.on?cloudLoad():Promise.resolve(),
   tryOn(s,name){const u=unitOf(s);if(u.length<s.length)s=fit(u,null,(st.wrist||16)*10+Math.PI*avgD(u)+6);tryDlg(s,name)},
   /* Shop: the design at the customer's wrist into the cart, through the normal cart line */
-  cartAdd(s,ref,name){if(s.length<8)return toast(t('order8'));st.cart.push({n:name||null,s:s.slice(),q:1,ref:ref||null});save();cartBadge();toast(t('addedCart'))},
+  cartAdd(s,ref,name){if(s.length<8)return toast(t('order8'));st.edit=null;cartPush({n:name||null,s:s.slice(),q:1,ref:ref||null})},
   /* one-click copy (一键同款) of a community design into the designer, as on the list */
+  get wrist(){return st.wrist},
   copyDesign(id){const d=COMM.byId(id);if(!d)return false;copyDesign(d);return true},
-  sized(s){const u=unitOf(s);return u.length<s.length&&st.wrist?fit(u,null,st.wrist*10+Math.PI*avgD(u)+6):s.slice()},
+  sized,
   publish(s,fromId,name,cb){if(s.length<8)return toast(t('pubNeed'));if(needLogin(t('loginWhyPub')))return;pubDlg(s.slice(),fromId,cb,name)},
   openDesign(s,fromId){push();setStrand(s);keys.forEach(k=>spawn.set(k,{x:200,y:200}));st.closed=s.length>=8;sel=null;st.from=fromId||null;save();location.hash='diy'}
 };
 /* home: the bracelet on the plate turns and its beads roll (home-ring.js); people who ask for less motion keep the still picture */
 if(!reduce){const L=layout(HERO),run=()=>import('./home-ring.js?v=1').then(M=>M.homeRing($('heroFig'),L.pos.map((p,i)=>{const b=B[HERO[i]];return{th:p.th,r:p.r,img:b.img,clear:/^wqp?$/.test(b.m)}}),L.R)).catch(e=>console.warn('home bracelet stays still',e));
-  setTimeout(run,200)}/* not after 'load': on a slow line that can take minutes */
+  let rung=false;const ring=()=>{if(rung||document.body.className!=='v-home')return;rung=true;setTimeout(run,200)};ring();addEventListener('hashchange',ring)}/* not after 'load': on a slow line that can take minutes; not on other pages: a 3D context costs them half a second */
 /* real 3D renders (Three.js) for every material that has no photo yet; vector shapes stay as SVG */
 {const need=MLIST.map(m=>B[m.cur]).filter(b=>!b.img&&!VEC(b)&&!['flower','rondelle'].includes(b.fx));
   const redraw=()=>{try{drawTray();renderGrid();renderInspo();renderHome()}catch(e){}};
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=30"></script>
+<script type="module" src="scenes.js?v=33"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 <!--/email_off--></body>
 </html>

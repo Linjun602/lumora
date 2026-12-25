@@ -1,10 +1,10 @@
-import { makeNight } from './gem-night.js?v=2';
-import { finishTable } from './gem-table.js';
+import { makeNight } from './gem-night.js?v=3';
+import { finishTable } from './gem-table.js?v=2';
 // A · Inside the Gem. Hover an amethyst over night water, fly through the cave inside it, collect one bead,
 // watch the whole cave shrink into that bead, let it drop onto the white plate, string a preview and hand it to the design page.
 // Only window.OMG (index.html) is used to read beads and to change the design, and only after the customer confirms.
-import { THREE, reduced, seeded, ease, clamp, seg, lerp, webgl, makeRenderer, envFrom, spriteTex, beadMaterial, beadTexture, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js';
-import { T } from './scenes-i18n.js';
+import { THREE, reduced, seeded, ease, clamp, seg, lerp, webgl, makeRenderer, envFrom, spriteTex, beadMaterial, beadTexture, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js?v=4';
+import { T } from './scenes-i18n.js?v=4';
 import { crystalEntryById } from './crystal-entry-data.js';
 
 const O = () => window.OMG;

@@ -1,6 +1,6 @@
 // Texts of the two 3D scenes (gem.js, universe.js) in the shop's eleven languages; English fills any gap.
 const S = {
-en: {
+en: { slow: 'The connection is slow, the film is still loading.', noFilm: 'The film could not be loaded. Your bracelet is ready to design.',
   amethyst: 'Amethyst', explore: 'Explore the gem', inside: 'INSIDE THE GEM', scroll: 'Scroll to enter', swipe: 'Swipe to enter', enter: 'Enter the gem', skip: 'Skip', close: 'Close',
   collect: 'Collect gem', stringIt: 'String it', start: 'Start designing', preview: 'Mix preview', hero: 'Your gem', loading: 'Loading…', noGL: 'This device can’t show the 3D scene – here is the gem as a photo.',
   impH: 'Take it to your design', onlyOne: 'Only this bead', onlyOneP: 'Adds 1 bead to your design', whole: 'Use the whole mix', wholeP: '{n} beads · {v} inside · {p}', wholeNoWrist: '{n} beads · {p} · set your wrist size to fit it',
@@ -12,7 +12,7 @@ en: {
   you: 'You', empty: 'No designs here yet.', clear: 'Show all', create: 'Design one', netFail: 'Couldn’t load the designs. Check your connection.', retry: 'Retry', gone: 'This design is no longer available.', sizeNo: 'Not available in {d} mm', same: 'Same bead',
   shopH: 'Your price', shopP: '{n} beads · {p} · strung to your wrist', addCart: 'Add to cart', planets: '{n} designs', noGLu: 'This device can’t show the 3D universe – the list stays.', lowFx: 'Simple view', remixName: '{n} remix'
 },
-de: {
+de: { slow: 'Die Verbindung ist langsam, der Film lädt noch.', noFilm: 'Der Film konnte nicht geladen werden. Dein Armband ist startklar.',
   amethyst: 'Amethyst', explore: 'Den Kristall erkunden', inside: 'IM INNEREN DES KRISTALLS', scroll: 'Scrollen zum Eintreten', swipe: 'Wischen zum Eintreten', enter: 'In den Kristall', skip: 'Überspringen', close: 'Schließen',
   collect: 'Perle nehmen', stringIt: 'Auffädeln', start: 'Jetzt gestalten', preview: 'Mix-Vorschau', hero: 'Deine Perle', loading: 'Lädt…', noGL: 'Dieses Gerät kann die 3D-Szene nicht zeigen – hier die Perle als Foto.',
   impH: 'Ab in dein Design', onlyOne: 'Nur diese Perle', onlyOneP: 'Fügt 1 Perle zu deinem Design hinzu', whole: 'Den ganzen Mix nehmen', wholeP: '{n} Perlen · innen {v} · {p}', wholeNoWrist: '{n} Perlen · {p} · gib dein Handgelenk an, dann passt er',
@@ -24,7 +24,7 @@ de: {
   you: 'Du', empty: 'Hier gibt es noch keine Designs.', clear: 'Alle zeigen', create: 'Eins gestalten', netFail: 'Designs konnten nicht geladen werden. Prüfe deine Verbindung.', retry: 'Erneut versuchen', gone: 'Dieses Design ist nicht mehr verfügbar.', sizeNo: 'Nicht in {d} mm erhältlich', same: 'Gleiche Perle',
   shopH: 'Dein Preis', shopP: '{n} Perlen · {p} · auf dein Handgelenk gefädelt', addCart: 'In den Warenkorb', planets: '{n} Designs', noGLu: 'Dieses Gerät kann das 3D-Universum nicht zeigen – die Liste bleibt.', lowFx: 'Einfache Ansicht', remixName: '{n} Remix'
 },
-zh: {
+zh: { slow: '网络较慢，影片还在加载。', noFilm: '影片没有加载出来，已为你放好手串，可以直接定制。',
   amethyst: '紫水晶', explore: '走进水晶', inside: '走进水晶内部', scroll: '滑动进入', swipe: '滑动进入', enter: '进入水晶', skip: '跳过', close: '关闭',
   collect: '收下这颗珠子', stringIt: '串成手链', start: '开始设计', preview: '搭配预览', hero: '你收下的珠子', loading: '加载中…', noGL: '这台设备显示不了 3D 场景，先看看这颗珠子的照片。',
   impH: '带进你的设计', onlyOne: '只加入这颗', onlyOneP: '在你的设计里加 1 颗', whole: '使用整串搭配', wholeP: '{n} 颗 · 净手围约 {v} · {p}', wholeNoWrist: '{n} 颗 · {p} · 设置手围后会按手围调整',
@@ -36,7 +36,7 @@ zh: {
   you: '你', empty: '这里还没有设计。', clear: '显示全部', create: '去设计一条', netFail: '设计没加载出来，请检查网络。', retry: '重试', gone: '这个设计已经不存在了。', sizeNo: '没有 {d} mm 的', same: '同一款',
   shopH: '你的价格', shopP: '{n} 颗 · {p} · 按你的手围串好', addCart: '加入购物车', planets: '{n} 个设计', noGLu: '此设备无法显示 3D 宇宙，继续用列表浏览吧。', lowFx: '简洁视图', remixName: '{n} 改款'
 },
-fr: {
+fr: { slow: 'La connexion est lente, le film se charge encore.', noFilm: 'Le film n’a pas pu être chargé. Ton bracelet est prêt à être créé.',
   amethyst: 'Améthyste', explore: 'Explorer la pierre', inside: 'AU CŒUR DE LA PIERRE', scroll: 'Fais défiler pour entrer', swipe: 'Glisse pour entrer', enter: 'Entrer dans la pierre', skip: 'Passer', close: 'Fermer',
   collect: 'Prendre la perle', stringIt: 'Enfiler', start: 'Commencer', preview: 'Aperçu du mix', hero: 'Ta perle', loading: 'Chargement…', noGL: 'Cet appareil ne peut pas afficher la scène 3D – voici la perle en photo.',
   impH: 'Dans ta création', onlyOne: 'Seulement cette perle', onlyOneP: 'Ajoute 1 perle à ta création', whole: 'Prendre tout le mix', wholeP: '{n} perles · intérieur {v} · {p}', wholeNoWrist: '{n} perles · {p} · indique ton poignet pour l’ajuster',
@@ -48,7 +48,7 @@ fr: {
   you: 'Toi', empty: 'Aucune création ici pour l’instant.', clear: 'Tout afficher', create: 'En créer une', netFail: 'Impossible de charger les créations. Vérifie ta connexion.', retry: 'Réessayer', gone: 'Cette création n’est plus disponible.', sizeNo: 'Pas disponible en {d} mm', same: 'Même perle',
   shopH: 'Ton prix', shopP: '{n} perles · {p} · à la taille de ton poignet', addCart: 'Au panier', planets: '{n} créations', noGLu: 'Cet appareil ne peut pas afficher l’univers 3D – la liste reste affichée.', lowFx: 'Vue simple', remixName: '{n} remix'
 },
-it: {
+it: { slow: 'La connessione è lenta, il filmato si sta ancora caricando.', noFilm: 'Non è stato possibile caricare il filmato. Il tuo bracciale è pronto da creare.',
   amethyst: 'Ametista', explore: 'Esplora la pietra', inside: 'DENTRO LA PIETRA', scroll: 'Scorri per entrare', swipe: 'Scorri per entrare', enter: 'Entra nella pietra', skip: 'Salta', close: 'Chiudi',
   collect: 'Prendi la perla', stringIt: 'Infila', start: 'Inizia a creare', preview: 'Anteprima del mix', hero: 'La tua perla', loading: 'Caricamento…', noGL: 'Questo dispositivo non può mostrare la scena 3D – ecco la perla in foto.',
   impH: 'Nel tuo design', onlyOne: 'Solo questa perla', onlyOneP: 'Aggiunge 1 perla al tuo design', whole: 'Usa tutto il mix', wholeP: '{n} perle · interno {v} · {p}', wholeNoWrist: '{n} perle · {p} · indica il polso per adattarlo',
@@ -60,7 +60,7 @@ it: {
   you: 'Tu', empty: 'Ancora nessun design qui.', clear: 'Mostra tutti', create: 'Creane uno', netFail: 'Impossibile caricare i design. Controlla la connessione.', retry: 'Riprova', gone: 'Questo design non è più disponibile.', sizeNo: 'Non disponibile in {d} mm', same: 'Stessa perla',
   shopH: 'Il tuo prezzo', shopP: '{n} perle · {p} · sulla misura del tuo polso', addCart: 'Nel carrello', planets: '{n} design', noGLu: 'Questo dispositivo non può mostrare l’universo 3D: resta la lista.', lowFx: 'Vista semplice', remixName: '{n} remix'
 },
-es: {
+es: { slow: 'La conexión es lenta, el vídeo aún se está cargando.', noFilm: 'No se ha podido cargar el vídeo. Tu pulsera está lista para diseñar.',
   amethyst: 'Amatista', explore: 'Explora la piedra', inside: 'DENTRO DE LA PIEDRA', scroll: 'Desplázate para entrar', swipe: 'Desliza para entrar', enter: 'Entrar en la piedra', skip: 'Saltar', close: 'Cerrar',
   collect: 'Coger la cuenta', stringIt: 'Ensartar', start: 'Empezar a diseñar', preview: 'Vista previa del mix', hero: 'Tu cuenta', loading: 'Cargando…', noGL: 'Este dispositivo no puede mostrar la escena 3D – aquí tienes la cuenta en foto.',
   impH: 'A tu diseño', onlyOne: 'Solo esta cuenta', onlyOneP: 'Añade 1 cuenta a tu diseño', whole: 'Usar todo el mix', wholeP: '{n} cuentas · interior {v} · {p}', wholeNoWrist: '{n} cuentas · {p} · indica tu muñeca para ajustarlo',
@@ -72,7 +72,7 @@ es: {
   you: 'Tú', empty: 'Aún no hay diseños aquí.', clear: 'Mostrar todos', create: 'Diseñar uno', netFail: 'No se pudieron cargar los diseños. Revisa tu conexión.', retry: 'Reintentar', gone: 'Este diseño ya no está disponible.', sizeNo: 'No disponible en {d} mm', same: 'Misma cuenta',
   shopH: 'Tu precio', shopP: '{n} cuentas · {p} · ensartada a tu muñeca', addCart: 'Al carrito', planets: '{n} diseños', noGLu: 'Este dispositivo no puede mostrar el universo 3D; se mantiene la lista.', lowFx: 'Vista simple', remixName: '{n} remix'
 },
-pl: {
+pl: { slow: 'Połączenie jest wolne, film jeszcze się wczytuje.', noFilm: 'Nie udało się wczytać filmu. Możesz od razu projektować bransoletkę.',
   amethyst: 'Ametyst', explore: 'Odkryj kamień', inside: 'WNĘTRZE KAMIENIA', scroll: 'Przewiń, by wejść', swipe: 'Przesuń, by wejść', enter: 'Wejdź do kamienia', skip: 'Pomiń', close: 'Zamknij',
   collect: 'Weź koralik', stringIt: 'Nawlecz', start: 'Zacznij projektować', preview: 'Podgląd mixu', hero: 'Twój koralik', loading: 'Ładowanie…', noGL: 'To urządzenie nie wyświetli sceny 3D – oto koralik na zdjęciu.',
   impH: 'Do Twojego projektu', onlyOne: 'Tylko ten koralik', onlyOneP: 'Dodaje 1 koralik do projektu', whole: 'Użyj całego mixu', wholeP: 'Koralików: {n} · wewnątrz {v} · {p}', wholeNoWrist: 'Koralików: {n} · {p} · podaj nadgarstek, by dopasować',
@@ -84,7 +84,7 @@ pl: {
   you: 'Ty', empty: 'Nie ma tu jeszcze projektów.', clear: 'Pokaż wszystkie', create: 'Zaprojektuj', netFail: 'Nie udało się wczytać projektów. Sprawdź połączenie.', retry: 'Spróbuj ponownie', gone: 'Ten projekt nie jest już dostępny.', sizeNo: 'Niedostępny w {d} mm', same: 'Ten sam koralik',
   shopH: 'Twoja cena', shopP: 'Koralików: {n} · {p} · na Twój nadgarstek', addCart: 'Do koszyka', planets: 'Projekty: {n}', noGLu: 'To urządzenie nie wyświetli wszechświata 3D – zostaje lista.', lowFx: 'Prosty widok', remixName: '{n} remiks'
 },
-ru: {
+ru: { slow: 'Медленное соединение, фильм ещё загружается.', noFilm: 'Не удалось загрузить фильм. Браслет уже готов к настройке.',
   amethyst: 'Аметист', explore: 'Заглянуть в кристалл', inside: 'ВНУТРИ КРИСТАЛЛА', scroll: 'Прокрути, чтобы войти', swipe: 'Проведи, чтобы войти', enter: 'Войти в кристалл', skip: 'Пропустить', close: 'Закрыть',
   collect: 'Взять бусину', stringIt: 'Нанизать', start: 'Начать', preview: 'Предпросмотр микса', hero: 'Твоя бусина', loading: 'Загрузка…', noGL: 'Это устройство не может показать 3D-сцену – вот бусина на фото.',
   impH: 'В твой дизайн', onlyOne: 'Только эту бусину', onlyOneP: 'Добавит 1 бусину в дизайн', whole: 'Взять весь микс', wholeP: 'Бусин: {n} · внутри {v} · {p}', wholeNoWrist: 'Бусин: {n} · {p} · укажи запястье, чтобы подогнать',
@@ -96,7 +96,7 @@ ru: {
   you: 'Ты', empty: 'Здесь пока нет дизайнов.', clear: 'Показать все', create: 'Создать', netFail: 'Не удалось загрузить дизайны. Проверь подключение.', retry: 'Повторить', gone: 'Этот дизайн больше недоступен.', sizeNo: 'Нет в размере {d} мм', same: 'Та же бусина',
   shopH: 'Твоя цена', shopP: 'Бусин: {n} · {p} · под твоё запястье', addCart: 'В корзину', planets: 'Дизайнов: {n}', noGLu: 'Это устройство не может показать 3D-вселенную – остаётся список.', lowFx: 'Простой вид', remixName: '{n} ремикс'
 },
-uk: {
+uk: { slow: 'Повільне з’єднання, фільм ще завантажується.', noFilm: 'Не вдалося завантажити фільм. Браслет уже готовий до налаштування.',
   amethyst: 'Аметист', explore: 'Зазирнути в кристал', inside: 'ВСЕРЕДИНІ КРИСТАЛА', scroll: 'Прокрути, щоб увійти', swipe: 'Проведи, щоб увійти', enter: 'Увійти в кристал', skip: 'Пропустити', close: 'Закрити',
   collect: 'Взяти намистину', stringIt: 'Нанизати', start: 'Почати', preview: 'Попередній перегляд міксу', hero: 'Твоя намистина', loading: 'Завантаження…', noGL: 'Цей пристрій не може показати 3D-сцену – ось намистина на фото.',
   impH: 'У твій дизайн', onlyOne: 'Лише цю намистину', onlyOneP: 'Додасть 1 намистину в дизайн', whole: 'Взяти весь мікс', wholeP: 'Намистин: {n} · всередині {v} · {p}', wholeNoWrist: 'Намистин: {n} · {p} · вкажи зап’ястя, щоб підігнати',
@@ -108,10 +108,10 @@ uk: {
   you: 'Ти', empty: 'Тут поки немає дизайнів.', clear: 'Показати всі', create: 'Створити', netFail: 'Не вдалося завантажити дизайни. Перевір з’єднання.', retry: 'Повторити', gone: 'Цей дизайн більше недоступний.', sizeNo: 'Немає в розмірі {d} мм', same: 'Та сама намистина',
   shopH: 'Твоя ціна', shopP: 'Намистин: {n} · {p} · під твоє зап’ястя', addCart: 'У кошик', planets: 'Дизайнів: {n}', noGLu: 'Цей пристрій не може показати 3D-всесвіт – залишається список.', lowFx: 'Простий вигляд', remixName: '{n} ремікс'
 },
-ja: {
+ja: { slow: '通信が遅いため、映像を読み込んでいます。', noFilm: '映像を読み込めませんでした。ブレスレットはすぐにデザインできます。',
   amethyst: "アメジスト", explore: "石の中を見る", inside: "石の中へ", scroll: "スクロールして中へ", swipe: "スワイプして中へ", enter: "石の中に入る", skip: "スキップ", close: "閉じる", collect: "この石を手に入れる", stringIt: "つなぐ", start: "デザインを始める", preview: "組み合わせを見る", hero: "あなたの石", loading: "読み込み中…", noGL: "この端末では3Dシーンを表示できません。代わりに石の写真をご覧ください。", impH: "デザインに取り入れる", onlyOne: "この石だけ", onlyOneP: "デザインに1粒追加します", whole: "組み合わせをすべて使う", wholeP: "{n}粒 · 内周 {v} · {p}", wholeNoWrist: "{n}粒 · {p} · 手首のサイズを設定すると調整されます", addTo: "今のデザインに追加", addToP: "今ある石はそのままで、この石が最後に加わります", asNew: "新しいデザインとして保存", asNewP: "今のデザインは「保存したデザイン」に残ります", keep: "今のデザインを変えない", go: "次へ", size: "サイズ", added: "デザインに追加しました", started: "新しいデザインを始めました。前のデザインは「保存したデザイン」にあります", universe: "クリスタル・ユニバース", list: "リスト", uni: "ユニバース", drag: "惑星をタップするとブレスレットが見られます。ドラッグで探索できます", skipTap: "タップでスキップ", turnHint: "ドラッグで回転、石をタップすると名前がわかります", aboutStone: "この石について", tap: "タップしてブレスレットを見る", tapOpen: "もう一度タップして開く", reset: "表示をリセット", zoomIn: "拡大", zoomOut: "縮小", prev: "前へ", next: "次へ", open: "開く", commDesign: "コミュニティのデザイン", by: "作者：{a}", tryOn: "試着", remix: "アレンジ", shop: "購入", back: "戻る", yourRemix: "あなたのアレンジ", pickGroup: "石をタップして、入れ替えるものを選びます", replace: "{n}粒を入れ替える", swapTo: "{a} {n}粒を{b}に入れ替える", diff: "差額 {d}", updated: "{n}粒を入れ替えました", undo: "元に戻す", share: "デザインを公開", live: "あなたの惑星が誕生しました。", inspired: "{a}さんの「{n}」から着想", inspiredNoA: "「{n}」から着想", view: "デザインを見る", copy: "リンクをコピー", copied: "リンクをコピーしました", explore2: "探索を続ける", you: "あなた", empty: "ここにはまだデザインがありません。", clear: "すべて表示", create: "デザインする", netFail: "デザインを読み込めませんでした。接続を確認してください。", retry: "再試行", gone: "このデザインは公開を終了しました。", sizeNo: "{d} mmはありません", same: "同じ石", shopH: "あなたの価格", shopP: "{n}粒 · {p} · 手首に合わせて製作", addCart: "カートに入れる", planets: "デザイン {n}件", noGLu: "この端末では3Dのユニバースを表示できません。リストでご覧ください。", lowFx: "シンプル表示", remixName: "{n} アレンジ"
 },
-ko: {
+ko: { slow: '연결이 느려 영상을 아직 불러오고 있어요.', noFilm: '영상을 불러오지 못했어요. 바로 팔찌를 디자인할 수 있어요.',
   amethyst: "자수정", explore: "원석 속 탐험하기", inside: "원석 속으로", scroll: "스크롤해서 들어가기", swipe: "밀어서 들어가기", enter: "원석 속으로 들어가기", skip: "건너뛰기", close: "닫기", collect: "이 원석 담기", stringIt: "엮기", start: "디자인 시작하기", preview: "조합 미리보기", hero: "나의 원석", loading: "불러오는 중…", noGL: "이 기기에서는 3D 장면을 볼 수 없어요. 대신 원석 사진을 보여 드려요.", impH: "내 디자인에 담기", onlyOne: "이 원석만", onlyOneP: "내 디자인에 1알을 추가해요", whole: "조합 전체 사용", wholeP: "{n}알 · 안쪽 둘레 {v} · {p}", wholeNoWrist: "{n}알 · {p} · 손목 둘레를 설정하면 맞춰 드려요", addTo: "내 디자인에 추가", addToP: "기존 원석은 그대로 두고 이 원석을 맨 끝에 추가해요", asNew: "새 디자인으로 저장", asNewP: "지금 디자인은 ‘저장한 디자인’에 보관돼요", keep: "내 디자인 그대로 두기", go: "계속", size: "크기", added: "내 디자인에 추가했어요", started: "새 디자인을 시작했어요. 이전 디자인은 ‘저장한 디자인’에 있어요", universe: "크리스털 유니버스", list: "목록", uni: "유니버스", drag: "행성을 누르면 팔찌가 보여요. 끌어서 둘러보세요", skipTap: "눌러서 건너뛰기", turnHint: "끌어서 돌리고, 원석을 누르면 이름을 볼 수 있어요", aboutStone: "이 원석 알아보기", tap: "눌러서 팔찌 보기", tapOpen: "한 번 더 눌러 열기", reset: "시점 초기화", zoomIn: "확대", zoomOut: "축소", prev: "이전", next: "다음", open: "열기", commDesign: "커뮤니티 디자인", by: "디자인: {a}", tryOn: "착용해 보기", remix: "리믹스", shop: "구매", back: "뒤로", yourRemix: "나의 리믹스", pickGroup: "원석을 눌러 바꿀 대상을 선택하세요", replace: "{n}알 바꾸기", swapTo: "{a} {n}알 → {b}", diff: "가격 차이 {d}", updated: "{n}알을 바꿨어요", undo: "실행 취소", share: "디자인 공개", live: "당신의 행성이 공개되었어요.", inspired: "{a}님의 ‘{n}’에서 영감을 받음", inspiredNoA: "‘{n}’에서 영감을 받음", view: "디자인 보기", copy: "링크 복사", copied: "링크를 복사했어요", explore2: "계속 둘러보기", you: "나", empty: "아직 디자인이 없어요.", clear: "전체 보기", create: "디자인하기", netFail: "디자인을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.", retry: "다시 시도", gone: "이 디자인은 더 이상 볼 수 없어요.", sizeNo: "{d} mm는 없어요", same: "같은 원석", shopH: "내 가격", shopP: "{n}알 · {p} · 손목에 맞춰 제작", addCart: "장바구니 담기", planets: "디자인 {n}개", noGLu: "이 기기에서는 3D 유니버스를 볼 수 없어요. 목록으로 둘러보세요.", lowFx: "간단히 보기", remixName: "{n} 리믹스"
 }};
 export function T(lang, k, o) {

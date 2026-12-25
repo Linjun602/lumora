@@ -7,7 +7,7 @@
 <title>管理后台 · OMGem!</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=2"><link rel="stylesheet" href="fonts/cjk.css?v=1" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="fonts/brand.css">
-<link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" href="legal.css?v=2">
 <style>
 .wrap{max-width:1100px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
@@ -126,12 +126,14 @@ async function printCards(list) {
 }
 async function orders(V) {
   const N = await beads();
-  let q = sb.from('orders').select('*').order('created_at', { ascending: false }).limit(200);
+  let q = sb.from('orders').select('*').order('created_at', { ascending: ordF === 'paid' }).limit(200); // waiting longest first
   q = ordF === 'all' ? q.neq('status', 'pending') : q.eq('status', ordF);
   const r = await q;
+  if (r.error) throw r.error; // never show 0 € for a failed read
   ORD = r.data || [];
   const month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
   const m = await sb.from('orders').select('total,status').gte('paid_at', month.toISOString());
+  if (m.error) throw m.error;
   const sum = (m.data || []).filter(o => o.status !== 'refunded' && o.status !== 'cancelled').reduce((a, o) => a + o.total, 0);
   const F = [['paid', '待发货'], ['shipped', '已发货'], ['delivered', '已收货'], ['all', '全部'], ['pending', '未付款']];
   V.innerHTML = `<div class="row" style="margin-bottom:12px">${F.map(([k, l]) => `<button class="btn ${k === ordF ? 'go' : ''}" data-of="${k}">${l}</button>`).join('')}${ordF === 'paid' && ORD.length ? '<button class="btn" data-cards="all">🖨 打印全部待发货小卡</button>' : ''}<button class="btn" data-ntest="1" title="有人付款时，系统会发邮件到管理员的登录邮箱">✉ 测试新订单邮件</button><span class="mute" style="margin-left:auto">本月销售 ${eur(sum)} · ${(m.data || []).length} 单</span></div>` +
@@ -140,7 +142,8 @@ async function orders(V) {
       <div class="row"><b style="font-size:18px">${esc(o.no)}</b><span class="pill2">${OST[o.status] || o.status}</span><span class="mute">${when(o.paid_at || o.created_at)}</span><b style="margin-left:auto">${eur(o.total)}</b><span class="mute">（含运费 ${eur(o.shipping)}）</span></div>
       <div class="row" style="align-items:flex-start;gap:24px"><div><div class="mute">收货</div>${addr(o) || '—'}</div><div><div class="mute">联系</div>${o.email ? `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : '—'}<br>${esc(o.phone || '')}</div>${o.tracking ? `<div><div class="mute">单号</div>${esc(o.carrier || '')} ${esc(o.tracking)}</div>` : ''}</div>
       ${o.items.map((it, i) => `<div style="border-top:1px solid #eee;padding-top:8px"><b>第 ${i + 1} 条：${esc(it.n || '自定义')}</b> × ${it.q} · ${it.s.length} 颗 · ${eur(it.unit)}${it.qd ? `（其中 ${it.qd} 条打折价 ${eur(it.unitD)}）` : ''}${it.g ? ' · <b style="color:#b0306a">🎁 要礼盒</b>' : ''}${it.ref ? ` <span class="mute">来自设计 ${esc(it.ref)}</span>` : ''}<div style="font-size:14px">${esc(sheet(it.s, N))}</div></div>`).join('')}
-      ${o.note ? `<div class="mute">备注：${esc(o.note)}</div>` : ''}
+      ${o.note ? (/^payment dispute/.test(o.note) ? `<div style="color:#b0306a;font-weight:700">⚠ 顾客的银行对付款提出争议，先别发货，到 Stripe 后台处理（${esc(o.note)}）</div>` : `<div class="mute">备注：${esc(o.note)}</div>`) : ''}
+      ${o.mailed_at === null && ['paid', 'shipped', 'delivered'].includes(o.status) ? `<div style="color:#b0306a">⚠ 订单确认邮件还没有发出，系统会自动再试（最多三天）。如果一直没好，多半是顾客邮箱写错了，请直接联系顾客。</div>` : ''}
       ${o.status === 'paid' || o.status === 'shipped' ? `<div class="row"><input data-carrier="${o.id}" value="${esc(o.carrier || '云途')}" style="max-width:120px" placeholder="物流公司"><input data-track="${o.id}" value="${esc(o.tracking || '')}" placeholder="物流单号"><button class="btn go" data-ship="${o.id}">${o.status === 'shipped' ? '改单号并重发邮件' : '发货并通知顾客'}</button></div>` : ''}
       <div class="row">${o.status === 'paid' || o.status === 'shipped' ? `<button class="btn" data-cards="${o.id}">🖨 打印小卡</button>` : ''}${o.status === 'shipped' ? `<button class="btn" data-ost="${o.id}" data-to="delivered">标为已收货</button>` : ''}${o.status === 'paid' ? `<button class="btn bad" data-ost="${o.id}" data-to="cancelled">标为已取消</button><span class="mute">退款请在 Stripe 后台操作，退款后这里会自动变成「已退款」。</span>` : ''}</div>
     </div>`).join(''));
@@ -152,6 +155,7 @@ async function start() {
   $('login').hidden = !!u; $('app').hidden = true; $('who').textContent = u ? u.email : '';
   if (!u) return;
   const a = await sb.rpc('is_admin');
+  if (a.error) { $('msg').innerHTML = '暂时连不上后台，不是账号的问题。<button class="btn" onclick="location.reload()">重试</button>'; return; }
   if (!a.data) { $('msg').textContent = '这个账号不是管理员。'; return; }
   $('msg').textContent = ''; $('app').hidden = false; show();
   sb.from('messages').select('id', { count: 'exact', head: true }).eq('done', false).then(r => { if (r.count) document.querySelector('[data-t=messages]').textContent = `留言与反馈（${r.count}）`; });
@@ -177,11 +181,17 @@ $('tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) retur
   [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b)); show(); };
 
 const DESIGN_COLS = 'id,author,name,story,beads,status,photo_path,photo_status,created_at,author_p:profiles(name)';
+let turn = 0;
 async function show() {
-  const V = $('view'); V.innerHTML = '<p class="mute">加载中…</p>';
+  const mine = ++turn, box = $('view'), V = document.createElement('div'); box.innerHTML = '<p class="mute">加载中…</p>';
+  try { await fill(V); } catch (e) { V.innerHTML = `<p class="mute">读取失败：${esc(e.message || e)}。这不代表没有内容，请检查网络，或重新登录后再试。</p><button class="btn" data-again>重新读取</button>`; }
+  if (mine === turn) box.replaceChildren(V);
+}
+const must = r => { if (r.error) throw r.error; return r; };
+async function fill(V) {
   if (tab === 'orders') return orders(V);
   if (tab === 'photos') {
-    const r = await sb.from('designs').select(DESIGN_COLS).eq('photo_status', 'pending').order('created_at');
+    const r = must(await sb.from('designs').select(DESIGN_COLS).eq('photo_status', 'pending').order('created_at'));
     V.innerHTML = r.data?.length ? `<div class="grid">${r.data.map(d => `<div class="card"><img src="${esc(photo(d.photo_path))}" alt="">
       <b>${esc(d.name)}</b><span class="mute">${esc(d.author_p?.name || '（无昵称）')} · ${d.beads.length} 颗 · ${when(d.created_at)}</span>
       <span class="mute">珠子：${esc(d.beads.join(' '))}</span>
@@ -202,14 +212,14 @@ async function show() {
       <div class="row">${v.status !== 'ok' ? `<button class="btn go" data-rvok="${v.id}">公开</button>` : ''}${v.status !== 'rejected' ? `<button class="btn bad" data-rvno="${v.id}">不公开</button>` : ''}</div></div>`).join('')}</div>` : '<p class="mute">这里没有评价。</p>');
   }
   if (tab === 'reports') {
-    const r = await sb.from('reports').select('id,design_id,reason,note,status,created_at,designs(name,status,author)').eq('status', 'open').order('created_at');
+    const r = await sb.from('reports').select('id,design_id,reason,note,status,created_at,designs(name,status,author)').eq('status', 'open').order('created_at').then(must);
     V.innerHTML = r.data?.length ? `<table><tr><th>设计</th><th>理由</th><th>说明</th><th>时间</th><th></th></tr>${r.data.map(x => `<tr>
       <td>${esc(x.designs?.name)} <span class="pill2">${esc(x.designs?.status)}</span></td><td>${REASONS[x.reason] || x.reason}</td><td>${esc(x.note)}</td><td class="mute">${when(x.created_at)}</td>
       <td><div class="row"><button class="btn bad" data-hide="${x.design_id}" data-rep="${x.id}">下架设计</button><button class="btn" data-dismiss="${x.id}">驳回</button><button class="btn bad" data-ban="${x.designs?.author}" data-rep="${x.id}">封禁作者</button></div></td></tr>`).join('')}</table>`
       : '<p class="mute">没有待处理的举报。</p>';
   }
   if (tab === 'designs') {
-    const r = await sb.from('designs').select(DESIGN_COLS).order('created_at', { ascending: false }).limit(300);
+    const r = await sb.from('designs').select(DESIGN_COLS).order('created_at', { ascending: false }).limit(300).then(must);
     V.innerHTML = `<table><tr><th>名字</th><th>作者</th><th>状态</th><th>实拍图</th><th>时间</th><th></th></tr>${(r.data || []).map(d => `<tr>
       <td>${esc(d.name)}</td><td>${esc(d.author_p?.name || '—')}</td><td><span class="pill2">${d.status}</span></td>
       <td>${d.photo_path ? `<a href="${esc(photo(d.photo_path))}" target="_blank" rel="noopener">${d.photo_status}</a>` : '—'}</td><td class="mute">${when(d.created_at)}</td>
@@ -228,14 +238,14 @@ async function show() {
       <td>${p.status === 'requested' ? `<div class="row"><button class="btn go" data-pay="${p.id}" data-to="paid">已付款</button><button class="btn bad" data-pay="${p.id}" data-to="rejected">拒绝</button></div>` : ''}</td></tr>`).join('')}</table>` : '<p class="mute">还没有提现申请。</p>');
   }
   if (tab === 'messages') {
-    const r = await sb.from('messages').select('*').order('created_at', { ascending: false }).limit(200);
+    const r = await sb.from('messages').select('*').order('created_at', { ascending: false }).limit(200).then(must);
     V.innerHTML = r.data?.length ? `<table><tr><th>来自</th><th>类型</th><th>内容</th><th>时间</th><th></th></tr>${r.data.map(m => `<tr style="${m.done ? 'opacity:.5' : ''}">
       <td>${esc(m.name)}<br>${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : '<span class="mute">没留邮箱</span>'}</td><td><span class="pill2">${KIND[m.kind] || '留言'}</span></td><td style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.body)}${m.info ? `<br><span class="mute">${esc(m.lang)} · ${esc(m.info)}</span>` : ''}</td><td class="mute">${when(m.created_at)}</td>
       <td><button class="btn" data-msg="${m.id}" data-done="${!m.done}">${m.done ? '标为未处理' : '已处理'}</button></td></tr>`).join('')}</table>`
       : '<p class="mute">还没有留言。</p>';
   }
   if (tab === 'users') {
-    const r = await sb.rpc('admin_users');
+    const r = must(await sb.rpc('admin_users'));
     V.innerHTML = `<table><tr><th>昵称</th><th>角色</th><th>注册时间</th><th></th></tr>${(r.data || []).map(u => `<tr>
       <td>${esc(u.name || '（无昵称）')}</td><td>${u.role}${u.banned ? ' <span class="pill2">已封禁</span>' : ''}</td><td class="mute">${when(u.created_at)}</td>
       <td>${u.role === 'admin' ? '' : `<button class="btn ${u.banned ? '' : 'bad'}" data-ban="${u.id}" data-to="${!u.banned}">${u.banned ? '解封' : '封禁'}</button>`}</td></tr>`).join('')}</table>`;
@@ -244,6 +254,7 @@ async function show() {
 
 $('view').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let r;
+  if ('again' in d) return show();
   if (d.of) { ordF = d.of; return show(); }
   if (d.cards) return printCards(d.cards === 'all' ? ORD : ORD.filter(o => o.id === d.cards));
   if (d.rf) { revF = d.rf; return show(); }
@@ -255,12 +266,15 @@ $('view').onclick = async e => {
     const tracking = document.querySelector(`[data-track="${d.ship}"]`).value.trim(), carrier = document.querySelector(`[data-carrier="${d.ship}"]`).value.trim();
     if (!tracking) { alert('请先填物流单号。'); b.disabled = false; return; }
     const s = (await sb.auth.getSession()).data.session;
+    if (!s) { alert('登录已失效，请刷新页面重新登录，再发货。订单没有变化。'); b.disabled = false; return; }
     const x = await fetch(CFG.url + '/functions/v1/shop/ship', { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: d.ship, tracking, carrier }) }).then(r => r.json()).catch(() => ({ error: '连不上后台函数' }));
     if (x.error) { alert('发货失败：' + x.error); b.disabled = false; return; }
+    if (x.mailed === false) alert('已标为发货，但给顾客的邮件没有发出。请稍后点「改单号并重发邮件」，或自己写邮件告诉顾客单号。');
     return show();
   }
   if (d.ntest) {
     const s = (await sb.auth.getSession()).data.session;
+    if (!s) { alert('登录已失效，请刷新页面重新登录。'); b.disabled = false; return; }
     const x = await fetch(CFG.url + '/functions/v1/shop/notify-test', { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.json()).catch(() => ({ error: '连不上后台函数' }));
     b.textContent = x.error ? '发送失败：' + x.error : `已发出 ${x.sent} 封，请看邮箱（也看看垃圾邮件）`; b.disabled = false; return;
   }

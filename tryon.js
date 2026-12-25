@@ -96,9 +96,9 @@ export async function openTryOn(opts) {
   }
   const close = () => {
     alive = false; cancelAnimationFrame(raf); ro.disconnect(); stream && stream.getTracks().forEach(t => t.stop());
-    renderer.dispose(); wrap.remove(); document.documentElement.style.overflow = ''; removeEventListener('keydown', onKey);
+    renderer.dispose(); wrap.remove(); document.documentElement.style.overflow = ''; removeEventListener('keydown', onKey); removeEventListener('hashchange', close);
   };
-  const onKey = e => { if (e.key === 'Escape') close() }; addEventListener('keydown', onKey);
+  const onKey = e => { if (e.key === 'Escape') close() }; addEventListener('keydown', onKey); addEventListener('hashchange', close); // another page: the camera must not stay on top
   wrap.querySelector('[data-x]').onclick = close;
 
   /* landmarks (normalized to source image) → three-space points */
@@ -218,7 +218,7 @@ export async function openTryOn(opts) {
   }
 
   /* ---------- controls ---------- */
-  const filePick = () => new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => ok(i.files[0] || null); i.click() });
+  const filePick = () => new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => ok(i.files[0] || null); i.addEventListener('cancel', () => ok(null)); i.click() });
   const photoFlow = async f => { f = f || await filePick(); if (!f) return; try { await startPhoto(f); addSnap() } catch (e) { say(tx.photoFail) } };
   function addSnap() {
     if (wrap.querySelector('.to-snap')) return;
@@ -231,7 +231,11 @@ export async function openTryOn(opts) {
     if (fl) fl.onclick = async () => { facing = facing === 'user' ? 'environment' : 'user'; try { await startCamera(facing) } catch (e) { say(tx.camFail) } };
   }
 
-  if (opts.mode === 'photo') { await photoFlow(opts.file); if (!bgEl) close(); return }
+  if (opts.mode === 'photo') {
+    await photoFlow(opts.file);
+    if (!bgEl) { ctl.innerHTML = `<button class="to-btn main" data-p2>${tx.usePhoto}</button>`; ctl.querySelector('[data-p2]').onclick = async () => { await photoFlow(); if (bgEl) ctl.querySelector('[data-p2]')?.remove() } } // the picture can't be opened: say so and let them pick another
+    return
+  }
   addSnap();
   try { await startCamera('environment') }
   catch (e) {

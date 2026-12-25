@@ -1,5 +1,6 @@
 -- Lumora phase 1: accounts, shared community, photo review, reports, contact messages.
 -- Run once in the Supabase SQL editor (Dashboard → SQL Editor → New query → paste → Run).
+-- After running this file again, run fixes-2026-12-25.sql again too (it tightens the photo rules at the end of this file).
 -- Safe to re-run: everything is created with "if not exists" / "or replace" where Postgres allows it.
 
 ------------------------------------------------------------------ profiles
@@ -106,6 +107,7 @@ begin
     end if;
   end if;
   if tg_op = 'UPDATE' and new.photo_path is distinct from old.photo_path then
+    if new.photo_path is not null and new.photo_path !~ '^[0-9a-f-]{36}/[A-Za-z0-9._-]+$' then raise exception 'bad photo path'; end if;   -- "x.jpg?1" would show a file that photo_used does not know
     new.photo_status := case when new.photo_path is null then null else 'pending' end;
   end if;
   return new;
@@ -252,12 +254,14 @@ begin
   delete from auth.users where id = auth.uid();
 end $$;
 
-revoke execute on all functions in schema public from public, anon;
+revoke execute on function public.handle_new_user(), public.is_admin(), public.can_post(), public.bead_canon(text[]), public.designs_guard(),
+  public.like_counts(), public.delete_me(), public.admin_design(uuid,text), public.admin_photo(uuid,boolean), public.admin_report(bigint,text),
+  public.admin_ban(uuid,boolean), public.admin_message(bigint,boolean), public.admin_users() from public, anon;
 grant execute on function public.like_counts() to anon, authenticated;
 grant execute on function public.delete_me(), public.admin_design(uuid,text), public.admin_photo(uuid,boolean),
   public.admin_report(bigint,text), public.admin_ban(uuid,boolean), public.admin_message(bigint,boolean),
   public.admin_users() to authenticated;
-grant execute on function public.is_admin(), public.can_post(), public.bead_canon(text[]) to anon, authenticated;
+grant execute on function public.is_admin(), public.can_post() to anon, authenticated;
 
 ------------------------------------------------------------------ photo storage
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
