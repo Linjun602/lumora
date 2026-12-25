@@ -127,7 +127,7 @@ export async function openTryOn(opts) {
     g.fillText(opts.brand || '', cw - 14 * dpr, ch - 16 * dpr);
     cv.toBlob(blob => {
       if (!blob) return; const url = URL.createObjectURL(blob), box = document.createElement('div'); box.className = 'to-shot';
-      box.innerHTML = `<img alt="" src="${url}"><div class="to-row"><button class="to-btn main" data-share>${tx.share}</button><a class="to-btn" style="display:inline-flex;align-items:center;text-decoration:none" download="${(opts.brand || 'bracelet').replace(/\W+/g, '')}-tryon.jpg" href="${url}">${tx.save}</a><button class="to-btn" data-back>${tx.back}</button></div>`;
+      box.innerHTML = `<img alt="" src="${url}"><div class="to-row"><button class="to-btn main" data-share>${tx.share}</button><a class="to-btn" style="display:inline-flex;align-items:center;text-decoration:none" download="${(opts.brand || 'bracelet').replace(/[^\p{L}\p{N}]+/gu, '') || 'OMGem'}-tryon.jpg" href="${url}">${tx.save}</a><button class="to-btn" data-back>${tx.back}</button></div>`;
       wrap.append(box);
       const file = new File([blob], 'tryon.jpg', { type: 'image/jpeg' });
       const sh = box.querySelector('[data-share]'); if (!(navigator.canShare && navigator.canShare({ files: [file] }))) sh.remove();

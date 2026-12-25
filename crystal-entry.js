@@ -150,7 +150,7 @@ function res(wide) {
   return [720, 1080, 1440][Math.max(0, k - slow)];
 }
 let wide = false;
-const src = (kind, n) => `entry/${wide ? 'w' : ''}${kind}-${n}-${res(wide)}.mp4?${V}${kind === 'film' ? 'c' : ''}`;
+const src = (kind, n) => `entry/${wide ? 'w' : ''}${kind}-${n}-${res(wide)}.mp4?${V}${kind === 'film' ? wide ? 'd' : 'c' : ''}`;
 const poster = n => `entry/${wide ? 'w' : ''}hero-${n}.webp?${V}`;
 const filmSrc = g => src('film', g.film);
 

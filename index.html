@@ -16,7 +16,7 @@ window.OMG_LOAD=function(l){var P=OMG_LOAD.p,go=function(n){return new Promise(f
 if(['en','de','zh'].indexOf(OMG_BOOT.lang)<0)OMG_LOAD(OMG_BOOT.lang).catch(function(){});
 /* until the page has started: a small spinner, and after a while (or after an error) a button to load again */
 (function(){var d=document,T={zh:['网络有点慢，还在加载…','重新加载'],de:['Die Verbindung ist langsam …','Neu laden'],ja:['読み込みに時間がかかっています…','再読み込み'],ko:['불러오는 데 시간이 걸리고 있어요…','다시 불러오기']}[OMG_BOOT.lang]||['Your connection is slow…','Load again'];function show(){var m=d.getElementById('boot');if(!m)return;m.classList.add('on');m.querySelector('p').textContent=T[0];var b=m.querySelector('button');b.textContent=T[1];b.hidden=false}setTimeout(function(){var m=d.getElementById('boot');m&&m.classList.add('on')},1200);OMG_BOOT.t=setTimeout(show,12000);OMG_BOOT.done=function(){clearTimeout(OMG_BOOT.t);removeEventListener('error',err);var m=d.getElementById('boot');m&&m.remove()};function err(e){if(e.message&&d.getElementById('boot')){d.documentElement.classList.remove('cx-boot');show()}}addEventListener('error',err)})()</script>
-<link rel="modulepreload" href="scenes.js?v=33"><link rel="modulepreload" href="scenes-i18n.js?v=4"><link rel="modulepreload" href="scene-shell.js?v=4"><link rel="modulepreload" href="crystal-entry.js?v=26">
+<link rel="modulepreload" href="scenes.js?v=34"><link rel="modulepreload" href="scenes-i18n.js?v=4"><link rel="modulepreload" href="scene-shell.js?v=4"><link rel="modulepreload" href="crystal-entry.js?v=27">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
@@ -1730,13 +1730,13 @@ async function setUser(u){if((u&&u.id)===(CLOUD.user&&CLOUD.user.id))return;CLOU
   CLOUD.orders=[];CLOUD.myrev=null;CLOUD.coins=null;if(u)cloudOrders();
   if(CLOUD.ready)await cloudLoad();renderMe();renderInspo()}
 async function cloudInit(){if(!CLOUD.on)return;const qs=new URLSearchParams(location.search),back=qs.has('code');
-  if(qs.has('error')&&!back){history.replaceState(null,'',location.pathname+'#me');setTimeout(()=>toast(t('gFail')),600)}
+  if(qs.has('error')&&!back){history.replaceState(history.state,'',location.pathname+'#me');setTimeout(()=>toast(t('gFail')),600)}
   try{await addJs('/vendor/supabase-2.121.0.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js');const {createClient}=window.supabase;
     CLOUD.sb=createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true},global:{fetch:sbFetch}});
     askSb(DIRECT,15000).then(s=>{CLOUD.google=!!(s&&s.external.google)});/* Google sends people back by supabase.co, so the button needs the straight way */
     const {data}=await CLOUD.sb.auth.getSession();await setUser(data.session?.user||null);
     CLOUD.sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>setUser(s?.user||null))});
-    if(back){let to='#me';try{to=sessionStorage.getItem('lumora_after_login')||'#me';sessionStorage.removeItem('lumora_after_login')}catch(_){}history.replaceState(null,'',location.pathname+to);route()}
+    if(back){let to='#me';try{to=sessionStorage.getItem('lumora_after_login')||'#me';sessionStorage.removeItem('lumora_after_login')}catch(_){}history.replaceState(history.state,'',location.pathname+to);route()}
     CLOUD.ready=true;await cloudLoad();renderMe()}
   catch(e){console.warn('backend unavailable – staying in browser-only mode',e);CLOUD.on=false;renderInspo();renderMe()}}
 function loginDlg(why){dlg.close();let sent=false;
@@ -1768,14 +1768,14 @@ $('acct').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
     const ls=await sb.storage.from('photos').list(uid,{limit:1000});if(ls.error)return toast(t('saveFail'));if(ls.data&&ls.data.length){const d=await sb.storage.from('photos').remove(ls.data.map(f=>uid+'/'+f.name));if(d&&d.error)return toast(t('saveFail'))}/* the pictures have to be gone before the account is */
     const r=await sb.rpc('delete_me');if(r.error)return toast(t('saveFail'));await sb.auth.signOut();toast(t('acctGone'))}};
 /* a shared link (#d=<design id>) opens the community with that design first */
-let fbIn=false;if(location.hash==='#feedback'){fbIn=true;try{history.replaceState(null,'',location.pathname+location.search+'#me')}catch(e){location.hash='me'}}
-let pinId=null,pinSeen=false;{const m=location.hash.match(/^#d=([\w-]{1,40})$/);if(m){pinId=m[1];try{history.replaceState(null,'',location.pathname+location.search+'#inspo')}catch(e){location.hash='inspo'}}}
+let fbIn=false;if(location.hash==='#feedback'){fbIn=true;try{history.replaceState(history.state,'',location.pathname+location.search+'#me')}catch(e){location.hash='me'}}
+let pinId=null,pinSeen=false;{const m=location.hash.match(/^#d=([\w-]{1,40})$/);if(m){pinId=m[1];try{history.replaceState(history.state,'',location.pathname+location.search+'#inspo')}catch(e){location.hash='inspo'}}}
 async function shareDesign(d){const url=location.origin+location.pathname+'#d='+d.id;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:dName(d)+' · '+t('brand'),url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast(t('shareOk'))}catch(e){prompt(t('shareD'),url)}}
 /* the QR card in every parcel: #m=<design id>, or #m=<beads> for a bracelet that was never published. Same bracelet, sized to the friend's wrist, straight into the cart.
    A bead card also finds the design if its owner publishes it later, so the designer still gets the share. */
-let mateIn=null;{const m=location.hash.match(/^#m=([^&]+)$/);if(m){try{mateIn=decodeURIComponent(m[1])}catch(e){mateIn='?'}try{history.replaceState(null,'',location.pathname+location.search+'#inspo')}catch(e){location.hash='inspo'}}}
+let mateIn=null;{const m=location.hash.match(/^#m=([^&]+)$/);if(m){try{mateIn=decodeURIComponent(m[1])}catch(e){mateIn='?'}try{history.replaceState(history.state,'',location.pathname+location.search+'#inspo')}catch(e){location.hash='inspo'}}}
 async function mateOpen(){const isId=/^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(mateIn);
   if(CLOUD.on)for(let i=0;i<40&&!CLOUD.rows.length;i++)await new Promise(r=>setTimeout(r,200));
   const own=isId?null:dec(mateIn),d=isId?COMM.byId(mateIn):own&&COMM.dupOf(own);
@@ -1884,7 +1884,7 @@ let trying=false;
 async function runTry(s,mode,file){
   if(trying||document.querySelector('.to-wrap'))return;trying=true;
   const beads=s.map(id=>{const sp=sprite(id);return{src:sp.im.src,d:B[id].d,h:sp.h}});
-  const w=setTimeout(()=>toast('…'),700);try{tryMod=tryMod||await import('./tryon.js?v=8')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}finally{clearTimeout(w);trying=false}
+  const w=setTimeout(()=>toast('…'),700);try{tryMod=tryMod||await import('./tryon.js?v=9')}catch(e){tryMod=null;return toast(t('tryLoadFail'))}finally{clearTimeout(w);trying=false}
   tryMod.openTryOn({beads,wristMm:(st.wrist||16)*10,mode,file,brand:t('brand'),txt:tl('tryTx')})}
 /* entry: on a computer show a QR code for the phone, or use this computer's camera; a wrist photo also works */
 const tryLink=s=>location.href.split('#')[0].split('?')[0]+'#try='+enc(s);
@@ -1950,7 +1950,7 @@ function payDlg(){if(!st.cart.length)return renderCart();if(st.cart.some(c=>c.go
 const cartKey=c=>JSON.stringify([c.s,c.q,!!c.g,c.ref||null]);
 function paidBack(){const no=new URLSearchParams(location.search).get('paid');if(!no)return;
   let p=null;try{p=JSON.parse(localStorage.getItem('omg_pay'))}catch(e){}
-  const strip=()=>{const u=new URL(location.href);u.searchParams.delete('paid');history.replaceState(null,'',u.pathname+u.search+u.hash)};
+  const strip=()=>{const u=new URL(location.href);u.searchParams.delete('paid');history.replaceState(history.state,'',u.pathname+u.search+u.hash)};
   if(p&&p.no&&p.no!==no)return strip();/* an old link: not the payment this browser went away for */
   try{localStorage.removeItem('omg_pay')}catch(e){}
   if(p&&Array.isArray(p.c)&&Date.now()-p.at<3*864e5)for(const k of p.c){const i=st.cart.findIndex(c=>cartKey(c)===k);if(i>=0)st.cart.splice(i,1)}
@@ -2195,7 +2195,7 @@ function applyI18n(){if(lang==='zh')OMG_CJK();waUI();renderOrbit();document.docu
   $('rotw').replaceChildren(Object.assign(document.createElement('span'),{textContent:tl('rot')[rotI%tl('rot').length]}));
   PLATE=null;renderCats();renderGrid();renderInspo();renderHome();stats();kick();cartBadge();setSheet(sheet.classList.contains('open'));
   const v=document.body.className;if(v==='v-cart')renderCart();if(v==='v-me')renderMe();musicUI();dispatchEvent(new Event('omg:lang'))}
-function setLang(l,label){if(!l||!LANGS.includes(l))return;langWant=null;try{localStorage.setItem('bead-lang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(x){}if(l===lang)return;langIn(l);
+function setLang(l,label){if(!l||!LANGS.includes(l))return;langWant=null;try{localStorage.setItem('bead-lang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u)}catch(x){}if(l===lang)return;langIn(l);
   if(!I18N[l]){langWant=l;OMG_LOAD(l).then(()=>{if(langWant===l)setLang(l,label)},()=>{if(langWant===l){langWant=null;$('langSel').value=lang;dispatchEvent(new Event('omg:lang'));toast(t('saveFail'))}});return}
   lang=l;applyI18n();toast(label)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang,b.textContent)});
@@ -2209,18 +2209,26 @@ function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sl
   if(v==='diy'){setSheet(false);stats();animTo();renderGrid()}if(v==='cart')renderCart();if(v==='me')renderMe();if(v==='inspo'||v==='home'&&cardW!==st.wrist)renderInspo();
   if(CLOUD.ready&&['inspo','me','home'].includes(v)&&Date.now()-CLOUD.at>30000)cloudLoad();
   scrollTo({top:0,behavior:'instant'});curBg='';morph();watchReveal()}
-addEventListener('hashchange',()=>{if(location.hash==='#feedback'){history.replaceState(null,'','#me');route();return fbDlg()}if(dlg.open&&Date.now()-dlgAt>400)dlg.close();/* phone's back button */
-  if(/^#(try|with|m|d)=/.test(location.hash))return location.reload();/* a shared link pasted into the open page */route()});if(fbIn)setTimeout(fbDlg,300);
+/* Back with a dialog or the camera open closes only that: the page behind it stays. Every page visited carries its number, so Back can be told from a click. */
+let navN=0,navFwd=false;const navP=()=>{const p=history.state&&history.state.p;return Number.isInteger(p)?p:-9},navTag=()=>{try{history.replaceState({...history.state,p:navN},'')}catch(_){}};
+if(navP()>-1)navN=navP();else navTag();
+addEventListener('hashchange',()=>{const p=navP(),was=navN;if(p>-1)navN=p;else{navN++;navTag()}
+  if(navFwd){navFwd=false;if(p===was)return}
+  if(p===was-1&&(dlg.open||document.querySelector('.to-wrap'))){if(dlg.open)dlg.close();navN=was;navFwd=true;setTimeout(()=>navFwd=false,800);return history.forward()}
+  if(location.hash==='#feedback'){history.replaceState(history.state,'','#me');route();return fbDlg()}if(dlg.open&&Date.now()-dlgAt>400)dlg.close();/* phone's back button */
+  if(/^#(try|with|m|d)=/.test(location.hash))return location.reload();/* a shared link pasted into the open page */route()});
+/* pages visited in another language differ in ?lang: the browser then sends popstate only */
+addEventListener('popstate',()=>setTimeout(()=>{const h=location.hash.slice(1);if(document.body.className!=='v-'+(VIEWS.includes(h)?h:'home'))dispatchEvent(new HashChangeEvent('hashchange'));else if(navFwd&&navP()>-1){navFwd=false;navN=navP()}},60));if(fbIn)setTimeout(fbDlg,300);
 let fresh=true;try{fresh=!localStorage.getItem(KEY)}catch(e){}
 if(!st.strand.length&&fresh){st.strand=DESIGNS[1].s.slice(0,9);st.closed=false}
 /* opened from a try-on QR code / link: load that design and offer the try-on straight away */
 const unesc=x=>{try{return decodeURIComponent(x)}catch(e){return''}};
 /* a linked bracelet replaces the one on the plate: an own design goes to My saved designs first */
 function keepPlate(n){if(!fresh&&st.strand.length&&enc(st.strand)!==enc(n)&&!st.saved.some(d=>enc(d.s)===enc(st.strand)))st.saved.unshift({k:st.saved.reduce((a,x)=>Math.max(a,x.k||0),0)+1,s:st.strand.slice(),at:Date.now()})}
-let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(unesc(m[1]));try{history.replaceState(null,'','#diy')}catch(e){location.hash='diy'}if(tryIn){keepPlate(tryIn);st.strand=tryIn.slice();st.closed=true;st.from=null;st.ref=null;st.edit=null;save()}}}
+let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(unesc(m[1]));try{history.replaceState(history.state,'','#diy')}catch(e){location.hash='diy'}if(tryIn){keepPlate(tryIn);st.strand=tryIn.slice();st.closed=true;st.from=null;st.ref=null;st.edit=null;save()}}}
 /* opened from a crystal, design or community page: load that bracelet, sized to the saved wrist; an own design on the plate goes to My saved designs */
 {const m=location.hash.match(/^#with=([^&]+)/),w=m&&dec(unesc(m[1]));
-  if(m){try{history.replaceState(null,'',location.pathname+location.search+'#diy')}catch(e){location.hash='diy'}}
+  if(m){try{history.replaceState(history.state,'',location.pathname+location.search+'#diy')}catch(e){location.hash='diy'}}
   if(w){const n=st.wrist?fit(unitOf(w),null,st.wrist*10+Math.PI*avgD(w)+6):w;
     keepPlate(n);
     st.strand=n.slice();st.closed=true;st.from=null;st.ref=null;st.edit=null;save()}}
@@ -2277,7 +2285,7 @@ if(!reduce){const L=layout(HERO),run=()=>import('./home-ring.js?v=1').then(M=>M.
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=33"></script>
+<script type="module" src="scenes.js?v=34"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 <!--/email_off--></body>
 </html>

@@ -22,8 +22,8 @@ async function load(file, fn, arg) {
   finally { clearTimeout(tm); busy = false; }
 }
 const openGem = o => load('./gem.js?v=9', 'openGem', o || {});
-const openUni = o => load('./universe.js?v=19', 'openUniverse', o || {});
-const openCrystalEntry = o => load('./crystal-entry.js?v=26', 'openCrystalEntry', o || {});
+const openUni = o => load('./universe.js?v=20', 'openUniverse', o || {});
+const openCrystalEntry = o => load('./crystal-entry.js?v=27', 'openCrystalEntry', o || {});
 
 /* the visible community cards, so their thumbnails can lift off into the sky */
 function visibleCards() {
@@ -50,7 +50,7 @@ function maybeOpenCrystalEntry() {
   if (!ON.gem || qEntry.has('u') || qEntry.has('scene') || (initialHash !== '' && initialHash !== '#home')) { entryFirst = false; document.documentElement.classList.remove('cx-boot'); return; }
   entryFirst = false;
   // On a very slow line the visitor is already on the home page by now (cx-boot ends by itself): leave them there.
-  import('./crystal-entry.js?v=26').then(() => { if (document.documentElement.classList.contains('cx-boot')) openCrystalEntry(); }).catch(e => { console.warn(e); document.documentElement.classList.remove('cx-boot'); });
+  import('./crystal-entry.js?v=27').then(() => { if (document.documentElement.classList.contains('cx-boot')) openCrystalEntry(); }).catch(e => { console.warn(e); document.documentElement.classList.remove('cx-boot'); });
 }
 addEventListener('omg:comm', () => {
   // The crystal selector is the landing experience for a clean visit. Deep
@@ -58,7 +58,7 @@ addEventListener('omg:comm', () => {
   maybeOpenCrystalEntry();
   if (!first || !ON.uni) return; first = false;
   const q = new URLSearchParams(location.search), u = q.get('u');
-  if (u) { q.delete('u'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + '#inspo'); } catch (e) { } if (location.hash !== '#inspo') location.hash = 'inspo'; return openUni({ focus: u }); }
+  if (u) { q.delete('u'); try { history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + '#inspo'); } catch (e) { } if (location.hash !== '#inspo') location.hash = 'inspo'; return openUni({ focus: u }); }
   try { const r = JSON.parse(sessionStorage.getItem('omg_remix') || 'null'); if (r && Date.now() - (r.at || 0) < 20 * 60e3 && om() && om().signedIn) { location.hash = 'inspo'; openUni({ resume: true }); } } catch (e) { }
 });
 // Cloud data is optional: open the landing scene at once (window.OMG is ready before this module runs).

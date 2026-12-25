@@ -55,7 +55,7 @@ export function openUniverse(opts = {}) {
     @media(max-height:590px) and (max-width:899px){.scn.uni .det,.scn.uni .rmx{max-height:54%;overflow-y:auto}.scn.uni .det .ttl{font-size:24px}.scn.uni .det .mats{margin-bottom:5px}.scn.uni .det .kick,.scn.uni .det .sub{display:none}.scn.uni .det .lnk{margin-top:0!important;min-height:34px}}
     .scn.uni .det .ttl,.scn.uni .focus .ttl{overflow-wrap:anywhere}
     @media(max-width:480px){.scn.uni .det .row{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:330px;margin:auto}.scn.uni .det .row .go{grid-column:1/-1;order:-1;justify-content:center;text-align:center}}
-    .scn.uni .pl-lbl{position:absolute;left:0;top:0;z-index:1;pointer-events:none;white-space:nowrap;text-align:center;font:500 15px/1.25 "Jost","Noto Sans SC",sans-serif;color:#fbf6ff;text-shadow:0 1px 4px #100a29,0 0 12px #100a29}
+    .scn.uni .pl-lbl{position:absolute;left:0;top:0;z-index:1;pointer-events:none;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;text-align:center;font:500 15px/1.25 "Jost","Noto Sans SC",sans-serif;color:#fbf6ff;text-shadow:0 1px 4px #100a29,0 0 12px #100a29}
     .scn.uni .pl-lbl small{display:block;font-size:14px;color:#e9d3a0}
     .scn.uni .pl-lbl.on{color:#ffe59e}
     .scn.uni .bead-tip{position:absolute;left:0;top:0;z-index:3;text-align:center;pointer-events:none;color:#fbf6ff;font:500 15px/1.35 "Jost","Noto Sans SC",sans-serif;text-shadow:0 2px 8px #100a29;transition:opacity .25s}

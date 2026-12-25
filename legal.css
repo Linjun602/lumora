@@ -7,7 +7,8 @@ header a{color:var(--deep);font-weight:700;text-decoration:none}
 .lang{display:flex;gap:6px}
 .lang button{border:1px solid #d6e6de;background:#fff;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink)}
 .lang button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-h1{font:italic 500 clamp(40px,7vw,64px)/1.05 "Cormorant Garamond","Noto Sans SC",Georgia,serif;margin:0 0 8px;color:var(--deep)}
+h1,h2,h3,p,li{overflow-wrap:break-word;hyphens:manual}
+h1{font:italic 500 clamp(34px,7vw,64px)/1.05 "Cormorant Garamond","Noto Sans SC",Georgia,serif;margin:0 0 8px;color:var(--deep)}
 h2{font:600 24px/1.2 "Cormorant Garamond","Noto Sans SC",Georgia,serif;margin:34px 0 8px;color:var(--deep)}
 h3{font-weight:600;font-size:17px;margin:22px 0 6px;color:var(--deep)}
 p,li{margin:0 0 10px}
