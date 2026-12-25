@@ -4,7 +4,19 @@
 <!-- Clean visits open on the crystal opening: cover the page with its first frame until the scene is up -->
 <style>html.cx-boot body{overflow:hidden}html.cx-boot::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#05030c url(entry/hero-3.webp?v5) 50% 50%/cover no-repeat}@media (min-aspect-ratio:21/20){html.cx-boot::after{background-image:url(entry/whero-3.webp?v5)}}</style>
 <script>(function(){var q=new URLSearchParams(location.search),h=location.hash;if(!q.has('u')&&!q.has('scene')&&(h===''||h==='#home')){var d=document.documentElement;d.classList.add('cx-boot');setTimeout(function(){d.classList.remove('cx-boot')},6000)}})()</script>
-<link rel="modulepreload" href="scenes.js?v=29"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-shell.js"><link rel="modulepreload" href="crystal-entry.js?v=22">
+<script>/* which language this visit shows. Only that one language file is fetched, and nothing waits for it: on a bad line (mainland China) one stuck file used to leave the home page empty. */
+window.OMG_LANG={};window.OMG_BOOT=(function(){const LANGS=['en','de','zh','fr','it','es','pl','ru','uk','ja','ko'];
+/* first visit: the browser's language if we have it; an English (or unknown) browser goes by the region of its clock. No request is sent. */
+const TZL={de:'Europe/Berlin Europe/Busingen Europe/Vienna Europe/Zurich Europe/Vaduz',zh:'Asia/Shanghai Asia/Urumqi Asia/Chongqing Asia/Harbin Asia/Kashgar PRC Asia/Hong_Kong Hongkong Asia/Macau Asia/Macao Asia/Taipei ROC',fr:'Europe/Paris Europe/Monaco Europe/Luxembourg',it:'Europe/Rome Europe/San_Marino Europe/Vatican',es:'Europe/Madrid Atlantic/Canary Africa/Ceuta',pl:'Europe/Warsaw Poland',ja:'Asia/Tokyo Japan',ko:'Asia/Seoul ROK',uk:'Europe/Kyiv Europe/Kiev Europe/Uzhgorod Europe/Zaporozhye',ru:'Europe/Moscow Europe/Kaliningrad Europe/Samara Europe/Volgograd Europe/Saratov Europe/Astrakhan Europe/Ulyanovsk Europe/Kirov Europe/Minsk Asia/Yekaterinburg Asia/Omsk Asia/Novosibirsk Asia/Barnaul Asia/Tomsk Asia/Novokuznetsk Asia/Krasnoyarsk Asia/Irkutsk Asia/Chita Asia/Yakutsk Asia/Khandyga Asia/Vladivostok Asia/Ust-Nera Asia/Magadan Asia/Sakhalin Asia/Srednekolymsk Asia/Kamchatka Asia/Anadyr'};
+const guessLang=(nav,tz)=>{const b=String(nav||'').slice(0,2).toLowerCase();if(b!=='en'&&LANGS.includes(b))return b;return Object.keys(TZL).find(l=>TZL[l].split(' ').includes(tz))||'en'};
+let lang='en';try{lang=guessLang(navigator.language,Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
+try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('bead-lang');localStorage.setItem('bead-auto',lang);/* the legal pages read it */if(q==='en'&&LANGS.includes(s)&&!['en','de','zh'].includes(s)&&document.referrer.startsWith(location.origin+'/')&&!new URL(document.referrer).searchParams.get('lang'))lang=s;/* back from a page that has no version in the picked language */else if(LANGS.includes(q)){localStorage.setItem('bead-lang',q);lang=q}else if(LANGS.includes(s))lang=s}catch(e){}/* a language the visitor picked always wins */
+return {LANGS,lang}})();
+window.OMG_LOAD=function(l){var P=OMG_LOAD.p,go=function(n){return new Promise(function(ok,no){var s=document.createElement('script'),T=setTimeout(function(){end(0)},n?20000:8000),end=function(y){clearTimeout(T);s.onload=s.onerror=null;y&&OMG_LANG[l]?ok():no(new Error('lang '+l))};s.src='lang/'+l+'.js?v=10'+(n?'&r='+n:'');s.onload=function(){end(1)};s.onerror=function(){end(0)};document.head.appendChild(s)})};return P[l]||(P[l]=go(0).catch(function(){return go(1)}).catch(function(e){delete P[l];throw e}))};OMG_LOAD.p={};
+if(['en','de','zh'].indexOf(OMG_BOOT.lang)<0)OMG_LOAD(OMG_BOOT.lang).catch(function(){});
+/* until the page has started: a small spinner, and after a while (or after an error) a button to load again */
+(function(){var d=document,T={zh:['网络有点慢，还在加载…','重新加载'],de:['Die Verbindung ist langsam …','Neu laden'],ja:['読み込みに時間がかかっています…','再読み込み'],ko:['불러오는 데 시간이 걸리고 있어요…','다시 불러오기']}[OMG_BOOT.lang]||['Your connection is slow…','Load again'];function show(){var m=d.getElementById('boot');if(!m)return;m.classList.add('on');m.querySelector('p').textContent=T[0];var b=m.querySelector('button');b.textContent=T[1];b.hidden=false}setTimeout(function(){var m=d.getElementById('boot');m&&m.classList.add('on')},1200);OMG_BOOT.t=setTimeout(show,12000);OMG_BOOT.done=function(){clearTimeout(OMG_BOOT.t);removeEventListener('error',err);var m=d.getElementById('boot');m&&m.remove()};function err(e){if(e.message&&d.getElementById('boot')){d.documentElement.classList.remove('cx-boot');show()}}addEventListener('error',err)})()</script>
+<link rel="modulepreload" href="scenes.js?v=30"><link rel="modulepreload" href="scenes-i18n.js"><link rel="modulepreload" href="scene-shell.js"><link rel="modulepreload" href="crystal-entry.js?v=23">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
@@ -36,8 +48,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"OMGem!","alternateName":"噢！我的水晶！","url":"https://omgemshop.com/","email":"hello@omgemshop.com","address":{"@type":"PostalAddress","streetAddress":"Jiefangxi Road 74-1, Danghu Subdistrict","postalCode":"314200","addressLocality":"Pinghu","addressRegion":"Zhejiang","addressCountry":"CN"},"areaServed":["EU","US","CN","HK","MO","TW","JP","KR","SG","MY","TH","VN","PH","ID","BN","KH","LA"],"currenciesAccepted":"EUR"}</script>
 <meta name="claude:search" content="A crystal bead bracelet shop prototype in English, German and Chinese. Visitors toss and roll real-looking crystal, stone and charm beads on a ceramic plate with physics, string them into a bracelet sized to their wrist, save designs and add them to a cart. Bold condensed headlines, colour that shifts while scrolling, glass cards and category tiles. A bead designer, bracelet configurator or jewellery customiser.">
 <link rel="preload" as="image" href="bg/plate-800.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/ln09.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/lx11.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/lx33.webp" fetchpriority="high"><link rel="preload" as="image" href="beads/wph.webp" fetchpriority="high">
-<link rel="stylesheet" href="fonts/fonts.css?v=2"><link rel="stylesheet" href="fonts/cjk.css?v=1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="fonts/brand.css">
+<link rel="stylesheet" href="fonts/fonts.css?v=2" media="print" onload="this.media='all'"><link rel="stylesheet" href="fonts/cjk.css?v=1" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="fonts/brand.css" media="print" onload="this.media='all'">
 <style>
 /* VOICE bold, sunny studio talking straight to you, big words, few of them
    IDEA the page is a run of coloured fields (amethyst, rose quartz, citrine, sea glass) that the whole screen shifts through as you scroll
@@ -493,10 +505,16 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 .mmusic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mmusic[aria-pressed=true]{background:#f5efe3;color:#123c31}
 @media(max-width:900px){#musicBtn{top:12px;right:120px}body.v-diy #musicBtn{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+#backBtn{display:none}
+@media(max-width:900px){body:is(.v-inspo,.v-cart,.v-me) #backBtn{display:flex;align-items:center;gap:4px;position:fixed;left:12px;top:12px;z-index:40;height:46px;max-width:140px;padding:0 16px 0 10px;border-radius:13px;background:var(--glass);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--deep);font:700 16px/1 var(--cond);text-decoration:none;white-space:nowrap}
+body:is(.v-inspo,.v-cart,.v-me) .brandmark{display:none}body.v-diy #backBtn{display:grid;place-items:center;position:fixed;right:10px;top:104px;z-index:6;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(15,43,36,.1);color:#123c31}#backBtn .ho,body.v-diy #backBtn .ar{display:none}body.v-diy #backBtn .ho{display:inline}body.v-diy #backBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#backBtn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#backBtn span{overflow:hidden;text-overflow:ellipsis}}
+#boot{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;color:#f5efe3;pointer-events:none;opacity:0}#boot.on{opacity:1}#boot::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(245,239,227,.25);border-top-color:#c8a25a;animation:bootSpin 1s linear infinite}#boot p{margin:0;font:500 16px/1.5 system-ui,sans-serif}#boot button{pointer-events:auto;min-height:46px;padding:0 24px;border:0;border-radius:14px;background:#c8a25a;color:#123c31;font:700 16px/1 system-ui,sans-serif}#boot button[hidden]{display:none}@keyframes bootSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body><!--email_off-->
 <a class="brandmark" href="#home"><i></i><span data-i="brand">OMGem!</span></a>
+<a id="backBtn" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ar" d="M15 5l-7 7 7 7"/><path class="ho" d="M4 11l8-7 8 7v8.500h-5.500v-5h-5v5H4z"/></svg><span data-i="nav_home">Home</span></a>
 <a class="fab" id="cartBtn" href="#cart" data-ia="nav_cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M2.5 4h2.6l2.3 10.5h10.3L20 7.5H6.2"/><circle cx="9" cy="19" r="1.6"/><circle cx="16.6" cy="19" r="1.6"/></svg><span class="badge" data-cartn></span></a>
 <button class="fab" id="musicBtn" data-music aria-pressed="false" aria-label="Play music"><svg class="nt" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <button class="fab" id="menuBtn" data-ia="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
@@ -504,6 +522,7 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <label class="langpill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="langSel" aria-label="Language / Sprache / 语言"><option value="en">English</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ja">日本語</option><option value="ko">한국어</option></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
 <a class="fab" id="waBtn" data-wa data-walink hidden target="_blank" rel="noopener" data-ia="waT" aria-label="Customer service on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8.1 19.300z"/><path d="M9 8.200c-.7 3.200 3.600 7.400 6.800 6.600l.4-1.700-2.100-1-1 .9c-1.100-.5-1.900-1.300-2.400-2.400l.9-1-.9-2z"/></svg></a>
 <button class="fab" id="topBtn" data-ia="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div id="boot" role="status"><p></p><button hidden onclick="location.reload()"></button></div>
 <div id="scrim"></div>
 <aside id="menu" aria-label="Menu">
   <div class="mtop"><i></i><span data-i="brand">OMGem!</span><button id="menuX" data-ia="close" aria-label="Close">×</button></div>
@@ -685,8 +704,20 @@ html.bgm-on .fab .eq,html.bgm-on .mmusic .eq{display:flex}html.bgm-on .fab .nt,h
 <div id="ghost" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
-<script src="config.js?v=2"></script>
-<script src="lang/fr.js?v=10"></script><script src="lang/it.js?v=10"></script><script src="lang/es.js?v=10"></script><script src="lang/pl.js?v=10"></script><script src="lang/ru.js?v=10"></script><script src="lang/uk.js?v=10"></script><script src="lang/ja.js?v=10"></script><script src="lang/ko.js?v=10"></script>
+<script>
+/* same values as config.js (used by the other pages); written out here so the page never waits for that file */
+// Shared backend (Supabase). Leave both empty and the site runs in browser-only preview mode.
+// url: Project Settings → API → Project URL. key: the "anon" / "publishable" key – it is meant to be
+// public; what it may do is limited by the rules in supabase/schema.sql. Never put the service_role key here.
+window.LUMORA_CFG = {
+  url: 'https://fxspzkpexdqffalmslof.supabase.co',
+  key: 'sb_publishable_XguDMdazkuKVw4l-I5fglQ_nxcV-Q-x',
+  // true once Stripe and the shop Edge Function are set up (supabase/支付设置.md); false keeps the demo checkout
+  pay: true,
+  // customer service on WhatsApp Business: country code + number, digits only (e.g. '49301234567'). Empty hides every WhatsApp button.
+  whatsapp: '8613912842191'
+};
+</script>
 <script>
 {
 /* ---- i18n ---- */
@@ -760,14 +791,9 @@ gd:[[['设置手围','点顶部的手围，填上你的手腕尺寸。托盘会�
 cartT:'购物车',cartS:'差一步就是你的',cartEmpty:'购物车是空的',goDesign:'去定制一条',innerApprox:'净手围约 {v}',edit:'再编辑',sub:'商品 {a} · 运费 {s}',freeShip:'包邮',freeOver:'（满 {x} 包邮）',craftN:'免费穿绳。标准包装为塑料袋 + 邮寄盒，礼盒可选。',giftL:'礼盒包装（+{x}）',discL:'第二条起 85 折',discHint:'小提示：同一单第二条起每条 85 折。',total:'合计 {x}',checkout:'去结算',checkoutP:'这是独立站雏形，下单和支付流程还没有接入。正式上线时可以接 Shopify 或 Stripe。',okay:'好的',
 meT:'我的',meS:'你的设计',savedT:'我保存的设计',myWrist:'我的手围',changeWrist:'修改手围',notSet:'还没有设置',ordersT:'我的订单',ordersP:'还没有订单。接入支付后在这里查看物流。',helpT:'联系客服',helpP:'尺寸不确定？先把设计截图发给客服确认。',load:'载入编辑',noSaved:'还没有保存的设计。在 DIY 页点保存按钮即可存到这里。',
 contactT:'联系我们',lexL:'水晶百科',lexH:'认识你的每一颗珠子',lexP:'25 种水晶和天然石：它们从哪里来，在不同文化里有什么寓意，以及该怎么保养。',lexGo:'打开水晶百科',helpT:'帮助与法律信息',shipping:'配送',returns:'退换',privacy:'隐私',imprint:'公司信息',terms:'服务条款',withdrawal:'撤销须知',ships:'工作室发货，配送欧盟、美国和亚洲',footNote:'天然石材每颗纹理不同，每一串都独一无二。'}};
-const LANGS=['en','de','zh','fr','it','es','pl','ru','uk','ja','ko'];
-/* first visit: the browser's language if we have it; an English (or unknown) browser goes by the region of its clock. No request is sent. */
-const TZL={de:'Europe/Berlin Europe/Busingen Europe/Vienna Europe/Zurich Europe/Vaduz',zh:'Asia/Shanghai Asia/Urumqi Asia/Chongqing Asia/Harbin Asia/Kashgar PRC Asia/Hong_Kong Hongkong Asia/Macau Asia/Macao Asia/Taipei ROC',fr:'Europe/Paris Europe/Monaco Europe/Luxembourg',it:'Europe/Rome Europe/San_Marino Europe/Vatican',es:'Europe/Madrid Atlantic/Canary Africa/Ceuta',pl:'Europe/Warsaw Poland',ja:'Asia/Tokyo Japan',ko:'Asia/Seoul ROK',uk:'Europe/Kyiv Europe/Kiev Europe/Uzhgorod Europe/Zaporozhye',ru:'Europe/Moscow Europe/Kaliningrad Europe/Samara Europe/Volgograd Europe/Saratov Europe/Astrakhan Europe/Ulyanovsk Europe/Kirov Europe/Minsk Asia/Yekaterinburg Asia/Omsk Asia/Novosibirsk Asia/Barnaul Asia/Tomsk Asia/Novokuznetsk Asia/Krasnoyarsk Asia/Irkutsk Asia/Chita Asia/Yakutsk Asia/Khandyga Asia/Vladivostok Asia/Ust-Nera Asia/Magadan Asia/Sakhalin Asia/Srednekolymsk Asia/Kamchatka Asia/Anadyr'};
-const guessLang=(nav,tz)=>{const b=String(nav||'').slice(0,2).toLowerCase();if(b!=='en'&&LANGS.includes(b))return b;return Object.keys(TZL).find(l=>TZL[l].split(' ').includes(tz))||'en'};
-let lang='en';try{lang=guessLang(navigator.language,Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
-try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('bead-lang');localStorage.setItem('bead-auto',lang);/* the legal pages read it */if(q==='en'&&LANGS.includes(s)&&!['en','de','zh'].includes(s)&&document.referrer.startsWith(location.origin+'/')&&!new URL(document.referrer).searchParams.get('lang'))lang=s;/* back from a page that has no version in the picked language */else if(LANGS.includes(q)){localStorage.setItem('bead-lang',q);lang=q}else if(LANGS.includes(s))lang=s}catch(e){}/* a language the visitor picked always wins */
-const XL=window.OMG_LANG||{};for(const k in XL)I18N[k]={};/* filled below, once English is complete */
-if(!I18N[lang])lang='en';
+const LANGS=OMG_BOOT.LANGS;let lang=OMG_BOOT.lang;/* decided in the head */
+const XL=window.OMG_LANG;let langWant=null;/* a language file still on its way: English shows until it is here */
+if(!I18N[lang]&&!XL[lang]){langWant=lang;lang='en'}
 function t(k,o){let s=I18N[lang][k]??I18N.en[k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s}
 function tl(k){return I18N[lang][k]||I18N.en[k]}
 /* try-on strings */
@@ -859,7 +885,8 @@ Object.assign(I18N.zh,{"bxP":"先定好范围，再由我们在范围内给你�
 Object.assign(I18N.en,{"hiL":["Bracelets from {x} (16 cm wrist)","Shipping {f}, free from {s}","Import duties covered, with you within 30 days"],"hiR":"Shipping & 7-day returns","faqT":"Good to know","faqS":"before you order","faqL":[["How do I measure my wrist?","Wrap a soft tape just below the wrist bone. The reading is your wrist size, no need to add ease. Enter it on the design page and the plate shows how many beads you still need."],["What does shipping cost and how long does it take?","Shipping is {f}, free from {s}. We string your bracelet in 3–5 working days and it reaches you within 30 days of your order at the latest. We cover import duties and taxes for every country we deliver to."],["Can I return my bracelet?","Yes. You can return it within 7 days of receiving it without giving a reason, even if you designed it yourself. It must be unworn, undamaged and complete. Unchanged designs from our collection also have the statutory 14-day right of withdrawal."],["Will it look exactly like the picture?","Very close, but not identical. Colour, veins and inclusions differ from bead to bead, and screens show colours differently."]]});
 Object.assign(I18N.de,{"hiL":["Armbänder ab {x} (Handgelenk 16 cm)","Versand {f}, ab {s} kostenlos","Einfuhrabgaben inklusive, in spätestens 30 Tagen bei dir"],"hiR":"Versand & 7 Tage Rückgabe","faqT":"Gut zu wissen","faqS":"vor der Bestellung","faqL":[["Wie messe ich mein Handgelenk?","Lege ein weiches Maßband direkt unter dem Handgelenkknochen an. Der Wert ist dein Umfang, ohne Zugabe. Gib ihn auf der Gestaltungsseite ein, und der Teller zeigt dir, wie viele Perlen noch fehlen."],["Was kostet der Versand und wie lange dauert er?","Der Versand kostet {f}, ab {s} ist er kostenlos. Wir fädeln dein Armband in 3–5 Werktagen auf, und es ist spätestens 30 Tage nach der Bestellung bei dir. Einfuhrabgaben und Steuern übernehmen wir für alle Länder, in die wir liefern."],["Kann ich mein Armband zurückgeben?","Ja. Du kannst es innerhalb von 7 Tagen nach Erhalt ohne Angabe von Gründen zurückgeben, auch wenn du es selbst entworfen hast. Es muss ungetragen, unbeschädigt und vollständig sein. Für unveränderte Designs aus unserer Kollektion gilt außerdem das gesetzliche Widerrufsrecht von 14 Tagen."],["Sieht es genauso aus wie auf dem Bild?","Sehr ähnlich, aber nicht identisch. Farbe, Adern und Einschlüsse sind bei jeder Perle anders, und Bildschirme zeigen Farben unterschiedlich."]]});
 Object.assign(I18N.zh,{"hiL":["手串 {x} 起（16 cm 手围）","运费 {f}，满 {s} 包邮","进口税我们承担，最晚 30 天内送达"],"hiR":"配送与 7 天退货","faqT":"常见问题","faqS":"下单前看一看","faqL":[["手围怎么量？","用软尺贴着手腕骨下方绕一圈，读数就是手围，不用额外加松量。在定制页填好后，托盘会告诉你还差几颗珠子。"],["运费多少，多久能到？","运费 {f}，满 {s} 包邮。手串在 3–5 个工作日内串好，下单后最晚 30 天内送达。所有可配送国家和地区的进口税费都由我们承担。"],["可以退货吗？","可以。收到后 7 天内可无理由退货，自己设计的款式也可以，但手串须未佩戴、无损坏且配件齐全。未改动的官方系列款式另有 14 天法定撤销权。"],["实物会和图片一模一样吗？","会很接近，但不会完全相同。每颗珠子的颜色、纹理和内含物都不一样，屏幕显示也会有色差。"]]});
-for(const k in XL){const o=structuredClone(I18N.en),u=XL[k].ui||{};for(const key in u){const ps=key.split('.');let c=o;for(let i=0;i<ps.length-1;i++)c=c[ps[i]];c[ps[ps.length-1]]=u[key]}Object.assign(I18N[k],o)}
+function langIn(k){if(I18N[k]||!XL[k])return;const o=structuredClone(I18N.en),u=XL[k].ui||{};for(const key in u){const ps=key.split('.');let c=o;for(let i=0;i<ps.length-1;i++)c=c[ps[i]];c[ps[ps.length-1]]=u[key]}I18N[k]=o}
+for(const k in XL)langIn(k);
 const SUBN={'白水晶':['Clear quartz','Bergkristall'],'粉水晶':['Rose quartz','Rosenquarz'],'紫水晶':['Amethyst','Amethyst'],'黄水晶':['Citrine','Citrin'],'茶水晶':['Smoky quartz','Rauchquarz'],'发晶':['Rutilated','Rutilquarz'],'幽灵':['Phantom','Phantom'],'月光石':['Moonstone','Mondstein'],'黑色系':['Black stones','Schwarze Steine'],'蓝色系':['Blue stones','Blaue Steine'],'红色系':['Red stones','Rote Steine'],'棕色系':['Brown stones','Braune Steine'],'绿色系':['Green stones','Grüne Steine'],'碧玺':['Tourmaline','Turmalin'],'白色系':['White stones','Weiße Steine'],'隔珠':['Spacers','Zwischenperlen'],'吊坠挂件':['Charms','Anhänger'],'珍珠':['Pearls','Perlen'],'随型':['Raw','Rohform'],'雕刻':['Carved','Geschnitzt'],'切面':['Faceted','Facettiert'],'木珠':['Wood beads','Holzperlen'],'菩提':['Bodhi','Bodhi'],'海蓝宝':['Aquamarine','Aquamarin'],'胶花':['Garden quartz','Gartenquarz'],'超七':['Super seven','Super Seven'],'其他':['More','Weitere'],'黄色系':['Yellow stones','Gelbe Steine'],'紫色系':['Purple stones','Violette Steine'],'隔环':['Spacer rings','Zwischenringe'],'隔片':['Spacer discs','Scheiben'],'方糖':['Cubes','Würfel'],'双尖':['Double points','Doppelspitzen']};
 const TONEN={'白':['White','Weiß'],'粉':['Pink','Rosa'],'紫':['Purple','Lila'],'黄':['Yellow','Gelb'],'绿':['Green','Grün'],'蓝':['Blue','Blau'],'红':['Red','Rot'],'棕':['Brown','Braun'],'黑':['Black','Schwarz']};
 const DN={'薰衣草晨雾':['Lavender Mist','Lavendelnebel'],'粉晶月光':['Rose Moonlight','Rosen-Mondlicht'],'黑曜守护':['Midnight Obsidian','Mitternachts-Obsidian'],'金发晶招财':['Golden Hour','Goldene Stunde'],'海盐蓝调':['Sea Salt Blues','Meersalz-Blau'],'檀香禅意':['Sandalwood Calm','Sandelholz-Ruhe'],'草莓甜心':['Strawberry Sweetheart','Erdbeer-Herz'],'随型冰川':['Raw Glacier','Roher Gletscher']};
@@ -874,7 +901,7 @@ const tagN=s=>s==='设计师款'?t('tagD'):t('tagC');
    Beads repriced 2026-12-22 carry a worked-back yuan figure in MATS and catalog.csv, (euro - a) / k * fx, so this one formula still gives their euro price.
    The shop function (supabase/functions/shop) reads this PRICE line and the de entry of CUR, so keep their shape. */
 const PRICE={fx:7.4,k:2,a:.6,min:1.1,disc:.15};
-const CUR={de:{r:.13,free:120,fee:9.9,craft:0,gift:3.5,k:'pe'}};CUR.en=CUR.zh=CUR.de;for(const k in XL)CUR[k]=CUR.de;/* every language sees and pays euros */
+const CUR={de:{r:.13,free:120,fee:9.9,craft:0,gift:3.5,k:'pe'}};CUR.en=CUR.zh=CUR.de;for(const k of LANGS)CUR[k]=CUR.de;/* every language sees and pays euros */
 function fmtL(v){return !COMMA()?'€'+v.toFixed(2):v.toFixed(2).replace('.',',')+'\u00a0€'}
 function fmt(v){return fmtL(v)}/* prices are already in the shop currency, see beadP */
 function beadP(b){return b[CUR[lang].k]}
@@ -2072,7 +2099,9 @@ function applyI18n(){waUI();renderOrbit();document.documentElement.lang=lang==='
   $('rotw').replaceChildren(Object.assign(document.createElement('span'),{textContent:tl('rot')[rotI%tl('rot').length]}));
   PLATE=null;renderCats();renderGrid();renderInspo();renderHome();stats();kick();cartBadge();setSheet(sheet.classList.contains('open'));
   const v=document.body.className;if(v==='v-cart')renderCart();if(v==='v-me')renderMe();musicUI();dispatchEvent(new Event('omg:lang'))}
-function setLang(l,label){if(!l||l===lang)return;lang=l;try{localStorage.setItem('bead-lang',lang);const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch(x){}applyI18n();toast(label)}
+function setLang(l,label){if(!l||!LANGS.includes(l))return;langWant=null;try{localStorage.setItem('bead-lang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(x){}if(l===lang)return;langIn(l);
+  if(!I18N[l]){langWant=l;OMG_LOAD(l).then(()=>{if(langWant===l)setLang(l,label)},()=>{if(langWant===l){langWant=null;$('langSel').value=lang;dispatchEvent(new Event('omg:lang'));toast(t('saveFail'))}});return}
+  lang=l;applyI18n();toast(label)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang,b.textContent)});
 $('langSel').onchange=e=>setLang(e.target.value,e.target.selectedOptions[0].textContent);
 document.fonts&&document.fonts.ready.then(()=>{PLATE=null;kick()});
@@ -2096,7 +2125,8 @@ let tryIn=null;{const m=location.hash.match(/^#try=([^&]+)/);if(m){tryIn=dec(dec
     if(!fresh&&st.strand.length&&enc(st.strand)!==enc(n)&&!st.saved.some(d=>enc(d.s)===enc(st.strand)))st.saved.unshift({k:st.saved.reduce((a,x)=>Math.max(a,x.k||0),0)+1,s:st.strand.slice(),at:Date.now()});
     st.strand=n.slice();st.closed=true;st.from=null;st.ref=null;save()}}
 if(CLOUD.on)$('commNote2').dataset.i='commLive';
-keys=st.strand.map(newKey);applyI18n();route();cloudInit();paidBack();
+keys=st.strand.map(newKey);applyI18n();route();OMG_BOOT.done();cloudInit();paidBack();
+if(langWant){const l=langWant;OMG_LOAD(l).then(()=>{if(langWant!==l)return;langWant=null;langIn(l);lang=l;applyI18n()},()=>{})}
 if(mateIn)mateOpen();
 if(tryIn)setTimeout(()=>tryDlg(tryIn,null),400);
 /* ===== bridge for the two 3D scenes (gem.js: Inside the Gem, universe.js: Crystal Universe). They only read through here and change the design through here. ===== */
@@ -2144,7 +2174,7 @@ if(!reduce){const L=layout(HERO),run=()=>import('./home-ring.js?v=1').then(M=>M.
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=29"></script>
+<script type="module" src="scenes.js?v=30"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 <!--/email_off--></body>
 </html>

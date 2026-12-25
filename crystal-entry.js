@@ -197,6 +197,7 @@ export function openCrystalEntry(opts = {}) {
     ttl.textContent = name(idx); if (typeof fitTitle === 'function') fitTitle();
   }
   lngSel.addEventListener('change', () => { if (om.switchLang) om.switchLang(lngSel.value); relabel(); });
+  addEventListener('omg:lang', () => { if (el.isConnected) relabel(); }); // the picked language's texts can arrive a moment later
   relabel();
 
   // one looping hero video per slide, created on demand and kept only for the visible one
