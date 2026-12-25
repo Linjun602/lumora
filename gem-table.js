@@ -1,5 +1,5 @@
 // The studio on the other side of the geode. All measurements are in table space.
-import { THREE as T } from './scene-kit.js?v=4';
+import { THREE as T } from './scene-kit.js?v=5';
 
 // The shader palette describes the reference under soft, high-key light.
 // Convert to linear before letting the renderer handle its output colour space.

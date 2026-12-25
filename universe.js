@@ -1,10 +1,10 @@
 // B · Crystal Universe. Every published bracelet of the community list is a planet coloured by its own beads.
 // Tap a planet: it cracks along gold seams, the shards round into the bracelet's beads in their real order.
 // Remix swaps one group of beads, Share runs the shop's own publish flow, and the new planet is born next to its source.
-import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js?v=4';
-import { crystalMaterial, shellParts, mineral, haloSprite, orbit, isPiece } from './planet-optics.js?v=11';
+import { THREE, reduced, seeded, hash, ease, clamp, seg, lerp, webgl, makeRenderer, spriteTex, ringLayout, disposeTree, disposeTextures, shell } from './scene-kit.js?v=5';
+import { crystalMaterial, shellParts, mineral, haloSprite, orbit, isPiece } from './planet-optics.js?v=12';
 import { T } from './scenes-i18n.js?v=4';
-import { panoSky } from './sky-pano.js?v=3';
+import { panoSky } from './sky-pano.js?v=4';
 
 const O = () => window.OMG;
 const tr = (k, o) => T(O().lang, k, o);

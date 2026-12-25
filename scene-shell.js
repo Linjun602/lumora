@@ -17,11 +17,11 @@ export function shell({ cls, label, onClose }) {
   el.tabIndex = -1; el.style.outline = 'none'; try { el.focus({ preventScroll: true }); } catch (e) { } document.documentElement.classList.add('scn-on');
   requestAnimationFrame(() => el.classList.add('in'));
   let closed = false, pushed = false;
-  try { history.pushState({ scn: 1 }, ''); pushed = true; } catch (e) { }
+  try { history.pushState({ ...history.state, scn: 1 }, ''); pushed = true; } catch (e) { }
   const pop = () => {
     if (closed) return;
     const d = document.querySelector('dialog[open]'); // Back closes what lies on top first
-    if (d) { d.close(); try { history.pushState({ scn: 1 }, ''); } catch (e) { } return; }
+    if (d) { d.close(); try { history.pushState({ ...history.state, scn: 1 }, ''); } catch (e) { } return; }
     done(true);
   };
   const key = e => { if (e.key === 'Escape' && !document.querySelector('dialog[open],.to-wrap')) { e.preventDefault(); close(); } };

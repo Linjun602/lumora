@@ -4,7 +4,7 @@
 // shop's nine languages. The film holds where the customer has to act (collect, string) and ends
 // on the plate with "Start designing" and "Home". Amethyst's world is the canyon from the OMGem-Amethyst source.
 // The top bar has its own language picker; it switches the whole shop and relabels this screen in place.
-import { shell, reduced } from './scene-shell.js?v=4';
+import { shell, reduced } from './scene-shell.js?v=5';
 import { T } from './scenes-i18n.js?v=4';
 
 const O = () => window.OMG;

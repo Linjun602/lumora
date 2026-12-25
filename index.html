@@ -16,7 +16,7 @@ window.OMG_LOAD=function(l){var P=OMG_LOAD.p,go=function(n){return new Promise(f
 if(['en','de','zh'].indexOf(OMG_BOOT.lang)<0)OMG_LOAD(OMG_BOOT.lang).catch(function(){});
 /* until the page has started: a small spinner, and after a while (or after an error) a button to load again */
 (function(){var d=document,T={zh:['网络有点慢，还在加载…','重新加载'],de:['Die Verbindung ist langsam …','Neu laden'],ja:['読み込みに時間がかかっています…','再読み込み'],ko:['불러오는 데 시간이 걸리고 있어요…','다시 불러오기']}[OMG_BOOT.lang]||['Your connection is slow…','Load again'];function show(){var m=d.getElementById('boot');if(!m)return;m.classList.add('on');m.querySelector('p').textContent=T[0];var b=m.querySelector('button');b.textContent=T[1];b.hidden=false}setTimeout(function(){var m=d.getElementById('boot');m&&m.classList.add('on')},1200);OMG_BOOT.t=setTimeout(show,12000);OMG_BOOT.done=function(){clearTimeout(OMG_BOOT.t);removeEventListener('error',err);var m=d.getElementById('boot');m&&m.remove()};function err(e){if(e.message&&d.getElementById('boot')){d.documentElement.classList.remove('cx-boot');show()}}addEventListener('error',err)})()</script>
-<link rel="modulepreload" href="scenes.js?v=34"><link rel="modulepreload" href="scenes-i18n.js?v=4"><link rel="modulepreload" href="scene-shell.js?v=4"><link rel="modulepreload" href="crystal-entry.js?v=27">
+<link rel="modulepreload" href="scenes.js?v=35"><link rel="modulepreload" href="scenes-i18n.js?v=4"><link rel="modulepreload" href="scene-shell.js?v=5"><link rel="modulepreload" href="crystal-entry.js?v=28">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMGem! – design your bracelet</title>
@@ -2285,7 +2285,7 @@ if(!reduce){const L=layout(HERO),run=()=>import('./home-ring.js?v=1').then(M=>M.
   if(need.length)import('./bead3d.js?v=12').then(M=>{let n=0;return M.renderBeads(need,(b,url)=>{MAT[b.m].vs.forEach(v=>{if(!B[v].img){B[v].img=url;B[v].r3=1}});if(++n%12===0||n===need.length)redraw()})}).catch(e=>console.warn('3D bead renderer unavailable, keeping drawn beads',e))}
 }
 </script>
-<script type="module" src="scenes.js?v=34"></script>
+<script type="module" src="scenes.js?v=35"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bcbada0010b44473bce31b11dccd508f"}'></script>
 <!--/email_off--></body>
 </html>

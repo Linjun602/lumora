@@ -1,7 +1,7 @@
 // Sky of the Crystal Universe: a 360 degree volumetric nebula rendered in Blender
 // (tools/render-universe-pano.py) on a sphere around the visitor, so it turns with the view like a real
 // place, plus sharp star points in front of it.
-import { THREE as T, seeded } from './scene-kit.js?v=4';
+import { THREE as T, seeded } from './scene-kit.js?v=5';
 
 export function panoSky(cam, renderer, still) {
   const g = new T.Group(), base = new T.Color('#0d0824'), rnd = seeded(7071);
